@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import review from "../scripts/s4-perk-index-review.json";
 import { validateS4Review } from "../scripts/project-s4-perk-index";
-import { getAllPublishedPerks } from "./perks";
+import { getAllPerks } from "./perks";
 import { getPerkModifierResolver } from "./num-modifier-data";
 import {
   MULTIPLIER_PROVIDERS,
@@ -27,7 +27,7 @@ function officialEntry<T extends { source: ModifierProviderRegistrySource }>(ent
 
 test("S4 coverage follows local reviewed Numerical chains and explicit exclusions", () => {
   const local = validateS4Review(review);
-  const perks = getAllPublishedPerks();
+  const perks = getAllPerks();
   const expected = [...local.providers, ...local.exclusions];
   assert.equal(expected.length, 82);
   const itemIds = new Set(expected.map(entry => entry.source.type === "perk" ? entry.source.itemId : ""));
@@ -65,7 +65,8 @@ test("S4 coverage follows local reviewed Numerical chains and explicit exclusion
       assert.equal(registered.reasonCode, "unverified-evidence");
       assert.match(JSON.stringify(registered.evidence), /120300175/);
       assert.match(JSON.stringify(registered.evidence), /[a-f0-9]{64}/);
-      assert.equal(resolver.getRow("lc:120300175_1_0").baseValue, 0.5);
+      assert.equal(resolver.getRow("lc:120300175_1_0").baseValue, 0.7);
+      assert.equal(getPerkModifierResolver("s4.5-preview").getRow("lc:120300175_1_0").baseValue, 1.3);
       continue;
     }
     assert.ok(entry.evidence?.basis?.every((basis) => registered.evidence?.basis?.includes(basis)), entry.label);

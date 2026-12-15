@@ -98,6 +98,11 @@ export interface PerkPreviewCatalog {
   entries: PerkPreviewEntry[];
 }
 
+/** A preview is a delta. Keep historical classifications readable without showing unchanged entries. */
+export function getChangedPerkPreviewEntries(catalog: PerkPreviewCatalog): PerkPreviewEntry[] {
+  return catalog.entries.filter(entry => entry.perk.previewChange === "new" || entry.perk.previewChange === "changed");
+}
+
 /** Published values are validated, never re-resolved against current locks. */
 export function parsePerkPreviewCatalog(value: unknown): PerkPreviewCatalog {
   return schema.parse(value) as unknown as PerkPreviewCatalog;

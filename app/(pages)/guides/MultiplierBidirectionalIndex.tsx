@@ -92,6 +92,10 @@ function sourceTypeLabel(relation: MultiplierRelation): string {
       return "超限卡片";
     case "overlimit-bond":
       return "超限羁绊";
+    case "lighthouse-card":
+      return "灯塔卡片";
+    case "lighthouse-bond":
+      return "灯塔羁绊";
     case "post":
       return "机制说明";
     case "season-talent":

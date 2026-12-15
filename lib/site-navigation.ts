@@ -1,9 +1,13 @@
+import { getActivePreview } from "@/lib/content-preview";
+
 export type SiteNavItemId =
+  | "preview"
   | "weapons"
   | "perks"
   | "enemies"
   | "tower-defense"
   | "overlimit"
+  | "lighthouse"
   | "origin"
   | "survival"
   | "season-talents"
@@ -38,6 +42,8 @@ export interface ResolvedSiteNavigation {
 export const SITE_NAVIGATION_CHANGE_EVENT =
   "nzm-wiki:site-navigation-change";
 
+const activePreview = getActivePreview();
+
 export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
   {
     id: "catalogs",
@@ -58,6 +64,7 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
         href: "/tower-defense",
       },
       { id: "overlimit", label: "超限图鉴", href: "/overlimit" },
+      { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse" },
       { id: "origin", label: "原点图鉴", href: "/origin" },
       { id: "survival", label: "生存战图鉴", href: "/survival" },
     ],
@@ -66,6 +73,9 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
     id: "guides",
     label: "攻略资料",
     items: [
+      ...(activePreview
+        ? [{ id: "preview" as const, label: activePreview.label, href: "/preview" }]
+        : []),
       {
         id: "multiplier",
         label: "游戏乘区",
@@ -196,6 +206,14 @@ export function resolveSiteNavigation({
 
   if (isPath(normalizedPathname, "/survival")) {
     return resolveItem("survival");
+  }
+
+  if (isPath(normalizedPathname, "/lighthouse")) {
+    return resolveItem("lighthouse");
+  }
+
+  if (activePreview && normalizedPathname === "/preview") {
+    return resolveItem("preview");
   }
 
   if (normalizedPathname === "/credits") {

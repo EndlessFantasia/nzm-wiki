@@ -1,6 +1,6 @@
 import rawPreview from "@/data/perk-preview/preview.json";
 import { getActivePreview, getPreviewSeasonKey, type PreviewRelease } from "@/lib/content-preview";
-import { parsePerkPreviewCatalog } from "@/lib/perk-preview-catalog";
+import { parsePerkPreviewCatalog, getChangedPerkPreviewEntries } from "@/lib/perk-preview-catalog";
 
 export function parseRegisteredPerkPreview(value: unknown, active: PreviewRelease | undefined) {
   if (value === null) return null;
@@ -11,7 +11,8 @@ export function parseRegisteredPerkPreview(value: unknown, active: PreviewReleas
   return catalog;
 }
 
-const preview = parseRegisteredPerkPreview(rawPreview, getActivePreview());
+const registered = parseRegisteredPerkPreview(rawPreview, getActivePreview());
+const preview = registered ? { ...registered, entries: getChangedPerkPreviewEntries(registered) } : null;
 
 export function getPerkPreviewCatalog() { return preview; }
 

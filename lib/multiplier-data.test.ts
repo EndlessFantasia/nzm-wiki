@@ -20,6 +20,7 @@ import {
 } from "./multiplier-data";
 import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "./overlimit";
 import { getOverlimitLinksForPerk, hasOverlimitBondStage } from "./overlimit-links";
+import { getActivePreview, getPreviewSeasonKey } from "./content-preview";
 
 test("perk links and relations isolate preview while ordinary season labels retain current identity", () => {
   const current = MULTIPLIER_PROVIDERS.find(provider => provider.source.type === "perk" && !provider.source.season)!;
@@ -30,22 +31,23 @@ test("perk links and relations isolate preview while ordinary season labels reta
   assert.ok(currentRelations.length > 0);
   assert.deepEqual(getProviderRelationsForSource({ ...source, season: "s3" }), currentRelations);
   assert.equal(resolveMultiplierSourceHref({ ...source, season: "s3" }), resolveMultiplierSourceHref(source));
-  const previewSource = { ...source, season: "s4-preview" };
+  const previewSeason = getPreviewSeasonKey(getActivePreview()!);
+  const previewSource = { ...source, season: previewSeason };
   assert.ok(resolveMultiplierSourceHref(previewSource).startsWith("/perks/preview/slot-"));
   assert.ok(getProviderRelationsForSource(previewSource).every(relation => relation.effectId !== current.id));
 
-  const preview = MULTIPLIER_PROVIDERS.find(provider => provider.source.type === "perk" && provider.source.season === "s4-preview")!;
+  const preview = MULTIPLIER_PROVIDERS.find(provider => provider.source.type === "perk" && provider.source.season === previewSeason)!;
   assert.ok(getProviderRelationsForSource(preview.source).every(relation => relation.sourceHref?.startsWith("/perks/preview/")));
 });
 
-test("preview audit publishes coefficient units and scoped source links instead of zero bases", () => {
-  const preview = getOverlimitPreviewCatalog()!;
+test("current card audit publishes coefficient units and scoped source links instead of zero bases", () => {
+  const preview = getOverlimitCatalog();
   const cases = [
     ["20703040085", "weapon-damage", "+0.4%", "每层"],
     ["20703040201", "weapon-damage", "+9%", "每层"],
     ["20703040036", "weapon-skill-damage", "+1%", "每层"],
     ["20703040072", "weapon-damage", "+5%", "13米"],
-    ["20703040472", "all-damage", "+2%", "冲击波"],
+    ["20703040472", "all-damage", "+2%", "换弹速度"],
     ["20703040478", "weapon-hit-damage", "+4.5%", "每层"],
     ["20703040432", "weapon-damage", "+14%", "第7"],
   ];
@@ -54,52 +56,52 @@ test("preview audit publishes coefficient units and scoped source links instead 
     const effect = card.effectValues?.find(effect => effect.kind === "damage" && effect.modifierTypeId === facetId);
     assert.ok(effect, `${id}: ${facetId}`);
     assert.ok(effect.stages.some(stage => stage.value === value && stage.condition?.includes(condition)), id);
-    assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id, season: "s4-preview" })
-      .some(relation => relation.modifierTypeId === facetId && relation.sourceHref?.startsWith("/overlimit/preview/")), id);
+    assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id })
+      .some(relation => relation.modifierTypeId === facetId && relation.sourceHref?.startsWith(`/overlimit/${id}`)), id);
   }
 });
 
-test("unresolved B2 cards expose parameters and correction links without inventing damage percentages", () => {
-  const preview = getOverlimitPreviewCatalog()!;
-  for (const [id, value] of [["1317100001", "1"]]) {
+test("reviewed pellet correction keeps its published value and source links", () => {
+  const preview = getOverlimitCatalog();
+  for (const [id, value] of [["1317100001", "+100%"]]) {
     const card = preview.cards.find(card => card.id === id)!;
-    const effect = card.effectValues?.find(effect => effect.kind === "stat" && effect.statId === "correction-parameter");
+    const effect = card.effectValues?.find(effect => effect.kind === "damage" && effect.modifierTypeId === "correction");
     assert.equal(effect?.stages[0].value, value);
-    assert.doesNotMatch(card.description, /600%|100%|7倍/);
-    assert.ok(card.verification);
-    assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id, season: "s4-preview" })
-      .some(relation => relation.modifierTypeId === "correction-parameter" && relation.factorId === "correction"));
+    assert.doesNotMatch(card.description, /600%|7倍/);
+    assert.equal(card.verification, undefined);
+    assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id })
+      .some(relation => relation.modifierTypeId === "correction" && relation.factorId === "correction"));
   }
 });
 
 test("last shot publishes reviewed 600 percent and bidirectional correction links", () => {
-  const card = getOverlimitPreviewCatalog()!.cards.find(card => card.id === "1317108001")!;
+  const card = getOverlimitCatalog().cards.find(card => card.id === "1317108001")!;
   const effect = card.effectValues?.find(effect => effect.kind === "damage" && effect.modifierTypeId === "correction");
   assert.equal(effect?.stages[0].value, "+600%");
   assert.equal(effect?.label, "增伤");
   assert.equal(effect?.stages[0].condition, "弹匣最后一发");
   assert.equal(card.verification, undefined);
-  assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id: card.id, season: "s4-preview" })
+  assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id: card.id })
     .some(relation => relation.modifierTypeId === "correction"));
   assert.ok(getSourcesForModifierType("correction").some(({ source }) =>
-    source?.type === "overlimit-card" && source.id === card.id && source.season === "s4-preview"));
+    source?.type === "overlimit-card" && source.id === card.id && !source.season));
 });
 
-test("super critical indexes reviewed preview providers without treating proc chance as damage or inferring targets", () => {
-  const sources = getSourcesForModifierType("super-critical-rate");
+test("super critical indexes published cards without treating proc chance as damage or inferring targets", () => {
+  const sources = getSourcesForModifierType("super-critical-rate").filter(({ source }) => source?.type === "overlimit-card" || source?.type === "overlimit-bond");
   assert.deepEqual(sources.map(source => source.effectId).sort(), [
-    "overlimit-card:s4-preview:1317115001", "overlimit-card:s4-preview:1317116001",
-    "overlimit-card:s4-preview:1317117001", "overlimit-bond:s4-preview:瞬暴:8",
+    "overlimit-card:1317115001", "overlimit-card:1317116001",
+    "overlimit-card:1317117001", "overlimit-bond:瞬暴:8",
   ].sort());
   for (const source of sources) {
     assert.equal(source.factorId, "super-critical");
     assert.equal(source.factorLabel, "会心乘区");
-    assert.ok(source.sourceHref?.startsWith("/overlimit/preview"));
+    assert.ok(source.sourceHref?.startsWith("/overlimit"));
     assert.ok(getProviderRelationsForSource(source.source!).includes(source));
   }
   for (const id of ["1317115001", "1317116001", "1317117001"]) {
-    assert.equal(getProviderRelationsForSource({ type: "overlimit-card", id }).length, 0);
-    const card = getOverlimitPreviewCatalog()!.cards.find(card => card.id === id)!;
+    assert.ok(getProviderRelationsForSource({ type: "overlimit-card", id }).length > 0);
+    const card = getOverlimitCatalog().cards.find(card => card.id === id)!;
     assert.ok(card.effectValues?.some(effect => effect.kind === "stat" && effect.statId === "super-critical-rate"));
     assert.ok(!card.effectValues?.some(effect => effect.kind === "damage"));
   }
@@ -397,7 +399,7 @@ test("named provider regressions expose their audited modifier types", () => {
     [{ type: "perk", slot: 4, slug: "冥河送葬" } as const, ["weapon-damage"]],
     [{ type: "perk", slot: 3, slug: "致命节拍" } as const, ["weapon-damage"]],
     [{ type: "perk", slot: 4, slug: "腐蚀榴弹" } as const, ["weapon-damage"]],
-    [{ type: "perk", slot: 3, slug: "射击属性-20703040445" } as const, ["weapon-hit-damage"]],
+    [{ type: "perk", slot: 3, slug: "射击属性-20703040457" } as const, ["weapon-hit-damage"]],
     [{ type: "weapon", slug: "Z型步枪" } as const, ["weapon-hit-damage"]],
   ] as const;
 

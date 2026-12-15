@@ -22,7 +22,7 @@ export async function projectPerkIndependentDamage(perk: Perk, metadata: Record<
 export async function projectPerkPreview() {
   const active = getActivePreview();
   if (!active) throw new Error("Register a preview before publishing perks");
-  const sources = getPerkSourceEntries("preview");
+  const sources = getPerkSourceEntries("preview").filter(entry => entry.metadata.draft !== true);
   const entries = await Promise.all(sources.map(async ({ perk, content, metadata, sourcePath }) => ({
     perk, content, metadata, source: fs.readFileSync(sourcePath, "utf8"),
     // Explicit snapshots and reviewed references only; never inherit current trigger data.

@@ -15,7 +15,7 @@ export function createNumWeaponSkillComponents(skills: readonly ResolvedNumSkill
     const skill = find(id);
     if (skill.kind !== kind || !skill.display || !skill.icon) throw new Error(`Invalid ${kind} skill: ${id}`);
     const Component = kind === "active" ? ActiveSkill : PassiveSkill;
-    return <Component name={skill.name} icon={skill.icon} duration={skill.parameters.duration} cooldown={skill.parameters.cooldown} count={skill.parameters.count}>{children}</Component>;
+    return <Component name={skill.name} icon={skill.icon} duration={skill.parameters.duration} durationIsBase={skill.durationIsBase} cooldown={skill.parameters.cooldown} count={skill.parameters.count}>{children}</Component>;
   };
   return {
     ActiveSkill: ({ skill, children }: { skill: string; children?: ReactNode }) => render("active", skill, children),

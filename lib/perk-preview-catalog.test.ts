@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getAllPerks, getAllPublishedPerks, getPerkByItemId, getPerkByName } from "./perks";
 import { getPerkPreviewCatalog, parseRegisteredPerkPreview } from "./perk-preview";
-import { parsePerkPreviewCatalog, type PerkPreviewCatalog } from "./perk-preview-catalog";
+import { parsePerkPreviewCatalog, getChangedPerkPreviewEntries, type PerkPreviewCatalog } from "./perk-preview-catalog";
 import { resolveMultiplierSourceHref } from "./multiplier-data";
 import s3Archive from "../archives/content-versions/s3/s3.2-final-20260922/files/frozen/perks.json";
 import s4PreviewArchive from "../archives/content-versions/s4/s4-preview-final-20260922/files/frozen/perks.json";
@@ -55,15 +55,29 @@ test("frozen preview provenance rejects official runtime channel leakage", () =>
   assert.throws(() => parsePerkPreviewCatalog(catalog), /cross-channel/);
 });
 
-test("inactive preview has no duplicate published identities or official fallback", () => {
-  assert.equal(getPerkPreviewCatalog(), null);
+test("publication channels retain separate identities without official fallback", () => {
   const current = getAllPerks();
-  assert.deepEqual(getAllPublishedPerks(), current);
+  const preview = getPerkPreviewCatalog()?.entries.map(entry => entry.perk) ?? [];
+  assert.deepEqual(getAllPublishedPerks(), [...current, ...preview]);
+  assert.equal(new Set(getAllPublishedPerks().map(perk => perk.slug)).size, current.length + preview.length);
   assert.equal(new Set(current.map((perk) => perk.itemId)).size, current.length);
   assert.ok(getPerkByItemId("20703040346"));
   assert.equal(getPerkByItemId("20703040346", "preview"), undefined);
   const source = { type: "perk" as const, slot: 4 as const, slug: "贯长虹" };
   assert.notEqual(resolveMultiplierSourceHref(source), resolveMultiplierSourceHref({ ...source, season: "s4-preview" }));
+});
+
+test("delta preview excludes unchanged entries even when all classifications are supplied", () => {
+  const catalog = previewFixture();
+  catalog.entries = (["new", "changed", "existing"] as const).map((change, index) => {
+    const entry = structuredClone(catalog.entries[0]);
+    entry.perk.previewChange = change;
+    entry.perk.itemId = String(2001 + index);
+    return entry;
+  });
+  assert.deepEqual(getChangedPerkPreviewEntries(catalog).map(entry => entry.perk.previewChange), ["new", "changed"]);
+  assert.equal(catalog.entries.length, 3);
+  assert.ok(getPerkPreviewCatalog()?.entries.every(entry => entry.perk.previewChange !== "existing") ?? true);
 });
 
 test("preview rejects duplicates, cross-season identities and unresolved tokens", () => {

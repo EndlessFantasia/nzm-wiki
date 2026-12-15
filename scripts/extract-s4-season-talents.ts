@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { reviewRiftFocus } from "./s4-season-talents/rift-focus";
 
 type LocalizedText = {
   LocalizedString?: string | null;
@@ -81,7 +82,10 @@ type StructureRow = {
 };
 
 const repoRoot = process.cwd();
-const contentRoot = path.join(repoRoot, "refs", "Exports", "NZM", "Content");
+const contentRootArg = process.argv.indexOf("--content-root");
+const selectedTalentArg = process.argv.indexOf("--talent");
+const selectedTalent = selectedTalentArg >= 0 ? process.argv[selectedTalentArg + 1] : undefined;
+const contentRoot = contentRootArg >= 0 ? path.resolve(process.argv[contentRootArg + 1]) : path.join(repoRoot, "refs", "Exports", "NZM", "Content");
 // Refresh configuration by default; --images also requires the selected HUD PNGs.
 const dataOnly = !process.argv.includes("--images");
 const tableRoot = path.join(contentRoot, "DataTables", "SeasonTalent");
@@ -128,6 +132,7 @@ function outputImagePath(reference: AssetReference) {
 async function convertImage(source: string, outputName = path.basename(source, ".png")) {
   if (!fs.existsSync(source)) throw new Error(`Missing S4 image: ${source}`);
   const output = path.join(imageOutput, `${outputName}.webp`);
+  if (selectedTalent && fs.existsSync(output)) return;
   await sharp(source).webp({ quality: 88, effort: 5 }).toFile(output);
 }
 
@@ -135,6 +140,7 @@ const slugByTalentType = {
   1: "dual-star",
   2: "matrix-symbiosis",
   3: "black-hole",
+  4: "rift-focus",
 } as const;
 
 async function main() {
@@ -146,7 +152,9 @@ async function main() {
   );
   const typeRows = Object.values(
     readRows<TalentTypeRow>(path.join(tableRoot, "SeasonTalentTypeTable.json")),
-  ).filter((row) => row.SeasonID === 4 && row.TalentType in slugByTalentType);
+  ).filter((row) => row.SeasonID === 4 && row.TalentType in slugByTalentType &&
+    (!selectedTalent || slugByTalentType[row.TalentType as keyof typeof slugByTalentType] === selectedTalent));
+  if (selectedTalent && !typeRows.length) throw new Error(`Missing selected S4 tree: ${selectedTalent}`);
   const phaseRows = Object.values(
     readRows<PhaseRow>(path.join(tableRoot, "SeasonTalentPhaseTable.json")),
   ).filter((row) => row.SeasonID === 4);
@@ -184,7 +192,9 @@ async function main() {
   const skillDescriptions = new Map(
     skillRows.map((row) => [row.SkillId, text(row.SkillDescription)]),
   );
-  const passivesByTree: Record<string, { light: unknown[]; dark: unknown[] }> = {};
+  const passiveFile = path.join(dataOutput, "passives.json");
+  const passivesByTree: Record<string, { light: unknown[]; dark: unknown[] }> = selectedTalent && fs.existsSync(passiveFile)
+    ? JSON.parse(fs.readFileSync(passiveFile, "utf8")).trees : {};
 
   for (const typeRow of typeRows.sort((a, b) => a.TalentType - b.TalentType)) {
     const slug = slugByTalentType[typeRow.TalentType as keyof typeof slugByTalentType];
@@ -267,11 +277,6 @@ async function main() {
       pointLimit: 40,
       nodes,
     };
-    fs.writeFileSync(
-      path.join(dataOutput, `${slug}.json`),
-      `${JSON.stringify(tree, null, 2)}\n`,
-    );
-
     const treePassives = passiveRows
       .filter((row) => row.PassiveSkillType === typeRow.TalentType)
       .sort((a, b) => a.UniqueID - b.UniqueID)
@@ -284,11 +289,13 @@ async function main() {
             text(descriptionsByMge.get(row.PassiveSkillsID)?.[0]?.MGEDescription) ||
             "暂无技能说明",
           icon: outputImagePath(row.PassiveSkillIcon),
-          energy: row.IsDarkEnergy === 2 ? "dark" : "light",
+          energy: row.IsDarkEnergy === 2 ? "dark" as const : "light" as const,
           isDefault: row.IsDefault === 1,
           tags: splitIds(text(row.TagList)),
         };
       });
+    if (slug === "rift-focus") reviewRiftFocus(contentRoot, tree, treePassives);
+    fs.writeFileSync(path.join(dataOutput, `${slug}.json`), `${JSON.stringify(tree, null, 2)}\n`);
     passivesByTree[slug] = {
       light: treePassives.filter((passive) => passive.energy === "light"),
       dark: treePassives.filter((passive) => passive.energy === "dark"),
@@ -300,9 +307,10 @@ async function main() {
     `${JSON.stringify({ draft: false, trees: passivesByTree }, null, 2)}\n`,
   );
 
-  console.log(`Generated ${typeRows.length} S4 trees and ${passiveRows.length} passives from the live content root.`);
+  console.log(`Generated ${typeRows.length} selected S4 trees from ${contentRoot}.`);
   if (dataOnly) return;
   await Promise.all([...assets.keys()].map((source) => convertImage(source)));
+  if (selectedTalent) return;
   const hudRoot = path.join(
     contentRoot,
     "UI",

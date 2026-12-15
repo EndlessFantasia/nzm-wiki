@@ -18,6 +18,8 @@ import {
 import { mdxComponents, TableOfContents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
 import { getAllPerks } from "@/lib/perks";
+import { getActivePreview } from "@/lib/content-preview";
+import { getPerkPreviewCatalog } from "@/lib/perk-preview";
 import {
   getResolvedWeaponBySlug,
   getResolvedWeaponDocument,
@@ -93,7 +95,8 @@ export default async function WeaponDetailPage({
     <>
       <WeaponExclusivePerks
         weaponName={document.weapon.title}
-        perks={getAllPerks()}
+        channel={document.weapon.raw.mdx.tag === getActivePreview()?.label ? "preview" : "current"}
+        perks={document.weapon.raw.mdx.tag === getActivePreview()?.label ? getPerkPreviewCatalog()?.entries.map(entry => entry.perk) ?? [] : getAllPerks()}
       />
       {/* <WeaponSkins skins={getWeaponSkins(weapon.slug)} /> */}
     </>

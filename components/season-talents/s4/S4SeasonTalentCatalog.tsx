@@ -6,7 +6,8 @@ type S4TalentId =
   | "machine-dance"
   | "dual-star"
   | "matrix-symbiosis"
-  | "black-hole";
+  | "black-hole"
+  | "rift-focus";
 
 interface S4Talent {
   id: S4TalentId;
@@ -18,6 +19,14 @@ interface S4Talent {
 }
 
 const S4_TALENTS: readonly S4Talent[] = [
+  {
+    id: "rift-focus",
+    name: "裂空焦点",
+    subtitle: "强化单体爆发 · S4.5前瞻",
+    icon: "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_01.webp",
+    accent: "#f6bd61",
+    desktopPosition: "left-[39%] top-[20%]",
+  },
   {
     id: "machine-dance",
     name: "机械之舞",
@@ -148,7 +157,7 @@ function MobileTalentButton({ talent }: { talent: S4Talent }) {
 
 export function S4SeasonTalentCatalog() {
   return (
-    <section aria-labelledby="s4-season-talents-heading" className="lg:h-full">
+    <section aria-labelledby="s4-season-talents-heading" className="relative lg:h-full">
       <h2 id="s4-season-talents-heading" className="sr-only">
         S4 赛季天赋
       </h2>

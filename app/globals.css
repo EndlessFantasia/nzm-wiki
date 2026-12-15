@@ -659,6 +659,7 @@ details:not(.multiplier-badge-stack):not([open])::details-content {
   margin-bottom: clamp(0.5rem, 1.25dvh, 0.875rem);
 }
 
+.home-preview,
 .home-community,
 .home-shortcuts {
   margin-top: clamp(0.5rem, 1.5dvh, 0.875rem);
@@ -677,6 +678,7 @@ body:has(.home-page) {
     radial-gradient(circle at 20% 30%, rgba(148, 163, 184, 0.025), transparent 28%);
 }
 
+.home-preview,
 .home-community,
 .home-shortcuts {
   box-shadow:
@@ -687,6 +689,19 @@ body:has(.home-page) {
 
 @media (max-height: 800px) {
   .home-shortcuts {
+    display: none;
+  }
+}
+
+/* 预览横幅占一行，提前收起次要信息，保持首页一屏 */
+@media (max-height: 880px) {
+  .home-shell:has(.home-preview) .home-shortcuts {
+    display: none;
+  }
+}
+
+@media (max-height: 740px) {
+  .home-shell:has(.home-preview) .home-community-details {
     display: none;
   }
 }
@@ -786,6 +801,7 @@ body:has(.home-page) {
 }
 
 .home-nav-card,
+.home-preview,
 .home-community,
 .home-shortcuts {
   border-color: rgba(255, 255, 255, 0.14);
@@ -801,6 +817,22 @@ body:has(.home-page) {
 
 .home-nav-card:focus-visible {
   border-color: rgba(255, 255, 255, 0.45);
+}
+
+.home-preview {
+  border-color: rgba(251, 191, 36, 0.28);
+  animation: home-rise-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 480ms backwards;
+}
+
+.home-preview:hover {
+  border-color: rgba(251, 191, 36, 0.5);
+  background-color: rgba(63, 63, 70, 0.45);
+}
+
+.home-preview:focus-visible .home-preview-label {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .home-header {
@@ -1137,6 +1169,7 @@ body:has(.home-page) {
 
   .home-header,
   .home-nav-card,
+  .home-preview,
   .home-community,
   .home-shortcuts,
   .home-logo-wrap::after {

@@ -9,12 +9,16 @@ import type { OverlimitBondCatalog as OverlimitBondCatalogData } from "@/types";
 interface OverlimitBondCatalogProps {
   catalog: OverlimitBondCatalogData;
   sourceSeason?: string;
+  sourceMode?: "overlimit" | "lighthouse";
+  showSourceBadges?: boolean;
   onSearchBond: (bondName: OverlimitBondCatalogData[number]["name"]) => void;
 }
 
 export function OverlimitBondCatalog({
   catalog,
   sourceSeason,
+  sourceMode = "overlimit",
+  showSourceBadges = true,
   onSearchBond,
 }: OverlimitBondCatalogProps) {
   const groupedBonds = new Map<
@@ -109,11 +113,13 @@ export function OverlimitBondCatalog({
                         <div className="flex min-w-0 flex-col justify-center px-4 py-2 text-sm leading-5 text-zinc-200">
                           <p className="flow-root">
                             <span>{effect.description}</span>
-                            <MultiplierSourceBadges
-                              source={{ type: "overlimit-bond", name: bond.name, count: effect.count, ...(sourceSeason ? { season: sourceSeason } : {}) }}
+                            {showSourceBadges && <MultiplierSourceBadges
+                              source={sourceMode === "lighthouse"
+                                ? { type: "lighthouse-bond", name: bond.name, count: effect.count, season: sourceSeason! }
+                                : { type: "overlimit-bond", name: bond.name, count: effect.count, ...(sourceSeason ? { season: sourceSeason } : {}) }}
                               variant="catalog-inline"
                               className="!mt-0 !mr-0"
-                            />
+                            />}
                           </p>
                         </div>
                       </li>

@@ -103,7 +103,7 @@ export default async function PerkDetailPage({
       source={normalizeDescriptionMarkup(perk.description)}
       components={mdxComponents}
     />
-  ) : undefined;
+  ) : isPreview ? <p className="text-zinc-400">效果尚未公开。</p> : undefined;
 
   return (
     <>

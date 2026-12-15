@@ -7,6 +7,7 @@ param(
     [string]$PlanPath,
     [string]$AssemblyPath = 'D:/Workspace/FModel/FModel.Cli/bin/Release/net10.0/FModel.Cli.dll',
     [string]$ProfilePath = 'MD/_local/nzm-assets/nzm.json',
+    [switch]$Texture2DSpriteAtlas,
     [int]$MaxAssets = 6000
 )
 $ErrorActionPreference = 'Stop'
@@ -34,6 +35,11 @@ $stdout = [Console]::Out
 try {
     $session = $constructor.Invoke([object[]]@($profile, $true, $ExcludeContainer))
     $session.Provider.ReadScriptData = $false
+    if ($Texture2DSpriteAtlas) {
+        # Opt in only for selected NZM atlases whose cooked payload uses Texture2D layout.
+        [CUE4Parse.Globals]::FatalObjectSerializationErrors = $true
+        [CUE4Parse.UE4.Assets.ObjectTypeRegistry]::RegisterClass('Texture2DSpriteAtlas', [CUE4Parse.UE4.Assets.Exports.Texture.UTexture2D])
+    }
     [IO.Directory]::CreateDirectory($OutputRoot) | Out-Null
     if (!$PlanPath) {
         $categories = @('Weapon','Item','Skill','WeaponSkill','MonsterHead','Monster','Character','TowerDefense','Mecha','Jewelry','Rogue','Buff','CollectionCard','Cards','Perk','Currency','Talent','TalentS0','TalentS2','TalentS3','TalentS4','Gameplay','TrialBag')
@@ -72,6 +78,7 @@ try {
                     $stream = [IO.File]::Open($destination, [IO.FileMode]::CreateNew)
                     try { $stream.Write($mip.BulkData.Data) } finally { $stream.Dispose() }
                     $entry.status='exported'; $entry.path=$relative; $entry.width=$mip.SizeX; $entry.height=$mip.SizeY
+                    if ($Texture2DSpriteAtlas) { $entry.texture2DSpriteAtlas=$true }
                     $entry.format=[string]$texture.Format; $entry.payloadSha256=(Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
                     $entry.sourceContainer=$file.Vfs.Name; $entry.sourceReadOrder=$file.Vfs.ReadOrder
                 } catch { $entry.status='failed'; $entry.errorType=$_.Exception.GetType().Name; $entry.message='Selected asset has no readable single Texture2D mip.' }

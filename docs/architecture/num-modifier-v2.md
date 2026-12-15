@@ -33,6 +33,8 @@ modifier-providers.json ──────────────────�
 
 `getPerkModifierResolver(season)` 仅对与登记目标及证据一致的预览标记使用选定行；缺行不回退正式 Lock，普通插件使用正式 Resolver。未登记、跨赛季或证据缺失的预览请求报错，不能静默用正式数值或上一季预览证据代替。描述模板、数值绑定、阶段值和效果分面均使用同一个选定 Resolver。乘区来源投影也通过 `getProviderResolver()` 按来源的预览标记选用该 Resolver，预览证据哈希参与投影新鲜度检查。正式 `data/num-modifier-lock.json` 与未标记的消费者不受预览行影响，不能通过刷新正式 Lock 发布预载中的旧行改动。
 
+灯塔保卫战按玩法与赛季单独选择 `data/lighthouse/numerical.json`。`lighthouse-card / lighthouse-bond` 来源必须显式携带投影赛季，`getProviderResolver()` 路由到 `getLighthouseModifierResolver()`；同 ID 超限、普通插件和灯塔不能互作回退。选定行仍复用统一属性语义与 Resolver，冻结数值由 `lib/num-modifier-data.ts` 这一适配器导入，页面只消费来源运行时投影。登记与排除覆盖由 `scripts/lighthouse/providers.ts` 和 `multiplier-index:check` 检查。
+
 ## Lock 与身份
 
 ```text

@@ -80,13 +80,15 @@ test("preview evidence rejects malformed Numerical fields and provenance", () =>
   assert.throws(() => createPerkModifierResolverSelector(evidence));
 });
 
-test("released S4 icons retain numeric suffix separators without an active preview", () => {
+test("numeric icon suffixes survive across current and preview channels", () => {
   for (const [name, icon] of [
     ["光暗死神", "1312071002_1"],
     ["火神爆发", "1312074004_2"],
   ]) {
     const perk = getPerkByName(name);
-    assert.equal(getPerkByName(name, "preview"), null);
+    const preview = getPerkByName(name, "preview");
+    if (name === "光暗死神") assert.equal(preview?.icon, icon);
+    else assert.equal(preview, null);
     assert.equal(perk?.icon, icon);
     assert.ok(existsSync(`public/icons/perks/${icon}.png`));
     assert.ok(existsSync(`public/webp/icons/perks/${icon}.webp`));

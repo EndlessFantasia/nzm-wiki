@@ -1,0 +1,146 @@
+{
+  "version": "s4.5-preview",
+  "source": "2026-12-14 预载复核裂空焦点，未改动的历史执行证据来自 client0.0.0.102/res1.14.1735.0",
+  "basis": {
+    "4040102": [
+      "GPActiveSkillDataTable:6005501 → DA_S5_TabooEyes → SKT_S5_TabooEyes → BP_TabooEyes_S5.NumericalID=160406001 → numerical_config_composite:160406001_1.HpCalScale"
+    ],
+    "4040205": [
+      "MGEPassive_Season:1379040050_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CooldownDuration（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040206": [
+      "MGEPassive_Season:1379040060_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CooldownDuration（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040207": [
+      "MGEPassive_Season:1379040070_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CooldownDuration（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040208": [
+      "MGEPassive_Season:1379040080_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CooldownDuration（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040301": [
+      "MGEPassive_Season:1319055004_等级 → MGE_1319055004.ModifierID=111031069 → numerical_modifier_config:111031069_等级_0.BaseValue/B1"
+    ],
+    "4040303": [
+      "kismet/test/20261030T075739Z-79d4d4c394c84428a496d9277f88dce5/json/NZM/Content/Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055005.uasset.json:ExecuteUbergraph_MGE_1319055005@646",
+      "kismet/test/20261030T075739Z-79d4d4c394c84428a496d9277f88dce5/json/NZM/Content/Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055005.uasset.json:ExecuteUbergraph_MGE_1319055005@693",
+      "kismet/test/20261030T075739Z-79d4d4c394c84428a496d9277f88dce5/json/NZM/Content/Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055005.uasset.json:ExecuteUbergraph_MGE_1319055005@906"
+    ],
+    "4040305": [
+      "MGEPassive_Season:1379040090_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.PickRange（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040306": [
+      "MGEPassive_Season:1379040100_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.Probability（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040307": [
+      "MGEPassive_Season:1379040110_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.Probability（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040308": [
+      "MGEPassive_Season:1379040250_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.Probability（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040402": [
+      "MGE_1319055002.HitThreshold / BuffName → BuffConfigDatatableNew:SeasonTalent_S5_JJZT001.StackLimitCount / Duration / GPModifyIDs → 111031085_1_0.BaseValue/B1"
+    ],
+    "4040405": [
+      "MGEPassive_Season:1379040260_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.GetLightBuffInterval（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040406": [
+      "MGEPassive_Season:1379040270_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.GetLightBuffInterval（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040407": [
+      "MGEPassive_Season:1379040280_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.Probability（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040408": [
+      "MGEPassive_Season:1379040290_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.Probability（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040501": [
+      "MGEPassive_Season:1319055006_等级 → MGE_1319055006.ModifierID=111031070 → numerical_modifier_config:111031070_等级_0.BaseValue/B1"
+    ],
+    "4040503": [
+      "MGEPassive_Season:1319055007_等级 → MGE_1319055007.ModifierID=111031071 → numerical_modifier_config:111031071_等级_0.BaseValue/B2，保留原始参数"
+    ],
+    "4040505": [
+      "MGEPassive_Season:1379040160_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CooldownDuration（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040506": [
+      "MGEPassive_Season:1379040170_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CooldownDuration（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040507": [
+      "MGE_1379040180 → 111053009_等级_0.BaseValue/B1"
+    ],
+    "4040508": [
+      "MGE_1379040190 → 111053012_等级_0.BaseValue/B1",
+      "kismet/test/20261030T075739Z-79d4d4c394c84428a496d9277f88dce5/json/NZM/Content/Abilities/Skills/Season/S5/Normal/MGE/MGE_1379040190.uasset.json:ExecuteUbergraph_MGE_1379040190@126"
+    ],
+    "4040602": [
+      "预载 BP_TabooEyes_WoundActor_S5.ExecuteUbergraph_BP_TabooEyes_WoundActor_S5@580 → AddTimePerBuffStack=1.2"
+    ],
+    "4040605": [
+      "MGEPassive_Season:1379040200_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.AddSkillEnergyRatio（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040606": [
+      "MGEPassive_Season:1379040210_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.AddDurationRatio（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040607": [
+      "MGEPassive_Season:1379040220_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.ChargeSpeedRatio（各等级显式覆盖优先于 CDO）"
+    ],
+    "4040608": [
+      "MGEPassive_Season:1379040320_等级.MGEConfig.Id → DT_MGEParamConfig_Main.Parameters.CustomCD（各等级显式覆盖优先于 CDO）"
+    ]
+  },
+  "conflicts": [],
+  "limitations": [
+    "炽痕烙印的基础时间仅有描述更新，不发布未核实的时长。",
+    "Phase7不在SeasonTalentStructure4Table的现有可加点布局中，未接入。",
+    "40点沿用S4模拟器预算。"
+  ],
+  "provenance": [
+    {
+      "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
+      "sha256": "99e9c12c25bcf85d20937eee8485231d804be646a2fd9608d278caa949d98168"
+    },
+    {
+      "path": "DataTables/numerical_config_composite.json",
+      "sha256": "b020657a2616fddb698c33d79b67440637e3cd8d88da889b1700e967040f2893"
+    },
+    {
+      "path": "DataTables/GPActiveSkillDataTable.json",
+      "sha256": "fa44cbf867a3664ef7199fb9807c2b67ce3c5bc67003f1242271fc3ed923d4ce"
+    },
+    {
+      "path": "DataTables/Buff/BuffConfigDatatableNew.json",
+      "sha256": "cfad7313165b6b961dccd47ad2674a0383559567bacd024cfd4e13e7b71283ba"
+    },
+    {
+      "path": "DataTables/MGE/MGEPassive_Season.json",
+      "sha256": "5aeebd20564030d99dd2c8343a99ebb1f28f02a7cbe2bd5ef97e322318fca7be"
+    },
+    {
+      "path": "DataTables/MGE/DT_MGEParamConfig_Main.json",
+      "sha256": "264e734ca32775df4f072e3b9c1e9f7cf4062ed35313188f86bfdeac9ebea0a5"
+    },
+    {
+      "path": "Abilities/Skills/Season/S5/JJZT/BP_TabooEyes_S5.json",
+      "sha256": "e81e88ea84d840f7fe0d4c571c91febee0d7ed702cb0bceade01aac178424bf8"
+    },
+    {
+      "path": "Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055004.json",
+      "sha256": "8e5d489cadf6ba315eb76584aec845a8cea0e1b2db1285ebb1254ee0a782e622"
+    },
+    {
+      "path": "Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055002.json",
+      "sha256": "75ffa9045d407d87ec3fc37c1617c7325156387d7ed5fb383759a733ee2a4b1a"
+    },
+    {
+      "path": "Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055006.json",
+      "sha256": "b03899a694f6c495ff143b8f839a3b47e52ad8acdf144210ab8ede88e901d5b0"
+    },
+    {
+      "path": "Abilities/Skills/Season/S5/JJZT/MGE/MGE_1319055007.json",
+      "sha256": "7d1a231aa71018a1dc9972b315c87a0dc31ae7e2389b2c6ffbf50e7d50ea9270"
+    },
+    {
+      "path": "Abilities/Skills/Season/S5/JJZT/BP_TabooEyes_WoundActor_S5.json",
+      "sha256": "650fbeb9dc3691714d7cb74532e6720411094fd56120e9a5ceed294783bb28e4"
+    }
+  ]
+}

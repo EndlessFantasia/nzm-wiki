@@ -1,0 +1,26 @@
+---
+title: 狂涛叠加
+id: "20703040585"
+slot: 3
+rarity: 3
+icon: 1315245001-s45
+weaponType: []
+weaponNames: []
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5-preview
+preview_change: new
+description: 对同一目标连续命中<strong>3</strong>次后，后续每次命中叠加<strong>1</strong>层增益（每层武器射击伤害增加<strong>{{num:modifier-111051066-0-base|percent}}</strong>，最多<strong>12</strong>层）。
+num_modifier_values:
+  modifier-111051066-0-base:
+    row: lc:111051066_1_0
+    field: base
+description_override: true
+effect_values:
+  - stages:
+      - condition: 同一目标连续命中3次后的每层，最多12层
+        value:
+          ref: modifier-111051066-0-base
+          format: signed-percent
+---

@@ -1,0 +1,331 @@
+{
+  "version": "s4.5-preview",
+  "entries": [
+    {
+      "itemId": "20703040648",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040648 → WeaponModItemData.PassiveSkill_ID=1313215001:1 → MGEPassive_BD:1313215001_1.MGE.Id=1313215001 → Abilities/Build/CBT3/Perk01/MGE_1313215001.json",
+        "DT_GPMGESkillDesConfig_BD:1313215001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313215001.uasset.json；SHA256=f9ccd81885bcdc252f97c30408b47cf01f0c48d34ff08d50d50de794c8366eca"
+      ]
+    },
+    {
+      "itemId": "20703040579",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040579 → WeaponModItemData.PassiveSkill_ID=1313213001:1 → MGEPassive_BD:1313213001_1.MGE.Id=1313213001 → Abilities/Build/CBT3/Perk01/MGE_1313213001.json",
+        "DT_GPMGESkillDesConfig_BD:1313213001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313213001.uasset.json；SHA256=8a4ef50d815cfd8b979574968e6f24fa3e34f68cc16042a7cff7a0f5a2169ce2"
+      ]
+    },
+    {
+      "itemId": "20703040583",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040583 → WeaponModItemData.PassiveSkill_ID=1313214001:1 → MGEPassive_BD:1313214001_1.MGE.Id=1313214001 → Abilities/Build/CBT3/Perk01/MGE_1313214001.json",
+        "DT_GPMGESkillDesConfig_BD:1313214001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313214001.uasset.json；SHA256=099366bc2e4bb716948e47fd36309fa34ff0c965fee12fe125928e981de6c76a"
+      ]
+    },
+    {
+      "itemId": "20703040588",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040588 → WeaponModItemData.PassiveSkill_ID=1314211001:1 → MGEPassive_BD:1314211001_1.MGE.Id=1314211001 → Abilities/Build/CBT3/Perk02/MGE_1314211001.json",
+        "DT_GPMGESkillDesConfig_BD:1314211001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314211001.uasset.json；SHA256=9827c389697506a41ee2d88feb6a4bbc1de74ac4b890ce832d78eab105c088ea"
+      ]
+    },
+    {
+      "itemId": "20703040593",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040593 → WeaponModItemData.PassiveSkill_ID=1314212001:1 → MGEPassive_BD:1314212001_1.MGE.Id=1314212001 → Abilities/Build/CBT3/Perk02/MGE_1314212001.json",
+        "DT_GPMGESkillDesConfig_BD:1314212001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "Abilities/Build/CBT3/Perk02/MGE_1314212001.json；导出 JSON 的 LF 版本 SHA256=7e49cda34cebd346a9e9c8e91b80cb5fa35106618e6ea7bdb671fca4b475c0f5",
+        "BuffConfigDatatableNew:BD_Common_1314212001.StackLimitCount=20；111051073_1_0、111051082_1_0 将自然充能速率覆写为 0。命中回充由 CDO.AddChargeRatio=0.017、AddChargeRatio_FullStack=0.034 承载。"
+      ]
+    },
+    {
+      "itemId": "20703040644",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040644 → WeaponModItemData.PassiveSkill_ID=1314210001:1 → MGEPassive_BD:1314210001_1.MGE.Id=1314210001 → Abilities/Build/CBT3/Perk02/MGE_1314210001.json",
+        "DT_GPMGESkillDesConfig_BD:1314210001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314210001.uasset.json；SHA256=9ade8c0ba197c959c1012a18098d2233c54de71dfee8bd46e3511d87fe252a6b"
+      ]
+    },
+    {
+      "itemId": "20703040580",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040580 → WeaponModItemData.PassiveSkill_ID=1314209001:1 → MGEPassive_BD:1314209001_1.MGE.Id=1314209001 → Abilities/Build/CBT3/Perk02/MGE_1314209001.json",
+        "DT_GPMGESkillDesConfig_BD:1314209001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314209001.uasset.json；SHA256=49f38561b578b374eddad2175cc42a727e5954a0dcff3d15d49c2fe1c9774802"
+      ]
+    },
+    {
+      "itemId": "20703040647",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040647 → WeaponModItemData.PassiveSkill_ID=1316224001:1 → MGEPassive_BD:1316224001_1.MGE.Id=1316224001 → Abilities/Build/CBT3/Perk04/MGE_1316224001.json",
+        "DT_GPMGESkillDesConfig_BD:1316224001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316224001.uasset.json；SHA256=b1c751c8b641e472200b9f6f8faa91ba15efedda2cbe94e83a419cef441ffacd"
+      ]
+    },
+    {
+      "itemId": "20703040582",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040582 → WeaponModItemData.PassiveSkill_ID=1316223001:1 → MGEPassive_BD:1316223001_1.MGE.Id=1316223001 → Abilities/Build/CBT3/Perk04/MGE_1316223001.json",
+        "DT_GPMGESkillDesConfig_BD:1316223001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316223001.uasset.json；SHA256=b9ad132fdc31afc62c6b040f44194381c4f62b73a3bcb988122f42fbbba36b5c",
+        "ExecuteUbergraph_MGE_1316223001@371: AddDuration+1，传入裂空印记生命周期倍率；CDO.AddDuration=0.2，采用延长20%，拒绝描述100%。"
+      ]
+    },
+    {
+      "itemId": "20703040585",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040585 → WeaponModItemData.PassiveSkill_ID=1315245001:1 → MGEPassive_BD:1315245001_1.MGE.Id=1315245001 → Abilities/Build/CBT3/Perk03/MGE_1315245001.json",
+        "DT_GPMGESkillDesConfig_BD:1315245001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315245001.uasset.json；SHA256=72c803f727f2f91b125f713f45d5afd2e32a8fa1714fcde15eb3502e84c264be"
+      ]
+    },
+    {
+      "itemId": "20703040590",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040590 → WeaponModItemData.PassiveSkill_ID=1316225001:1 → MGEPassive_BD:1316225001_1.MGE.Id=1316225001 → Abilities/Build/CBT3/Perk04/MGE_1316225001.json",
+        "DT_GPMGESkillDesConfig_BD:1316225001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316225001.uasset.json；SHA256=31816e803ac88163191ad8ef3b6e494b5557be471ba2cb85eb70d28745bbce8b"
+      ]
+    },
+    {
+      "itemId": "20703040581",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040581 → WeaponModItemData.PassiveSkill_ID=1315244001:1 → MGEPassive_BD:1315244001_1.MGE.Id=1315244001 → Abilities/Build/CBT3/Perk03/MGE_1315244001.json",
+        "DT_GPMGESkillDesConfig_BD:1315244001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315244001.uasset.json；SHA256=8fd82d624efeb1831a8ee44708a8904482cdbe41fa37530ea367de4e458f96ff"
+      ]
+    },
+    {
+      "itemId": "20703040592",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040592 → WeaponModItemData.PassiveSkill_ID=1315248001:1 → MGEPassive_BD:1315248001_1.MGE.Id=1315248001 → Abilities/Build/CBT3/Perk03/MGE_1315248001.json",
+        "DT_GPMGESkillDesConfig_BD:1315248001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "Abilities/Build/CBT3/Perk03/MGE_1315248001.json；导出 JSON 的 LF 版本 SHA256=28389a2314bc0d976aa28d921898454dcab93896fd23c14d636c39fb063cf46d",
+        "BuffConfigDatatableNew:BD_Common_1315248001.StackLimitCount=20，BD_Common_1315248002.Duration=5；CDO.RapidFeverDuration=5、CustomCD=13。锁定目标的 NumericalEffectAppliedEvent 使用 111051072_1_0。"
+      ]
+    },
+    {
+      "itemId": "20703040589",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040589 → WeaponModItemData.PassiveSkill_ID=1315246001:1 → MGEPassive_BD:1315246001_1.MGE.Id=1315246001 → Abilities/Build/CBT3/Perk03/MGE_1315246001.json",
+        "DT_GPMGESkillDesConfig_BD:1315246001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080549Z-f4ac361088bc45e3b57a63937e72785d/json/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315246001.uasset.json；SHA256=041240fd3e6672ed1c36d442be76e14f7c4a1cb7ef1e376d603f80d213521b1c"
+      ]
+    },
+    {
+      "itemId": "20703040544",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040544 → WeaponModItemData.PassiveSkill_ID=1312054003:1 → MGEPassive_BD:1312054003_1.MGE.Id=1312054003 → Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054003_MHZM.json",
+        "DT_GPMGESkillDesConfig_BD:1312054003_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040781",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040781 → WeaponModItemData.PassiveSkill_ID=1312081002:1 → MGEPassive_BD:1312081002_1.MGE.Id=1312081002 → Weapon/Data/Rifle/Rifle_20001000049_null_SWSNEW/MGE/MGE_1312081002_SWSNEW.json",
+        "DT_GPMGESkillDesConfig_BD:1312081002_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080401Z-37ee9bb0b5354b01b02a83ca3a248b18/json/NZM/Content/Weapon/Data/Rifle/Rifle_20001000049_null_SWSNEW/MGE/MGE_1312081002_SWSNEW.uasset.json；SHA256=2c587327fc854463f479857d4df9719cc51727e0461973029aa8cc115de89b02",
+        "预载 BP_SWSNEWActiveSkill_Strengthening@1120 调用 DoNZAOEAction_HandleVer，AOEId_MGE1312081002 → NZAOEGlobalConfigTable:1001049002.AOERadius=700cm。独立伤害取四维势 V2 的 120199495、120199496。"
+      ]
+    },
+    {
+      "itemId": "20703040537",
+      "status": "published",
+      "basis": [
+        "WeaponModItemData:20703040537 → MGEPassive_BD:1312078003_1 → GPModularGameplayEffectTable:1312078003。",
+        "MGE_1312078003_JHBS → 5104301；SkillConfigTable_Weapon_PVE:5104301_1.ChargeNeedTime=20，BuffDuration=20。爆炸与直击分别取120300175、120300176的B1基础值。",
+        "SKT_Coldfield@1786 添加 Weapon_20003000017_1。MGE_1003017001_JHBS@507/2013 检查此 Buff，@652/2071 分别应用直击120300176和爆炸120300175。"
+      ]
+    },
+    {
+      "itemId": "20703040551",
+      "status": "published",
+      "basis": [
+        "WeaponModItemData:20703040551 → MGEPassive_BD:1312071002_1 → GPModularGameplayEffectTable:1312071002。",
+        "MGE_1312071002_SSLS → SSLS_Lightbuff，最多3层、持续15秒。@1007/1044 将暗能量层数映射值传入130044411，CoefValue=3；不采用描述上限计算满层增伤。",
+        "MGE_1312071002_SSLS@1922 调用 MGEActionChargeForSkill，充能参数45。"
+      ]
+    },
+    {
+      "itemId": "20703040659",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040659 → WeaponModItemData.PassiveSkill_ID=1312054006:1 → MGEPassive_BD:1312054006_1.MGE.Id=1312054006 → Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054006_MHZM.json",
+        "DT_GPMGESkillDesConfig_BD:1312054006_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040652",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040652 → WeaponModItemData.PassiveSkill_ID=1312068006:1 → MGEPassive_BD:1312068006_1.MGE.Id=1312068006 → Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068006_HSQHY_DarkGoldPlugin.json",
+        "DT_GPMGESkillDesConfig_BD:1312068006_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040653",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040653 → WeaponModItemData.PassiveSkill_ID=1312068007:1 → MGEPassive_BD:1312068007_1.MGE.Id=1312068007 → Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068007_HSQHY_DarkGoldPlugin.json",
+        "DT_GPMGESkillDesConfig_BD:1312068007_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040575",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040575 → WeaponModItemData.PassiveSkill_ID=1312080007:1 → MGEPassive_BD:1312080007_1.MGE.Id=1312080007 → Weapon/Data/MG/MG_20006000003_JG_CBZS/MGE/MGE_1312080007_CBZS.json",
+        "DT_GPMGESkillDesConfig_BD:1312080007_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040649",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040649 → WeaponModItemData.PassiveSkill_ID=1312084001:1 → MGEPassive_BD:1312084001_1.MGE.Id=1312084001 → Weapon/Data/Gauntlet/Gauntlet_20020000001_null_FYXZZ/MGE/MGE_1312084001_FYXZZ_DarkGoldPlugin.json",
+        "DT_GPMGESkillDesConfig_BD:1312084001_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040571",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040571 → WeaponModItemData.PassiveSkill_ID=1312078006:1 → MGEPassive_BD:1312078006_1.MGE.Id=1312078006 → Weapon/Data/AutoGLauncher/AutoGLauncher_20003000017_null_JHBS/MGE/MGE_1312078006_JHBS.json",
+        "DT_GPMGESkillDesConfig_BD:1312078006_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040658",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040658 → WeaponModItemData.PassiveSkill_ID=1312054005:1 → MGEPassive_BD:1312054005_1.MGE.Id=1312054005 → Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054005_MHZM.json",
+        "DT_GPMGESkillDesConfig_BD:1312054005_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040540",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040540 → WeaponModItemData.PassiveSkill_ID=1312080001:1 → MGEPassive_BD:1312080001_1.MGE.Id=1312080001 → Weapon/Data/MG/MG_20006000003_JG_CBZS/MGE/MGE_1312080001_CBZS.json",
+        "DT_GPMGESkillDesConfig_BD:1312080001_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040573",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040573 → WeaponModItemData.PassiveSkill_ID=1312078008:1 → MGEPassive_BD:1312078008_1.MGE.Id=1312078008 → Weapon/Data/AutoGLauncher/AutoGLauncher_20003000017_null_JHBS/MGE/MGE_1312078008_JHBS.json",
+        "DT_GPMGESkillDesConfig_BD:1312078008_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040657",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040657 → WeaponModItemData.PassiveSkill_ID=1312067007:1 → MGEPassive_BD:1312067007_1.MGE.Id=1312067007 → Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312067007_YMDH.json",
+        "DT_GPMGESkillDesConfig_BD:1312067007_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040650",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040650 → WeaponModItemData.PassiveSkill_ID=1312084002:1 → MGEPassive_BD:1312084002_1.MGE.Id=1312084002 → Weapon/Data/Gauntlet/Gauntlet_20020000001_null_FYXZZ/MGE/MGE_1312084002_FYXZZ_DarkGoldPlugin.json",
+        "DT_GPMGESkillDesConfig_BD:1312084002_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040545",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040545 → WeaponModItemData.PassiveSkill_ID=1312054004:1 → MGEPassive_BD:1312054004_1.MGE.Id=1312054004 → Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054004_MHZM.json",
+        "DT_GPMGESkillDesConfig_BD:1312054004_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040574",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040574 → WeaponModItemData.PassiveSkill_ID=1312080006:1 → MGEPassive_BD:1312080006_1.MGE.Id=1312080006 → Weapon/Data/MG/MG_20006000003_JG_CBZS/MGE/MGE_1312080006_CBZS.json",
+        "DT_GPMGESkillDesConfig_BD:1312080006_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040576",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040576 → WeaponModItemData.PassiveSkill_ID=1312080008:1 → MGEPassive_BD:1312080008_1.MGE.Id=1312080008 → Weapon/Data/MG/MG_20006000003_JG_CBZS/MGE/MGE_1312080008_CBZS.json",
+        "DT_GPMGESkillDesConfig_BD:1312080008_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040656",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040656 → WeaponModItemData.PassiveSkill_ID=1312067006:1 → MGEPassive_BD:1312067006_1.MGE.Id=1312067006 → Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312067006_YMDH.json",
+        "DT_GPMGESkillDesConfig_BD:1312067006_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040651",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040651 → WeaponModItemData.PassiveSkill_ID=1312084003:1 → MGEPassive_BD:1312084003_1.MGE.Id=1312084003 → Weapon/Data/Gauntlet/Gauntlet_20020000001_null_FYXZZ/MGE/MGE_1312084003_FYXZZ_DarkGoldPlugin.json",
+        "DT_GPMGESkillDesConfig_BD:1312084003_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    },
+    {
+      "itemId": "20703040780",
+      "status": "published",
+      "basis": [
+        "ItemID=20703040780 → WeaponModItemData.PassiveSkill_ID=1312081001:1 → MGEPassive_BD:1312081001_1.MGE.Id=1312081001 → Weapon/Data/Rifle/Rifle_20001000049_null_SWSNEW/MGE/MGE_1312081001_SWSNEW.json",
+        "DT_GPMGESkillDesConfig_BD:1312081001_1，描述只确认机制与条件；属性值绑定Numerical。",
+        "kismet/test/20261030T080401Z-37ee9bb0b5354b01b02a83ca3a248b18/json/NZM/Content/Weapon/Data/Rifle/Rifle_20001000049_null_SWSNEW/MGE/MGE_1312081001_SWSNEW.uasset.json；SHA256=dead2ce1d19d3a5fbe34888ae0155700886547d5a61c7eab2c1f8f354d6c0d10",
+        "ExecuteUbergraph_MGE_1312081001_SWSNEW@238限制动态系数≤3，@284传给120100495；CoefValue=1.1，因此上限330%，不是直接将CDO的3当作300%。"
+      ]
+    },
+    {
+      "itemId": "20703040572",
+      "status": "draft",
+      "reason": "名称或临时描述不足以确认完整效果，未发布。",
+      "basis": [
+        "ItemID=20703040572 → WeaponModItemData.PassiveSkill_ID=1312078007:1 → MGEPassive_BD:1312078007_1.MGE.Id=1312078007 → Weapon/Data/AutoGLauncher/AutoGLauncher_20003000017_null_JHBS/MGE/MGE_1312078007_JHBS.json",
+        "DT_GPMGESkillDesConfig_BD:1312078007_1，描述只确认机制与条件；属性值绑定Numerical。"
+      ]
+    }
+  ]
+}

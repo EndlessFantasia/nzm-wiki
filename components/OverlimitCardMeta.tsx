@@ -9,6 +9,7 @@ import { OVERLIMIT_BOND_ICON_PATHS } from "@/constants/overlimit-bond-icons";
 import { getPerkWeaponApplicability } from "@/lib/perk-applicability";
 import { getAssetPath } from "@/lib/path";
 import type { OverlimitBondName, OverlimitCardTag, PerkSlot } from "@/types";
+import lighthouseArtwork from "@/data/lighthouse/bond-artwork.json";
 
 export const OVERLIMIT_BOND_COLORS: Partial<Record<OverlimitBondName, { active: string; inactive: string }>> = {
   弹药: { active: "#1CAD69", inactive: "#030E09" },
@@ -24,6 +25,7 @@ export const OVERLIMIT_BOND_COLORS: Partial<Record<OverlimitBondName, { active: 
   瞬暴: { active: "#38BDF8", inactive: "#061019" },
   狩猎: { active: "#C071EF", inactive: "#13091B" },
   叠叠乐: { active: "#EB7189", inactive: "#190A0E" },
+  ...lighthouseArtwork,
 };
 
 const FALLBACK_BOND_COLORS = { active: "#a1a1aa", inactive: "#18181b" };

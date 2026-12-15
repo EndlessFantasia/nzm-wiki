@@ -1,0 +1,43 @@
+---
+schema_version: 2
+title: 反异形装置
+draft: true
+tag: S4.5前瞻
+game_modes: [lc, td]
+prototype_id: "20020000001"
+prototype_rows:
+  "0": 反异形装置mode1
+  "1": 反异形装置mode2
+item_id: "20120000001"
+use_type: 武器
+weapon_type: 手套
+element: 电弧
+rarity: 传说
+active_skill_id: 5105101
+skills: []
+damage_sources:
+  - id: mode-one-hit
+    name: 模式 1 命中
+    section: fire_mode
+    label: 模式 1
+    source:
+      prototype_mode: 0
+      numerical: { id: 122000011, level: 1 }
+      asc_type_id: "422"
+  - id: mode-one-explosion
+    name: 模式 1 爆炸
+    section: special
+    label: 模式 1
+    source:
+      numerical: { id: 122000012, level: 1 }
+  - id: mode-two-hit
+    name: 模式 2 命中
+    section: variant
+    label: 模式 2
+    source:
+      prototype_mode: 1
+      numerical: { id: 122000013, level: 1 }
+      asc_type_id: "435"
+---
+
+反异形装置包含两种攻击模式。模式 1 分别保存命中与爆炸结算，模式 2 使用独立命中结算。

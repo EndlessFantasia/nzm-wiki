@@ -1,0 +1,22 @@
+{
+  "血怒": {
+    "icon": "/icons/lighthouse/bonds/T_Icons_Rogue_Giant_small.png",
+    "active": "#FF976A",
+    "inactive": "#422716"
+  },
+  "疾风连": {
+    "icon": "/icons/lighthouse/bonds/T_Icons_Rogue_KillStreak_small.png",
+    "active": "#8080FF",
+    "inactive": "#28284F"
+  },
+  "灵能": {
+    "icon": "/icons/lighthouse/bonds/T_Icons_Rogue_SupremeSkill_small.png",
+    "active": "#5DD7AC",
+    "inactive": "#1E4336"
+  },
+  "储钱罐": {
+    "icon": "/icons/lighthouse/bonds/T_Icons_Rogue_GoldCoin_small.png",
+    "active": "#FFE473",
+    "inactive": "#3B3422"
+  }
+}

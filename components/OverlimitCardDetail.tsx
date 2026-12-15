@@ -11,7 +11,7 @@ import { renderInlineDescription } from "@/components/InlineDescription";
 import { getAssetPath } from "@/lib/path";
 import type { OverlimitCard } from "@/types";
 
-export function OverlimitCardDetail({ card, sourceSeason }: { card: OverlimitCard; sourceSeason?: string }) {
+export function OverlimitCardDetail({ card, sourceSeason, sourceMode, showSourceBadges = true }: { card: OverlimitCard; sourceSeason?: string; sourceMode?: "overlimit" | "lighthouse"; showSourceBadges?: boolean }) {
   const qualityStyle =
     OVERLIMIT_QUALITY_STYLES[card.quality] ?? OVERLIMIT_QUALITY_STYLES[4];
 
@@ -58,10 +58,10 @@ export function OverlimitCardDetail({ card, sourceSeason }: { card: OverlimitCar
         </p>
       </section>
 
-      <OverlimitEffectValues card={card} variant="detail" sourceSeason={sourceSeason} />
+      <OverlimitEffectValues card={card} variant="detail" sourceSeason={sourceSeason} sourceMode={sourceMode} showSourceBadges={showSourceBadges} />
 
-      <div className="flex flex-wrap border-t border-white/10">
-        <section className="min-w-0 flex-1 px-4 py-5 sm:px-6">
+      {(card.applicabilityKnown !== false || sourceMode !== "lighthouse" || card.weight !== undefined) && <div className="flex flex-wrap border-t border-white/10">
+        {(card.applicabilityKnown !== false || sourceMode !== "lighthouse") && <section className="min-w-0 flex-1 px-4 py-5 sm:px-6">
           <h2 className="mb-3 text-sm font-medium text-zinc-400">
             适用武器
           </h2>
@@ -69,7 +69,7 @@ export function OverlimitCardDetail({ card, sourceSeason }: { card: OverlimitCar
             weaponType={card.weaponType}
             weaponNames={card.weaponNames}
           />}
-        </section>
+        </section>}
 
         {card.weight !== undefined && <section className="w-full border-t border-white/10 px-4 py-5 sm:w-56 sm:border-l sm:border-t-0 sm:px-6">
           <h2 className="mb-3 text-sm font-medium text-zinc-400">
@@ -82,7 +82,7 @@ export function OverlimitCardDetail({ card, sourceSeason }: { card: OverlimitCar
             随机池内的相对权重；实际概率还受品质、等级和候选池影响。
           </p>
         </section>}
-      </div>
+      </div>}
     </article>
   );
 }

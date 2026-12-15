@@ -7,6 +7,8 @@ import { getAllPublishedPerks } from "../lib/perks";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
 import { ORIGIN_RUNE_CATALOG } from "../lib/origin-rune-catalog";
 import { getOriginRuneHref } from "../lib/origin-runes";
+import { getReleasePreview } from "../lib/release-preview";
+import { getLighthouseCatalog } from "../lib/lighthouse";
 
 const SITE_URL = "https://nzm-wiki.com";
 const baseDir = path.join(process.cwd(), "data");
@@ -43,7 +45,7 @@ function scanDirectory(dirPath: string, relativePath: string = ""): PageEntry[] 
 
     if (entry.isDirectory()) {
       // 插件只从正式发布服务和预览投影收录，不扫描预览编辑草稿。
-      if (["perks", "perk-preview"].includes(entry.name)) continue;
+      if (["perks", "perk-preview", "release-preview"].includes(entry.name)) continue;
       if (entry.name.startsWith("(")) {
         results.push(...scanDirectory(fullPath, relativePath));
       } else {
@@ -105,9 +107,12 @@ function generateSitemap() {
   console.log("Generating sitemap...");
 
   const pages = scanDirectory(baseDir);
+  const release = getReleasePreview();
+  if (release) pages.push({ url: "/preview", lastmod: release.updatedAt });
   pages.push(...getAllPublishedPerks().map((perk) => ({ url: `/perks/${perk.slug}` })));
   const overlimit = getOverlimitCatalog();
   const overlimitPreview = getOverlimitPreviewCatalog();
+  const lighthouse = getLighthouseCatalog();
 
   // 添加静态页面
   const staticPages: PageEntry[] = [
@@ -118,6 +123,8 @@ function generateSitemap() {
     { url: "/overlimit", lastmod: overlimit.season.updatedAt },
     { url: "/origin" },
     { url: "/survival" },
+    { url: "/lighthouse", lastmod: lighthouse.season.updatedAt },
+    ...lighthouse.cards.map(card => ({ url: `/lighthouse/${card.id}`, lastmod: lighthouse.season.updatedAt })),
     ...(overlimitPreview ? [{ url: "/overlimit/preview", lastmod: overlimitPreview.season.updatedAt }] : []),
     { url: "/tower-defense" },
     { url: "/traps" },
@@ -149,6 +156,7 @@ function generateSitemap() {
   })) ?? [])];
 
   const s4SeasonTalentPages: PageEntry[] = [
+    "rift-focus",
     "dual-star",
     "matrix-symbiosis",
     "black-hole",

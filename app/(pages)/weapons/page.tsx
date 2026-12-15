@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
+import { getActivePreview } from "@/lib/content-preview";
 import { toWeaponCatalogEntry } from "@/lib/weapon-consumers";
 import { getAllResolvedWeapons } from "@/lib/weapons";
 import WeaponsClient from "./client";
@@ -20,6 +22,7 @@ export default async function WeaponsPage() {
 
   return (
     <Suspense>
+      {getActivePreview() && <Link href="/preview#weapons" className="mb-5 inline-flex min-h-11 items-center text-sm text-amber-300 hover:underline focus-visible:underline focus-visible:outline-none">{getActivePreview()!.label} · 新武器与平衡调整 →</Link>}
       <WeaponsClient weapons={lcWeapons} tdWeapons={tdWeapons} />
     </Suspense>
   );

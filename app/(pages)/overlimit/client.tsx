@@ -45,6 +45,9 @@ import type {
 } from "@/types";
 
 interface OverlimitPageClientProps {
+  title?: string;
+  subtitle?: string;
+  showSourceBadges?: boolean;
   initialCards: OverlimitCard[];
   bondCatalog: OverlimitBondCatalogData | null;
   levelCatalog: OverlimitLevelCatalogData | null;
@@ -52,6 +55,7 @@ interface OverlimitPageClientProps {
   season: { id: string; label: string; status: "current" | "preload"; updatedAt: string };
   basePath?: string;
   sourceSeason?: string;
+  sourceMode?: "overlimit" | "lighthouse";
   /** Current-release IDs for preview comparison; bond/effect changes do not create a new card. */
   existingCardIds?: string[];
   versions?: { href: string; label: string }[];
@@ -91,17 +95,22 @@ function OverlimitCardItem({
   eager,
   basePath,
   sourceSeason,
+  sourceMode,
+  showSourceBadges,
 }: {
   card: OverlimitCard;
   eager?: boolean;
   basePath: string;
   sourceSeason?: string;
+  sourceMode: "overlimit" | "lighthouse";
+  showSourceBadges: boolean;
 }) {
   const qualityStyle =
     OVERLIMIT_QUALITY_STYLES[card.quality] ?? OVERLIMIT_QUALITY_STYLES[4];
   const hasThreeEffectRows = getOverlimitCatalogEffects(card).length >= 3;
-  const relations = getProviderRelationsForSource({ type: "overlimit-card", id: card.id,
-    ...(sourceSeason ? { season: sourceSeason } : {}) });
+  const relations = showSourceBadges ? getProviderRelationsForSource(sourceMode === "lighthouse"
+    ? { type: "lighthouse-card", id: card.id, season: sourceSeason! }
+    : { type: "overlimit-card", id: card.id, ...(sourceSeason ? { season: sourceSeason } : {}) }) : [];
   const factorLabels = [
     ...new Map(relations.map(relation => [relation.factorId, relation.factorLabel])).values(),
   ];
@@ -172,12 +181,16 @@ function OverlimitCardItem({
 }
 
 export default function OverlimitPageClient({
+  title = "超限图鉴",
+  subtitle,
+  showSourceBadges = true,
   initialCards,
   bondCatalog,
   levelCatalog,
   mapRotation,
   basePath = "/overlimit",
   sourceSeason,
+  sourceMode = "overlimit",
   existingCardIds,
   versions = [],
 }: OverlimitPageClientProps) {
@@ -397,11 +410,12 @@ export default function OverlimitPageClient({
     <>
       <OverlimitVersionNavigation versions={versions} activePath={basePath} />
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-white">超限图鉴</h1>
+        <h1 className="text-3xl font-bold text-white">{title}</h1>
+        {subtitle && <p className="mt-3 text-sm leading-6 text-zinc-400">{subtitle}</p>}
       </header>
 
       <nav
-        aria-label="超限图鉴模块"
+        aria-label={`${title}模块`}
         className="mb-6 flex flex-wrap items-center gap-2"
       >
         {modules.map((module) => {
@@ -436,7 +450,7 @@ export default function OverlimitPageClient({
         <div className="mb-8 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
           <div role="search" className="relative mb-6 max-w-xl">
             <label htmlFor="overlimit-search" className="sr-only">
-              搜索超限卡片
+              搜索卡片
             </label>
             <Search
               aria-hidden="true"
@@ -651,6 +665,8 @@ export default function OverlimitPageClient({
                 card={card}
                 basePath={basePath}
                 sourceSeason={sourceSeason}
+                sourceMode={sourceMode}
+                showSourceBadges={showSourceBadges}
                 eager={eagerIcons.has(card.icon)}
               />
             ))}
@@ -667,6 +683,8 @@ export default function OverlimitPageClient({
             <OverlimitBondCatalog
               catalog={bondCatalog}
               sourceSeason={sourceSeason}
+              sourceMode={sourceMode}
+              showSourceBadges={showSourceBadges}
               onSearchBond={searchCardsByBond}
             />
       )}

@@ -27,14 +27,20 @@ import {
 } from "@/lib/season-talent-builder";
 import { getAssetPath } from "@/lib/path";
 
-export type S4TalentId = "dual-star" | "matrix-symbiosis" | "black-hole";
+export type S4TalentId = "dual-star" | "matrix-symbiosis" | "black-hole" | "rift-focus";
+type BuilderTalentId = S4TalentId;
 
 type EnergyType = "light" | "dark";
 
 const THEMES: Record<
-  S4TalentId,
+  BuilderTalentId,
   { accent: string; accentSoft: string; glow: string }
 > = {
+  "rift-focus": {
+    accent: "#f6bd61",
+    accentSoft: "rgba(246,189,97,0.16)",
+    glow: "rgba(246,189,97,0.45)",
+  },
   "dual-star": {
     accent: "#c06cff",
     accentSoft: "rgba(192,108,255,0.16)",
@@ -56,6 +62,7 @@ const TREE_LINKS: Array<{ id: S4TalentId; name: string }> = [
   { id: "dual-star", name: "双星" },
   { id: "matrix-symbiosis", name: "矩阵共生" },
   { id: "black-hole", name: "黑洞" },
+  { id: "rift-focus", name: "裂空焦点" },
 ];
 
 function getDesktopColumn(column: number) {
@@ -109,7 +116,7 @@ function isMutuallyExcluded(
   );
 }
 
-function getThemeStyle(id: S4TalentId): CSSProperties {
+function getThemeStyle(id: BuilderTalentId): CSSProperties {
   const theme = THEMES[id];
   return {
     "--s4-accent": theme.accent,
@@ -307,33 +314,33 @@ function MutualPairCards({
 }
 
 function NodeDetail({ talentId, node, level, unlocked, spentPoints, pointLimit, onChangeLevel, onReset }: {
-  talentId: S4TalentId; node: SeasonTalentNodeData; level: number; unlocked: boolean; spentPoints: number; pointLimit: number;
+  talentId: BuilderTalentId; node: SeasonTalentNodeData; level: number; unlocked: boolean; spentPoints: number; pointLimit: number;
   onChangeLevel: (level: number) => void; onReset: () => void;
 }) {
   const [previewLevel, setPreviewLevel] = useTalentPreviewLevel(node.id, level);
-  return <TalentDetails season="s4" name={node.name} icon={node.icon} level={level} maxLevel={node.isRoot ? undefined : node.maxLevel} onReset={onReset}
+  return <TalentDetails season={talentId === "rift-focus" ? "s4.5" : "s4"} name={node.name} icon={node.icon} level={level} maxLevel={node.isRoot ? undefined : node.maxLevel} onReset={onReset}
     actions={!node.isRoot && <TalentLevelActions name={node.name} level={level} maxLevel={node.maxLevel} canDecrease={level > 0}
       canIncrease={unlocked && level < node.maxLevel && spentPoints < pointLimit} onChange={onChangeLevel} />}>
     {!node.isRoot && <TalentLevelPreview level={previewLevel} maxLevel={node.maxLevel} onChange={setPreviewLevel} />}
     <p className="whitespace-pre-line"><RichText>{node.descriptions[previewLevel - 1] ?? "暂无技能说明"}</RichText></p>
     <div id={`multiplier-provider-node-${node.id}`} data-multiplier-provider-target={`node-${node.id}`} className="mt-3">
-      <MultiplierSourceBadges source={{ type: "season-talent", season: "s4", tree: talentId, nodeId: node.id }} />
+      <MultiplierSourceBadges source={{ type: "season-talent", season: talentId === "rift-focus" ? "s4.5-preview" : "s4", tree: talentId, nodeId: node.id }} />
     </div>
   </TalentDetails>;
 }
 
 function PassiveSelector({ talentId, energy, passives, equippedId, previewId, onPreview, onApply, onClose }: {
-  talentId: S4TalentId; energy: EnergyType; passives: SeasonTalentPassiveData[]; equippedId: string | null;
+  talentId: BuilderTalentId; energy: EnergyType; passives: SeasonTalentPassiveData[]; equippedId: string | null;
   previewId: string; onPreview: (id: string) => void; onApply: (id: string) => void; onClose: () => void;
 }) {
   const selected = passives.find(p => p.id === previewId) ?? passives[0];
-  return <TalentPassiveSelector season="s4" title={energy === "light" ? "选择光能天赋" : "选择暗能天赋"}
+  return <TalentPassiveSelector season={talentId === "rift-focus" ? "s4.5" : "s4"} title={energy === "light" ? "选择光能天赋" : "选择暗能天赋"}
     theme={{ ...getThemeStyle(talentId), "--s4-accent": energy === "light" ? "#e2c95f" : "#78c9f4",
       "--s4-accent-soft": energy === "light" ? "#e2c95f20" : "#78c9f420" } as CSSProperties}
     options={passives} previewId={previewId} equippedId={equippedId} onPreview={onPreview} onApply={onApply} onClose={onClose}>
     <p className="whitespace-pre-line"><RichText>{selected?.description ?? ""}</RichText></p>
     {selected && <div id={`multiplier-provider-passive-${selected.id}`} data-multiplier-provider-target={`passive-${selected.id}`} className="mt-3">
-      <MultiplierSourceBadges source={{ type: "season-talent", season: "s4", tree: talentId, passiveId: selected.id }} />
+      <MultiplierSourceBadges source={{ type: "season-talent", season: talentId === "rift-focus" ? "s4.5-preview" : "s4", tree: talentId, passiveId: selected.id }} />
     </div>}
   </TalentPassiveSelector>;
 }
@@ -341,11 +348,13 @@ function PassiveSelector({ talentId, energy, passives, equippedId, previewId, on
 export function S4SeasonTalentBuilder({
   tree,
   passives,
+  previewLabel,
 }: {
   tree: SeasonTalentTreeData;
   passives: SeasonTalentPassiveData[];
+  previewLabel?: string;
 }) {
-  const talentId = tree.id as S4TalentId;
+  const talentId = tree.id as BuilderTalentId;
   const rootNode = tree.nodes.find((node) => node.isRoot) ?? tree.nodes[0];
   const defaultLight = passives.find(
     (passive) => passive.energy === "light" && passive.isDefault,
@@ -508,7 +517,9 @@ export function S4SeasonTalentBuilder({
           }`}
         />
       </div>
-      <TalentHeader season="s4" links={TREE_LINKS} activeId={talentId} name={tree.name} icon={tree.icon}
+      {previewLabel && <p className="text-xs leading-5 text-amber-200/80">{previewLabel} · 以正式上线为准</p>}
+      <TalentHeader season="s4"
+        links={TREE_LINKS} activeId={talentId} name={tree.name} icon={tree.icon}
         points={spentPoints} limit={tree.pointLimit} weapons={<RichText>{tree.applicableWeapons}</RichText>} onInspect={() => selectNode(rootNode)}>
         <EnergySlot energy="light" passive={lightPassive} onOpen={() => openSelector("light")} buttonRef={lightButtonRef} />
         <EnergySlot energy="dark" passive={darkPassive} onOpen={() => openSelector("dark")} buttonRef={darkButtonRef} />

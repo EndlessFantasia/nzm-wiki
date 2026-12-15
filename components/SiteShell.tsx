@@ -92,6 +92,9 @@ function getMobileBackLink(pathname: string) {
   if (/^\/overlimit\/[^/]+\/?$/.test(pathname)) {
     return { href: "/overlimit", label: "返回超限图鉴" };
   }
+  if (/^\/lighthouse\/[^/]+\/?$/.test(pathname)) {
+    return { href: "/lighthouse", label: "返回灯塔保卫战图鉴" };
+  }
   if (
     /^\/bosses\/[^/]+\/?$/.test(pathname) ||
     /^\/enemies\/lc\/[^/]+\/?$/.test(pathname)

@@ -4,6 +4,7 @@ import blackHoleData from "@/data/season-talents/s4/black-hole.json";
 import dualStarData from "@/data/season-talents/s4/dual-star.json";
 import matrixSymbiosisData from "@/data/season-talents/s4/matrix-symbiosis.json";
 import passiveData from "@/data/season-talents/s4/passives.json";
+import riftFocusData from "@/data/season-talents/s4/rift-focus.json";
 import {
   S4SeasonTalentBuilder,
   type S4TalentId,
@@ -17,6 +18,7 @@ const TREES: Record<S4TalentId, SeasonTalentTreeData> = {
   "dual-star": dualStarData as SeasonTalentTreeData,
   "matrix-symbiosis": matrixSymbiosisData as SeasonTalentTreeData,
   "black-hole": blackHoleData as SeasonTalentTreeData,
+  "rift-focus": riftFocusData as SeasonTalentTreeData,
 };
 
 const PASSIVES = passiveData as {
@@ -54,7 +56,7 @@ export async function generateMetadata({
   if (!isS4TalentId(talentId) || !isS4TalentVisible(talentId)) return {};
   const tree = TREES[talentId];
   return {
-    title: `${tree.name}天赋树（S4）`,
+    title: `${tree.name}天赋树（${talentId === "rift-focus" ? "S4.5前瞻" : "S4"}）`,
     description: `逆战未来 S4 赛季天赋${tree.name}的完整节点、加点方案和光暗被动技能。`,
     alternates: { canonical: `/guides/season-talents/s4/${talentId}` },
   };
@@ -74,6 +76,7 @@ export default async function S4SeasonTalentPage({
     <S4SeasonTalentBuilder
       tree={tree}
       passives={[...treePassives.light, ...treePassives.dark]}
+      previewLabel={talentId === "rift-focus" ? "S4.5前瞻" : undefined}
     />
   );
 }

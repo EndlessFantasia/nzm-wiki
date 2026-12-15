@@ -1,4 +1,5 @@
 import type { OverlimitBondName } from "@/types";
+import lighthouseArtwork from "@/data/lighthouse/bond-artwork.json";
 
 /** Shared by display and version capture so archived bonds retain their artwork. */
 export const OVERLIMIT_BOND_ICON_PATHS: Partial<Record<OverlimitBondName, string>> = {
@@ -15,4 +16,5 @@ export const OVERLIMIT_BOND_ICON_PATHS: Partial<Record<OverlimitBondName, string
   叠叠乐: "/icons/overlimit/sets/T_Icons_Rogue_Lamination_.png",
   瞬暴: "/icons/overlimit/sets/T_Icons_Rogue_Critical.png",
   力场: "/icons/overlimit/sets/T_Icons_Rogue_Stan.png",
+  ...Object.fromEntries(Object.entries(lighthouseArtwork).map(([name, artwork]) => [name, artwork.icon])),
 };

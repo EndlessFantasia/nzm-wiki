@@ -32,12 +32,16 @@ import {
 import { loadModifierProviderRegistry } from "./num-modifier/provider-registry";
 import { syncLegacyProviders } from "./s0s1-season-talents/providers";
 import { syncS2Providers } from "./s2-season-talents/providers";
+import { getLighthouseCatalog } from "../lib/lighthouse";
+import { isLighthouseProvidersCurrent } from "./lighthouse/providers";
+import lighthouseEvidence from "../data/lighthouse/evidence.json";
 import { getS2TalentTree, S2_TALENT_IDS } from "../lib/s2-season-talents";
 
 const root = process.cwd();
 const { cards: overlimitCards } = getOverlimitCatalog();
 const errors: string[] = [];
 const sourceRegistry = loadModifierProviderRegistry();
+if (!isLighthouseProvidersCurrent(sourceRegistry, lighthouseEvidence as Parameters<typeof isLighthouseProvidersCurrent>[1])) errors.push("灯塔乘区来源过期，运行 tsx scripts/lighthouse/providers.ts --write");
 syncLegacyProviders();
 syncS2Providers();
 const sourceProvidersById = new Map(
@@ -94,6 +98,10 @@ function runtimeSourcesForProvider(provider: (typeof MULTIPLIER_PROVIDERS)[numbe
       break;
     case "overlimit-card":
       if (getOverlimitLink(source.id, source.season)) result.push(source);
+      break;
+    case "lighthouse-card":
+    case "lighthouse-bond":
+      result.push(source);
       break;
     case "origin-rune":
     case "origin-affix":
@@ -155,6 +163,16 @@ for (const provider of MULTIPLIER_PROVIDERS) {
     case "overlimit-card":
       if (provider.id !== `overlimit-card:${source.season ? `${source.season}:` : ""}${source.id}`) errors.push(`${provider.id} 的超限来源身份不匹配`);
       break;
+    case "lighthouse-card": {
+      const catalog = getLighthouseCatalog();
+      if (provider.id !== `lighthouse-card:${source.season}:${source.id}` || source.season !== catalog.season.id || !catalog.cards.some(card => card.id === source.id)) errors.push(`${provider.id} 的灯塔卡片身份不匹配`);
+      break;
+    }
+    case "lighthouse-bond": {
+      const catalog = getLighthouseCatalog();
+      if (provider.id !== `lighthouse-bond:${source.season}:${source.name}:${source.count}` || source.season !== catalog.season.id || !catalog.bonds?.some(bond => bond.name === source.name && bond.effects.some(effect => effect.count === source.count))) errors.push(`${provider.id} 的灯塔羁绊身份不匹配`);
+      break;
+    }
     case "origin-rune":
       if (provider.id !== `origin-rune:${source.id}` ||
         !originRunes.runes.some((rune) => rune.id === source.id)) {

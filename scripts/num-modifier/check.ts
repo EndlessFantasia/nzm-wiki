@@ -37,9 +37,18 @@ function checkStaticBoundaries(): void {
   const rawSourcePath = "Attributes/AutoGenerate/numerical_modifier_config.json";
   const rawAttributeDescriptionPath = "DataTables/AttributeDescMapTable.json";
   const rawSourceAllowlist = new Set([
+    // Lighthouse's offline importer and selected evidence; runtime reads only its frozen catalog.
+    path.join(root, "scripts", "lighthouse", "project.ts"),
+    path.join(root, "data", "lighthouse", "numerical.json"),
+    path.join(root, "data", "lighthouse", "evidence.json"),
     path.join(root, "data", "num-modifier-lock.json"),
     // Selected preview evidence records provenance without reading local sources at runtime.
     path.join(root, "data", "perk-preview-modifiers.json"),
+    // Selected balance summary and offline S4 talent evidence.
+    path.join(root, "data", "release-preview", "balance.json"),
+    path.join(root, "scripts", "s4-season-talents", "rift-focus.ts"),
+    path.join(root, "data", "season-talents", "s4", "rift-focus-evidence.json"),
+    path.join(root, "scripts", "perks", "review-s45.ts"),
     // Offline overlimit import/review ledgers; runtime consumes only frozen projections.
     ...["preview-cards.ts", "preview-cards.test.ts", "preview-card-source-lock.json", "preview-native-review.json", "preview-rules.ts", "preview-rules.test.ts", "preview-rules-review.json", "current-card-source-lock.json", "current-rules-review.json", "current-source-review.json"]
       .map(file => path.join(root, "scripts", "overlimit", file)),

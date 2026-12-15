@@ -1134,6 +1134,96 @@
       "draft": false
     },
     {
+      "id": "active-1",
+      "kind": "active",
+      "name": "次元雷击",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_2.png",
+      "gameSkillId": 5004900,
+      "display": true,
+      "durationIsBase": true,
+      "parameters": {
+        "cooldown": 30,
+        "duration": 9,
+        "count": 1
+      },
+      "modifierSources": [],
+      "provenance": {
+        "cooldown": {
+          "weapon_charge": "time"
+        },
+        "duration": {
+          "runtime": "weapons:5004900:duration"
+        },
+        "count": {
+          "weapon_charge": "count"
+        }
+      },
+      "weaponSlug": "四维势",
+      "mode": "lc",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "电势注入",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_1.png",
+      "gameSkillId": 1001049000,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [
+        "weapon:四维势:电势注入"
+      ],
+      "provenance": {},
+      "weaponSlug": "四维势",
+      "mode": "lc",
+      "draft": false
+    },
+    {
+      "id": "active-1",
+      "kind": "active",
+      "name": "次元雷击",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_2.png",
+      "gameSkillId": 5004900,
+      "display": true,
+      "durationIsBase": true,
+      "parameters": {
+        "cooldown": 30,
+        "duration": 9,
+        "count": 1
+      },
+      "modifierSources": [],
+      "provenance": {
+        "cooldown": {
+          "weapon_charge": "time"
+        },
+        "duration": {
+          "runtime": "weapons:5004900:duration"
+        },
+        "count": {
+          "weapon_charge": "count"
+        }
+      },
+      "weaponSlug": "四维势",
+      "mode": "td",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "电势注入",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_1.png",
+      "gameSkillId": 1001049000,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [
+        "weapon:四维势:电势注入"
+      ],
+      "provenance": {},
+      "weaponSlug": "四维势",
+      "mode": "td",
+      "draft": false
+    },
+    {
       "id": "passive-1",
       "kind": "passive",
       "name": "快速脱战",
@@ -7894,6 +7984,81 @@
       "baseSkillId": "active-1",
       "originalId": 5000901,
       "variantKey": "current:5104901",
+      "operation": "replace"
+    },
+    {
+      "id": "light-dark-lightning",
+      "kind": "active",
+      "name": "次元雷击",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_2.png",
+      "gameSkillId": 5004900,
+      "display": true,
+      "parameters": {
+        "cooldown": 30,
+        "duration": 15,
+        "count": 1
+      },
+      "modifierSources": [],
+      "provenance": {
+        "cooldown": {
+          "row": "s4.5-preview:gp:5004900",
+          "field": "CooldownDuration"
+        },
+        "duration": {
+          "runtime": "s4.5-preview:5004900:duration"
+        },
+        "count": {
+          "row": "s4.5-preview:gp:5004900",
+          "field": "MaxChargeStackCount"
+        }
+      },
+      "perkItemId": "20703040781",
+      "perkSlug": "preview/slot-4/光暗雷击",
+      "channel": "s4.5-preview",
+      "weaponSlug": "四维势",
+      "baseSkillId": "active-1",
+      "originalId": 5004900,
+      "variantKey": "s4.5-preview:5004900:1312081002",
+      "operation": "modify"
+    },
+    {
+      "id": "cold-field",
+      "kind": "active",
+      "name": "极寒领域",
+      "gameSkillId": 5104301,
+      "display": false,
+      "parameters": {
+        "cooldown": 20,
+        "duration": 20,
+        "count": 1,
+        "blocking": true
+      },
+      "modifierSources": [],
+      "provenance": {
+        "cooldown": {
+          "row": "s4.5-preview:pve:5104301_1",
+          "field": "ChargeNeedTime"
+        },
+        "duration": {
+          "row": "s4.5-preview:gp:5104301",
+          "field": "Duration"
+        },
+        "count": {
+          "row": "s4.5-preview:pve:5104301_1",
+          "field": "SkillCount"
+        },
+        "blocking": {
+          "row": "s4.5-preview:gp:5104301",
+          "field": "bPauseChargeDuringActivation"
+        }
+      },
+      "perkItemId": "20703040537",
+      "perkSlug": "preview/slot-4/极寒领域",
+      "channel": "s4.5-preview",
+      "weaponSlug": "极寒冰神",
+      "baseSkillId": "active-1",
+      "originalId": 5103401,
+      "variantKey": "s4.5-preview:5104301",
       "operation": "replace"
     }
   ]

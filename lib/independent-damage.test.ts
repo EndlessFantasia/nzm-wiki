@@ -5,7 +5,7 @@ import {
   getIndependentDamageByPerkSlug,
 } from "./independent-damage";
 import { getAllPerks, getPerkBySlug } from "./perks";
-import { getPerkPreviewCatalog } from "./perk-preview";
+import { getPerkPreviewEntry } from "./perk-preview";
 import { getOverlimitCatalog } from "./overlimit";
 
 const EXPECTED_REFERENCES = new Map([
@@ -55,8 +55,6 @@ test("腐蚀飞弹替换白值，不能把未调用的500% Modifier叠入伤害"
 });
 
 test("S4正式独立伤害使用明确武器引用，旧预览入口不再返回数据", async () => {
-  const catalog = getPerkPreviewCatalog();
-  assert.equal(catalog, null);
   for (const [name, sourceId] of [
     ["极寒领域", "cold-field"],
     ["极寒之触", "cryo-touch"],
@@ -65,8 +63,9 @@ test("S4正式独立伤害使用明确武器引用，旧预览入口不再返回
     const perk = getPerkBySlug(`slot-4/${name}`);
     assert.ok(perk);
     assert.deepEqual(perk.independentDamageSources?.map(reference => [reference.weaponSlug, reference.damageSourceId]), [["极寒冰神", sourceId]]);
-    assert.equal(getPerkBySlug(`preview/slot-4/${name}`), undefined);
-    assert.deepEqual(await getIndependentDamageByPerkSlug(`preview/slot-4/${name}`), []);
+    const previewSlug = `preview/slot-4/${name}`;
+    assert.equal(getPerkPreviewEntry(previewSlug), undefined);
+    assert.deepEqual(await getIndependentDamageByPerkSlug(previewSlug), []);
   }
 });
 

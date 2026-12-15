@@ -304,6 +304,10 @@ function sourceTypeLabel(type: StatusEffectRelatedContentType): string {
       return "插件";
     case "overlimit-card":
       return "超限卡片";
+    case "lighthouse-card":
+      return "灯塔卡片";
+    case "lighthouse-bond":
+      return "灯塔羁绊";
     case "origin-rune":
       return "原点强化";
     case "origin-affix":
@@ -410,6 +414,8 @@ function pickSameMultiplierContent(
   ];
   const typeOrder: readonly StatusEffectRelatedContentType[] = [
     "perk",
+    "lighthouse-card",
+    "lighthouse-bond",
     "overlimit-card",
     "origin-rune",
     "origin-affix",

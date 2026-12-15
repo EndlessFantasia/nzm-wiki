@@ -1468,6 +1468,11 @@
       "label": "特殊弹药开火扣弹数增加百分比",
       "reason": "属性已由 AttributeDescMapTable 识别，但尚未审定为公开索引。"
     },
+    "Numerical.ExecutionCtx.HpCalScaleAdd": {
+      "status": "known-unindexed",
+      "label": "单次伤害结算系数增量",
+      "reason": "灯塔疾风连通过动态参数修改结算系数，暂不推导最终伤害倍率。"
+    },
     "Numerical.ExecutionCtx.ExecutionImpulseRatio": {
       "status": "known-unindexed",
       "label": "冲量单次修正系数",

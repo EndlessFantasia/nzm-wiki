@@ -2,6 +2,29 @@
   "schema_version": 1,
   "variants": [
     {
+      "key": "s4.5-preview:5004900:1312081002",
+      "channel": "s4.5-preview",
+      "base_game_skill_id": 5004900,
+      "operation": "modify",
+      "skill": {
+        "id": "light-dark-lightning",
+        "kind": "active",
+        "name": "次元雷击",
+        "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_2.png",
+        "game_skill_id": 5004900,
+        "parameters": {
+          "cooldown": { "row": "s4.5-preview:gp:5004900", "field": "CooldownDuration" },
+          "count": { "row": "s4.5-preview:gp:5004900", "field": "MaxChargeStackCount" },
+          "duration": { "runtime": "s4.5-preview:5004900:duration" }
+        }
+      },
+      "evidence": [
+        "WeaponModItemData:20703040781.PassiveSkill_ID=1312081002:1，修改5004900本身，不伪造新技能ID。",
+        "docs/architecture/s45-content-evidence.md#四维势",
+        "SKT_SWSNEWActiveSkill.CalacSkillDurationTime@71/94检查HasMGE1312081002，无锁定目标分支在@108写入15秒，@131返回；ExecuteUbergraph@13144消费返回值。"
+      ]
+    },
+    {
       "key": "current:5104901",
       "channel": "current",
       "base_game_skill_id": 5000901,
@@ -34,6 +57,40 @@
         "DataTables/LuaDataTable/WeaponModItemData.json#20703040569.PassiveSkill_ID=1312082001:1",
         "DataTables/SkillConfigTable_Weapon_PVE.json#5104901_1.SkillName=雷霆增幅",
         "DataTables/GPActiveSkillDataTable.json#5104901.SkillOverview=雷霆之怒-雷霆之影MGE替换"
+      ]
+    },
+    {
+      "key": "s4.5-preview:5104301",
+      "channel": "s4.5-preview",
+      "base_game_skill_id": 5103401,
+      "skill": {
+        "id": "cold-field",
+        "kind": "active",
+        "name": "极寒领域",
+        "game_skill_id": 5104301,
+        "display": false,
+        "parameters": {
+          "cooldown": {
+            "row": "s4.5-preview:pve:5104301_1",
+            "field": "ChargeNeedTime"
+          },
+          "count": {
+            "row": "s4.5-preview:pve:5104301_1",
+            "field": "SkillCount"
+          },
+          "duration": {
+            "row": "s4.5-preview:gp:5104301",
+            "field": "Duration"
+          },
+          "blocking": {
+            "row": "s4.5-preview:gp:5104301",
+            "field": "bPauseChargeDuringActivation"
+          }
+        }
+      },
+      "evidence": [
+        "WeaponModItemData:20703040537 → MGE_1312078003_JHBS → 5104301。",
+        "预载 SkillConfigTable_Weapon_PVE:5104301_1.ChargeNeedTime 和 BuffDuration 均为20，GPActiveSkillDataTable:5104301.Duration 与 BuffConfigDatatableNew:Weapon_20003000017_1.Duration 一致。"
       ]
     },
     {

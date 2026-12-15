@@ -1,0 +1,642 @@
+{
+  "draft": false,
+  "id": "rift-focus",
+  "talentType": 4,
+  "name": "裂空焦点",
+  "subtitle": "强化单体爆发能力",
+  "applicableWeapons": "适配武器：全方面<qiangdiao>适配于所有武器</>",
+  "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_01.webp",
+  "pointLimit": 40,
+  "nodes": [
+    {
+      "id": "4040102",
+      "name": "裂空焦点",
+      "descriptions": [
+        "召唤装置，根据准星方向发射高能射线，对命中的敌人造成基于玩家攻击力<qiangdiao>380%</>的伤害，冷却时间<qiangdiao>60</>秒。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_01.webp",
+      "phase": 1,
+      "column": 2,
+      "maxLevel": 1,
+      "prerequisites": [],
+      "mutualGroup": null,
+      "isRoot": true,
+      "unlockLevel": 0,
+      "powerful": false
+    },
+    {
+      "id": "4040202",
+      "name": "炽痕烙印",
+      "descriptions": [
+        "高能射线给目标挂载裂空印记，攻击印记可造成弱点伤害。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_02.webp",
+      "phase": 2,
+      "column": 2,
+      "maxLevel": 1,
+      "prerequisites": [],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 0,
+      "powerful": true
+    },
+    {
+      "id": "4040205",
+      "name": "精准锁定",
+      "descriptions": [
+        "累计命中弱点 <qiangdiao>3 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>13.5秒</>。",
+        "累计命中弱点 <qiangdiao>3 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>11.5秒</>。",
+        "累计命中弱点 <qiangdiao>3 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>9.5秒</>。",
+        "累计命中弱点 <qiangdiao>3 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>7.5秒</>。",
+        "累计命中弱点 <qiangdiao>3 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>5.5秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_01.webp",
+      "phase": 2,
+      "column": 5,
+      "maxLevel": 5,
+      "prerequisites": [],
+      "mutualGroup": "63-64-65-66",
+      "isRoot": false,
+      "unlockLevel": 0,
+      "powerful": false
+    },
+    {
+      "id": "4040206",
+      "name": "群伤聚能",
+      "descriptions": [
+        "<qiangdiao>1 次</>开火造成多次伤害时，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>13.5秒</>。",
+        "<qiangdiao>1 次</>开火造成多次伤害时，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>11.5秒</>。",
+        "<qiangdiao>1 次</>开火造成多次伤害时，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>9.5秒</>。",
+        "<qiangdiao>1 次</>开火造成多次伤害时，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>7.5秒</>。",
+        "<qiangdiao>1 次</>开火造成多次伤害时，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>5.5秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_06.webp",
+      "phase": 2,
+      "column": 6,
+      "maxLevel": 5,
+      "prerequisites": [],
+      "mutualGroup": "63-64-65-66",
+      "isRoot": false,
+      "unlockLevel": 0,
+      "powerful": false
+    },
+    {
+      "id": "4040207",
+      "name": "近身倾泻",
+      "descriptions": [
+        "累计命中近距离内敌人（≤<qiangdiao>10 米</>，1次开火最多计算1次）<qiangdiao>5 次</>，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>13秒</>。",
+        "累计命中近距离内敌人（≤<qiangdiao>10 米</>，1次开火最多计算1次）<qiangdiao>5 次</>，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>11秒</>。",
+        "累计命中近距离内敌人（≤<qiangdiao>10 米</>，1次开火最多计算1次）<qiangdiao>5 次</>，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>9秒</>。",
+        "累计命中近距离内敌人（≤<qiangdiao>10 米</>，1次开火最多计算1次）<qiangdiao>5 次</>，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>7秒</>。",
+        "累计命中近距离内敌人（≤<qiangdiao>10 米</>，1次开火最多计算1次）<qiangdiao>5 次</>，掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>5秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_07.webp",
+      "phase": 2,
+      "column": 7,
+      "maxLevel": 5,
+      "prerequisites": [],
+      "mutualGroup": "63-64-65-66",
+      "isRoot": false,
+      "unlockLevel": 0,
+      "powerful": false
+    },
+    {
+      "id": "4040208",
+      "name": "连射共振",
+      "descriptions": [
+        "累计命中敌人<qiangdiao>15 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>12.5秒</>。",
+        "累计命中敌人<qiangdiao>15 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>10.5秒</>。",
+        "累计命中敌人<qiangdiao>15 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>8.5秒</>。",
+        "累计命中敌人<qiangdiao>15 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>6.5秒</>。",
+        "累计命中敌人<qiangdiao>15 次</>（1次开火最多计算1次），掉落光能量球（存在<qiangdiao>60秒</>），冷却时间<qiangdiao>4.5秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_08.webp",
+      "phase": 2,
+      "column": 8,
+      "maxLevel": 5,
+      "prerequisites": [],
+      "mutualGroup": "63-64-65-66",
+      "isRoot": false,
+      "unlockLevel": 0,
+      "powerful": false
+    },
+    {
+      "id": "4040301",
+      "name": "破隙增幅",
+      "descriptions": [
+        "武器弱点伤害倍率提高<qiangdiao>1.5%</>。",
+        "武器弱点伤害倍率提高<qiangdiao>2%</>。",
+        "武器弱点伤害倍率提高<qiangdiao>2.5%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_05.webp",
+      "phase": 3,
+      "column": 1,
+      "maxLevel": 3,
+      "prerequisites": [
+        "4040202"
+      ],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 4,
+      "powerful": false
+    },
+    {
+      "id": "4040303",
+      "name": "烙印装填",
+      "descriptions": [
+        "成功挂载印记时为武器装填<qiangdiao>20%</>子弹，可过充。",
+        "成功挂载印记时为武器装填<qiangdiao>40%</>子弹，可过充。",
+        "成功挂载印记时为武器装填<qiangdiao>60%</>子弹，可过充。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_06.webp",
+      "phase": 3,
+      "column": 3,
+      "maxLevel": 3,
+      "prerequisites": [
+        "4040202"
+      ],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 4,
+      "powerful": false
+    },
+    {
+      "id": "4040305",
+      "name": "广域虹吸",
+      "descriptions": [
+        "能量球吸取范围<qiangdiao>12米</>（默认<qiangdiao>8米</>）。",
+        "能量球吸取范围<qiangdiao>14米</>（默认<qiangdiao>8米</>）。",
+        "能量球吸取范围<qiangdiao>16米</>（默认<qiangdiao>8米</>）。",
+        "能量球吸取范围<qiangdiao>18米</>（默认<qiangdiao>8米</>）。",
+        "能量球吸取范围<qiangdiao>20米</>（默认<qiangdiao>8米</>）。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_09.webp",
+      "phase": 3,
+      "column": 5,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040205",
+        "4040206",
+        "4040207",
+        "4040208"
+      ],
+      "mutualGroup": "67-68-69-70",
+      "isRoot": false,
+      "unlockLevel": 4,
+      "powerful": false
+    },
+    {
+      "id": "4040306",
+      "name": "精密拾取",
+      "descriptions": [
+        "吸取范围<qiangdiao>6米</>；连续拾取满<qiangdiao>3个</>能量球有<qiangdiao>20%</>概率额外获得<qiangdiao>1层</>光能量（<qiangdiao>5秒</>未拾取则计数归零）。",
+        "吸取范围<qiangdiao>6米</>；连续拾取满<qiangdiao>3个</>能量球有<qiangdiao>25%</>概率额外获得<qiangdiao>1层</>光能量（<qiangdiao>5秒</>未拾取则计数归零）。",
+        "吸取范围<qiangdiao>6米</>；连续拾取满<qiangdiao>3个</>能量球有<qiangdiao>30%</>概率额外获得<qiangdiao>1层</>光能量（<qiangdiao>5秒</>未拾取则计数归零）。",
+        "吸取范围<qiangdiao>6米</>；连续拾取满<qiangdiao>3个</>能量球有<qiangdiao>35%</>概率额外获得<qiangdiao>1层</>光能量（<qiangdiao>5秒</>未拾取则计数归零）。",
+        "吸取范围<qiangdiao>6米</>；连续拾取满<qiangdiao>3个</>能量球有<qiangdiao>40%</>概率额外获得<qiangdiao>1层</>光能量（<qiangdiao>5秒</>未拾取则计数归零）。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_10.webp",
+      "phase": 3,
+      "column": 6,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040205",
+        "4040206",
+        "4040207",
+        "4040208"
+      ],
+      "mutualGroup": "67-68-69-70",
+      "isRoot": false,
+      "unlockLevel": 4,
+      "powerful": false
+    },
+    {
+      "id": "4040307",
+      "name": "击裂聚能",
+      "descriptions": [
+        "<qiangdiao>12%</>概率生成大型能量球（存在30秒）；大型球不可吸取、可击碎，击碎分裂为<qiangdiao>1</>~<qiangdiao>5个</>普通球。",
+        "<qiangdiao>14%</>概率生成大型能量球（存在30秒）；大型球不可吸取、可击碎，击碎分裂为<qiangdiao>1</>~<qiangdiao>5个</>普通球。",
+        "<qiangdiao>16%</>概率生成大型能量球（存在30秒）；大型球不可吸取、可击碎，击碎分裂为<qiangdiao>1</>~<qiangdiao>5个</>普通球。",
+        "<qiangdiao>18%</>概率生成大型能量球（存在30秒）；大型球不可吸取、可击碎，击碎分裂为<qiangdiao>1</>~<qiangdiao>5个</>普通球。",
+        "<qiangdiao>20%</>概率生成大型能量球（存在30秒）；大型球不可吸取、可击碎，击碎分裂为<qiangdiao>1</>~<qiangdiao>5个</>普通球。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_11.webp",
+      "phase": 3,
+      "column": 7,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040205",
+        "4040206",
+        "4040207",
+        "4040208"
+      ],
+      "mutualGroup": "67-68-69-70",
+      "isRoot": false,
+      "unlockLevel": 4,
+      "powerful": false
+    },
+    {
+      "id": "4040308",
+      "name": "拾光续能",
+      "descriptions": [
+        "能量球会在掉落<qiangdiao>12秒</>后消失，拾取能量球时有<qiangdiao>12%</>概率额外获得<qiangdiao>1层</>光能量。",
+        "能量球会在掉落<qiangdiao>12秒</>后消失，拾取能量球时有<qiangdiao>14%</>概率额外获得<qiangdiao>1层</>光能量。",
+        "能量球会在掉落<qiangdiao>12秒</>后消失，拾取能量球时有<qiangdiao>16%</>概率额外获得<qiangdiao>1层</>光能量。",
+        "能量球会在掉落<qiangdiao>12秒</>后消失，拾取能量球时有<qiangdiao>18%</>概率额外获得<qiangdiao>1层</>光能量。",
+        "能量球会在掉落<qiangdiao>12秒</>后消失，拾取能量球时有<qiangdiao>20%</>概率额外获得<qiangdiao>1层</>光能量。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_25.webp",
+      "phase": 3,
+      "column": 8,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040205",
+        "4040206",
+        "4040207",
+        "4040208"
+      ],
+      "mutualGroup": "67-68-69-70",
+      "isRoot": false,
+      "unlockLevel": 4,
+      "powerful": false
+    },
+    {
+      "id": "4040402",
+      "name": "裂解过载",
+      "descriptions": [
+        "累计命中裂空印记<qiangdiao>10</>次，获得一层过载，最多<qiangdiao>6</>层。每层提供<qiangdiao>10%</>弱点伤害倍率加成，持续<qiangdiao>4</>秒。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_03.webp",
+      "phase": 4,
+      "column": 2,
+      "maxLevel": 1,
+      "prerequisites": [
+        "4040301",
+        "4040303"
+      ],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 12,
+      "powerful": true
+    },
+    {
+      "id": "4040405",
+      "name": "光能潮汐",
+      "descriptions": [
+        "每<qiangdiao>19秒</>自动获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>17秒</>自动获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>15秒</>自动获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>13秒</>自动获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>11秒</>自动获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_26.webp",
+      "phase": 4,
+      "column": 5,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040305",
+        "4040306",
+        "4040307",
+        "4040308"
+      ],
+      "mutualGroup": "71-72-73-74",
+      "isRoot": false,
+      "unlockLevel": 12,
+      "powerful": false
+    },
+    {
+      "id": "4040406",
+      "name": "无伤蓄光",
+      "descriptions": [
+        "每<qiangdiao>15.5秒</>没有受到血量伤害获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>13.5秒</>没有受到血量伤害获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>11.5秒</>没有受到血量伤害获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>9.5秒</>没有受到血量伤害获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每<qiangdiao>7.5秒</>没有受到血量伤害获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_27.webp",
+      "phase": 4,
+      "column": 6,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040305",
+        "4040306",
+        "4040307",
+        "4040308"
+      ],
+      "mutualGroup": "71-72-73-74",
+      "isRoot": false,
+      "unlockLevel": 12,
+      "powerful": false
+    },
+    {
+      "id": "4040407",
+      "name": "技能萃光",
+      "descriptions": [
+        "每次拾取光能量球时，有<qiangdiao>40%</>概率消耗<qiangdiao>5%</>的主武器技能充能，额外获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每次拾取光能量球时，有<qiangdiao>50%</>概率消耗<qiangdiao>5%</>的主武器技能充能，额外获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每次拾取光能量球时，有<qiangdiao>60%</>概率消耗<qiangdiao>5%</>的主武器技能充能，额外获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每次拾取光能量球时，有<qiangdiao>70%</>概率消耗<qiangdiao>5%</>的主武器技能充能，额外获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "每次拾取光能量球时，有<qiangdiao>80%</>概率消耗<qiangdiao>5%</>的主武器技能充能，额外获得<qiangdiao>1层</>光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_28.webp",
+      "phase": 4,
+      "column": 7,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040305",
+        "4040306",
+        "4040307",
+        "4040308"
+      ],
+      "mutualGroup": "71-72-73-74",
+      "isRoot": false,
+      "unlockLevel": 12,
+      "powerful": false
+    },
+    {
+      "id": "4040408",
+      "name": "灵光先兆",
+      "descriptions": [
+        "在<qiangdiao>4层</>光能量时有<qiangdiao>20%</>概率触发光能爆发，并消耗所有光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "在<qiangdiao>4层</>光能量时有<qiangdiao>40%</>概率触发光能爆发，并消耗所有光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "在<qiangdiao>4层</>光能量时有<qiangdiao>60%</>概率触发光能爆发，并消耗所有光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "在<qiangdiao>4层</>光能量时有<qiangdiao>80%</>概率触发光能爆发，并消耗所有光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>",
+        "在<qiangdiao>4层</>光能量时有<qiangdiao>100%</>概率触发光能爆发，并消耗所有光能量。\n\n<C003>激活本层解锁暗能量，释放光能爆发获得1层暗能量。</>"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_29.webp",
+      "phase": 4,
+      "column": 8,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040305",
+        "4040306",
+        "4040307",
+        "4040308"
+      ],
+      "mutualGroup": "71-72-73-74",
+      "isRoot": false,
+      "unlockLevel": 12,
+      "powerful": false
+    },
+    {
+      "id": "4040501",
+      "name": "过载迸发",
+      "descriptions": [
+        "过载状态下武器伤害增加<qiangdiao>5%</>。",
+        "过载状态下武器伤害增加<qiangdiao>10%</>。",
+        "过载状态下武器伤害增加<qiangdiao>15%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_07.webp",
+      "phase": 5,
+      "column": 1,
+      "maxLevel": 3,
+      "prerequisites": [
+        "4040402"
+      ],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 20,
+      "powerful": false
+    },
+    {
+      "id": "4040503",
+      "name": "熔能充盈",
+      "descriptions": [
+        "提高赛季技能充能速度，配置参数为<qiangdiao>0.05</>，实际增幅待确认。",
+        "提高赛季技能充能速度，配置参数为<qiangdiao>0.06</>，实际增幅待确认。",
+        "提高赛季技能充能速度，配置参数为<qiangdiao>0.07</>，实际增幅待确认。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_08.webp",
+      "phase": 5,
+      "column": 3,
+      "maxLevel": 3,
+      "prerequisites": [
+        "4040402"
+      ],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 20,
+      "powerful": false
+    },
+    {
+      "id": "4040505",
+      "name": "暗能回流",
+      "descriptions": [
+        "释放武器技能，额外获得<qiangdiao>1 层</>暗能量，冷却时间<qiangdiao>100秒</>。",
+        "释放武器技能，额外获得<qiangdiao>1 层</>暗能量，冷却时间<qiangdiao>90秒</>。",
+        "释放武器技能，额外获得<qiangdiao>1 层</>暗能量，冷却时间<qiangdiao>80秒</>。",
+        "释放武器技能，额外获得<qiangdiao>1 层</>暗能量，冷却时间<qiangdiao>70秒</>。",
+        "释放武器技能，额外获得<qiangdiao>1 层</>暗能量，冷却时间<qiangdiao>60秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_16.webp",
+      "phase": 5,
+      "column": 5,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040405",
+        "4040406",
+        "4040407",
+        "4040408"
+      ],
+      "mutualGroup": "75-76-77-78",
+      "isRoot": false,
+      "unlockLevel": 20,
+      "powerful": false
+    },
+    {
+      "id": "4040506",
+      "name": "急速充能",
+      "descriptions": [
+        "释放武器技能，消耗<qiangdiao>1层</>暗能量，返还<qiangdiao>25%</>武器技能充能，冷却时间<qiangdiao>50秒</>。",
+        "释放武器技能，消耗<qiangdiao>1层</>暗能量，返还<qiangdiao>25%</>武器技能充能，冷却时间<qiangdiao>45秒</>。",
+        "释放武器技能，消耗<qiangdiao>1层</>暗能量，返还<qiangdiao>25%</>武器技能充能，冷却时间<qiangdiao>40秒</>。",
+        "释放武器技能，消耗<qiangdiao>1层</>暗能量，返还<qiangdiao>25%</>武器技能充能，冷却时间<qiangdiao>35秒</>。",
+        "释放武器技能，消耗<qiangdiao>1层</>暗能量，返还<qiangdiao>25%</>武器技能充能，冷却时间<qiangdiao>30秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_17.webp",
+      "phase": 5,
+      "column": 6,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040405",
+        "4040406",
+        "4040407",
+        "4040408"
+      ],
+      "mutualGroup": "75-76-77-78",
+      "isRoot": false,
+      "unlockLevel": 20,
+      "powerful": false
+    },
+    {
+      "id": "4040507",
+      "name": "蓄能重击",
+      "descriptions": [
+        "暗能爆发期间，武器技能伤害增加<qiangdiao>2%</>。",
+        "暗能爆发期间，武器技能伤害增加<qiangdiao>4%</>。",
+        "暗能爆发期间，武器技能伤害增加<qiangdiao>6%</>。",
+        "暗能爆发期间，武器技能伤害增加<qiangdiao>8%</>。",
+        "暗能爆发期间，武器技能伤害增加<qiangdiao>10%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_18.webp",
+      "phase": 5,
+      "column": 7,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040405",
+        "4040406",
+        "4040407",
+        "4040408"
+      ],
+      "mutualGroup": "75-76-77-78",
+      "isRoot": false,
+      "unlockLevel": 20,
+      "powerful": false
+    },
+    {
+      "id": "4040508",
+      "name": "迅捷充能",
+      "descriptions": [
+        "暗能爆发期间，武器技能充能速度增加<qiangdiao>3%</>。",
+        "暗能爆发期间，武器技能充能速度增加<qiangdiao>6%</>。",
+        "暗能爆发期间，武器技能充能速度增加<qiangdiao>9%</>。",
+        "暗能爆发期间，武器技能充能速度增加<qiangdiao>12%</>。",
+        "暗能爆发期间，武器技能充能速度增加<qiangdiao>15%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_19.webp",
+      "phase": 5,
+      "column": 8,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040405",
+        "4040406",
+        "4040407",
+        "4040408"
+      ],
+      "mutualGroup": "75-76-77-78",
+      "isRoot": false,
+      "unlockLevel": 20,
+      "powerful": false
+    },
+    {
+      "id": "4040602",
+      "name": "轨痕延续",
+      "descriptions": [
+        "每获得一层过载，裂空印记存在时间延长<qiangdiao>1.2</>秒。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_04.webp",
+      "phase": 6,
+      "column": 2,
+      "maxLevel": 1,
+      "prerequisites": [
+        "4040501",
+        "4040503"
+      ],
+      "mutualGroup": null,
+      "isRoot": false,
+      "unlockLevel": 28,
+      "powerful": true
+    },
+    {
+      "id": "4040605",
+      "name": "溢能回充",
+      "descriptions": [
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；每层溢出的暗能量为赛季技能充能<qiangdiao>5%</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；每层溢出的暗能量为赛季技能充能<qiangdiao>10%</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；每层溢出的暗能量为赛季技能充能<qiangdiao>15%</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；每层溢出的暗能量为赛季技能充能<qiangdiao>20%</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；每层溢出的暗能量为赛季技能充能<qiangdiao>25%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_20.webp",
+      "phase": 6,
+      "column": 5,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040505",
+        "4040506",
+        "4040507",
+        "4040508"
+      ],
+      "mutualGroup": "79-80-81-82",
+      "isRoot": false,
+      "unlockLevel": 28,
+      "powerful": false
+    },
+    {
+      "id": "4040606",
+      "name": "赛季续航",
+      "descriptions": [
+        "赛季技能的持续时间增加<qiangdiao>10%</>。",
+        "赛季技能的持续时间增加<qiangdiao>15%</>。",
+        "赛季技能的持续时间增加<qiangdiao>20%</>。",
+        "赛季技能的持续时间增加<qiangdiao>25%</>。",
+        "赛季技能的持续时间增加<qiangdiao>30%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_21.webp",
+      "phase": 6,
+      "column": 6,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040505",
+        "4040506",
+        "4040507",
+        "4040508"
+      ],
+      "mutualGroup": "79-80-81-82",
+      "isRoot": false,
+      "unlockLevel": 28,
+      "powerful": false
+    },
+    {
+      "id": "4040607",
+      "name": "节律共振",
+      "descriptions": [
+        "赛季技能充能速度增加<qiangdiao>10%</>。",
+        "赛季技能充能速度增加<qiangdiao>15%</>。",
+        "赛季技能充能速度增加<qiangdiao>20%</>。",
+        "赛季技能充能速度增加<qiangdiao>25%</>。",
+        "赛季技能充能速度增加<qiangdiao>30%</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_22.webp",
+      "phase": 6,
+      "column": 7,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040505",
+        "4040506",
+        "4040507",
+        "4040508"
+      ],
+      "mutualGroup": "79-80-81-82",
+      "isRoot": false,
+      "unlockLevel": 28,
+      "powerful": false
+    },
+    {
+      "id": "4040608",
+      "name": "满溢转化",
+      "descriptions": [
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；赛季技能充能满时，若暗能量未满，则自动消耗<qiangdiao>5%</>充能，获得<qiangdiao>1层</>暗能量，冷却时间<qiangdiao>35秒</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；赛季技能充能满时，若暗能量未满，则自动消耗<qiangdiao>5%</>充能，获得<qiangdiao>1层</>暗能量，冷却时间<qiangdiao>30秒</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；赛季技能充能满时，若暗能量未满，则自动消耗<qiangdiao>5%</>充能，获得<qiangdiao>1层</>暗能量，冷却时间<qiangdiao>25秒</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；赛季技能充能满时，若暗能量未满，则自动消耗<qiangdiao>5%</>充能，获得<qiangdiao>1层</>暗能量，冷却时间<qiangdiao>20秒</>。",
+        "暗能量满<qiangdiao>5层</>时不自动触发暗能爆发，改为释放赛季技能时触发；赛季技能充能满时，若暗能量未满，则自动消耗<qiangdiao>5%</>充能，获得<qiangdiao>1层</>暗能量，冷却时间<qiangdiao>15秒</>。"
+      ],
+      "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKTY_32.webp",
+      "phase": 6,
+      "column": 8,
+      "maxLevel": 5,
+      "prerequisites": [
+        "4040505",
+        "4040506",
+        "4040507",
+        "4040508"
+      ],
+      "mutualGroup": "79-80-81-82",
+      "isRoot": false,
+      "unlockLevel": 28,
+      "powerful": false
+    }
+  ]
+}

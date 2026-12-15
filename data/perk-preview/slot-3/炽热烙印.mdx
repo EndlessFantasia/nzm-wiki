@@ -1,0 +1,26 @@
+---
+title: 炽热烙印
+id: "20703040582"
+slot: 3
+rarity: 3
+icon: 1316223001-s45
+weaponType: []
+weaponNames: []
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5-preview
+preview_change: new
+description: 印记存在时间延长<strong>20%</strong>，角色进入过载状态后，每命中<strong>20</strong>次，武器射击伤害增加<strong>{{num:modifier-111051064-0-base|percent}}</strong>，持续<strong>5</strong>秒，最多<strong>5</strong>层。
+num_modifier_values:
+  modifier-111051064-0-base:
+    row: lc:111051064_1_0
+    field: base
+description_override: true
+effect_values:
+  - stages:
+      - condition: 过载期间每20次命中获得一层，最多5层，持续5秒
+        value:
+          ref: modifier-111051064-0-base
+          format: signed-percent
+---

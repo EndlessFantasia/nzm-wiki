@@ -60,3 +60,13 @@ test("withdrawn catalogs and draft talent trees do not require public pages", t 
   const { root } = fixture(t, { withdrawn: true, draft: true });
   assert.equal(assertStaticExport(root), 0);
 });
+
+test("registered S4.5 preview requires its hub, talent, perk catalog and weapon HTML", t => {
+  const { root, write } = fixture(t, { withdrawn: true, draft: true });
+  write("config/content-version.json", { preview: { version: "s4.5" } });
+  assert.throws(() => assertStaticExport(root), /missing 5 published pages.*preview/);
+  for (const route of ["preview", "guides/season-talents/s4/rift-focus", "perks/preview", "weapons/四维势", "weapons/td/四维势"]) {
+    write(`out/${route}.html`, route);
+  }
+  assert.equal(assertStaticExport(root), 5);
+});

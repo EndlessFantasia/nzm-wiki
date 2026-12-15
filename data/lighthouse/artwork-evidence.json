@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "atlas": "NZM/Content/UI/UI_Textures/Icons/Rogue/Bonds/TexGen/T_Bonds_0_0.uasset",
+  "atlasPngSha256": "913fc39133355e6f998e07557c757c6d512d1f6e18ebafac381961f5a84c4ff8",
+  "sourceContainer": "pakchunk26-WindowsClient.pak",
+  "sourceReadOrder": 3,
+  "payloadSha256": "EBD0F56775172F14BAE9856EFFA1CC9E52FAE145298F419B8BADD1715786B6C5",
+  "atlasSize": {
+    "width": 1024,
+    "height": 2048
+  },
+  "files": [
+    {
+      "path": "DataTables/LuaDataTable/WeaponModSetTable.json",
+      "sha256": "e01a591b73d47ad941591136c1e117fa3accf336fff82b4c42c0e63cc12c9b1d"
+    },
+    {
+      "path": "DataTables/UMGStyle/NZSlateColorStyleInfoDataTable.json",
+      "sha256": "e7adea0b2c4085254c289ad955bff21e599c742c9314cd2981d34912b7ea6b51"
+    }
+  ],
+  "bonds": [
+    {
+      "id": "1013",
+      "name": "血怒",
+      "sprite": "UI/UI_Textures/Icons/Rogue/Bonds/TexGen/T_Bonds_0_0_Icons_Rogue_Giant_small.json",
+      "spriteSha256": "b4b28048924e56d114590b0dab6ee7c7ab7117b95862bf6b41f7e528dc948a5e",
+      "crop": {
+        "left": 532,
+        "top": 1428,
+        "width": 96,
+        "height": 96
+      },
+      "setColor": "E013",
+      "inactiveSetColor": "E113",
+      "active": {
+        "R": 1,
+        "G": 0.309469,
+        "B": 0.144128,
+        "A": 1,
+        "Hex": "FF976A"
+      },
+      "inactive": {
+        "R": 0.05448,
+        "G": 0.020289,
+        "B": 0.008023,
+        "A": 1,
+        "Hex": "422716"
+      },
+      "pngSha256": "dd13042a81ab34de811f6a4a6cd3e1b0ce81f546cd645639653a00195f904f13"
+    },
+    {
+      "id": "1014",
+      "name": "疾风连",
+      "sprite": "UI/UI_Textures/Icons/Rogue/Bonds/TexGen/T_Bonds_0_0_Icons_Rogue_KillStreak_small.json",
+      "spriteSha256": "c4812c055a06e061667612e7c8af5dc887f1abf1576593a1d7dc78b372f43c57",
+      "crop": {
+        "left": 636,
+        "top": 1428,
+        "width": 96,
+        "height": 96
+      },
+      "setColor": "E012",
+      "inactiveSetColor": "E112",
+      "active": {
+        "R": 0.215861,
+        "G": 0.215861,
+        "B": 1,
+        "A": 1,
+        "Hex": "8080FF"
+      },
+      "inactive": {
+        "R": 0.021219,
+        "G": 0.021219,
+        "B": 0.078187,
+        "A": 1,
+        "Hex": "28284F"
+      },
+      "pngSha256": "2716eaa11c94caabe84dfacc11859c4da4f00353f2e62a96d577e6565f11615b"
+    },
+    {
+      "id": "1015",
+      "name": "灵能",
+      "sprite": "UI/UI_Textures/Icons/Rogue/Bonds/TexGen/T_Bonds_0_0_Icons_Rogue_SupremeSkill_small.json",
+      "spriteSha256": "54abcbd7a283fa8bc537d113210827dec139a42dc6b7084a178ef59caf808396",
+      "crop": {
+        "left": 532,
+        "top": 1324,
+        "width": 96,
+        "height": 96
+      },
+      "setColor": "E011",
+      "inactiveSetColor": "E111",
+      "active": {
+        "R": 0.109462,
+        "G": 0.679543,
+        "B": 0.412543,
+        "A": 1,
+        "Hex": "5DD7AC"
+      },
+      "inactive": {
+        "R": 0.012983,
+        "G": 0.056128,
+        "B": 0.036889,
+        "A": 1,
+        "Hex": "1E4336"
+      },
+      "pngSha256": "845f94010746623a495e154a348a262948333bc084ebf44adb5dda04af922c11"
+    },
+    {
+      "id": "1016",
+      "name": "储钱罐",
+      "sprite": "UI/UI_Textures/Icons/Rogue/Bonds/TexGen/T_Bonds_0_0_Icons_Rogue_GoldCoin_small.json",
+      "spriteSha256": "db3b09ad914da6a513b4d95f3a8581976130255306d79a96a898f4bd5754d42d",
+      "crop": {
+        "left": 636,
+        "top": 1324,
+        "width": 96,
+        "height": 96
+      },
+      "setColor": "E008",
+      "inactiveSetColor": "E108",
+      "active": {
+        "R": 1,
+        "G": 0.775822,
+        "B": 0.171441,
+        "A": 1,
+        "Hex": "FFE473"
+      },
+      "inactive": {
+        "R": 0.043735,
+        "G": 0.03434,
+        "B": 0.015996,
+        "A": 1,
+        "Hex": "3B3422"
+      },
+      "pngSha256": "006dcba0932db74d565c7f891ce58c5de7810503387b1f8facd25a7b03350b15"
+    }
+  ]
+}

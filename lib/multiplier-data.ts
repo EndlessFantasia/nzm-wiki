@@ -5,6 +5,7 @@ import { isPreviewSeason } from "@/lib/content-preview";
 import { getOriginRuneHref } from "@/lib/origin-runes";
 import { getModifierAttributesForFacet, getModifierProvider } from "@/lib/modifier-index";
 import { getOverlimitLink, getOverlimitLinksForPerk, hasOverlimitBondStage } from "@/lib/overlimit-links";
+import { getLighthouseCatalog } from "@/lib/lighthouse";
 import type { ElementType, WeaponType } from "@/types";
 
 const MULTIPLIER_FACTOR_IDS = [
@@ -42,6 +43,8 @@ export type MultiplierSource =
   | { type: "perk"; slot: 1 | 2 | 3 | 4; slug: string; season?: string; anchor?: string }
   | { type: "card"; slug: string; anchor?: string }
   | { type: "overlimit-card"; id: string; season?: string; anchor?: string }
+  | { type: "lighthouse-card"; id: string; season: string; anchor?: string }
+  | { type: "lighthouse-bond"; name: string; count: number; season: string; anchor?: string }
   | { type: "origin-rune"; id: string; anchor?: string }
   | { type: "origin-affix"; id: string; anchor?: string }
   | { type: "origin-talent"; id: string; anchor?: string }
@@ -223,7 +226,7 @@ type ProviderRegistrySource =
       cardId: number;
       slug: string;
     }
-  | Extract<MultiplierSource, { type: "overlimit-card" | "overlimit-bond" | "origin-rune" | "origin-affix" | "origin-talent" | "post" | "season-talent" }>;
+  | Extract<MultiplierSource, { type: "overlimit-card" | "overlimit-bond" | "lighthouse-card" | "lighthouse-bond" | "origin-rune" | "origin-affix" | "origin-talent" | "post" | "season-talent" }>;
 
 export type MultiplierProviderExclusion = {
   id: string;
@@ -585,6 +588,10 @@ export function resolveMultiplierSourceHref(source: MultiplierSource): string {
       return withAnchor(`/cards/${encodeURIComponent(source.slug)}`, source.anchor);
     case "overlimit-card":
       return withAnchor(`/overlimit/${source.season ? "preview/" : ""}${encodeURIComponent(source.id)}`, source.anchor);
+    case "lighthouse-card":
+      return withAnchor(`/lighthouse/${encodeURIComponent(source.id)}`, source.anchor);
+    case "lighthouse-bond":
+      return withAnchor("/lighthouse?module=bonds", source.anchor);
     case "origin-rune":
       return withAnchor(getOriginRuneHref(source.id), source.anchor);
     case "origin-affix":
@@ -596,7 +603,8 @@ export function resolveMultiplierSourceHref(source: MultiplierSource): string {
     case "post":
       return withAnchor(`/posts/${encodeURIComponent(source.slug)}`, source.anchor);
     case "season-talent": {
-      const suffix = [source.season, source.tree]
+      const routeSeason = source.season === "s4.5-preview" && source.tree === "rift-focus" ? "s4" : source.season;
+      const suffix = [routeSeason, source.tree]
         .filter(Boolean)
         .map((part) => encodeURIComponent(part as string))
         .join("/");
@@ -629,6 +637,10 @@ function sourceIndexKey(source: MultiplierSource): string {
       return `card:${source.slug}`;
     case "overlimit-card":
       return `overlimit-card:${source.season ? `${source.season}:` : ""}${source.id}`;
+    case "lighthouse-card":
+      return `lighthouse-card:${source.season}:${source.id}`;
+    case "lighthouse-bond":
+      return `lighthouse-bond:${source.season}:${source.name}:${source.count}`;
     case "origin-rune":
       return `origin-rune:${source.id}`;
     case "origin-affix":
@@ -728,6 +740,16 @@ function buildProviderRelations(): MultiplierRelation[] {
       case "overlimit-card":
         if (getOverlimitLink(source.id, source.season)) placements.push({ ...source, anchor: "multiplier-provider" });
         break;
+      case "lighthouse-card": {
+        const catalog = getLighthouseCatalog();
+        if (source.season === catalog.season.id && catalog.cards.some(card => card.id === source.id)) placements.push({ ...source, anchor: "multiplier-provider" });
+        break;
+      }
+      case "lighthouse-bond": {
+        const catalog = getLighthouseCatalog();
+        if (source.season === catalog.season.id && catalog.bonds?.some(bond => bond.name === source.name && bond.effects.some(effect => effect.count === source.count))) placements.push({ ...source, anchor: `bond-${source.name}-${source.count}` });
+        break;
+      }
       case "origin-rune":
       case "origin-affix":
         placements.push(source);

@@ -96,6 +96,8 @@ export type StatusEffectRelatedContentType =
   | "season-talent"
   | "weapon"
   | "overlimit-bond"
+  | "lighthouse-card"
+  | "lighthouse-bond"
   | "post";
 
 export type StatusEffectRelatedContentRelation =

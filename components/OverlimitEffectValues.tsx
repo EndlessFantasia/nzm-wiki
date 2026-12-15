@@ -16,10 +16,14 @@ export function OverlimitEffectValues({
   card,
   variant,
   sourceSeason,
+  sourceMode = "overlimit",
+  showSourceBadges = true,
 }: {
   card: OverlimitCard;
   variant: "catalog" | "detail";
   sourceSeason?: string;
+  sourceMode?: "overlimit" | "lighthouse";
+  showSourceBadges?: boolean;
 }) {
   const effects = card.effectValues ?? [];
   if (variant === "catalog") {
@@ -35,7 +39,9 @@ export function OverlimitEffectValues({
     <EffectValuesPanel
       id="multiplier-provider"
       effects={effects}
-      relations={getProviderRelationsForSource({ type: "overlimit-card", id: card.id, ...(sourceSeason ? { season: sourceSeason } : {}) })}
+      relations={showSourceBadges ? getProviderRelationsForSource(sourceMode === "lighthouse"
+        ? { type: "lighthouse-card", id: card.id, season: sourceSeason! }
+        : { type: "overlimit-card", id: card.id, ...(sourceSeason ? { season: sourceSeason } : {}) }) : []}
       flush
     />
   );

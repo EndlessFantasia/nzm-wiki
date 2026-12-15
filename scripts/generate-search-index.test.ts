@@ -15,8 +15,9 @@ import {
   generateSearchIndex,
   type SearchItem,
 } from "./generate-search-index";
-import { getOverlimitCatalog } from "../lib/overlimit";
+import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "../lib/overlimit";
 import { ORIGIN_RUNE_CATALOG } from "../lib/origin-rune-catalog";
+import { getPerkPreviewCatalog } from "../lib/perk-preview";
 
 // Historical S3 examples remain fixed even after the active release is withdrawn.
 const archiveRoot = path.resolve("archives/content-versions/s3/s3.2-final-20260922/files");
@@ -74,7 +75,7 @@ test("overlimit search keeps the card summary and structured values", () => {
   assert.ok(!fatalExplosionItem.keywords.some((keyword) => keyword.includes("8%")));
 });
 
-test("S4 official content replaces archived S3 and removes preview search routes", (t) => {
+test("S4 official content replaces archived S3 and indexes only published preview channels", (t) => {
   const catalog = getOverlimitCatalog();
   assert.equal(catalog.season.id, "s4");
   assert.equal(catalog.withdrawn, undefined);
@@ -112,7 +113,8 @@ test("S4 official content replaces archived S3 and removes preview search routes
   assert.ok(captured.some(item => item.path === "/origin#affixes" && item.keywords.includes("武器词条") && item.pinyin.includes("cttj")));
   assert.ok(captured.some(item => item.path === "/origin#talents" && item.keywords.includes("天赋树") && item.pinyin.includes("ydtf")));
   assert.ok(captured.some(item => item.path === "/origin#runes" && item.keywords.includes("原点猎场") && item.pinyin.includes("qhtj")));
-  assert.ok(!captured.some(item => item.path.startsWith("/perks/preview") || item.path.startsWith("/overlimit/preview")));
+  assert.equal(captured.some(item => item.path.startsWith("/perks/preview")), Boolean(getPerkPreviewCatalog()));
+  assert.equal(captured.some(item => item.path.startsWith("/overlimit/preview")), Boolean(getOverlimitPreviewCatalog()));
   assert.ok(!captured.some(item => item.path.includes("archives/content-versions")));
 });
 

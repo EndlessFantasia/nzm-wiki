@@ -20,7 +20,9 @@ import { SURVIVAL_CODEX } from "../lib/survival-codex";
 import { getAllResolvedWeapons } from "../lib/weapons";
 import { getAllPublishedPerks, getPerkDocument } from "../lib/perks";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
-import { getActivePreview, isPreviewSeason } from "../lib/content-preview";
+import { getActivePreview, getPreviewSeasonKey, isPreviewSeason } from "../lib/content-preview";
+import { getReleasePreview } from "../lib/release-preview";
+import { getLighthouseCatalog } from "../lib/lighthouse";
 import { getS2TalentTree, S2_TALENT_IDS } from "../lib/s2-season-talents";
 import { getLegacyTalentCatalog } from "../lib/s0s1-season-talents";
 import type { OverlimitCard, Perk } from "../types";
@@ -133,7 +135,7 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
 
     if (entry.isDirectory()) {
       // 武器及插件从发布服务注入，预览编辑草稿不生成路由。
-      if (["weapons", "perks", "perk-preview"].includes(entry.name)) continue;
+      if (["weapons", "perks", "perk-preview", "release-preview"].includes(entry.name)) continue;
       // 路由组目录（以括号开头）不包含在 slug 中
       if (entry.name.startsWith("(")) {
         results.push(...scanDirectory(fullPath, relativePath));
@@ -297,8 +299,9 @@ export function createPerkSearchItem(
   perk: Perk,
   metadata: Record<string, unknown> = {},
 ): SearchItem {
+  const activePreview = getActivePreview();
   const label = isPreviewSeason(perk.season)
-    ? getActivePreview()?.label ?? perk.season
+    ? activePreview && perk.season === getPreviewSeasonKey(activePreview) ? activePreview.label : perk.season
     : undefined;
   const extraKeywords = [metadata.keywords, metadata.tag, metadata.tags]
     .flatMap((value) => Array.isArray(value) ? value : [value])
@@ -386,6 +389,22 @@ export function createOverlimitPreviewSearchItems(catalog: OverlimitCatalog): Se
     path: `${basePath}#${module.id}`, category: "超限图鉴",
     keywords: [label, "预览", ...module.values], pinyin: buildPinyin([label, module.title, ...module.values]),
   }))];
+}
+
+export function createLighthouseSearchItems(): SearchItem[] {
+  const catalog = getLighthouseCatalog();
+  const cards = catalog.cards.map(card => ({
+    ...createOverlimitCardSearchItem(card, { basePath: "/lighthouse", label: "灯塔保卫战" }),
+    category: "灯塔保卫战",
+  }));
+  const modules = [
+    { id: "cards", title: "灯塔保卫战图鉴", values: ["灵笼", "S4.5", "新模式", ...catalog.cards.map(card => card.name)] },
+    { id: "bonds", title: "灯塔保卫战羁绊", values: (catalog.bonds ?? []).flatMap(bond =>
+      [bond.name, ...bond.effects.map(effect => effect.description)]) },
+  ];
+  return [...cards, ...modules.map(module => ({ title: module.title, slug: `lighthouse/${module.id}`,
+    path: `/lighthouse#${module.id}`, category: "灯塔保卫战", keywords: module.values,
+    pinyin: buildPinyin([module.title, ...module.values]) }))];
 }
 
 type StatusEffectSearchDocument = ReturnType<
@@ -511,6 +530,13 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
   console.log("Generating search index...");
 
   const items = scanDirectory(baseDir);
+  const release = getReleasePreview();
+  if (release) {
+    const addPreview = (title: string, route: string, keywords: string[], category = release.label) => items.push({
+      title, slug: route.slice(1), path: route, category, keywords: [release.label, ...keywords], pinyin: buildPinyin([title, ...keywords]),
+    });
+    addPreview(`${release.label}：新内容与平衡调整`, "/preview", ["S4.5", "平衡调整", "新武器", "新插件"]);
+  }
   items.push(...getAllPublishedPerks().map((perk) =>
     createPerkSearchItem(perk, getPerkDocument(perk.slug).metadata)));
   const perkPreview = getPerkPreviewCatalog();
@@ -656,6 +682,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
   }
 
   const s4TalentSlugs = [
+    "rift-focus",
     "dual-star",
     "matrix-symbiosis",
     "black-hole",
@@ -715,7 +742,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       ...talent.nodes.map((node) => node.name),
     ];
     items.push({
-      title: `${talent.name}天赋树（S4）`,
+      title: `${talent.name}天赋树（${slug === "rift-focus" ? "S4.5前瞻" : "S4"}）`,
       slug: `season-talents/s4/${slug}`,
       path: `/guides/season-talents/s4/${slug}`,
       category: "赛季天赋",
@@ -801,6 +828,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
 
   items.push(...getAllOverlimitCards().map(card => createOverlimitCardSearchItem(card)));
   const overlimitPreview = getOverlimitPreviewCatalog();
+  items.push(...createLighthouseSearchItems());
   if (overlimitPreview) items.push(...createOverlimitPreviewSearchItems(overlimitPreview));
 
   const overlimit = getOverlimitCatalog();

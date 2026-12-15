@@ -45,11 +45,13 @@ function PerkLinks({ perks }: { perks: Perk[] }) {
 export function WeaponExclusivePerks({
   weaponName,
   perks,
+  channel = "current",
 }: {
   weaponName: string;
   perks: Perk[];
+  channel?: "current" | "preview";
 }) {
-  const { online, offline } = getWeaponExclusivePerks(perks, weaponName);
+  const { online, offline } = getWeaponExclusivePerks(perks, weaponName, channel);
   if (online.length === 0 && offline.length === 0) return null;
 
   return (

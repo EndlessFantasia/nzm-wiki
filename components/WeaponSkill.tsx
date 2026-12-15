@@ -18,6 +18,7 @@ interface BaseSkillProps {
   tagColor?: string;
   icon: string;
   duration?: number;
+  durationIsBase?: boolean;
   cooldown?: number;
   count?: number;
   children?: React.ReactNode;
@@ -27,17 +28,19 @@ export type ActiveSkillProps = Omit<BaseSkillProps, "tagColor" | "tag">;
 
 function SkillMeta({
   duration,
+  durationIsBase,
   cooldown,
   count,
 }: {
   duration?: number;
+  durationIsBase?: boolean;
   cooldown?: number;
   count?: number;
 }) {
   const items: { label: string; value: string }[] = [];
 
   if (duration != null && duration > 0) {
-    items.push({ label: "持续", value: `${duration}秒` });
+    items.push({ label: "持续", value: `${duration}秒${durationIsBase ? "起" : ""}` });
   }
   if (cooldown != null && cooldown > 0) {
     items.push({ label: "冷却", value: `${cooldown}秒` });
@@ -68,6 +71,7 @@ function BaseSkillItem({
   tagColor,
   icon,
   duration,
+  durationIsBase,
   cooldown,
   count,
   children,
@@ -105,7 +109,7 @@ function BaseSkillItem({
           )}
 
           {/* 技能参数 */}
-          <SkillMeta duration={duration} cooldown={cooldown} count={count} />
+          <SkillMeta duration={duration} durationIsBase={durationIsBase} cooldown={cooldown} count={count} />
         </div>
 
         {/* 技能描述 */}

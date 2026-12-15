@@ -1,0 +1,128 @@
+---
+schema_version: 2
+title: 四维势
+tag: S4.5前瞻
+keywords: [S4.5, 前瞻, 灵笼]
+game_modes: [lc, td]
+prototype_id: "20001000049"
+prototype_rows:
+  "0": 四维势_
+item_id: "20101000049"
+use_type: 主武器
+weapon_type: 自动步枪
+element: 电弧
+rarity: 传说
+active_skill_id: 5004900
+skills:
+  - id: active-1
+    kind: active
+    name: 次元雷击
+    icon: /icons/weapons/skills/T_Weapon_Skill_20001000049_2.png
+    game_skill_id: 5004900
+    duration_is_base: true
+    parameters:
+      cooldown: { weapon_charge: time }
+      count: { weapon_charge: count }
+      duration: { runtime: "weapons:5004900:duration" }
+  - id: passive-1
+    kind: passive
+    name: 电势注入
+    modifier_sources: ["weapon:四维势:电势注入"]
+    icon: /icons/weapons/skills/T_Weapon_Skill_20001000049_1.png
+    game_skill_id: 1001049000
+damage_sources:
+  - id: normal-shot
+    name: 普通射击
+    section: fire_mode
+    source:
+      prototype_mode: 0
+      numerical: { id: 120100490, level: 1 }
+      asc_type_id: "419"
+  - id: active-main-low
+    name: 次元雷击·主目标（电势≤10层）
+    section: special
+    source:
+      numerical: { id: 120100491, level: 1 }
+  - id: active-main-mid
+    name: 次元雷击·主目标（电势11～20层）
+    section: special
+    source:
+      numerical: { id: 120199491, level: 1 }
+  - id: active-main-high
+    name: 次元雷击·主目标（电势＞20层）
+    section: special
+    source:
+      numerical: { id: 120199492, level: 1 }
+  - id: active-range-low
+    name: 次元雷击·范围目标（电势≤10层）
+    section: special
+    source:
+      numerical: { id: 120100492, level: 1 }
+  - id: active-range-mid
+    name: 次元雷击·范围目标（电势11～20层）
+    section: special
+    source:
+      numerical: { id: 120100493, level: 1 }
+  - id: active-range-high
+    name: 次元雷击·范围目标（电势＞20层）
+    section: special
+    source:
+      numerical: { id: 120100494, level: 1 }
+  - id: enhanced-main-low
+    name: 强化雷电·主目标（电势≤10层）
+    section: special
+    source:
+      numerical: { id: 120100496, level: 1 }
+  - id: enhanced-main-mid
+    name: 强化雷电·主目标（电势11～20层）
+    section: special
+    source:
+      numerical: { id: 120199493, level: 1 }
+  - id: enhanced-main-high
+    name: 强化雷电·主目标（电势＞20层）
+    section: special
+    source:
+      numerical: { id: 120199494, level: 1 }
+  - id: enhanced-range-low
+    name: 强化雷电·范围目标（电势≤10层）
+    section: special
+    source:
+      numerical: { id: 120100497, level: 1 }
+  - id: enhanced-range-mid
+    name: 强化雷电·范围目标（电势11～20层）
+    section: special
+    source:
+      numerical: { id: 120100498, level: 1 }
+  - id: enhanced-range-high
+    name: 强化雷电·范围目标（电势＞20层）
+    section: special
+    source:
+      numerical: { id: 120100499, level: 1 }
+  - id: light-dark-strike
+    name: 光暗雷击·主目标
+    section: variant
+    source:
+      numerical: { id: 120199495, level: 1 }
+  - id: light-dark-splash
+    name: 光暗雷击·范围目标
+    section: variant
+    source:
+      numerical: { id: 120199496, level: 1 }
+---
+
+<Callout color="yellow">S4.5 预载数据，以正式上线为准。</Callout>
+
+<WeaponModeDiff />
+
+<WeaponSkill>
+  <ActiveSkill skill="active-1">
+    锁定目标降下雷击，对主目标和半径<Yellow>5米</Yellow>内的其他敌人分别造成伤害，并进入强化状态。消耗目标的电势可以提高雷击伤害并延长强化时间：不足10层时为<SkillValue skill="active-1" field="duration" />秒，10～19层增加<Yellow>2秒</Yellow>，20～29层增加<Yellow>4秒</Yellow>，30层及以上增加<Yellow>6秒</Yellow>。
+
+    强化期间，累计<Yellow>14次</Yellow>射击命中会触发雷电。每次触发后，下次所需命中次数减少<Yellow>1次</Yellow>，最低降至<Yellow>9次</Yellow>。雷电的主目标和范围伤害分别结算。
+  </ActiveSkill>
+  <PassiveSkill skill="passive-1">
+    射击命中精英及以上敌人，为目标累积电势；普通命中增加<Yellow>1层</Yellow>，弱点命中增加<Yellow>2层</Yellow>，弱点累积间隔为<Yellow>0.8秒</Yellow>，最多累积<Yellow>30层</Yellow>。命中带有电势的目标时，子弹伤害提高，最高提升<Yellow>33%</Yellow>。该能力在火力乱斗模式下不生效。
+  </PassiveSkill>
+</WeaponSkill>
+
+面板中的「光暗雷击」伤害为装备对应插件后的独立结算。

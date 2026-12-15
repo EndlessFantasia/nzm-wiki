@@ -22,6 +22,7 @@
 | 塔防陷阱详情、伤害及实测对照维护 | [`workflows/trap-content-audit.md`](workflows/trap-content-audit.md) | 无 | active |
 | 生存战图鉴数据与页面（技能、升级、被动、特殊增益） | [`workflows/survival-codex.md`](workflows/survival-codex.md) | [`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |
 | 猎场 Buff 数据导入、图标或图鉴维护 | [`workflows/status-effect-import.md`](workflows/status-effect-import.md) | [`standards/weapon-numerical-v2.md`](standards/weapon-numerical-v2.md) | active |
+| 灯塔保卫战卡池、羁绊与图鉴维护 | [`architecture/lighthouse-catalog.md`](architecture/lighthouse-catalog.md)、[`standards/perk-data.md`](standards/perk-data.md) | [`workflows/kismet-evidence.md`](workflows/kismet-evidence.md) | active |
 | 召唤物篇章、伤害、射速或关联索引维护 | [`workflows/summon-compendium.md`](workflows/summon-compendium.md) | [`architecture/multiplier-index.md`](architecture/multiplier-index.md)、[`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |
 | 武器 MDX 新增、修改或审计 | [`standards/weapon-mdx.md`](standards/weapon-mdx.md)、[`standards/weapon-numerical-v2.md`](standards/weapon-numerical-v2.md) | [`architecture/weapon-resolver.md`](architecture/weapon-resolver.md) | active |
 | 武器涂装数据与图标同步 | [`workflows/weapon-skins.md`](workflows/weapon-skins.md) | 无 | active |

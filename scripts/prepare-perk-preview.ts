@@ -1,6 +1,7 @@
 /** Prepare the registered next-season import without changing the official Numerical lock.
  * Run import-perks.ts with the reviewed ItemIDs first, then this command with
  * --content-root <preload Content> --icon-root <reference-site/public/icons/perks> --review <review.json>.
+ * Add --swap-red-blue when the source plugin textures are channel-swapped (S4.5 test client).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -62,6 +63,8 @@ function normalize(text: string): string {
 async function main() {
   const contentRoot = argument("--content-root");
   const iconRoot = argument("--icon-root");
+  // S4.5 test-client plugin textures are stored with red and blue swapped; the game UI restores them at runtime.
+  const swapRedBlue = process.argv.includes("--swap-red-blue");
   const preview = getActivePreview();
   if (!preview) throw new Error("Register the next-season preview in config/content-version.json first");
   const previewKey = getPreviewSeasonKey(preview);
@@ -148,7 +151,7 @@ async function main() {
     const iconBasename = iconPath.split(".")[0].split("/").pop()!;
     const expectedIcon = iconBasename.replace(/^T_Icons_Plugins_MGE_/, "");
     const source = path.join(iconRoot, `${expectedIcon}.png`);
-    const image = fs.readFileSync(source);
+    const image = swapRedBlue ? await sharp(source).recomb([[0, 0, 1], [0, 1, 0], [1, 0, 0]]).png().toBuffer() : fs.readFileSync(source);
     let icon = expectedIcon;
     const existing = path.join("public/icons/perks", `${icon}.png`);
     if (fs.existsSync(existing) && !fs.readFileSync(existing).equals(image)) icon = `${icon}-${id}`;

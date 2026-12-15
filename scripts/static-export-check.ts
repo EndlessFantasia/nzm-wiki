@@ -20,8 +20,17 @@ export function assertStaticExport(root = process.cwd()): number {
     withdrawn?: boolean; cards: { id: string }[];
   };
   const requiredPages = catalog.withdrawn === true ? [] : catalog.cards.map(card => `/overlimit/${card.id}`);
+  const lighthouseFile = path.join(root, "data/lighthouse/catalog.json");
+  if (fs.existsSync(lighthouseFile)) {
+    const lighthouse = JSON.parse(fs.readFileSync(lighthouseFile, "utf8")) as { cards: { id: string }[] };
+    requiredPages.push("/lighthouse", ...lighthouse.cards.map(card => `/lighthouse/${card.id}`));
+  }
   if (!isS4SeasonTalentDraft(root)) {
     requiredPages.push(...["black-hole", "dual-star", "matrix-symbiosis"].map(id => `/guides/season-talents/s4/${id}`));
+  }
+  const versionFile = path.join(root, "config/content-version.json");
+  if (fs.existsSync(versionFile) && JSON.parse(fs.readFileSync(versionFile, "utf8")).preview?.version === "s4.5") {
+    requiredPages.push("/preview", "/guides/season-talents/s4/rift-focus", "/perks/preview", "/weapons/四维势", "/weapons/td/四维势");
   }
   const missing = requiredPages.filter(route => {
     const outputPath = path.join(root, "out", route.slice(1));

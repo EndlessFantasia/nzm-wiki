@@ -45,6 +45,9 @@ export function scanStaticWeaponBoundary(outDirectory: string): StaticBoundaryRe
     const relativePath = path.relative(absoluteOut, filePath).replaceAll(path.sep, "/");
     for (const marker of LOCK_MARKERS) {
       if (!bytes.includes(Buffer.from(marker))) continue;
+      // Modifier keys append another index (e.g. lc:120100240_1_0).
+      // They are legitimate lightweight index references, not Weapon Lock rows.
+      if (marker === "lc:120100240_1" && !/lc:120100240_1(?![\d_])/.test(bytes.toString("utf8"))) continue;
       const hits = markerHits.get(marker) ?? [];
       hits.push(relativePath);
       markerHits.set(marker, hits);

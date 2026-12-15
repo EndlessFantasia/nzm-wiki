@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, GitBranch, Search, Terminal } from "lucide-react";
+import { ArrowUpRight, ChevronRight, GitBranch, Search, Terminal } from "lucide-react";
 import { getAssetPath } from "@/lib/path";
+import { getReleasePreview } from "@/lib/release-preview";
 import { IcpFilingNotice } from "@/components/IcpFilingNotice";
 import { HomeBackdrop } from "@/components/HomeBackdrop";
 
@@ -70,6 +71,7 @@ function NavCard({ href, icon, title, index }: NavCardProps) {
 }
 
 export default function Home() {
+  const preview = getReleasePreview();
   return (
     <main className="home-page relative h-[calc(100dvh-var(--site-header-height))] overflow-hidden bg-background px-4">
       <HomeBackdrop />
@@ -108,6 +110,21 @@ export default function Home() {
             ))}
           </div>
         </div>
+
+        {preview && (
+          <Link
+            href="/preview"
+            className="home-preview group flex min-h-11 w-full max-w-md shrink-0 items-center gap-3 rounded-xl border px-4 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none"
+          >
+            <span className="shrink-0 rounded border border-amber-400/50 px-1.5 py-0.5 text-[11px] leading-none text-amber-300">
+              {preview.label}
+            </span>
+            <span className="home-preview-label min-w-0 flex-1 truncate text-zinc-100">
+              新内容与平衡调整预览
+            </span>
+            <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-100" />
+          </Link>
+        )}
 
         {/* 社区维护信息 */}
         <section className="home-community w-full max-w-md shrink-0 rounded-xl border border-zinc-700/90 bg-zinc-900/60 px-4 py-3">

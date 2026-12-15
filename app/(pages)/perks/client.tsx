@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { FadeInImage } from "@/components/FadeInImage";
 import { getAssetPath } from "@/lib/path";
 import { getShanghaiDateKey } from "@/lib/date-key";
@@ -33,7 +34,6 @@ type QuickFilter = "online" | "recent" | "offline" | "super" | "season-new" | "m
 const PREVIEW_CHANGE_OPTIONS: { type: PerkPreviewChange; label: string }[] = [
   { type: "new", label: "新插件" },
   { type: "changed", label: "改动插件" },
-  { type: "existing", label: "老插件" },
 ];
 
 function parseQuickFilter(value: string): QuickFilter {
@@ -68,7 +68,7 @@ const RECENT_QUICK_FILTER_OPTION = {
 
 const DEFAULT_RARITIES: Rarity[] = ["传说"];
 const DEFAULT_QUICK_FILTER: QuickFilter[] = ["online"];
-const DEFAULT_PREVIEW_CHANGE: PerkPreviewChange[] = ["new"];
+const DEFAULT_PREVIEW_CHANGE: PerkPreviewChange[] = ["new", "changed"];
 const PREVIEW_AVAILABILITY_OPTIONS: { type: "online" | "offline"; label: string }[] = [
   { type: "online", label: "已上线" },
   { type: "offline", label: "已下线" },
@@ -162,7 +162,7 @@ export default function PerksPageClient({
 }: PerksPageClientProps) {
   const isPreview = channel === "preview";
   const previewChangeState = useSelection<PerkPreviewChange>(
-    FILTER_STORAGE_KEYS.previewChange,
+    `${FILTER_STORAGE_KEYS.previewChange}:${previewLabel ?? "current"}:delta`,
     isPreview ? DEFAULT_PREVIEW_CHANGE : undefined,
   );
   const previewAvailabilityState = useSelection<"online" | "offline">(
@@ -252,6 +252,7 @@ export default function PerksPageClient({
         (perk.weaponNames?.length ?? 0) > 0,
       );
       return (
+        (!isPreview || perk.previewChange === "new" || perk.previewChange === "changed") &&
         (!isPreview || previewAvailabilityState.selected.size === 0 ||
           previewAvailabilityState.selected.has(getPerkConfiguredAvailability(perk))) &&
         (!isPreview || previewChangeState.selected.size === 0 ||
@@ -286,7 +287,7 @@ export default function PerksPageClient({
 
   return (
     <>
-      {previewLabel && <PerkGuideDialog key={channel} version={isPreview ? "s4" : "s3.2"} currentLabel={contentVersion.version.toUpperCase()} previewLabel={previewLabel} />}
+      {previewLabel && !isPreview && <PerkGuideDialog key={channel} version="s3.2" currentLabel={contentVersion.version.toUpperCase()} previewLabel={previewLabel} />}
       <OverlimitVersionNavigation
         ariaLabel="插件赛季版本"
         activePath={isPreview ? "/perks/preview" : "/perks"}
@@ -296,6 +297,7 @@ export default function PerksPageClient({
         ]}
       />
       <h1 className="mb-8 text-3xl font-bold text-white">插件图鉴</h1>
+      {isPreview && <p className="-mt-4 mb-6 text-sm leading-6 text-zinc-400">仅显示新增和调整的插件，最终以正式上线为准。<Link className="ml-2 text-amber-300 hover:underline focus-visible:underline focus-visible:outline-none" href="/preview">查看天赋、新武器与平衡调整 →</Link></p>}
 
       {/* Filter section */}
       <div className="mb-8 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">

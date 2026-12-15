@@ -1,5 +1,6 @@
 import rawLock from "@/data/num-modifier-lock.json";
 import rawPerkPreview from "@/data/perk-preview-modifiers.json";
+import rawLighthouse from "@/data/lighthouse/numerical.json";
 import rawSemantics from "@/data/num-modifier-semantics.json";
 import { z } from "zod";
 import { parseNumModifierDataLock } from "@/lib/num-modifier-data-lock";
@@ -60,3 +61,18 @@ export function createPerkModifierResolverSelector(
 }
 
 export const getPerkModifierResolver = createPerkModifierResolverSelector(rawPerkPreview);
+
+/** The mode and season must match; a missing Lighthouse row never falls back to another mode. */
+export function createLighthouseModifierResolverSelector(evidence: unknown) {
+  const selected = perkPreviewSchema.parse(evidence);
+  const resolver = createNumModifierResolver({
+    ...NUM_MODIFIER_LOCK,
+    rows: { lc: Object.fromEntries(Object.entries(selected.rows).map(([row_name, raw]) => [row_name, { row_name, raw }])) },
+  }, NUM_MODIFIER_SEMANTICS);
+  return (season: string) => {
+    if (season !== selected.season) throw new Error(`Missing matching Lighthouse Numerical evidence for ${season}`);
+    return resolver;
+  };
+}
+
+export const getLighthouseModifierResolver = createLighthouseModifierResolverSelector(rawLighthouse);

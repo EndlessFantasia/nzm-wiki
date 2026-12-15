@@ -58,6 +58,8 @@ const POLARITY_LABELS: Record<StatusEffectPolarity, string> = {
 const RELATED_TYPE_LABELS: Partial<Record<StatusEffectRelatedContentType, string>> = {
   perk: "插件",
   "overlimit-card": "超限卡片",
+  "lighthouse-card": "灯塔卡片",
+  "lighthouse-bond": "灯塔羁绊",
   "season-talent": "S3 天赋",
   weapon: "武器技能",
 };
@@ -484,6 +486,8 @@ export function StatusEffectCatalogClient({
   const category = params.get("category") ?? "all";
   const relatedValue = params.get("source") ?? "all";
   const related: RelatedFilter = [
+    "lighthouse-card",
+    "lighthouse-bond",
     "confirmed",
     "multiplier",
     "perk",

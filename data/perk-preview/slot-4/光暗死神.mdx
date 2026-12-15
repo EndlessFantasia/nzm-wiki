@@ -1,0 +1,34 @@
+---
+title: 光暗死神
+id: "20703040551"
+slot: 4
+rarity: 3
+icon: "1312071002_1"
+weaponType: []
+weaponNames:
+  - 死神猎手
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5-preview
+preview_change: changed
+description: 死神猎手满充能时不再获得射速和换弹速度加成。死神之光的爆炸范围缩小，飞行速度提高。获得光能量后，每层提升<strong>{{num:fire-rate|percent}}</strong>射速和<strong>{{num:reload|percent}}</strong>换弹速度，最多<strong>3层</strong>，持续<strong>15秒</strong>。获得暗能量时，为死神猎手恢复<strong>45%</strong>技能充能。持有暗能量时，每层提高死神之光<strong>{{num:skill|percent}}</strong>技能伤害。
+num_modifier_values:
+  fire-rate:
+    row: lc:1410210103_1_0
+    field: base
+  reload:
+    row: lc:1410210104_1_0
+    field: base
+  skill:
+    row: lc:130044411_1_0
+    field: coefficient
+effect_values:
+  - label: 技能伤害
+    stages:
+      - condition: 每层暗能量
+        value:
+          ref: skill
+          format: signed-percent
+description_override: true
+---

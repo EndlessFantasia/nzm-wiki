@@ -5,6 +5,9 @@ import {
   SITE_NAV_FOOTER_ITEM,
   SITE_NAV_SECTIONS,
 } from "./site-navigation";
+import { getActivePreview } from "./content-preview";
+
+const preview = getActivePreview();
 
 function active(pathname: string, hash = "") {
   return resolveSiteNavigation({ pathname, hash })?.activeItemId ?? null;
@@ -18,14 +21,19 @@ test("站点导航配置保持预期分组和顺序", () => {
     })),
     [
       { label: "图鉴", items: ["武器图鉴", "插件图鉴", "敌人图鉴"] },
-      { label: "玩法", items: ["塔防图鉴", "超限图鉴", "原点图鉴", "生存战图鉴"] },
+      { label: "玩法", items: ["塔防图鉴", "超限图鉴", "灯塔保卫战", "原点图鉴", "生存战图鉴"] },
       {
         label: "攻略资料",
-        items: ["游戏乘区", "赛季天赋", "搭配攻略", "攻略文章"],
+        items: [...(preview ? [preview.label] : []), "游戏乘区", "赛季天赋", "搭配攻略", "攻略文章"],
       },
     ],
   );
   assert.equal(SITE_NAV_FOOTER_ITEM.label, "致谢");
+});
+
+test("前瞻入口只在登记预览时出现并高亮", () => {
+  assert.equal(active("/preview"), preview ? "preview" : null);
+  assert.equal(active("/perks/preview"), "perks");
 });
 
 test("首页和普通图鉴路由解析到正确入口", () => {

@@ -19,7 +19,13 @@ test("released cryo perks share Numerical coefficients between descriptions and 
     ["极寒之痕", "120300176", "45%", "225", "技能伤害"],
   ]) {
     const perk = getPerkByName(name)!;
-    assert.equal(getPerkByName(name, "preview"), null);
+    const preview = getPerkByName(name, "preview");
+    if (name === "极寒领域") {
+      assert.ok(preview?.slug.startsWith("preview/"));
+      assert.equal(preview?.skillVariants?.[0].skill.parameters.cooldown, 20);
+    } else {
+      assert.equal(preview, null);
+    }
     assert.ok(!perk.slug.startsWith("preview/"));
     assert.ok(perk.description?.includes(`${percent}攻击力`), name);
     assert.doesNotMatch(perk.description!, /\{GPNumericalID:/);

@@ -1,6 +1,62 @@
 {
   "schema_version": 1,
   "runtime": {
+    "s4.5-preview:5004900:duration": {
+      "game_skill_id": 5004900,
+      "source": {
+        "kind": "blueprint_constant",
+        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
+        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
+        "function": "CalacSkillDurationTime",
+        "statement": 108,
+        "value": 15
+      },
+      "flow": {
+        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
+        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
+        "read": {
+          "function": "CalacSkillDurationTime",
+          "statement": 108
+        },
+        "apply": {
+          "function": "ExecuteUbergraph_SKT_SWSNEWActiveSkill",
+          "statement": 13144
+        },
+        "boundary": "native-call",
+        "evidence": "docs/architecture/s45-content-evidence.md#四维势"
+      },
+      "dataset": "test",
+      "build": "client0.0.0.102/res1.14.1735.0",
+      "modifiers": []
+    },
+    "weapons:5004900:duration": {
+      "game_skill_id": 5004900,
+      "source": {
+        "kind": "blueprint_default",
+        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
+        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
+        "object": "Default__SKT_SWSNEWActiveSkill_C",
+        "field": "BaseStrengthenTime",
+        "value": 9
+      },
+      "flow": {
+        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
+        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
+        "read": {
+          "function": "CalacSkillDurationTime",
+          "statement": 234
+        },
+        "apply": {
+          "function": "ExecuteUbergraph_SKT_SWSNEWActiveSkill",
+          "statement": 13144
+        },
+        "boundary": "native-call",
+        "evidence": "docs/architecture/s45-content-evidence.md#四维势"
+      },
+      "dataset": "test",
+      "build": "client0.0.0.102/res1.14.1735.0",
+      "modifiers": []
+    },
     "weapons:5000201:duration": {
       "game_skill_id": 5000201,
       "source": {
@@ -655,6 +711,149 @@
       "source": {
         "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
         "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
+      }
+    },
+    "s4.5-preview:gp:5104301": {
+      "row_name": "5104301",
+      "raw": {
+        "AbilityID": 5104301,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "None"
+        },
+        "AbilityName": "极寒领域",
+        "SkillOverview": "极地夜曲插件技能",
+        "Description": "",
+        "Duration": 20,
+        "CooldownDuration": 20,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": true,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ColdField/DA_Coldfield.DA_Coldfield",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "None",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Guardian",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": true,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "fa44cbf867a3664ef7199fb9807c2b67ce3c5bc67003f1242271fc3ed923d4ce"
+      }
+    },
+    "s4.5-preview:pve:5104301_1": {
+      "row_name": "5104301_1",
+      "raw": {
+        "SkillID": 5104301,
+        "Level": 1,
+        "SkillName": "极寒领域",
+        "ChargeNeedTime": 20,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": [
+          {
+            "Name": "BuffDuration",
+            "Value": "20",
+            "Tags": [
+              "SkillParamConfig.EffectDuration"
+            ],
+            "Description": ""
+          }
+        ]
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "2e62b3dbc4f09fea7e9c3d8b47599a63d1d223a4623984563b59aff32d884f95"
+      }
+    },
+    "s4.5-preview:gp:5004900": {
+      "row_name": "5004900",
+      "raw": {
+        "AbilityID": 5004900,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "AbilityType.Activated.SWSNEWActiveSkill"
+        },
+        "AbilityName": "四维势主动技能",
+        "SkillOverview": "小范围电击伤害",
+        "Description": "四维势主动技能",
+        "Duration": 0,
+        "CooldownDuration": 30,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": true,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/DA_SWSNEWActiveSkill.DA_SWSNEWActiveSkill",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "GPSkillCrossHair",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Guardian",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": true,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "74d18183a00ae9b6d699c1edc51a6db3af30a8d1e8a2c02537351727dfa3d1ba"
+      },
+      "pve_absence": {
+        "row_name": "5004900_1",
+        "source_path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "c5612853611edb399f9a247f8b3b1bf17febfb983cc92e3c10862665e25c396e"
       }
     },
     "weapons:gp:5000201": {

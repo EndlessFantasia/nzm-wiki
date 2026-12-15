@@ -21,6 +21,7 @@ Settlement / 元素 / 许可标记 -> 伤害画像 -> 可用增伤类型 -> 乘�
 - 原点武器词条以 AffixID 为稳定身份，索引来源为 `origin-affix:<AffixID>`。正式服没有 AffixID 到被动的映射表，`scripts/origin/project-affix-multipliers.ts` 按 `AffixWeaponAffixDisplayConfig` 与 `1378040xxx` 被动段的序列及名称审定映射，缺口逐项列明；其后与原点强化共用 `scripts/origin/passive-multiplier.ts` 的一级 Numerical 查找规则。无唯一被动的「元素附魔」与武器专属词条（10094 起）登记 `unverified-evidence`。
 - 攻击等级覆写型卡片必须额外保存来源 MGE、覆写等级、攻击等级被动与下游 MGE；审计需确认该等级最终命中同等级 Numerical 行，不能把 `SetAttackLevelOverride` 当作证据链终点。
 - `refs/` 只用于人工核验证据，构建和页面运行时不得读取。
+- 灯塔保卫战使用 `lighthouse-card:<season>:<id>`、`lighthouse-bond:<season>:<name>:<count>` 独立来源。`scripts/lighthouse/providers.ts` 从同版已审选定 Numerical 派生分面，未具备增伤属性链的卡片与羁绊档位明确排除。灯塔 Resolver 不回退正式或其他预览行；索引深链进入 `/lighthouse`，不复用同 ID 超限落点。细节见 [灯塔图鉴](lighthouse-catalog.md)。
 - S0/S1 五条已确认分支按 Basic → 对应等级的 Passive → MGEConfig/MGE → Numerical 审核，不能直接以技能 ID 查同名 Config。`scripts/s0s1-season-talents/providers.ts` 从 `valueReview.applications` 和独立审计的 `provider-supplements.ts` 生成来源；后者核验 `audit.json.valueEvidence` 中机械威能三级各自的 Config 与 Modifier 身份，以 `unknown` 接收者登记全伤害属性，不推断运行时范围。未连通的节点登记 `unverified-evidence`，不据名称或描述 Token 推断乘区。当前数值不等同于历史实测值。
 - S2 使用 `data/season-talents/s2/provider-evidence.json` 的历史证据快照，来源为 `refs/Exports/NZM/Content_S2`。三棵树的节点和被动逐项注册或明确排除；通过 Basic/Passive → MGE → Modifier 的结构化链，或维护者明确审核的天赋到 Modifier 映射登记来源。人工映射须记录审核依据，不能自动由描述模板推定，也不表示蓝图执行链已验证。各树使用自己的节点和被动身份，来源深链无需跨树归一。
 - S2 来源的 `lc:` 仍表示猎场模式，但由来源的 `season: s2` 选择历史 Lock；投影、离线检查和审计统一通过 `scripts/num-modifier/provider-resolver.ts` 解析，缺失行报错，不回退当前 Lock。属性分类复用公共语义目录，历史证据内容哈希纳入投影新鲜度检查。

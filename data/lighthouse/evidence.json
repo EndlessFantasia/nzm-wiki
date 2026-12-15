@@ -1,0 +1,3284 @@
+{
+  "schemaVersion": 1,
+  "sourceTable": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json",
+  "files": [
+    {
+      "path": "scripts/lighthouse/review.ts",
+      "sha256": "a69f9bfae6b416123e7859a1408bd15ff84bf8d9aac8375d3a6669df1f3dd188"
+    },
+    {
+      "path": "MD/_local/preload-20261214/Content/DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json",
+      "sha256": "34e9a7692720611166e88515a9f5e808e9c53b11c4e813f783ea6a19192dffba"
+    },
+    {
+      "path": "MD/_local/preload-20261214/Content/DataTables/LuaDataTable/WeaponModSetTable.json",
+      "sha256": "e01a591b73d47ad941591136c1e117fa3accf336fff82b4c42c0e63cc12c9b1d"
+    },
+    {
+      "path": "MD/_local/preload-20261214/Content/Attributes/AutoGenerate/numerical_modifier_config.json",
+      "sha256": "99e9c12c25bcf85d20937eee8485231d804be646a2fd9608d278caa949d98168"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/DataTables/Buff/BuffConfigDatatableNew.json",
+      "sha256": "0b677b9f6ce040c57ac082557991eb9252aab1d5f875b5e08119a9e51eb0e68b"
+    },
+    {
+      "path": "data/overlimit/current.json",
+      "sha256": "9aa73a7580732aa800a9f77b72cfa072e325e340619028aa4622219daf97c361"
+    },
+    {
+      "path": "data/overlimit/current-evidence.json",
+      "sha256": "3c140bb33f82a6c6783a0031c460465621730fc402042c29c2f50491e8c5c4e2"
+    },
+    {
+      "path": "scripts/overlimit/current-card-source-lock.json",
+      "sha256": "363876b6bed221e366ecca7aef3e840441d2fbd2c9e87c4ef675dea75a6c4dfe"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317100001.json",
+      "sha256": "652c945c7fdf80808054b135666803d0caa23132b6db85b83b9030ead152f9a7"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317101001.json",
+      "sha256": "51874681a66bceba8af938948bb68641bfc03292d9cdce3cd6453213cd0f9ede"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317104001.json",
+      "sha256": "974676016dbb15fb19450749f04285de0bc266937d7b9e1a94781a2509bce918"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317105001.json",
+      "sha256": "d5eafe5ea66d1144bc61e361b95883a6a39e1b2b0fd62d8f79555b5a45d997c5"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317106001.json",
+      "sha256": "ae4452aa5163230ce36a92bdf662e3075e715e0a07b2589709bfa217ea8f1a57"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317107001.json",
+      "sha256": "5dda5144991503b25286c4367178d01b338e286bb2d81a2f2806c34e1e465653"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317108001.json",
+      "sha256": "953a7bbe6c5e7810f609133ca2c36e4f30a3bc58f41029a9fb751b194675cbe3"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317109001.json",
+      "sha256": "e8e478b4c9e849b5364f6c1d91ee5ebfe4e40cf5bdb407fe5bcf86125779d31c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317110001.json",
+      "sha256": "18c09f3c774aa507fc75ab1f574d953c79187430cc41dc38fd3122cb65dd2625"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317111001.json",
+      "sha256": "5cfea88ba225cab717d21723175df035ea00f0392b5f531005bc76d71b1231a8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317112001.json",
+      "sha256": "1f4bb4b2c5140d602e8d890d318145ef36f5773c361287bf787884f1e0882441"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317113001.json",
+      "sha256": "659bb9756f345c0d2650419d1213367ae11ce6a63f885936942715fb43599c87"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317114001.json",
+      "sha256": "893a8f37f8e48f0fb890649d641cea01537e324c2d8a14a5fe8f5f1f9490523e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317115001.json",
+      "sha256": "a07d148b9bf4a45e39c2ac38d8c6fa91ccd7a5d4b12055164554540ff7e89d2c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317116001.json",
+      "sha256": "9c36443e55f54abcf164a5c27344b23d489bd6855b914f073a8fff1ba96ecff2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317117001.json",
+      "sha256": "3f8c57e833f1951162261d714a06338b22f489dd7b0b7bde65aeeb8781abb2f6"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317118001.json",
+      "sha256": "7719227e241582676b1b5f479c582eeb0c9f956b5c3b0ce191305466f3d0b575"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317119001.json",
+      "sha256": "17eab401a03030f1928438c6b94ab085382711bcf0dc92a866729460350a6920"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317120001.json",
+      "sha256": "968b64e69a5ea6b271264316f895ca8e2ce0533858ef1c4f8892e6deb5452fd0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317121001.json",
+      "sha256": "1a76789f354c6e1739800667bffdf6bf3323ce54518d599cc8956156c0ba043e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317122001.json",
+      "sha256": "d82b86b50ac68dc39f3a68889c3521c1cc453af238c253ab04a0844eda0f2b03"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317123001.json",
+      "sha256": "12c96febbae24cb65b714b464a77f21c9d84c041734467266a6869f53183fe09"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317124001.json",
+      "sha256": "d648c31144a6539627ff29e5a3f28aa90a47f81a7bf2febbc2b5b9385e32f5db"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317125001.json",
+      "sha256": "a886347294aa99540f7c234d4263c95721d2081a0bf36e274699ac507ca284d6"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317126001.json",
+      "sha256": "4ca509eb5ef617511a5eceea2cfda092d9504b22607cda1bfcc1d5aecaeceb4a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317127001.json",
+      "sha256": "224ce77a0f31b334c89ff26a91384030c41b0a416a6de620514bb33f9adfa101"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317128001.json",
+      "sha256": "e427d68e92bd8cd88ea7cd280eed3e07b292db0c025438966be4aa3e97b68f27"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317129001.json",
+      "sha256": "06b02611fb8221a24699281ffd4bf708f452e66fa293f94263f09c0a4d85b4a4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317130001.json",
+      "sha256": "924a0105f473853055d500c78c5039f39b2ee459ce0e1703f78b4cabb67267d7"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317229001.json",
+      "sha256": "1765e68ed189371a2ac85605ee30cf4e6c651e6d10d6bf9320223b1900543f16"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317230001.json",
+      "sha256": "df41ecbaa639279fd30279df0e0657292ca36da66a97df548a1f219b9c25bbfc"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317231001.json",
+      "sha256": "cdacf71d8511a0af00cbc2a28093c5d3642cf3fb0114719fe6c6585f7d21c7e2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317232001.json",
+      "sha256": "0a887b26fd8dfe06b73199e896f8a3e4dd83b3b9559cce581d70bbab72f712ce"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317233001.json",
+      "sha256": "68e583e9b0c50d4984c0dc8686ff414182b98f05c93f5b9b9132b65a90ccb89c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317234001.json",
+      "sha256": "81ccb9f1d0102db1ccec70801ed67f70b182e28bb9fa9d27ce4b5f0c80576727"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317235001.json",
+      "sha256": "744eede286a1300fb39b7f56761a97135cc791d594128bccc2127d479040280c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317236001.json",
+      "sha256": "00bc7fc8a46537ba52cce37ea34da57c6893d240e50eaf22637a9ddf1ccbb84b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1315237001.json",
+      "sha256": "099ef456bc42949ec943d104ea5d3e449df070930900a2a7c815c0169c3f913b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317238001.json",
+      "sha256": "165a1b1c3e535780c5f0abe2ce341f2458e7798f8334a87cf8df7d2d3f725901"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317240001.json",
+      "sha256": "97030a178b85e9ac53fe32bd65ff9af9c89af22f945451258e9850414d64b05f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317042221.json",
+      "sha256": "20e8e7e1fd09e52575c0f506bd43b81d8da3d97174392dc574f8a4ec5a66385d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316198001.json",
+      "sha256": "80d9c6d8db58f8546dd00d60615d975eae7cbf3d13c1df0ab4b8598f5bac1772"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316199001.json",
+      "sha256": "9bf3e474df8a1458de8e261b3fcf5a45b6251054df6e5f99e10de5c43632629d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316203001.json",
+      "sha256": "82dba1d195d1b2187d4c47136f681a1c3d1f33ae2b60b66eabb08bf36fb930b4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315114001.json",
+      "sha256": "3f6ee43e1addcdd77ab4d4df3020c9362691be8f1fb4b1d455b9363c4dbb8816"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316194001.json",
+      "sha256": "f12a30aff05366ef14406118b594d27433b40a4b780371963c0872085d1e7d7f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316200001.json",
+      "sha256": "46756300d5c31d5d3a60cd9fa4744d307fb94673c3fe31fd60f01e997571461c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316201001.json",
+      "sha256": "3661b6f736c462e83945b32e520e6a4dfad9995742212772b39ebd5d33887097"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316202001.json",
+      "sha256": "3757ada238eef3c93db1119943ef51f532510b24d017de8ce2e3894c3006901f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316204001.json",
+      "sha256": "50501c8e7837794edb8558d80e6cbd5bc8b206bec81d8f17feeb0ff8b6d3c730"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316205001.json",
+      "sha256": "22adf4d560039859ccb5b6d4511105cfa3c308c06357cd9a5720fbb9dfda59d1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316206001.json",
+      "sha256": "d6312f351634883b9c883ba309d864a82b1404dd3713fa45f377336a1a9fce5f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316207001.json",
+      "sha256": "3cecd2a9d87f29e7ee34c2b9218aa0a7d092e447aab236cf1ba5b3896ca97999"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316107001.json",
+      "sha256": "e88f52ede64233d3940fbd59c72598892667b47eee0cfd1032c8d98c425aad87"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Sniper/Sniper_20002000012_WBH_SWLS/MGE/MGE_1316115001_SWLS_DarkGoldPlugin.json",
+      "sha256": "a16f8ba6d7d4800d9f5cd7d56d69138dad407cc61d19ea9b1a9e72fbe297c36a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312039001_JJSS.json",
+      "sha256": "e4fdaa690ce6b8c612345f00f69d5accd7ddbbfc9ebba0adab73488b0b34b222"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312040001_JJSS.json",
+      "sha256": "d2509a601d0db23b819320d7432a3bc1e76f82343ef005a74379089be9db5413"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316167001.json",
+      "sha256": "64933014453c58a196aea4fc8b7b0013ec8e3fc4c0c05a1d3c0a21f9bd4fcfe3"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316103001.json",
+      "sha256": "468d436f307a0722386b27e1d0d1fc0ced010d0946cb291aa6ac2eb99a427ab2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316174001.json",
+      "sha256": "5173314e4029848e58305b3006010cae41d6332deee5981a4e6566d6ceb031ba"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315119001.json",
+      "sha256": "3f509d23b9164fe596ce50a8a54bd4890c821133ebd6efad999b89b696def755"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315125001.json",
+      "sha256": "45ce650327f0fcc782a130ba0dbb47bc771d434f2aeb4739efdf5dd7c65d1c1c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315135001.json",
+      "sha256": "5256c920ff2ae514b99ef6ce48ea4740fa759a1d2cb30aec5d19e2c0030067cf"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/DMR/DMR_20014000005_WBH_SSLS/MGE/MGE_FanBu_SSLS.json",
+      "sha256": "b19dab619bee0a4df9e23358901ea9cb3267acc762030deef684a692289128a1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316155001.json",
+      "sha256": "439503fb864a7ce6233a3512d0a7a2fad249e47bccd5bbf88b8c372c29157ea9"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316168001.json",
+      "sha256": "98eece6348617fef3fc2caf952491bd486d23722e3ae8401f170534c0341ac4d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056001_LYXW.json",
+      "sha256": "f924b9231323ca50bdab6172825b6f3546f9e1dd18f7a0db25b81a7ffc34ec2f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056004_LYXW.json",
+      "sha256": "905bf72f757d7890fdb651eadce55b85e08ded33afcb775f72cdf1cad703a40d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057001_KUWU.json",
+      "sha256": "1361398d67a0dfad13a821ded07a5cf190f3937a9565226ae34aebe509a2ceb7"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057002_KUWU.json",
+      "sha256": "193189ed9e9640119c88101d95a00975463bb806a7627b09b607f803f7591ad2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312063001_JJSS.json",
+      "sha256": "f9f65ec4d66e0aa4c08dddffa4042e680308a30362e3a05e03e31214b61ad756"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316208001.json",
+      "sha256": "165141dd28f8fae6b83453d0ae74c6a8c584872f1bb09c37612f7e23a6a41736"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316192001.json",
+      "sha256": "229a557d38915829a3bc8cb063d2988e10ab47b1c6c0808c6c4409cb79edc40c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SG/SG_20003000031_null_HCP/MGE/MGE_1313031004_HCP.json",
+      "sha256": "88c9ac3d74c20813bebdb73a169601f516233bd8ad9d20b343f6f70cdc627263"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316195001.json",
+      "sha256": "fec4c56690f1d184d94220926b5db9a4b37c5568f7f4187b1cfd35b92fb5f271"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316196001.json",
+      "sha256": "1295070e157906689376752c66891763afdfa229d25d5b4b7b4ce4aa01ecb0d5"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315202001.json",
+      "sha256": "ec1107f28f686dd2002df8446dc658fa834c1de17fe33788efb137ee7345e14d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315203001.json",
+      "sha256": "b2784aa44ef6b861b2df9c98629f5846987b4e0478d1a829320f048e72dddad4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315200001.json",
+      "sha256": "655c4bd351a8c7feec8feb45858f2afc1906b5ab85ae4834bcdb9f04c72be49d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315103001.json",
+      "sha256": "6719b8401fa247f03513ba3588c6e6f642d6c29418022a05564a949b802f1f79"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315132001.json",
+      "sha256": "3831947cf837ec5826faeaf2cfa99ba37f043851cadc0b479424906bf0ecc5c8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315136001.json",
+      "sha256": "08ce368e047508a95eec666dc1e95215bc55ba41f43e97e72feec52ad760a9c2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315153001.json",
+      "sha256": "78bed32dd1e567af65019aeca385f128e663b19db1acb6b215180a84ba659acf"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315157001.json",
+      "sha256": "e6e8da24ead9dd25eecb6a1bb427113117026b9ae006bbe66f52c625d34f27a5"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315170001.json",
+      "sha256": "235cf688eb80df8121f8f072325eddb8b7b69d2d1e33d7218adf3b29acc87b2b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315181001.json",
+      "sha256": "fd2a53631a645370b1bcfc1df72c284589c82adce4e1164ccff988229a238638"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314126001.json",
+      "sha256": "c92e81bb5e85e55539030b68771cd0c73a8e6181c3c0e5e4bd86b11102ffd3d5"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314131001.json",
+      "sha256": "344506a7a4627854c75fd080235d4e4b35d7834c558ddd2b8ef87742600cacdf"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314145001.json",
+      "sha256": "31a01af1b246da9469ba048355aae31678d39382eba6330c116f1ed8a2f32fab"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314149001.json",
+      "sha256": "a66fe56a86c834c2bb6c5af1c49cd97c57565526810362bd1973a0ae197898bb"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314193001.json",
+      "sha256": "7ddb787f9fb0993a7462b6105dc7d637bdf0fb7b7baaeb2b61100021262a25c5"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314190001.json",
+      "sha256": "b6a7bb91cb10c4601fe9f5d3dfe223832fc3e99eb60da52864b381aff5f9a87a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313105001.json",
+      "sha256": "e11a6d4d7f071194bf4d205d663e18caee46cae9cdc8c1d830920cde52995149"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313166001.json",
+      "sha256": "7eec4517c933ad436466c6ad6d00ff7a326fdd44e1489a70049561de10199260"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313110001.json",
+      "sha256": "ce8d1eb0d429f93aa3dd76a44d0b44f871aef9d91b270546bcefd1a806aa84b6"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313114001.json",
+      "sha256": "2af191b1bcc950a191f193de0077d76b0186990245800a4a81a32b61cc05c2e7"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313155001.json",
+      "sha256": "59a40870277aec672a3389464a754abdfab391e2c9bfc7f3c80177070f38ded0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313194001.json",
+      "sha256": "c41b9cef13cadf143f098a223f1989559ceebb771c469399bd0f124ed0f96274"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313144001.json",
+      "sha256": "f2da2236d6603c5087f0c06bd350d4cb8e7b639eb751418b8de5ea5911a65649"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313126001.json",
+      "sha256": "8ab2e2a9f58e3b0624420c89f3a968c44d72070050b085d046eab85078be11ad"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314108001.json",
+      "sha256": "daca6e58a6a6b4f462ead214842d16b9484825b781ea0b80eeea0a35bfc4fbe6"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316193001.json",
+      "sha256": "ede4b89c1542e7ce0c16c68ac3f6354d196f75396f945a81cff68fb3ec0d2400"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316182001.json",
+      "sha256": "e5709a0bbd5931c6137fe85ca1adb1fae28eb8d0fa467ae9b63d944ab4b05933"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316183001.json",
+      "sha256": "fdc0fef25b904f0228b378dc45b2f38f7f706f27663fcd46f9a62072c6e5f2d3"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316209001.json",
+      "sha256": "125a6dbb4327f1e122603e69b30d8ca18abb8740dbc77878661d2d72f6388311"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316108001.json",
+      "sha256": "20c484e58ff5dc7aeac77825150ed3593bada6484d8240ee68372a9024727372"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315108001.json",
+      "sha256": "c463981755eefe5b434538c5856e9bbf1643ff80ae7111ec346ffa263b85d201"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/MG/MG_20006000030_WBH_HSYD/MGE/MGE_1312074003_HSYD.json",
+      "sha256": "b9a54d84353292fdb8a2e2e3cd321391b1d67d6b0672e5f4318b686e8f1d92ef"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068002_HSQHY_DarkGoldPlugin.json",
+      "sha256": "6e64efcffb8be11ce91801a8a9e8f988668bd78c6b733b3597c90b5379123956"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312038001_YMDH.json",
+      "sha256": "7847c5570f18dd6ee45148714d4d90986d89df59d15327b0e7f14b64dda6d3ca"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056005_LYXW.json",
+      "sha256": "9ae1689813295c5d559d699cd6e58ec8f429ea344d7bf9762c3a86a6cce77f67"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057003_KUWU.json",
+      "sha256": "43e0eb7ea15c84c484575faf0332dd68ccb983039da4e0faee4122b7ff82066c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000004_JG_XHKX/MGE/MGE_1312066001_XHKX.json",
+      "sha256": "97ad8acfd2d222804b1d9d1ebbc797865f7fa9cb440aef93499d24a9410995e0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SG/SG_20003000011_WBH_JFZL/MGE/MGE_1312032003_JFZL.json",
+      "sha256": "a4b98fbcb6d68ec2f9dc1d2d4160a825582316ca894edf65ac86a2d6317abd40"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SG/SG_20003000024_null_YYZS/MGE/MGE_1312062001_YYZS.json",
+      "sha256": "d8659ca56d5f610352a9fde2ae927cf972b729379b8c5db6092b746393df2914"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314192001.json",
+      "sha256": "4f31c7efba0515a00c54758b70b8ae083c5760fdfe528763c14a241547741ce0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313195001.json",
+      "sha256": "8d92fc8fde8af8b1f7c44969d8a22013ae974d418c194280c6290034c321afcb"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313101001.json",
+      "sha256": "f489a8c23062e301de2783c78eeb878136df1940321122f2f17ac0a3268d1454"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313106001.json",
+      "sha256": "27b601451e3a920660afba7b03fc602674cc8eb69c8b7c03c16561513b095837"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313107001.json",
+      "sha256": "9a7f9957c9796a0506e24875a948e4d25b254c1a437c929f26f0c17d0cf4a908"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314112001.json",
+      "sha256": "e9acd1ce0599ba78696d7b10a5f4628000a20167bc85afcfdb87d8489c012ace"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314116001.json",
+      "sha256": "b75260511f33c19c0289fa832ea463b5ce7577f58a05861e2dc813616ab24020"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314118001.json",
+      "sha256": "c6af4c362125a2f4d28a2550e02c9eec6304cd683ff2e35ed873129728a6a8bd"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314124001.json",
+      "sha256": "205e8fbf57cb6f698edde54be4daf0b0f50199545b4c46f12960398657b39a35"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315111001.json",
+      "sha256": "c9aafa8b7e1f5221ddba1b0c9dc25cf42fa18c7dbac42d4fe661b3b439dec968"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315120001.json",
+      "sha256": "6590864904c10051f65099ee6f9d76f8c5b0ddc89ce96dc556f47a2ff205c5a4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315126001.json",
+      "sha256": "e26a148a0837124ca35830c4c52bbcf42ea3c23dd3b34b2492230669d0c04776"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315127001.json",
+      "sha256": "227d1c47769d35cee246b06e6aae00d7b77b45c04fa4234d71cbe7b8864171c0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314127001.json",
+      "sha256": "c75aeb4af459ca9ea5876de47ce20c665114d957b1dfa3c771eeff8b31688023"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313140001.json",
+      "sha256": "f5da4439976b06a8a0ee33293f45c0c04e95f236122779eecbd65017577046db"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314132001.json",
+      "sha256": "0a9baccdb1675faf0059fe789fdf8f9d12a01f7313b67c01cb673a0e80d4f602"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314135001.json",
+      "sha256": "d356a11637e1b24899e4861a506372bb1e7928052558f3ae7a5219fcf47f507a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315139001.json",
+      "sha256": "fb977828bee4fd7cd6aef1b400e04c64191747315c4e2353a4c82abc4ad3acf2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315143001.json",
+      "sha256": "655fe74124abe2fdd2136fbaf5f803a58387bf6beaf897c517a00cac0d775fc1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315144001.json",
+      "sha256": "28204c527c6d693e7c6a94c2419f2cdbe7f99aa4fac033b31082b0488fc4c9d0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315171001.json",
+      "sha256": "46d8491b38b9d31c0f9c10e1df0c252a3694ec2d95bbe777929ac948ccd5cacc"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316210001.json",
+      "sha256": "3721d189cb03ea02911100aabf7a8fe95360556494a7cce31dfa95adac7b10de"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316211001.json",
+      "sha256": "acac86adcce3e99761c2e0f87705e8ce337cac26a7ab605664391c1d24a18d8b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316212001.json",
+      "sha256": "a2ce47cbb5082f21f20ed25384c29d7c03df6aee37495a07d63d5e91b84cd2b8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316213001.json",
+      "sha256": "8ea4f2258f137dd35a9e6939d1e220a8d650e9e3621a21c2c6da387b87e04467"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316214001.json",
+      "sha256": "7b2925bd60ed1b321be531c7dd7450699ac0917e57d75be98c3cb905aa954b55"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315240001.json",
+      "sha256": "39a41f9dfee4498e619ff2fade6060825b63a8d0715e9bacdcfa37a88bb2a285"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315241001.json",
+      "sha256": "6f7d14d7381cdd642c7e07f944b8b52b2d557c852d7ea1e4b65c6ce8b57e909c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313209001.json",
+      "sha256": "3279e4225d279be8bf374d02cb28f3e04f1771880ac05e95997bb0426da647ce"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313210001.json",
+      "sha256": "b53aa1c625922bb3e6688f341f6e435b547213e52b312ba65b140852b0a9a466"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316219001.json",
+      "sha256": "22667a5402f02c58b25feb36bfee3904eb4127805a0aa96e3fbf539bf55c3431"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314206001.json",
+      "sha256": "661f2bdff68fecb11aae9a33ffec9ef2bedc10c2f5296ae1eb980e2c07463d33"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316220001.json",
+      "sha256": "a0190194266a53bf49159264557912b8f53dd9e926fce4adcc3b27bd166b97f7"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316218001.json",
+      "sha256": "752e20c22fc0df17e76b5a61aba5e3ad32deeebabf82b3f55bd32f2e482d6e4f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315239001.json",
+      "sha256": "5000e22c7a5d8451455ddb08afc31da4fa48966ad6606088b15a62205720f47b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316217001.json",
+      "sha256": "6decf1b3b804c7ba99cda334d45aa508606dd75dcdc20ea9319e91afff1f6570"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315238001.json",
+      "sha256": "8d8dfd856744504b6d2edf7f09831237a742e96ddb8999ed907aa9a558e30e66"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315237001.json",
+      "sha256": "e91dacaf88a9d3d437da42892edaa73f48090cd8abbcbf8bc633b6c5b6417073"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315250001.json",
+      "sha256": "297d83cf6ad3326c1eb3fb532ef7f2bca156fb90d1e57fedbd6b2d25459fd19d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315229001.json",
+      "sha256": "fe56f7c2b53cbdc7ca320c9185b84f9d9c3532d6d7b41ec68cc8d2282b7de46e"
+    },
+    {
+      "path": "MD/_local/preload-20261214/Content/DataTables/MGE/MGEPassive_BD.json",
+      "sha256": "bf27a71a11ad066a9bf85c5cff48182869bb05dc55fcb12c7e451a02b6f7a030"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/DataTables/MGE/GPModularGameplayEffectTable.json",
+      "sha256": "72e8a07e876a8fbda6586b0763a87cee41d6116f821cd01138aa1c9300bc5ca4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/DataTables/MGE/MGEConfig_Season.json",
+      "sha256": "3a4677f34a60f264a9a14e6182ff6f774e23d4b003907ebaef2fc63ba5b9a997"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/manifest.json",
+      "sha256": "a7b771ed9e98a5896d0d54b41ef273855e6b42e7dfc5cd7376ec3aebd46cd6c3"
+    },
+    {
+      "path": "kismet/test/20261030T094107Z-ad8201abe0ab46a59590e2b3e698119b/manifest.json",
+      "sha256": "c8210e9665497e10620771ef1966378078b0e767b4f2740c4e1381a06c4cf415"
+    },
+    {
+      "path": "kismet/test/20261030T094107Z-ad8201abe0ab46a59590e2b3e698119b/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136002.uasset.json",
+      "sha256": "2011c1cbb8fb603233ae894e970ba25cb9bf33f3d43ed342cc4e73c84e912a1c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_Projectile_1317137001.json",
+      "sha256": "db308e738b89c8257e2b176ae7fdb1b2f16ee7758392e33ac87162535c1005cd"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json",
+      "sha256": "89488392bd7ed4cf93365fbdbd7fb5b6a285ca8a1fe0be6e8f7e41124ebf0f1a"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317138001.uasset.json",
+      "sha256": "dab3d0326e2ba85cbd74d64d119f147d6d8f3152ef35a6452323289076b74234"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317145001.uasset.json",
+      "sha256": "34e453943840bca36b2219de4f9e2171d95eedb7051c207da6a376f1745b9742"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/BP_Projectile_MGE_1317146001.json",
+      "sha256": "954a75ac8f617a5d8c57b045974ebf2b3a057541f3a37038bd0e49fb0db73c0c"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030520.uasset.json",
+      "sha256": "debf842f5467ae3ed8e030e6dffc59940134454379869568dccccc48a984407e"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317131001.uasset.json",
+      "sha256": "1561d4e3e902c3ad74bd02e2d73d99eb103dc7d5b7fd470ae7ef322bca58c6ef"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317131001.json",
+      "sha256": "3a438e6fb728337f1582d8369793a90f83734b99080a082599982839c156a013"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317132001.uasset.json",
+      "sha256": "870a539954b4fe5354179b2606ecd28be4b6abd3c0e3e0e9746c07bfc4e93a57"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317133001.uasset.json",
+      "sha256": "d683e2407cda5024691517a5de1b8ff63186686cde4b1529aee4d576a6a265d5"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317134001.uasset.json",
+      "sha256": "e037c6f7a94d91e353ba2fdc58663a088c5fc5a818ffcb408f8b17e759fde1af"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317134001.json",
+      "sha256": "264ba4672f2b53cfcfa3b1aedc7a95043bcb89eb65df454b4dcb4500e4499e78"
+    },
+    {
+      "path": "MD/_local/preload-20261214/Content/DataTables/numerical_config_composite.json",
+      "sha256": "b020657a2616fddb698c33d79b67440637e3cd8d88da889b1700e967040f2893"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317135001.uasset.json",
+      "sha256": "96a9f2aaaaf1f3340e7179b35bd27ed37f086839aca25fcce6ac6e910fb13446"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317135001.json",
+      "sha256": "58df15c34ce6232c9b38d85cfe3f9abb6c61185d8b12e7fb51f35f7de5fd6630"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136001.uasset.json",
+      "sha256": "8b5d166be676106990ec3a6bc3067bd81aa0fc6a4e0d89c5c2a3e16a1b73fda4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136002.json",
+      "sha256": "7da810497f43ad618816b55594a294b592783173d48493354718d2fdb3eb6814"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137001.uasset.json",
+      "sha256": "9fd136fde5fcf8a4415a667183d3cd61eaf09d9e1272c4996ad0f6a0af588bb8"
+    },
+    {
+      "path": "kismet/test/20261030T094107Z-ad8201abe0ab46a59590e2b3e698119b/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137002.uasset.json",
+      "sha256": "72efd6aec3ce51d992d049835b020e7dc8b1d157619509fbf92931efc6a664e8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137002.json",
+      "sha256": "86f84fc3904071c7e0c7bc025f849a3258dfeb749ff541626ea9009ec7e6d254"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317138001.json",
+      "sha256": "3eeea0bfedf0d68a6932f8377b611ed3977682f4dbd4854ad2b5b23f668b6b1c"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317139001.uasset.json",
+      "sha256": "412a1056f095ae58e39bb2e55ac0336c785763746e7cb040dae5e7047e4407e9"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/DataTables/AlwaysCook/DT_InfectionConfig.json",
+      "sha256": "69d77a2994d7bd6146f695021fa45243fd9e2e0f2d1860fedbc43d943a92abe5"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317140001.uasset.json",
+      "sha256": "d9b8da55a55670fa67c4e9b1f7d70b0610b10146ae865c5a8337ba59816a75aa"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317141001.uasset.json",
+      "sha256": "baedf92708586c7cbb6cb2053b5a12dcf6961d9c85d76a7d065ffbd7d110bc68"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317141001.json",
+      "sha256": "0f01fa429896250b506854c543488502b02e8c5f194bb9cd8f113ea843fb618c"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317142001.uasset.json",
+      "sha256": "4975246204502749cf096baae55158e1fb03fc3f668876e515ff4526f69e0c14"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317143001.uasset.json",
+      "sha256": "884712003a2a315a9b60cf6a115d73780e5d3629659f3df78979099e42f56040"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317143001.json",
+      "sha256": "6e74b0e2d7096477859a1a63043534289372959af1eae0cb37d613bb5dcaeaad"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317144001.uasset.json",
+      "sha256": "b75656f9e35a686a5fd9283cc6877c1c5b3f4192de5c5ef8e02c96e587f19e49"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317144001.json",
+      "sha256": "1324cc1bd934a0e5555cd3192c794823d547cbf5112508fe5ac294197c3150e9"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317146001.uasset.json",
+      "sha256": "440f14ef9309047bf002ec006585ad948700f53ce3241b7a59c3e89b1cee27f1"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317147001.uasset.json",
+      "sha256": "52677970fb9c610220e0e33710f89d09fece8381de250844481c98c7dd92c5ff"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317148001.uasset.json",
+      "sha256": "acb50f74616f8694ba5b3033938099c9a406a28eeb1b2a6d705b20ac87a932b3"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030520.json",
+      "sha256": "72668240c5017b3b287bb2990eb48da4aba21a9f425fd76cbf094ce88592c3d7"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030530.uasset.json",
+      "sha256": "f3a619cf7836db6f5c7637e7def6f931e9b81a8da327e910ef06e4162fa758ed"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030540.uasset.json",
+      "sha256": "ccb69284db2144f0cab0326d9ae77ab1adc4f2ad325e81f1dc35873773b1d872"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030550.uasset.json",
+      "sha256": "5dbad81d8be0efbc2600e37aa855f18cc2b1475ade1413d1dedbfa82398408db"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030550.json",
+      "sha256": "06a9178ba5cf4fb09699650298f5d9598e523683979dc6e62f6be6550d630c04"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030560.uasset.json",
+      "sha256": "340c8bd57384e5d9fbba1c2c65f68563da69df6791ecb681439c60072ccefbf8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030560.json",
+      "sha256": "c0867d687781d4c7bb963eb5631c6114c0a98ed463511f280461889638e94c14"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030570.uasset.json",
+      "sha256": "1f1cfe568a18fb23f9465f4a0e6b637480e3413087037b3f363800440ef4c286"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030580.uasset.json",
+      "sha256": "a9a31dbdc8755d663498752c087985dc5cbf030218513a1287a9fa1ba77ead4c"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030590.uasset.json",
+      "sha256": "452161fdff5020516b4ed566a5d430bcbf6dcfe146c7fddd2e054d307f8c960e"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030600.uasset.json",
+      "sha256": "2316ee92e1c88397a19543ad931944d66a1010afdab0b587c4da49ff4f2ea9cf"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030610.uasset.json",
+      "sha256": "c45bf8363681bdf7add1fd38f112da7ffc8c34fcdcd2a6692edc9aacf50bc215"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030620.uasset.json",
+      "sha256": "09f2f68c73535abeef585e725a652d35412c5ac89e78f5deb4bf34b8d8a92d9a"
+    },
+    {
+      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030630.uasset.json",
+      "sha256": "6bfd4fe3ed0166de0869c6eede97e3fbc5917f3f167a8f8e78204425dc973a4c"
+    },
+    {
+      "path": "MD/_local/preload-20261214/Content/DataTables/MGE/DT_GPMGESkillDesConfig_BD.json",
+      "sha256": "90374ccf932d426055683db19765a94a097c422a3410c64df88c19bd3f5ba8b5"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314124001.png",
+      "sha256": "04c04c3996686c79d7d0948493c007f0bbb09877c2daeada6a0e47347c13f82c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315135001.png",
+      "sha256": "f2edcd87c1b59eb1c4ff567549475ad483ed050136af0b0286de1be1b9b50b6e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314130001.png",
+      "sha256": "6e4d0ee65b96ca72873a948fcd44cbadc24742f830a535b38baa41bd4d3e4a35"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312062001.png",
+      "sha256": "e2f2344a4dfc9b1a8220a7c197f0b8b0507a5eceeaa7687a966745f2d22cc1dd"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312060001.png",
+      "sha256": "489e75367b97afd7a3c3a2a38628ea65478257788591cc5c1666793626ae5425"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314206001.png",
+      "sha256": "7cf2e10e52f7e6dfc30883b812811795ff96f5a327ee9ddd728f2bda3cd78d16"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316220001.png",
+      "sha256": "8c9c0ac729c94ac18aa27c4334bb6ddc14a9e275746fb6c4235f8616339537d3"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315239001.png",
+      "sha256": "7198314f03e986bcc0f1d27d6d80b86ac4eb31ea1fc427d76df337d938b649a9"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316217001.png",
+      "sha256": "c8167941b463407428d4223326e3425833be75afd7ae81733853e0aeaf2b26b1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315202001.png",
+      "sha256": "1f3486ce29c2f46245826f3a7f32575160e4bfde79bfeeeba6001cbae17c72f1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315237001.png",
+      "sha256": "49fadc01e3b6674a391b3292429dd38eb0d12ab22351be7a2dea261b3856c7f2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315229001.png",
+      "sha256": "500c447b0e8df02bd592a171b683a4c7e9a8951427db148545a6bacf86977c0f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315171001.png",
+      "sha256": "d52d6828231e90b5dded071c3f055d5694b3df4de58bf9c7666b6c102ed0610a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316195001.png",
+      "sha256": "d325e68713ad1986f44341ab97eaff1c33f3166749133788b06d275f0c171ca9"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316196001.png",
+      "sha256": "69053c95988f336862b3dd1ac8c91726cd5db55e88229345af5bb6bcca415c1b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315241001.png",
+      "sha256": "95e49aea9a5e2d865d35f3371987571bdabc239e2633f0ff9a0cc358a5ab4431"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313209001.png",
+      "sha256": "5c9a94d13ea755ec0a944adf3d67e3380082cac9709b6e743c6e069499320ace"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313210001.png",
+      "sha256": "4260c668e283f0a7cadced6f9fce84b18574c339642db02c7ef697e928c44253"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316219001.png",
+      "sha256": "a88aba8f8df703b84a48ff4d08d6a123782a8c80906c5bccac8e0f0a2803bfea"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315238001.png",
+      "sha256": "9238e5a3d512a6bfa2363e7e991a6ec7847477db8c58beb9a30ce483da879d9f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315246001.png",
+      "sha256": "2449660222b7fbee477df52fc39d427d70ca29f6f46571d261e14152873aab5f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315182001.png",
+      "sha256": "cefb4508c61bdd89be60267f2ff1f065699a1fd0679028a863b403917520ee1c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315132001.png",
+      "sha256": "e660bcfd425fdd64ccd5c7d1fdfe4e540976a31f99a46f42f8153700c7a6d7f8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316168001.png",
+      "sha256": "30f4d5d74fcb1ddc13bb905e4cd4c63dbb9716b0a5b6e57bc74aa1a0c2b7cfac"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314175001.png",
+      "sha256": "cc0a9ed538dbf018ea20344640f38c91beedf095f2c9ee11a3d71dc257489720"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313178001.png",
+      "sha256": "b47d55ceb94e0c9ec60347aa73542cc72c57215b0f1b46eab25e3e952fc2459f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312059001.png",
+      "sha256": "ed5eb28c9982f3b0d3fa6967c26e9ca2e9c30ef019bc7e9116fc2fcf6871c7db"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316216001.png",
+      "sha256": "5ebdad8aef890f8011599860d86538ebf4218dac24f8b96485a8cafda382b426"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057004.png",
+      "sha256": "8cbf77a0c950490d1de8b4280e5e6f77303e808f81e7b9230ba5c4b3d1b7176a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_20703010021.png",
+      "sha256": "4033a9091fbc210239d6777e18c0d65bb4b0b77c4fc9f7d69821e850fc460797"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312077001__1_.png",
+      "sha256": "f627e06f4720d195b91aae21080f47b61335f4484722b0d8bb8a5b83e319e460"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315140001.png",
+      "sha256": "74fac1acc4ac75d1d9297981d974459fafb0fa88abb8355f952db48412ae5f2c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313191001.png",
+      "sha256": "a33d8f23d3e35dc260eb2bc531ae2c4b81bcf108ceb14351eea828a52b4499d4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316190001__1_.png",
+      "sha256": "c947fac706a5abb5d9279bd0c228be708fd9888c358b4eb7cf6632756fa4c460"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316193001.png",
+      "sha256": "9be519ae25d2b9061cf9888c6ba8bf01d6a8cdde6e8e70672fcc1abb58268b9c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316149001.png",
+      "sha256": "96328750dcd892fd246a6d27574ded1bbc592da4f2665bf2243028cd78fe75c4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312066002.png",
+      "sha256": "087ccd1049ce1d898e4c3409cac54adcb4d5ca197ddfcabd42215abb33d375eb"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316151001.png",
+      "sha256": "11a6f01f3ee73a3ed4b3f86340bf9bbfc495049e93fdee53e356b5c1cb03bcdd"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316197001.png",
+      "sha256": "d1e7b1f9fcffcc245f6315c514bf10103a5ece8c3502e09c21ebed575071b3a7"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315240001.png",
+      "sha256": "f1444244235d382f1b60bc05ded40cb7b387211fa8f091d456d6121c65c4ef15"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315203001.png",
+      "sha256": "64c25fe4d78418a9e4551cbb42358a3c8e8ff69fa84257ec4db5aec15bc3bf90"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315126001.png",
+      "sha256": "331abad39eccb29ebc0e283a1bdf51f2e4def515cb92d389151cbea5fa39df64"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315114001.png",
+      "sha256": "f5d7289c53036e2e1b85385ccf57508a31bc0d0ecdade65e7b37762301a41769"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316107001.png",
+      "sha256": "4991e3f4b3b8be2234b6fa8eb870ead22ed54bcf08deea43fc663fef9fb9340b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316115001.png",
+      "sha256": "8a6d9b243da98927050452231a1e21a6869ff889d54af4598cc7dcd462e4db6f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312039001.png",
+      "sha256": "5c94942485818f787c53565c560772734de7d1bf29d6f7d0fa964cba869e6b24"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312040001.png",
+      "sha256": "0f9c463192e4c7a585f659554b7bb77ce0a497ec5b2cc543ec310085e6364aed"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316167001.png",
+      "sha256": "1b7589f804df3816f1a9055e0df85750b0ecc94f4f1a72922267373948425314"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316103001.png",
+      "sha256": "7989d893e99046b0e5213b4078829a25617596c7105c544185b5d52777deaf4e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316174001.png",
+      "sha256": "2332898b74b943fc946248eadb602bb0a13c5c551333ab0ecb2e93329b4150c1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315119001.png",
+      "sha256": "9521015fd2aee42577fc533d58642cc3150efc8953ed81e454ab328b62fa565b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312046001.png",
+      "sha256": "cb8fa0bfc7b492bab1bd6dd5fcbafb74958156fdd93db5cbd064e83714c1e230"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316155001.png",
+      "sha256": "6afeb6c950c6e978c5b9f94636cef29cff53ee6722d26eb0210ccbbd1dd95949"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056001.png",
+      "sha256": "6e850220ba9f01b140ca4d98b0cdf943a52b1bd52754872c7ade8725c7dd2eeb"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056004.png",
+      "sha256": "2b76c588dfc5db29485ef3cbf6e5c129b1cec42c5e366ecf428b0351e62e47bd"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057001.png",
+      "sha256": "6b275597b838812d29347250e303a9d89dc819eaefb4ed5184e1ea78a89b7b61"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057002.png",
+      "sha256": "da05b9a58abba4e60e6b551ae400df06a8e2a3b2a3eaf10a53af54a2d04c20ab"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312063001.png",
+      "sha256": "bada6b18a878903d45ff71cc299a6892c9e9795cc2e974f9abee83e4234c701b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316192001.png",
+      "sha256": "3cf1a731da3ba6058bea957380dac7fd99a5f4f7c409bd71e98188d7c1bf7ab9"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313031004.png",
+      "sha256": "363cd7a4d5edb30a7933b7eb17495c6761b5a96d0207c26bbde462f802fe8be1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315200001.png",
+      "sha256": "4074557dd77df138ffd617a7e19f7292c2248782ab0659f1ba41189b5bbe49a2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315103001.png",
+      "sha256": "91d1139d165153de3ecd8cd4fe0532638f3225acefe75f8dadf9705668a92cfa"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315136001.png",
+      "sha256": "e6336598808219bb96d9615afa556831968ee07e1ba0f2e123454c32100661fe"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315157001.png",
+      "sha256": "0200138bfec3866ce5dbe895f6439d94c856125fa152e7818f1fb53d2625076b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315170001.png",
+      "sha256": "64de119c4fe14979466820ca7a41ece249a2a797b986dd2708cad4d790ee4854"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315181001.png",
+      "sha256": "74f064594e30c574848e5d802770e3fc8eb6909ceeb316639651f9637699a3b1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314126001.png",
+      "sha256": "eb98b9426b09a851dec0792463fd24f35de3c10326d225d2b2bb40a86fa9b7e1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314149001.png",
+      "sha256": "3e7f3d054803f5f1eee3b89c4a6f869e8595e09317473520b091927a134a1e39"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314193001.png",
+      "sha256": "2f1f557e78853cccb5635337b9d8cc0d4957653b93953eecef1471cad03b5a29"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314190001.png",
+      "sha256": "545b10a605893d39f7454ca246bc0758f105b250ac9907b2d9642403ec871fee"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313105001.png",
+      "sha256": "69839fc9dc26100d0235cf99d3bb806133ff180cf449276091dc7694533e8fab"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313166001.png",
+      "sha256": "af454005126b546932ba112d7931ed010c53ccfb49a9f96ce5c4e0a1b9dcb97b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313110001.png",
+      "sha256": "14dfec1f4345463ee328220195e196099894f942fa8a5dab4c39e47dad919a5e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313114001.png",
+      "sha256": "002d5b5ddd01425d6c06ddb983185b5ea3555bcf9595e49997f062710dc9686d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313155001.png",
+      "sha256": "68e7ae7f8157bbc4fca603ec1fb2512e5d0cdfbba96bb4db89c81a44ce78a1dc"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313194001.png",
+      "sha256": "139073360cae3be03f2b73e0d876005a9af088986db7f9bf05e4e562bdcade2d"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313144001.png",
+      "sha256": "6c09eeb025607d6ccd022711538a66e06a6dc7295cb1c70c3192de3ff4e77eb0"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313126001.png",
+      "sha256": "47ec9db6548221fa757ee12747132d6b9d759323550672de66a6eedf1a15c53b"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314108001.png",
+      "sha256": "561b6dfc5f14385e99cbf14bc0fa7ceec812a877b440889b79d2c0b22b171a42"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316182001.png",
+      "sha256": "013447e5523c9b07383cedcb552c2f1d959ab6e2d677d3ee80ae66c44803bbc1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316183001.png",
+      "sha256": "997f04a9906fd388b4674cd7398cf82f648cad2b541e5db18eaff77ab3ef4a83"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316108001.png",
+      "sha256": "81d3c282f9ca9ae1d9b3d38b0279e5faa3db6b94758479f7e6f8d637587c8f4c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315108001.png",
+      "sha256": "3bbccb769060358266ae4da9e274602510ad4b91c0c56839508b03c05d3879f9"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312074003.png",
+      "sha256": "863786519a9dc707cf025ef7bae9c392f9f2dd097774fa084a2471b237229aef"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312068002.png",
+      "sha256": "d1a86c1fd0185031281545d9d6f7a81362f27db247b2a85c4f319014f04b2ded"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312038001.png",
+      "sha256": "29eef8e5bda429f2ff69367c7e36334882a234ebe061eb27b4028e87e7e1aa7a"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056005.png",
+      "sha256": "fa42cb3842a6cd74c0ea0587a824cb4ef762c888e8036fc99be3215367c38cea"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057003.png",
+      "sha256": "96a5c541df01fa98631320715fcd5df6af2899e4727a081c3c0be6295dfe5ac6"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312066001.png",
+      "sha256": "99b6d7983421492bdb68ef5d9208628516e6f971cd200cadf191504a1d750ffb"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312032003.png",
+      "sha256": "860f7e938a93d72bf45ded0fb6142f49534ee824f737a2e4c8b8a0d24f6a3a90"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314192001.png",
+      "sha256": "2fa2f32b2183d5162392bcde5b2875bb1e52e536ae5018e9c957360c3decff87"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313195001.png",
+      "sha256": "f6f3b872b7893c3f0816d050b51f5f296f7053cacfbdbfb96b5842eb298cddc3"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313101001.png",
+      "sha256": "0b72f759c6399a1772a2aae4a13c1cbd94dc7b4cfb0259cd323d245e357d57ab"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313106001.png",
+      "sha256": "af91caaa1813ceab6a6a3318ca13fdb796c1c9502c91c992394a64e44076c66e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313107001.png",
+      "sha256": "1ad9acf6dbc152d34ae486c518363f03d228b119002987d3d2945edfea7ae987"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314112001.png",
+      "sha256": "19c8c4d047e62d729317eecac5daa6f50df99b6aadbd235b9b699005412b5af8"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314116001.png",
+      "sha256": "61782f3a1673811c9e8458cb251752f2a0f7adb0ebade2c725193c2171d6c117"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314118001.png",
+      "sha256": "742bee1bd4ef01dc4330a50f017c320b5116cfb44835688ec240a202b7cadd4f"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315111001.png",
+      "sha256": "11048f4f13727f983e061c3786fbc7ed02d32fc0680270b1368e44a1f99594c4"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315120001.png",
+      "sha256": "e649835c0c48f494150c5fd753b8c3fbaf12b39bfaab8a9e6e3c27e1ae65933c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315127001.png",
+      "sha256": "348e524a1d6849e0a4d653798ed2b20dc705841416bbe99f886aeabb23912682"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314127001.png",
+      "sha256": "d4f5c3b2c808e0b52949c93b8688992349d13de154883a076ebe649426067b07"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313140001.png",
+      "sha256": "6b7303cd3007b5b38b728d3ca99d7a5a6f82744438c1e8a1863f3cb5bccbf80c"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314132001.png",
+      "sha256": "388595c8eb6de50bc131c976ae543d638abe0d9a8edd0d5ba3062b3753c0a1f1"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314135001.png",
+      "sha256": "3bf2f10930f8465956c8e96275d23fef8312f7e8bbea9505835204db323bdcfc"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315139001.png",
+      "sha256": "8a6495b7cce4622d3beab9dc38fd8455bbf296849727b2fabec435fb64ad69c2"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315143001.png",
+      "sha256": "14d37854ca4c95438cbc80046b26ba7aa04ab6d7161365dd9cb4ed8bb1b2389e"
+    },
+    {
+      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315144001.png",
+      "sha256": "860e1ee3467fe49f042951b81860ff61d30739b614924b556d31fc38583af609"
+    }
+  ],
+  "selections": {
+    "1315204001": [
+      {
+        "row": "lc:131520400_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131520400_1_1",
+        "field": "base"
+      }
+    ],
+    "1315205001": [
+      {
+        "row": "lc:131520500_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131520500_1_1",
+        "field": "base"
+      }
+    ],
+    "1315206001": [
+      {
+        "row": "lc:131520600_1_0",
+        "field": "base"
+      }
+    ],
+    "1315207001": [
+      {
+        "row": "lc:131520700_1_0",
+        "field": "base"
+      }
+    ],
+    "1315208001": [
+      {
+        "row": "lc:131520800_1_0",
+        "field": "base"
+      }
+    ],
+    "1315209001": [
+      {
+        "row": "lc:131520900_1_0",
+        "field": "base"
+      }
+    ],
+    "1315210001": [
+      {
+        "row": "lc:131521000_1_0",
+        "field": "base"
+      }
+    ],
+    "1315211001": [
+      {
+        "row": "lc:131521100_1_0",
+        "field": "base"
+      }
+    ],
+    "1315212001": [
+      {
+        "row": "lc:131521200_1_0",
+        "field": "base"
+      }
+    ],
+    "1315213001": [
+      {
+        "row": "lc:131521300_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131521300_1_1",
+        "field": "base"
+      }
+    ],
+    "1315214001": [
+      {
+        "row": "lc:131521400_1_0",
+        "field": "base"
+      }
+    ],
+    "1315215001": [
+      {
+        "row": "lc:131521500_1_0",
+        "field": "base"
+      }
+    ],
+    "1315216001": [
+      {
+        "row": "lc:131521600_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131521600_1_1",
+        "field": "base"
+      }
+    ],
+    "1315217001": [
+      {
+        "row": "lc:131521700_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131521700_1_1",
+        "field": "base"
+      }
+    ],
+    "1315218001": [
+      {
+        "row": "lc:131521800_1_0",
+        "field": "base"
+      }
+    ],
+    "1315219001": [
+      {
+        "row": "lc:131521900_1_0",
+        "field": "base"
+      }
+    ],
+    "1315220001": [
+      {
+        "row": "lc:131522000_1_0",
+        "field": "base"
+      }
+    ],
+    "1315221001": [
+      {
+        "row": "lc:131522100_1_0",
+        "field": "base"
+      }
+    ],
+    "1315222001": [
+      {
+        "row": "lc:131522200_1_0",
+        "field": "base"
+      }
+    ],
+    "1315223001": [
+      {
+        "row": "lc:131522300_1_0",
+        "field": "base"
+      }
+    ],
+    "1315224001": [
+      {
+        "row": "lc:131522400_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131522400_1_1",
+        "field": "base"
+      }
+    ],
+    "1315225001": [
+      {
+        "row": "lc:131522500_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:131522500_1_1",
+        "field": "base"
+      }
+    ],
+    "1315226001": [
+      {
+        "row": "lc:131522600_1_0",
+        "field": "base"
+      }
+    ],
+    "1315227001": [
+      {
+        "row": "lc:131522700_1_0",
+        "field": "base"
+      }
+    ],
+    "1317100001": [
+      {
+        "row": "lc:130000001_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1317101001": [
+      {
+        "row": "lc:130001001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130001001_1_1",
+        "field": "base"
+      }
+    ],
+    "1317104001": [
+      {
+        "row": "lc:130003001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317105001": [
+      {
+        "row": "lc:130005001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130005002_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130005002_1_1",
+        "field": "base"
+      }
+    ],
+    "1317106001": [
+      {
+        "row": "lc:130006001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317107001": [
+      {
+        "row": "lc:130044211_1_0",
+        "field": "base"
+      }
+    ],
+    "1317108001": [
+      {
+        "row": "lc:130008001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317109001": [
+      {
+        "row": "lc:130045113_1_0",
+        "field": "base"
+      }
+    ],
+    "1317110001": [
+      {
+        "row": "lc:130044010_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1317111001": [
+      {
+        "row": "lc:130045121_1_0",
+        "field": "base"
+      }
+    ],
+    "1317112001": [
+      {
+        "row": "lc:130045261_1_0",
+        "field": "base"
+      }
+    ],
+    "1317113001": [
+      {
+        "row": "lc:130044381_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:130044381_1_1",
+        "field": "coefficient"
+      }
+    ],
+    "1317114001": [
+      {
+        "row": "lc:130014001_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:130014002_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:130014003_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1317115001": [
+      {
+        "row": "lc:130015001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317116001": [
+      {
+        "row": "lc:130016001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317117001": [
+      {
+        "row": "lc:130017001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130017001_1_1",
+        "field": "base"
+      }
+    ],
+    "1317120001": [
+      {
+        "row": "lc:130040351_1_0",
+        "field": "base"
+      }
+    ],
+    "1317121001": [
+      {
+        "row": "lc:130040342_1_0",
+        "field": "base"
+      }
+    ],
+    "1317122001": [
+      {
+        "row": "lc:130022001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317123001": [
+      {
+        "row": "lc:130023001_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:130023002_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1317124001": [
+      {
+        "row": "lc:130024001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317125001": [
+      {
+        "row": "lc:130025001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317126001": [
+      {
+        "row": "lc:130026001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317127001": [
+      {
+        "row": "lc:130027001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317130001": [
+      {
+        "row": "lc:130030001_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1317132001": [
+      {
+        "row": "lc:130032001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317133001": [
+      {
+        "row": "lc:130033001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317140001": [
+      {
+        "row": "lc:130040001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317141001": [
+      {
+        "row": "lc:130041001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317142001": [
+      {
+        "row": "lc:130042002_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130042001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317147001": [
+      {
+        "row": "lc:130047001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130047002_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130047001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130047003_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130047001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130047004_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130047001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317148001": [
+      {
+        "row": "lc:130048001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130048001_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130048001_1_1",
+        "field": "base"
+      }
+    ],
+    "1317230001": [
+      {
+        "row": "lc:130042450_1_0",
+        "field": "base"
+      }
+    ],
+    "1317231001": [
+      {
+        "row": "lc:1317231001_1_0",
+        "field": "base"
+      }
+    ],
+    "1317233001": [
+      {
+        "row": "lc:130044412_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:130044412_1_1",
+        "field": "base"
+      }
+    ],
+    "1317235001": [
+      {
+        "row": "lc:130044311_1_0",
+        "field": "base"
+      }
+    ],
+    "1317236001": [
+      {
+        "row": "lc:130044030_1_0",
+        "field": "base"
+      }
+    ],
+    "1317238001": [
+      {
+        "row": "lc:130044413_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040435": [
+      {
+        "row": "lc:1316198001_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040436": [
+      {
+        "row": "lc:1316199001_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040440": [
+      {
+        "row": "lc:1316203001_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040405": [
+      {
+        "row": "lc:111041021_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040043": [
+      {
+        "row": "lc:111010022_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111010033_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040215": [
+      {
+        "row": "lc:120100240_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040254": [
+      {
+        "row": "lc:111031050_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031050_1_1",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031014_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031014_1_1",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031014_1_2",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031014_1_3",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031014_1_4",
+        "field": "base"
+      }
+    ],
+    "20703040071": [
+      {
+        "row": "lc:111010055_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040085": [
+      {
+        "row": "lc:111010062_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040115": [
+      {
+        "row": "lc:111010075_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040329": [
+      {
+        "row": "lc:120500060_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:120500060_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040432": [
+      {
+        "row": "lc:120300310_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040407": [
+      {
+        "row": "lc:111041026_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040409": [
+      {
+        "row": "lc:111041025_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111041027_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040406": [
+      {
+        "row": "lc:111041022_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111041022_1_1",
+        "field": "base"
+      },
+      {
+        "row": "lc:111041022_1_2",
+        "field": "base"
+      }
+    ],
+    "20703040408": [
+      {
+        "row": "lc:111041024_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040390": [
+      {
+        "row": "lc:111041016_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040028": [
+      {
+        "row": "lc:111010010_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040112": [
+      {
+        "row": "lc:111010073_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040116": [
+      {
+        "row": "lc:111010076_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111010076_1_1",
+        "field": "coefficient"
+      }
+    ],
+    "20703040184": [
+      {
+        "row": "lc:111010129_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040201": [
+      {
+        "row": "lc:111010138_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040256": [
+      {
+        "row": "lc:111031017_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111031017_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040302": [
+      {
+        "row": "lc:111031029_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040102": [
+      {
+        "row": "lc:111010090_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040182": [
+      {
+        "row": "lc:111010128_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040404": [
+      {
+        "row": "lc:111041019_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040008": [
+      {
+        "row": "lc:111010037_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040384": [
+      {
+        "row": "lc:111041012_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040152": [
+      {
+        "row": "lc:111010089_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040044": [
+      {
+        "row": "lc:111010023_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111010023_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040424": [
+      {
+        "row": "lc:121600110_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:121600113_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040093": [
+      {
+        "row": "lc:120600064_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040334": [
+      {
+        "row": "lc:121900100_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:121900101_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040346": [
+      {
+        "row": "lc:120300243_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040001": [
+      {
+        "row": "lc:111010001_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040036": [
+      {
+        "row": "lc:111010016_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040072": [
+      {
+        "row": "lc:111010056_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040081": [
+      {
+        "row": "lc:111010060_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040082": [
+      {
+        "row": "lc:111010061_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040136": [
+      {
+        "row": "lc:111010082_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040140": [
+      {
+        "row": "lc:111010084_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040150": [
+      {
+        "row": "lc:111010087_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040257": [
+      {
+        "row": "lc:111031018_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040472": [
+      {
+        "row": "lc:111051004_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040475": [
+      {
+        "row": "lc:111051003_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051002_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "20703040524": [
+      {
+        "row": "lc:111051029_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051029_1_1",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051030_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051030_1_1",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051031_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040525": [
+      {
+        "row": "lc:111051033_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051032_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051032_1_1",
+        "field": "coefficient"
+      }
+    ],
+    "20703040526": [
+      {
+        "row": "lc:111051034_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051035_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051035_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040527": [
+      {
+        "row": "lc:111051080_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051036_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051057_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040528": [
+      {
+        "row": "lc:111051058_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051081_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051037_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040529": [
+      {
+        "row": "lc:111051039_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051038_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040530": [
+      {
+        "row": "lc:111051040_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:111051040_1_1",
+        "field": "base"
+      }
+    ],
+    "20703040522": [
+      {
+        "row": "lc:111051028_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051028_1_1",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051028_1_2",
+        "field": "coefficient"
+      }
+    ],
+    "20703040519": [
+      {
+        "row": "lc:111051059_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040518": [
+      {
+        "row": "lc:111051027_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051027_1_1",
+        "field": "coefficient"
+      }
+    ],
+    "20703040514": [
+      {
+        "row": "lc:111051025_1_0",
+        "field": "base"
+      }
+    ],
+    "20703040478": [
+      {
+        "row": "lc:111051051_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:111051051_1_1",
+        "field": "coefficient"
+      }
+    ],
+    "20703040482": [
+      {
+        "row": "lc:111051005_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030130_1": [
+      {
+        "row": "lc:112031012_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030140_1": [
+      {
+        "row": "lc:112031013_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:112031013_1_1",
+        "field": "base"
+      }
+    ],
+    "1378030150_1": [
+      {
+        "row": "lc:112031014_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:112031014_1_1",
+        "field": "base"
+      }
+    ],
+    "1378030220_1": [
+      {
+        "row": "lc:112031019_1_1",
+        "field": "base"
+      },
+      {
+        "row": "lc:112031019_1_1",
+        "field": "base"
+      }
+    ],
+    "1378030230_1": [
+      {
+        "row": "lc:112031020_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030250_1": [
+      {
+        "row": "lc:112031022_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030270_1": [
+      {
+        "row": "lc:112031024_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030280_1": [
+      {
+        "row": "lc:112031025_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030300_1": [
+      {
+        "row": "lc:112031026_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:112031027_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030330_1": [
+      {
+        "row": "lc:112031030_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030340_1": [
+      {
+        "row": "lc:112031031_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030360_1": [
+      {
+        "row": "lc:112031033_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030370_1": [
+      {
+        "row": "lc:112041010_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030380_1": [
+      {
+        "row": "lc:112041020_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030390_1": [
+      {
+        "row": "lc:112041020_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030400_1": [
+      {
+        "row": "lc:112041040_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030410_1": [
+      {
+        "row": "lc:112041050_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:112041051_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030420_1": [
+      {
+        "row": "lc:112041060_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030430_1": [
+      {
+        "row": "lc:112041070_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030440_1": [
+      {
+        "row": "lc:112041070_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030450_1": [
+      {
+        "row": "lc:112041070_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030530_1": [
+      {
+        "row": "lc:112041170_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:112041171_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030540_1": [
+      {
+        "row": "lc:112041181_1_0",
+        "field": "coefficient"
+      },
+      {
+        "row": "lc:112041182_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030550_1": [
+      {
+        "row": "lc:112041190_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:112041190_1_1",
+        "field": "base"
+      }
+    ],
+    "1378030570_1": [
+      {
+        "row": "lc:112041210_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030580_1": [
+      {
+        "row": "lc:112041220_1_0",
+        "field": "base"
+      },
+      {
+        "row": "lc:112041221_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030610_1": [
+      {
+        "row": "lc:112041250_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030630_1": [
+      {
+        "row": "lc:112041270_1_0",
+        "field": "coefficient"
+      }
+    ],
+    "1378030600_1": [
+      {
+        "row": "lc:112041240_1_0",
+        "field": "base"
+      }
+    ]
+  },
+  "constants": {
+    "1317135001": [
+      {
+        "call": "EqualEqual_IntInt",
+        "value": 20
+      }
+    ],
+    "1317138001": [
+      {
+        "call": "EqualEqual_IntInt",
+        "value": 5
+      }
+    ],
+    "1317140001": [
+      {
+        "call": "EqualEqual_IntInt",
+        "value": 20
+      }
+    ],
+    "1378030630": [
+      {
+        "call": "GreaterEqual_IntInt",
+        "value": 10000
+      },
+      {
+        "call": "Divide_FloatFloat",
+        "value": 1000
+      }
+    ]
+  },
+  "facts": {
+    "1317134001": [
+      {
+        "asset": "MGE_1317134001",
+        "function": "ExecuteUbergraph_MGE_1317134001",
+        "offset": 455,
+        "call": "Greater_FloatFloat",
+        "parameter": 1,
+        "value": 10
+      },
+      {
+        "table": "DataTables/numerical_config_composite.json",
+        "row": "112044001_1",
+        "field": "HpCalBase",
+        "value": 1
+      }
+    ],
+    "1317136001": [
+      {
+        "asset": "MGE_1317136002",
+        "function": "ExecuteUbergraph_MGE_1317136002",
+        "offset": 2160,
+        "call": "SimulatedShoot",
+        "parameter": 1,
+        "value": 0
+      },
+      {
+        "asset": "MGE_1317136002",
+        "function": "ExecuteUbergraph_MGE_1317136002",
+        "offset": 2446,
+        "call": "SimulatedShoot",
+        "parameter": 1,
+        "value": 0
+      }
+    ],
+    "1317137001": [
+      {
+        "asset": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json",
+        "name": "Default__BP_KUWU_Projectile_C",
+        "field": "NamedThrowableSettlementConfig",
+        "value": [
+          {
+            "Key": "Damage",
+            "Value": {
+              "RequiredTags": [],
+              "BlockedTags": [],
+              "BuffLevel": 1,
+              "BuffConfigs": [],
+              "Modifiers": [],
+              "GameplayEffectClass": {
+                "ObjectName": "Class'NumericalCommonSettlementEffect'",
+                "ObjectPath": "/Script/GameFramework"
+              },
+              "ApplyConfig": {
+                "bIgnoreApplyConfig": false,
+                "bApplyToEnemy": true,
+                "bApplyToNeutral": false,
+                "bApplyToFriend": false,
+                "bApplyToOwner": false
+              },
+              "NumericalID": 121900101
+            }
+          }
+        ]
+      },
+      {
+        "asset": "MGE_1317137002",
+        "function": "ExecuteUbergraph_MGE_1317137002",
+        "offset": 364,
+        "call": "GreaterEqual_IntInt",
+        "parameter": 1,
+        "value": 5
+      },
+      {
+        "asset": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json",
+        "name": "NZProjectileBouncingEnemy_GEN_VARIABLE",
+        "field": "BounceNum",
+        "value": 3
+      },
+      {
+        "table": "DataTables/numerical_config_composite.json",
+        "row": "121900101_1",
+        "field": "HpCalScale",
+        "value": 0.223
+      }
+    ],
+    "1317138001": [
+      {
+        "asset": "MGE_1317138001",
+        "function": "ExecuteUbergraph_MGE_1317138001",
+        "offset": 573,
+        "call": "DoNZAOEAction",
+        "parameter": 4,
+        "value": 112044002
+      },
+      {
+        "table": "DataTables/numerical_config_composite.json",
+        "row": "112044002_1",
+        "field": "HpCalScale",
+        "value": 7.35
+      }
+    ],
+    "1317139001": [
+      {
+        "asset": "MGE_1317139001",
+        "function": "ExecuteUbergraph_MGE_1317139001",
+        "offset": 635,
+        "call": "AddInfectedCharacter",
+        "parameter": 5,
+        "value": 12
+      },
+      {
+        "table": "DataTables/AlwaysCook/DT_InfectionConfig.json",
+        "row": "Buff_Rogue_1317139001",
+        "field": "DamageShareRatio",
+        "value": 0.75
+      }
+    ],
+    "1317145001": [
+      {
+        "asset": "MGE_1317145001",
+        "function": "ExecuteUbergraph_MGE_1317145001",
+        "offset": 195,
+        "call": "DoNZAOEAction",
+        "parameter": 4,
+        "value": 112044003
+      },
+      {
+        "table": "DataTables/numerical_config_composite.json",
+        "row": "112044003_1",
+        "field": "HpCalScale",
+        "value": 4.6
+      }
+    ],
+    "1317146001": [
+      {
+        "asset": "Abilities/Build/CBT3/Perk04/BP_Projectile_MGE_1317146001.json",
+        "name": "Default__BP_Projectile_MGE_1317146001_C",
+        "field": "NamedThrowableSettlementConfig",
+        "value": [
+          {
+            "Key": "Damage",
+            "Value": {
+              "RequiredTags": [],
+              "BlockedTags": [],
+              "BuffLevel": 1,
+              "BuffConfigs": [],
+              "Modifiers": [],
+              "GameplayEffectClass": {
+                "ObjectName": "Class'NumericalCommonSettlementEffect'",
+                "ObjectPath": "/Script/GameFramework"
+              },
+              "ApplyConfig": {
+                "bIgnoreApplyConfig": false,
+                "bApplyToEnemy": false,
+                "bApplyToNeutral": false,
+                "bApplyToFriend": true,
+                "bApplyToOwner": false
+              },
+              "NumericalID": 112044004
+            }
+          }
+        ]
+      },
+      {
+        "function": "ExecuteUbergraph_MGE_1317146001",
+        "basis": "Pickup@1417/1428 initializes loop to1; @31 pushes57 then15, calls LaunchSinglePrljectile@41 and@15; @237 loops through GetStackCount inclusive. Two projectiles per effect stack."
+      },
+      {
+        "table": "DataTables/numerical_config_composite.json",
+        "row": "112044004_1",
+        "field": "HpCalScale",
+        "value": 4.6
+      }
+    ],
+    "1317147001": [
+      {
+        "asset": "MGE_1317147001",
+        "function": "ExecuteUbergraph_MGE_1317147001",
+        "offset": 4524,
+        "call": "GreaterEqual_IntInt",
+        "parameter": 1,
+        "value": 2
+      }
+    ],
+    "1378030520_1": [
+      {
+        "asset": "MGE_1378030520",
+        "function": "ExecuteUbergraph_MGE_1378030520",
+        "offset": 540,
+        "call": "DoNZAOEAction",
+        "parameter": 4,
+        "value": 112044101
+      },
+      {
+        "table": "DataTables/numerical_config_composite.json",
+        "row": "112044101_1",
+        "field": "HpCalScale",
+        "value": 0.75
+      }
+    ],
+    "1378030530_1": [
+      {
+        "asset": "MGE_1378030530",
+        "function": "ExecuteUbergraph_MGE_1378030530",
+        "offset": 497,
+        "call": "Divide_FloatFloat",
+        "parameter": 1,
+        "value": 50
+      }
+    ],
+    "1378030620_1": [
+      {
+        "asset": "MGE_1378030620",
+        "function": "ExecuteUbergraph_MGE_1378030620",
+        "offset": 184,
+        "call": "Multiply_IntFloat",
+        "parameter": 1,
+        "value": 0.2
+      }
+    ],
+    "1378030570_1": [
+      {
+        "function": "ExecuteUbergraph_MGE_1378030570",
+        "basis": "预载 @566 将连击参数乘以0.02，@608 传给112041210。现仅有 HpCalScaleAdd 一行，CoefValue=0.01，移除旧射击及爆炸乘区。"
+      }
+    ],
+    "1378030600_1": [
+      {
+        "function": "ExecuteUbergraph_MGE_1378030600",
+        "basis": "预载 @197 动态应用112041240，B1，DamageRatio，BaseValue=1。"
+      }
+    ]
+  },
+  "damageRows": {
+    "121900101_1": {
+      "id": 121900101,
+      "Level": 1,
+      "Settlements": [
+        {
+          "TagName": "Numerical.SettlementType.Impulse.Base"
+        },
+        {
+          "TagName": "Numerical.SettlementType.Health.WeaponDamage"
+        },
+        {
+          "TagName": "Numerical.SettlementType.Flesh.Base"
+        },
+        {
+          "TagName": "Numerical.SettlementType.KnockUp.Base"
+        },
+        {
+          "TagName": "Numerical.SettlementType.Hurtable.Base"
+        },
+        {
+          "TagName": "Numerical.SettlementType.Toughness.Base"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "EnableAttributes": [],
+      "CameraHitFeedBackTag": {
+        "TagName": "Weapon.HitType.Light"
+      },
+      "bEnableCriticalDamage": true,
+      "bDamageIgnoreShield": false,
+      "ElementType": "EElementEffectType::EDamageType_Kinetic",
+      "DamageSourceType": 1,
+      "ElementDebuffTypeID": 0,
+      "ElementAddRate": 0,
+      "HpCalScale": 0.223,
+      "HpCalBase": 0,
+      "HpFloatCoef": 0,
+      "MaxDamageAttackRatio": 0,
+      "FriendlyCoefficient": -1,
+      "FleshDamageBase": 4.1,
+      "ImpulseBase": 5.2,
+      "ToughnessBase": 5.2,
+      "ToughnessScale": 0,
+      "EnableWeaknessDamage": true,
+      "WeaknessDamageAddScale": 0.3,
+      "ToughnessDamageType": "EHardStrightWeaknessType::Impulse",
+      "KnockupLevel": 3,
+      "OnlyKnockUpWhenKill": true,
+      "KnockUpDistance1": 5500,
+      "KnockUpDistance2": 20000,
+      "KnockUpLevel1": 2,
+      "KnockUpLevel2": 1,
+      "HurtableBase": 4.1,
+      "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
+      "Description": "玄凌飞刃",
+      "DamageAttenuationStart": 0,
+      "DamageAttenuationEnd": 0,
+      "DamageAttenuationRatio": 0,
+      "bEnableParry": false,
+      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+    },
+    "112044002_1": {
+      "id": 112044002,
+      "Level": 1,
+      "Settlements": [
+        {
+          "TagName": "Numerical.SettlementType.Health.SkillDamage"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "EnableAttributes": [
+        {
+          "TagName": "Numerical.S4.CustomSettlementTag.DamageSource.ImpactRing"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "CameraHitFeedBackTag": {
+        "TagName": "None"
+      },
+      "bEnableCriticalDamage": false,
+      "bDamageIgnoreShield": false,
+      "ElementType": "EElementEffectType::EDamageType_Kinetic",
+      "DamageSourceType": 3,
+      "ElementDebuffTypeID": 0,
+      "ElementAddRate": 0,
+      "HpCalScale": 7.35,
+      "HpCalBase": 0,
+      "HpFloatCoef": 0,
+      "MaxDamageAttackRatio": 0,
+      "FriendlyCoefficient": -1,
+      "FleshDamageBase": 0,
+      "ImpulseBase": 0,
+      "ToughnessBase": 0,
+      "ToughnessScale": 0,
+      "EnableWeaknessDamage": false,
+      "WeaknessDamageAddScale": 0,
+      "ToughnessDamageType": "EHardStrightWeaknessType::None",
+      "KnockupLevel": 0,
+      "OnlyKnockUpWhenKill": false,
+      "KnockUpDistance1": 0,
+      "KnockUpDistance2": 0,
+      "KnockUpLevel1": 0,
+      "KnockUpLevel2": 0,
+      "HurtableBase": 0,
+      "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
+      "Description": "肉鸽-天诛标记-冲击波伤害",
+      "DamageAttenuationStart": 0,
+      "DamageAttenuationEnd": 0,
+      "DamageAttenuationRatio": 0,
+      "bEnableParry": false,
+      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+    },
+    "112044003_1": {
+      "id": 112044003,
+      "Level": 1,
+      "Settlements": [
+        {
+          "TagName": "Numerical.SettlementType.Health.SkillDamage"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "EnableAttributes": [
+        {
+          "TagName": "Numerical.S4.CustomSettlementTag.DamageSource.ImpactRing"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "CameraHitFeedBackTag": {
+        "TagName": "None"
+      },
+      "bEnableCriticalDamage": false,
+      "bDamageIgnoreShield": false,
+      "ElementType": "EElementEffectType::EDamageType_Kinetic",
+      "DamageSourceType": 3,
+      "ElementDebuffTypeID": 0,
+      "ElementAddRate": 0,
+      "HpCalScale": 4.6,
+      "HpCalBase": 0,
+      "HpFloatCoef": 0,
+      "MaxDamageAttackRatio": 0,
+      "FriendlyCoefficient": -1,
+      "FleshDamageBase": 0,
+      "ImpulseBase": 0,
+      "ToughnessBase": 0,
+      "ToughnessScale": 0,
+      "EnableWeaknessDamage": false,
+      "WeaknessDamageAddScale": 0,
+      "ToughnessDamageType": "EHardStrightWeaknessType::None",
+      "KnockupLevel": 0,
+      "OnlyKnockUpWhenKill": false,
+      "KnockUpDistance1": 0,
+      "KnockUpDistance2": 0,
+      "KnockUpLevel1": 0,
+      "KnockUpLevel2": 0,
+      "HurtableBase": 0,
+      "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
+      "Description": "肉鸽-拾震成环-冲击波伤害",
+      "DamageAttenuationStart": 0,
+      "DamageAttenuationEnd": 0,
+      "DamageAttenuationRatio": 0,
+      "bEnableParry": false,
+      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+    },
+    "112044004_1": {
+      "id": 112044004,
+      "Level": 1,
+      "Settlements": [
+        {
+          "TagName": "Numerical.SettlementType.Health.SkillDamage"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "EnableAttributes": [],
+      "CameraHitFeedBackTag": {
+        "TagName": "None"
+      },
+      "bEnableCriticalDamage": false,
+      "bDamageIgnoreShield": false,
+      "ElementType": "EElementEffectType::EDamageType_Kinetic",
+      "DamageSourceType": 3,
+      "ElementDebuffTypeID": 0,
+      "ElementAddRate": 0,
+      "HpCalScale": 4.6,
+      "HpCalBase": 0,
+      "HpFloatCoef": 0,
+      "MaxDamageAttackRatio": 0,
+      "FriendlyCoefficient": -1,
+      "FleshDamageBase": 0,
+      "ImpulseBase": 0,
+      "ToughnessBase": 0,
+      "ToughnessScale": 0,
+      "EnableWeaknessDamage": false,
+      "WeaknessDamageAddScale": 0,
+      "ToughnessDamageType": "EHardStrightWeaknessType::None",
+      "KnockupLevel": 0,
+      "OnlyKnockUpWhenKill": false,
+      "KnockUpDistance1": 0,
+      "KnockUpDistance2": 0,
+      "KnockUpLevel1": 0,
+      "KnockUpLevel2": 0,
+      "HurtableBase": 0,
+      "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
+      "Description": "肉鸽-拾弹随行-跟踪导弹伤害",
+      "DamageAttenuationStart": 0,
+      "DamageAttenuationEnd": 0,
+      "DamageAttenuationRatio": 0,
+      "bEnableParry": false,
+      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+    },
+    "112044101_1": {
+      "id": 112044101,
+      "Level": 1,
+      "Settlements": [
+        {
+          "TagName": "Numerical.SettlementType.Health.SkillDamage"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "EnableAttributes": [
+        {
+          "TagName": "Numerical.S4.CustomSettlementTag.DamageSource.ImpactRing"
+        },
+        {
+          "TagName": "None"
+        }
+      ],
+      "CameraHitFeedBackTag": {
+        "TagName": "None"
+      },
+      "bEnableCriticalDamage": false,
+      "bDamageIgnoreShield": false,
+      "ElementType": "EElementEffectType::EDamageType_Kinetic",
+      "DamageSourceType": 3,
+      "ElementDebuffTypeID": 0,
+      "ElementAddRate": 0,
+      "HpCalScale": 0.75,
+      "HpCalBase": 0,
+      "HpFloatCoef": 0,
+      "MaxDamageAttackRatio": 0,
+      "FriendlyCoefficient": -1,
+      "FleshDamageBase": 0,
+      "ImpulseBase": 0,
+      "ToughnessBase": 0,
+      "ToughnessScale": 0,
+      "EnableWeaknessDamage": false,
+      "WeaknessDamageAddScale": 0,
+      "ToughnessDamageType": "EHardStrightWeaknessType::None",
+      "KnockupLevel": 0,
+      "OnlyKnockUpWhenKill": false,
+      "KnockUpDistance1": 0,
+      "KnockUpDistance2": 0,
+      "KnockUpLevel1": 0,
+      "KnockUpLevel2": 0,
+      "HurtableBase": 0,
+      "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
+      "Description": "肉鸽-巨人流-冲击波伤害",
+      "DamageAttenuationStart": 0,
+      "DamageAttenuationEnd": 0,
+      "DamageAttenuationRatio": 0,
+      "bEnableParry": false,
+      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+    }
+  },
+  "displayPolicy": "Maintainer explicitly requested original game descriptions for these eight cards and four new bonds, without verification notices. Display prose does not override Numerical selections or provider relationships.",
+  "displayDescriptions": {
+    "cards": {
+      "1317134001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317134001.OverrideDesc",
+        "text": "血量大于10点情况下持续扣除血量，换取血量上限提升2倍。"
+      },
+      "1317136001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317136001.OverrideDesc",
+        "text": "射线类武器暴击时产生1发跳弹（CD1秒）。"
+      },
+      "1317137001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317137001.OverrideDesc",
+        "text": "每5次命中弱点，产生1枚可弹射3个目标的飞刃。"
+      },
+      "1317138001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317138001.OverrideDesc",
+        "text": "每10秒标记场上血量最多的单位，每射击5次标记目标触发冲击环。"
+      },
+      "1317139001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317139001.OverrideDesc",
+        "text": "使用技能时让前方10只怪共享伤害。"
+      },
+      "1317145001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317145001.OverrideDesc",
+        "text": "拾取道具产生AOE冲击环。"
+      },
+      "1317146001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317146001.OverrideDesc",
+        "text": "拾取道具产生2发跟踪导弹。"
+      },
+      "1317147001": {
+        "source": "DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json#1317147001.OverrideDesc",
+        "text": "击杀带元素异常的目标，获得对应元素2%加成，最多150层；2种元素加成叠至75层时，上限提升至300。"
+      }
+    },
+    "bonds": {
+      "1378030520_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030520_1.MGEDescription",
+        "text": "护盾或生命值降低时，释放一次冲击环，造成75%伤害（冷却0.5秒）。"
+      },
+      "1378030530_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030530_1.MGEDescription",
+        "text": "每拥有50点生命值，全伤害提升50%，冲击环伤害额外提升20%。"
+      },
+      "1378030540_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030540_1.MGEDescription",
+        "text": "生命上限提升至3倍，护盾不再自动回复；生命值未满时，每秒回复5点生命。生命值每降低一次，伤害提升33%、冲击环伤害额外提升20%，最多叠加20层"
+      },
+      "1378030550_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030550_1.MGEDescription",
+        "text": "命中目标时连击数+1（同一目标单次仅计算1次）；未命中时连击数-1。连击每达5次，移速提升0.5%、射速提升0.3%，最多叠加20层，持续10秒。"
+      },
+      "1378030560_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030560_1.MGEDescription",
+        "text": "连击每累计3000次，获得一枚战术道具「联盟千岁」，造成7800%攻击力伤害；每次命中弱点，连击数+1。"
+      },
+      "1378030570_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030570_1.MGEDescription",
+        "text": "记录最高连击数，每次射击伤害倍率额外附加最高连击数*0.02。"
+      },
+      "1378030580_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030580_1.MGEDescription",
+        "text": "武器技能充能速度提升20%，技能伤害提升25%。"
+      },
+      "1378030590_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030590_1.MGEDescription",
+        "text": "主动技能充能次数上限+2；每次释放主动技能，返还50%技能充能。"
+      },
+      "1378030600_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030600_1.MGEDescription",
+        "text": "技能可触发暴击，暴击率与自身暴击率相同，技能攻击力提升100%。"
+      },
+      "1378030610_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030610_1.MGEDescription",
+        "text": "金币获得效率提升25%。"
+      },
+      "1378030620_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030620_1.MGEDescription",
+        "text": "每波次结束时，获得当前金币20%的利息。"
+      },
+      "1378030630_1": {
+        "source": "DataTables/MGE/DT_GPMGESkillDesConfig_BD.json#1378030630_1.MGEDescription",
+        "text": "金币超过10000时，每多出1000金币，伤害提升7%。"
+      }
+    }
+  },
+  "bondStages": [
+    {
+      "name": "壁垒",
+      "count": 2,
+      "passive": "1378030220_1"
+    },
+    {
+      "name": "壁垒",
+      "count": 4,
+      "passive": "1378030230_1"
+    },
+    {
+      "name": "壁垒",
+      "count": 6,
+      "passive": "1378030240_1"
+    },
+    {
+      "name": "共振",
+      "count": 2,
+      "passive": "1378030310_1"
+    },
+    {
+      "name": "共振",
+      "count": 4,
+      "passive": "1378030320_1"
+    },
+    {
+      "name": "共振",
+      "count": 6,
+      "passive": "1378030330_1"
+    },
+    {
+      "name": "狂战",
+      "count": 2,
+      "passive": "1378030340_1"
+    },
+    {
+      "name": "狂战",
+      "count": 4,
+      "passive": "1378030350_1"
+    },
+    {
+      "name": "狂战",
+      "count": 6,
+      "passive": "1378030360_1"
+    },
+    {
+      "name": "瞬暴",
+      "count": 2,
+      "passive": "1378030400_1"
+    },
+    {
+      "name": "瞬暴",
+      "count": 5,
+      "passive": "1378030410_1"
+    },
+    {
+      "name": "瞬暴",
+      "count": 8,
+      "passive": "1378030420_1"
+    },
+    {
+      "name": "狩猎",
+      "count": 2,
+      "passive": "1378030430_1"
+    },
+    {
+      "name": "狩猎",
+      "count": 5,
+      "passive": "1378030440_1"
+    },
+    {
+      "name": "狩猎",
+      "count": 8,
+      "passive": "1378030450_1"
+    },
+    {
+      "name": "叠叠乐",
+      "count": 2,
+      "passive": "1378030460_1"
+    },
+    {
+      "name": "叠叠乐",
+      "count": 4,
+      "passive": "1378030470_1"
+    },
+    {
+      "name": "叠叠乐",
+      "count": 6,
+      "passive": "1378030480_1"
+    },
+    {
+      "name": "血怒",
+      "count": 2,
+      "passive": "1378030520_1"
+    },
+    {
+      "name": "血怒",
+      "count": 4,
+      "passive": "1378030530_1"
+    },
+    {
+      "name": "血怒",
+      "count": 6,
+      "passive": "1378030540_1"
+    },
+    {
+      "name": "疾风连",
+      "count": 2,
+      "passive": "1378030550_1"
+    },
+    {
+      "name": "疾风连",
+      "count": 4,
+      "passive": "1378030560_1"
+    },
+    {
+      "name": "疾风连",
+      "count": 6,
+      "passive": "1378030570_1"
+    },
+    {
+      "name": "灵能",
+      "count": 2,
+      "passive": "1378030580_1"
+    },
+    {
+      "name": "灵能",
+      "count": 4,
+      "passive": "1378030590_1"
+    },
+    {
+      "name": "灵能",
+      "count": 6,
+      "passive": "1378030600_1"
+    },
+    {
+      "name": "储钱罐",
+      "count": 2,
+      "passive": "1378030610_1"
+    },
+    {
+      "name": "储钱罐",
+      "count": 4,
+      "passive": "1378030620_1"
+    },
+    {
+      "name": "储钱罐",
+      "count": 6,
+      "passive": "1378030630_1"
+    }
+  ],
+  "baseline": "Shared audited card facts and selected Numerical compared against the supplied formal Content; no runtime formal-catalog fallback.",
+  "limitations": [
+    "Only client-visible card/bond identity and reviewed effects are published; server draw weights, upgrade odds and reroll rules are not inferred.",
+    "Health B5 formulas, healing-rate/interval execution units, skill-charge units, the infection system's 4-target table cap versus 10-target call, dynamic buff-stack operation and the Alliance Chitose tactical item damage remain unverified.",
+    "以伤换伤: description says +50% received damage, Numerical130042001 is DamageBearRatio B1 -0.5; no description value is published.",
+    "血怒: impact executes Numerical112044101_1.HpCalScale=0.75, not unused Modifier112041160; damage is selected from the executing Numerical row.",
+    "折射跳弹: MGE1317136002 uses one of two mutually exclusive SimulatedShoot calls and explicitly passes the current owning weapon. Parameter1=0 is pinned as a positional argument, not asserted to be a NumericalID without the native signature. No independent Numerical row or final damage ratio is invented.",
+    "破绽飞刃: child has no inheritance overrides; parent NamedThrowableSettlementConfig.Damage selects121900101 and NZProjectileBouncingEnemy.BounceNum=3. Native projectile execution is not expanded.",
+    "连锁索命: MGE1317139001 loop0..min(length,9) and AddInfectedCharacter(duration12,max10); DT_InfectionConfig.Buff_Rogue_1317139001 has DamageShareRatio0.75 and MaxInfectionTargetNum4. Final effective target cap is not asserted.",
+    "元素噬魂: per-element maximum events set flags; at least two flags invoke four ModifyBuffStack(type0,value150) calls. Do not claim a final300/600-layer cap without native operation semantics.",
+    "灵能4: UseTime1/2 increment by1 on each corresponding weapon skill start; on successful skill end, once CheckSkillCanCharge passes (or after polling), charge=ChargeEnergy50*count then counter resets. No unconditional refund-on-start or time-based formula is published; max-charge B1 rows add200 raw units per weapon, conversion to extra charges is unverified.",
+    "血怒6: 112041183 configures HealingRate B1+5 and HealingRecoveryInterval O0.1; health checks apply/reset it. No per-second healing amount is inferred without the native interval/rate formula.",
+    "壁垒 and 叠叠乐 retain previously audited mechanisms; changed shared description alone does not prove changed execution.",
+    "壁垒2: omitted the inherited prose MaxHealth+20%; Numerical112031019_1_0 uses B2 without a reviewed formula. Healing+20% binds B1 row112031019_1_1."
+  ]
+}

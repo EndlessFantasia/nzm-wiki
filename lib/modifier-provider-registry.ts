@@ -42,6 +42,17 @@ const overlimitCardSourceSchema = z.strictObject({
   season: z.string().refine(isPreviewSeason).optional(),
   id: nonEmptyString,
 });
+const lighthouseCardSourceSchema = z.strictObject({
+  type: z.literal("lighthouse-card"),
+  season: nonEmptyString,
+  id: nonEmptyString,
+});
+const lighthouseBondSourceSchema = z.strictObject({
+  type: z.literal("lighthouse-bond"),
+  season: nonEmptyString,
+  name: nonEmptyString,
+  count: z.number().int().positive(),
+});
 const originRuneSourceSchema = z.strictObject({
   type: z.literal("origin-rune"),
   id: nonEmptyString,
@@ -76,6 +87,8 @@ export const modifierProviderSourceSchema = z.discriminatedUnion("type", [
   cardSourceSchema,
   overlimitBondSourceSchema,
   overlimitCardSourceSchema,
+  lighthouseCardSourceSchema,
+  lighthouseBondSourceSchema,
   originRuneSourceSchema,
   originAffixSourceSchema,
   originTalentSourceSchema,

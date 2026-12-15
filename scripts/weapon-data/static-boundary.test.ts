@@ -38,3 +38,11 @@ test("static boundary rejects complete Lock markers in deployable files", (conte
     /Weapon Data Lock leaked.*lc:120100240_1/s,
   );
 });
+
+test("Modifier row keys with a shared prefix are not Weapon Lock leakage", context => {
+  const out = temporaryDirectory(context);
+  write(out, "_next/static/chunks/index.js", 'const effect={row:"lc:120100240_1_0",operation:"B1"};');
+  assert.doesNotThrow(() => scanStaticWeaponBoundary(out));
+  write(out, "weapons/leak.txt", 'source="lc:120100240_1"');
+  assert.throws(() => scanStaticWeaponBoundary(out), /Weapon Data Lock leaked/);
+});
