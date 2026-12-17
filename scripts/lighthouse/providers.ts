@@ -35,7 +35,7 @@ export function projectLighthouseProviders(registry: ModifierProviderRegistry, e
       const effect = resolver.resolveEffect(expression, {}, `lighthouse:${key}`);
       return effect.facets.some(facet => facet.consumer === "damage") ? [{ expression, context: { recipient: effect.context.recipient } }] : [];
     });
-    const basis = [`data/lighthouse/evidence.json#selections.${key}; importer compares consumed baseline facts and pins selected preview execution/configuration. Only attribute identity is indexed; dynamic stacking and final damage formulas are not inferred.`];
+    const basis = [`data/lighthouse/evidence.json#selections.${key}。按正式客户端核对属性身份和执行配置，未推断动态叠层与最终伤害公式。`];
     if (applications.length) result.providers.push({ id, label, source, applications, evidence: { kind: "reviewed-chain", basis } });
     else result.exclusions.push({ id, label, source, reasonCode: partial ? "unverified-evidence" : "not-damage-multiplier",
       reason: partial ? "已确认机制仍有数值或执行语义缺口，未得到可登记的增伤属性链。" : "已审选定属性不产生增伤分面；额外伤害事件、跳弹与功能效果不作为伤害倍率登记。", evidence: { basis } });

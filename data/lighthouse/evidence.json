@@ -4,1306 +4,1302 @@
   "files": [
     {
       "path": "scripts/lighthouse/review.ts",
-      "sha256": "a69f9bfae6b416123e7859a1408bd15ff84bf8d9aac8375d3a6669df1f3dd188"
+      "sha256": "253f4a147c2d0d9836aa3b569f342bbeb32bd4aa7cf20f7166b43ec8b504b67c"
     },
     {
-      "path": "MD/_local/preload-20261214/Content/DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json",
-      "sha256": "34e9a7692720611166e88515a9f5e808e9c53b11c4e813f783ea6a19192dffba"
+      "path": "refs/Exports/NZM/Content/DataTables/HuntingGroundRoguelike/LightTowerRoguelikeWeaponModTable.json",
+      "sha256": "40038c6baf4c4f705911ebab3dc70044c9d1e44d2bb02c0192c64de9a7561ee2"
     },
     {
-      "path": "MD/_local/preload-20261214/Content/DataTables/LuaDataTable/WeaponModSetTable.json",
-      "sha256": "e01a591b73d47ad941591136c1e117fa3accf336fff82b4c42c0e63cc12c9b1d"
+      "path": "refs/Exports/NZM/Content/DataTables/LuaDataTable/WeaponModSetTable.json",
+      "sha256": "4700d3ee23648e4cf748ebd8dfcfc15622012fcae30699645d0048a60ec4e2b7"
     },
     {
-      "path": "MD/_local/preload-20261214/Content/Attributes/AutoGenerate/numerical_modifier_config.json",
-      "sha256": "99e9c12c25bcf85d20937eee8485231d804be646a2fd9608d278caa949d98168"
+      "path": "refs/Exports/NZM/Content/Attributes/AutoGenerate/numerical_modifier_config.json",
+      "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/DataTables/Buff/BuffConfigDatatableNew.json",
-      "sha256": "0b677b9f6ce040c57ac082557991eb9252aab1d5f875b5e08119a9e51eb0e68b"
+      "path": "refs/Exports/NZM/Content/DataTables/Buff/BuffConfigDatatableNew.json",
+      "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
     },
     {
       "path": "data/overlimit/current.json",
-      "sha256": "9aa73a7580732aa800a9f77b72cfa072e325e340619028aa4622219daf97c361"
+      "sha256": "45b5c02863b5f7b33ee42b8cb33690dd141446ed548b26d4bb645e13cc241a11"
     },
     {
       "path": "data/overlimit/current-evidence.json",
-      "sha256": "3c140bb33f82a6c6783a0031c460465621730fc402042c29c2f50491e8c5c4e2"
+      "sha256": "28ebb153ce3e4a36bd5bf140b25dcff5b1472f199829f213a6e85a0b8e54521f"
     },
     {
       "path": "scripts/overlimit/current-card-source-lock.json",
-      "sha256": "363876b6bed221e366ecca7aef3e840441d2fbd2c9e87c4ef675dea75a6c4dfe"
+      "sha256": "3e4b0562cf22d56ed5b2b9bd31a9eb4727e8fb5af8704506210474a79c6d49bd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317100001.json",
-      "sha256": "652c945c7fdf80808054b135666803d0caa23132b6db85b83b9030ead152f9a7"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317100001.json",
+      "sha256": "6429183a19b6fe0705e6152caecbe28481716a3c4e1bbc269bab1d5cc6e04b51"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317101001.json",
-      "sha256": "51874681a66bceba8af938948bb68641bfc03292d9cdce3cd6453213cd0f9ede"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317101001.json",
+      "sha256": "d98216111f3a5a5bebcf93c3967125a8fbc07aa77a2f0a9d0c24935e845ea47f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317104001.json",
-      "sha256": "974676016dbb15fb19450749f04285de0bc266937d7b9e1a94781a2509bce918"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317104001.json",
+      "sha256": "8838a961f93a2a34dcceab856cf66d0361032b84aaaee387de6517eed7118d68"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317105001.json",
-      "sha256": "d5eafe5ea66d1144bc61e361b95883a6a39e1b2b0fd62d8f79555b5a45d997c5"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317105001.json",
+      "sha256": "4de1eff40eceffbebedb4eab9e3c44e1bc12f44aa6bf7caf2e7e62f90f67f14f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317106001.json",
-      "sha256": "ae4452aa5163230ce36a92bdf662e3075e715e0a07b2589709bfa217ea8f1a57"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317106001.json",
+      "sha256": "e966b5bc3a3eb91b2d1ca154df644793553923646eb25bceb2ea39f9278742f2"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317107001.json",
-      "sha256": "5dda5144991503b25286c4367178d01b338e286bb2d81a2f2806c34e1e465653"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317107001.json",
+      "sha256": "38dcdcf0cf8cc1d8686206da5ba323d5562a0cbe03bc9cff4dc431e8ee676561"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317108001.json",
-      "sha256": "953a7bbe6c5e7810f609133ca2c36e4f30a3bc58f41029a9fb751b194675cbe3"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317108001.json",
+      "sha256": "4a7b50eb14a0594ecf6708ffc09094083478f747a3fd025d3422b1e0da9ba963"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317109001.json",
-      "sha256": "e8e478b4c9e849b5364f6c1d91ee5ebfe4e40cf5bdb407fe5bcf86125779d31c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317109001.json",
+      "sha256": "38d4f7ee3886e4eb43091ae5108905fce385f42bfb4401dfb875052e898a50b0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317110001.json",
-      "sha256": "18c09f3c774aa507fc75ab1f574d953c79187430cc41dc38fd3122cb65dd2625"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317110001.json",
+      "sha256": "f44a88e54a668be4f76b98abd2ac64606a7eaf064c25a5e988093666f283ec83"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317111001.json",
-      "sha256": "5cfea88ba225cab717d21723175df035ea00f0392b5f531005bc76d71b1231a8"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317111001.json",
+      "sha256": "5cd673f5a1f1e1af9191cf9e74dc06be00fee0d3bffc4076e119ac114be832f5"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317112001.json",
-      "sha256": "1f4bb4b2c5140d602e8d890d318145ef36f5773c361287bf787884f1e0882441"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317112001.json",
+      "sha256": "38edf6bfbf9f8c7d54902152059c588a3e82ef80f1f5761cdc2908a08f1bbfeb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317113001.json",
-      "sha256": "659bb9756f345c0d2650419d1213367ae11ce6a63f885936942715fb43599c87"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317113001.json",
+      "sha256": "67158f3a76400d47caf698c69133b2eac5dca73e602f265c4d326627a8e67df8"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317114001.json",
-      "sha256": "893a8f37f8e48f0fb890649d641cea01537e324c2d8a14a5fe8f5f1f9490523e"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317114001.json",
+      "sha256": "3a58f3d0ed91730d557adbf1aae5bfaa2cb01967fa7f34fb95f688db0a3a3523"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317115001.json",
-      "sha256": "a07d148b9bf4a45e39c2ac38d8c6fa91ccd7a5d4b12055164554540ff7e89d2c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317115001.json",
+      "sha256": "8613327a6ab6bcc9a84f58aa7a0d2468eccc8ab9aa81c20dc37ecac95fd1990a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317116001.json",
-      "sha256": "9c36443e55f54abcf164a5c27344b23d489bd6855b914f073a8fff1ba96ecff2"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317116001.json",
+      "sha256": "ba7d78586fb10952d1e54dd4d34f7d69b011dac6cd1d82047eeb20bdf9860eca"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317117001.json",
-      "sha256": "3f8c57e833f1951162261d714a06338b22f489dd7b0b7bde65aeeb8781abb2f6"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317117001.json",
+      "sha256": "86164316521fe9bc1df9374cdaf23f412d30f413a36ef7b54cf6224b2a27bf3d"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317118001.json",
-      "sha256": "7719227e241582676b1b5f479c582eeb0c9f956b5c3b0ce191305466f3d0b575"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317118001.json",
+      "sha256": "d8b548b6d4440489d44f12e514db03b7b0853d6d1e3fcbf3ab46eab34c606f18"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317119001.json",
-      "sha256": "17eab401a03030f1928438c6b94ab085382711bcf0dc92a866729460350a6920"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317119001.json",
+      "sha256": "981f56e2a66952c9023c89ead391a0023090574963b8bc0a5fa75aa5cc55a016"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317120001.json",
-      "sha256": "968b64e69a5ea6b271264316f895ca8e2ce0533858ef1c4f8892e6deb5452fd0"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317120001.json",
+      "sha256": "906f3b64721b713e4667625377a73895b2eed4c4007d6d096c1f29b7d4393753"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317121001.json",
-      "sha256": "1a76789f354c6e1739800667bffdf6bf3323ce54518d599cc8956156c0ba043e"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317121001.json",
+      "sha256": "291ab6c7a7d67e0238c20049f36cb524d1cb5be4cd65a4fc41f97ac3730579d1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317122001.json",
-      "sha256": "d82b86b50ac68dc39f3a68889c3521c1cc453af238c253ab04a0844eda0f2b03"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317122001.json",
+      "sha256": "a0ac86d0edd42055de334322d41ebfada9d046d4ce7db365a5cb8455e6efa5eb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317123001.json",
-      "sha256": "12c96febbae24cb65b714b464a77f21c9d84c041734467266a6869f53183fe09"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317123001.json",
+      "sha256": "67b1cc8094dbe7c59a4649a594366a7331f6678792a82ecf962c60cd32b87f15"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317124001.json",
-      "sha256": "d648c31144a6539627ff29e5a3f28aa90a47f81a7bf2febbc2b5b9385e32f5db"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317124001.json",
+      "sha256": "340efe2a518165dba7f4a4c919698ed40804498adb5a2c7d8336891c4a2adaa0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317125001.json",
-      "sha256": "a886347294aa99540f7c234d4263c95721d2081a0bf36e274699ac507ca284d6"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317125001.json",
+      "sha256": "f7b9434887331bd9bed24c3c13aa8cba35f083fc33d2c0d841f7d5d9dad19601"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317126001.json",
-      "sha256": "4ca509eb5ef617511a5eceea2cfda092d9504b22607cda1bfcc1d5aecaeceb4a"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317126001.json",
+      "sha256": "81c5e2efbbcee4645dbbac6da3afb2f2ed81baedf36b7587fc0b762e0c32fcca"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317127001.json",
-      "sha256": "224ce77a0f31b334c89ff26a91384030c41b0a416a6de620514bb33f9adfa101"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317127001.json",
+      "sha256": "92947b6a5af67e8f64d67f50accaea9290bbcd7aea31ad34bf54975e19add3a8"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317128001.json",
-      "sha256": "e427d68e92bd8cd88ea7cd280eed3e07b292db0c025438966be4aa3e97b68f27"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317128001.json",
+      "sha256": "58e009ca47ce94bda98533e145cf47dd445dd0480ae30838849047cd6a5b8964"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317129001.json",
-      "sha256": "06b02611fb8221a24699281ffd4bf708f452e66fa293f94263f09c0a4d85b4a4"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317129001.json",
+      "sha256": "e21a5dce3dd9304430ac22cb549bd4fae86839696ccb947a90d33fbb2e4cafdd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317130001.json",
-      "sha256": "924a0105f473853055d500c78c5039f39b2ee459ce0e1703f78b4cabb67267d7"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317130001.json",
+      "sha256": "3b932b6aa7ffece70e7efdb21d0d41fc82083044bfca9b50c648a47761d5ebff"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317229001.json",
-      "sha256": "1765e68ed189371a2ac85605ee30cf4e6c651e6d10d6bf9320223b1900543f16"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317229001.json",
+      "sha256": "e0b1ddc4404a0f7d2a89ff9e58caee8ca47a3841c33d1cb2686f98061518076a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317230001.json",
-      "sha256": "df41ecbaa639279fd30279df0e0657292ca36da66a97df548a1f219b9c25bbfc"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317230001.json",
+      "sha256": "4944fe302b5c0becca59824e177997187072cf89b2ba73f796c129d18372dd03"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317231001.json",
-      "sha256": "cdacf71d8511a0af00cbc2a28093c5d3642cf3fb0114719fe6c6585f7d21c7e2"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317231001.json",
+      "sha256": "6d0b0e6cf1f83cc99403169182efb3725b985f7d59fcf20ddd0420d9049531ff"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317232001.json",
-      "sha256": "0a887b26fd8dfe06b73199e896f8a3e4dd83b3b9559cce581d70bbab72f712ce"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317232001.json",
+      "sha256": "ab507d26ada7de0d2756a632b78975427f4e54afc308ffd32dc6266035d3165c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317233001.json",
-      "sha256": "68e583e9b0c50d4984c0dc8686ff414182b98f05c93f5b9b9132b65a90ccb89c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317233001.json",
+      "sha256": "f67ecc25cfa826bfe74fc0ae61a76bff0b7a62af88e66d85c7bf356dd23697ff"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317234001.json",
-      "sha256": "81ccb9f1d0102db1ccec70801ed67f70b182e28bb9fa9d27ce4b5f0c80576727"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317234001.json",
+      "sha256": "2e8a808d32ee2b75fc995dce137de1c46c1d5141fb7bbe018ee28671f71f4443"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317235001.json",
-      "sha256": "744eede286a1300fb39b7f56761a97135cc791d594128bccc2127d479040280c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317235001.json",
+      "sha256": "3ed7e2b6fd37e7cc37bcf144b01f790173e4202045d342c0ea9c842fea5cc648"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317236001.json",
-      "sha256": "00bc7fc8a46537ba52cce37ea34da57c6893d240e50eaf22637a9ddf1ccbb84b"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317236001.json",
+      "sha256": "5ee969a7ff45926cee1a27067f434ed6cbe4f04cc37245b33292482b5372debd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1315237001.json",
-      "sha256": "099ef456bc42949ec943d104ea5d3e449df070930900a2a7c815c0169c3f913b"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1315237001.json",
+      "sha256": "10d7c79d6328d9145a654baffc13d6ffa48118bbc562a3378b36c66a12d01075"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317238001.json",
-      "sha256": "165a1b1c3e535780c5f0abe2ce341f2458e7798f8334a87cf8df7d2d3f725901"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317238001.json",
+      "sha256": "ca27f9a979df57d4c333ac3888c41be0f865f02c0c68c79ea774840286bce9f9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317240001.json",
-      "sha256": "97030a178b85e9ac53fe32bd65ff9af9c89af22f945451258e9850414d64b05f"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317240001.json",
+      "sha256": "32c486ab83679d776f7b9c19c8d2b0a6d256c135806834ea973cec9f7e2efab0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317042221.json",
-      "sha256": "20e8e7e1fd09e52575c0f506bd43b81d8da3d97174392dc574f8a4ec5a66385d"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1317042221.json",
+      "sha256": "fa3ffe4651319023f626212df640838f648109ab62dc08c259e19415c5b02864"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316198001.json",
-      "sha256": "80d9c6d8db58f8546dd00d60615d975eae7cbf3d13c1df0ab4b8598f5bac1772"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316198001.json",
+      "sha256": "abf9caf90d311eb24b0b8afcddcbd500b94c0c147cde3b61ec7f9bb14bba2a07"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316199001.json",
-      "sha256": "9bf3e474df8a1458de8e261b3fcf5a45b6251054df6e5f99e10de5c43632629d"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316199001.json",
+      "sha256": "7f1d6befc2adaf9c91e49863a5f960cfa852bfec4f16ed21b2af836e5c198dd0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316203001.json",
-      "sha256": "82dba1d195d1b2187d4c47136f681a1c3d1f33ae2b60b66eabb08bf36fb930b4"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316203001.json",
+      "sha256": "8cae73051a1f08a9b7df90882a73776ac2ed6a0c8fa1e1dd38dd146906ae2817"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315114001.json",
-      "sha256": "3f6ee43e1addcdd77ab4d4df3020c9362691be8f1fb4b1d455b9363c4dbb8816"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315114001.json",
+      "sha256": "1e4e086352a6f544394935d4af7e5d303e9bd261a739a94c4b1689edaf15bdaf"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316194001.json",
-      "sha256": "f12a30aff05366ef14406118b594d27433b40a4b780371963c0872085d1e7d7f"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316194001.json",
+      "sha256": "060a2d52a910210e2be72abe90bc912fe3ceef1a0d2595518dac72ddc6579d0c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316200001.json",
-      "sha256": "46756300d5c31d5d3a60cd9fa4744d307fb94673c3fe31fd60f01e997571461c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316200001.json",
+      "sha256": "4a89b44771625c27226ee9ea532c9297f35a4e7d72a8d2299eed2747a4739e45"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316201001.json",
-      "sha256": "3661b6f736c462e83945b32e520e6a4dfad9995742212772b39ebd5d33887097"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316201001.json",
+      "sha256": "e069cc9d38fcfaf34d5be87f49813413b19ce8d2f9735ff7e99ed001f284e61a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316202001.json",
-      "sha256": "3757ada238eef3c93db1119943ef51f532510b24d017de8ce2e3894c3006901f"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316202001.json",
+      "sha256": "1279fb8d090891575a113ed3e6bbe705b53fc47f26705f3e6f495b0c932f4ce0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316204001.json",
-      "sha256": "50501c8e7837794edb8558d80e6cbd5bc8b206bec81d8f17feeb0ff8b6d3c730"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316204001.json",
+      "sha256": "734e90ced22b4fdc0f8abae4fba5c55695bc3626b48c5d19c1ef348c3a481a56"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316205001.json",
-      "sha256": "22adf4d560039859ccb5b6d4511105cfa3c308c06357cd9a5720fbb9dfda59d1"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316205001.json",
+      "sha256": "dd5a5bf89460e992af172efca232cfb294e6081efeabae1aa727b07df490517c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316206001.json",
-      "sha256": "d6312f351634883b9c883ba309d864a82b1404dd3713fa45f377336a1a9fce5f"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316206001.json",
+      "sha256": "31c4eda6022912c73ff997cad18b94b568a4681046b54ede2333646942cc8526"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316207001.json",
-      "sha256": "3cecd2a9d87f29e7ee34c2b9218aa0a7d092e447aab236cf1ba5b3896ca97999"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316207001.json",
+      "sha256": "805508705312bf909e5766ce53276a3c075c2404300f55a30952b797baa32d71"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316107001.json",
-      "sha256": "e88f52ede64233d3940fbd59c72598892667b47eee0cfd1032c8d98c425aad87"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316107001.json",
+      "sha256": "ee028930f233b19dc50912e701f296b3eefa3c3ebbb325caab127ac1035e9235"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Sniper/Sniper_20002000012_WBH_SWLS/MGE/MGE_1316115001_SWLS_DarkGoldPlugin.json",
-      "sha256": "a16f8ba6d7d4800d9f5cd7d56d69138dad407cc61d19ea9b1a9e72fbe297c36a"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Sniper/Sniper_20002000012_WBH_SWLS/MGE/MGE_1316115001_SWLS_DarkGoldPlugin.json",
+      "sha256": "9319734081084805497b1021f3bea3ac318158e8d40addc487f7856807738bb7"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312039001_JJSS.json",
-      "sha256": "e4fdaa690ce6b8c612345f00f69d5accd7ddbbfc9ebba0adab73488b0b34b222"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312039001_JJSS.json",
+      "sha256": "7a5ffd39e9e331d82205a7a0371a0d50a4efec1d8dcf99f80df972917640daae"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312040001_JJSS.json",
-      "sha256": "d2509a601d0db23b819320d7432a3bc1e76f82343ef005a74379089be9db5413"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312040001_JJSS.json",
+      "sha256": "01c7e1e80b8c2d54a906b64356b436eca4e3d1c689520593f295107a9667e1da"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316167001.json",
-      "sha256": "64933014453c58a196aea4fc8b7b0013ec8e3fc4c0c05a1d3c0a21f9bd4fcfe3"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316167001.json",
+      "sha256": "3a035a22ce72d7ef1e007c2f56b0de8a2818ce21b61752f1b3825e85669ac2b9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316103001.json",
-      "sha256": "468d436f307a0722386b27e1d0d1fc0ced010d0946cb291aa6ac2eb99a427ab2"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316103001.json",
+      "sha256": "c3bfa7e14f07b449b8e1f96ae22f95c739dec6dd3f2889fd8ae59483f4e00bb1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316174001.json",
-      "sha256": "5173314e4029848e58305b3006010cae41d6332deee5981a4e6566d6ceb031ba"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316174001.json",
+      "sha256": "dbd0bc8472786e7f5f8b3bff399f2154093291fe730bcc83c8ce41b465eee1b0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315119001.json",
-      "sha256": "3f509d23b9164fe596ce50a8a54bd4890c821133ebd6efad999b89b696def755"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315119001.json",
+      "sha256": "e834e7f9d84fd2125df6f80a246c12f6ac58a483c02a6ec88ba199b14109acda"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315125001.json",
-      "sha256": "45ce650327f0fcc782a130ba0dbb47bc771d434f2aeb4739efdf5dd7c65d1c1c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315125001.json",
+      "sha256": "e56fd304d761c509dc772b9621637016f0378db3db7e49f1d2362abd086e640e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315135001.json",
-      "sha256": "5256c920ff2ae514b99ef6ce48ea4740fa759a1d2cb30aec5d19e2c0030067cf"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315135001.json",
+      "sha256": "6778dafd2ffaaf6a0771e4e6d1fee81ae27c0f45bac97715828070fdcc294f32"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/DMR/DMR_20014000005_WBH_SSLS/MGE/MGE_FanBu_SSLS.json",
-      "sha256": "b19dab619bee0a4df9e23358901ea9cb3267acc762030deef684a692289128a1"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/DMR/DMR_20014000005_WBH_SSLS/MGE/MGE_FanBu_SSLS.json",
+      "sha256": "3a17d0f03aade8e13fd6ef0b438b889eac5584ed9c560e56f7d5cd7df6acd07a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316155001.json",
-      "sha256": "439503fb864a7ce6233a3512d0a7a2fad249e47bccd5bbf88b8c372c29157ea9"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316155001.json",
+      "sha256": "53321e47bae5268d607cf2fcf6388b61fd1336481b7d469d479567a4b808cb49"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316168001.json",
-      "sha256": "98eece6348617fef3fc2caf952491bd486d23722e3ae8401f170534c0341ac4d"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316168001.json",
+      "sha256": "9d55e3aec3d23d1b518e175c5d0cc414c44a524df8af8e18d1fd8ed8a1305228"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056001_LYXW.json",
-      "sha256": "f924b9231323ca50bdab6172825b6f3546f9e1dd18f7a0db25b81a7ffc34ec2f"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056001_LYXW.json",
+      "sha256": "20e6aa1226bfc4842617a7c293e70876e2088715bc350f08720ba977dc16de76"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056004_LYXW.json",
-      "sha256": "905bf72f757d7890fdb651eadce55b85e08ded33afcb775f72cdf1cad703a40d"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056004_LYXW.json",
+      "sha256": "d9480e651072b3a272d2e7145e00996d7ec4a6532e5b7eab7bd1607e9d09f6d6"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057001_KUWU.json",
-      "sha256": "1361398d67a0dfad13a821ded07a5cf190f3937a9565226ae34aebe509a2ceb7"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057001_KUWU.json",
+      "sha256": "3f0e1848d35feac1533820cdf7d8f8abdf732a8da589442030c520c5c88bfbdc"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057002_KUWU.json",
-      "sha256": "193189ed9e9640119c88101d95a00975463bb806a7627b09b607f803f7591ad2"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057002_KUWU.json",
+      "sha256": "9588474fa8a449c1d2ea1b138bdf3793455fc4956deeef33aa62b8eb58adc746"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312063001_JJSS.json",
-      "sha256": "f9f65ec4d66e0aa4c08dddffa4042e680308a30362e3a05e03e31214b61ad756"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312063001_JJSS.json",
+      "sha256": "7e7be9056e3476e33a8e9ef3676148a4b4827b570232ef17d277ad78f5f5021f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316208001.json",
-      "sha256": "165141dd28f8fae6b83453d0ae74c6a8c584872f1bb09c37612f7e23a6a41736"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316208001.json",
+      "sha256": "d41364499890d24a8eeed090d076c863dd398455fcaae4bc5c2b88002abb5167"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316192001.json",
-      "sha256": "229a557d38915829a3bc8cb063d2988e10ab47b1c6c0808c6c4409cb79edc40c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316192001.json",
+      "sha256": "1a177781254339c5e75db4bce722a030beec4132afb4b36192a11b1ee91f6bb9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SG/SG_20003000031_null_HCP/MGE/MGE_1313031004_HCP.json",
-      "sha256": "88c9ac3d74c20813bebdb73a169601f516233bd8ad9d20b343f6f70cdc627263"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/SG/SG_20003000031_null_HCP/MGE/MGE_1313031004_HCP.json",
+      "sha256": "ff5beb05ec23888de2b498cad2efcc6cc034dd8f70e466c8455c857af10c233b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316195001.json",
-      "sha256": "fec4c56690f1d184d94220926b5db9a4b37c5568f7f4187b1cfd35b92fb5f271"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316195001.json",
+      "sha256": "c6903b9356d82265b67a73d673016a970f57e0923c0b1c85d2dc1ad0f76ced06"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316196001.json",
-      "sha256": "1295070e157906689376752c66891763afdfa229d25d5b4b7b4ce4aa01ecb0d5"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316196001.json",
+      "sha256": "3d3f67879ee95f0f5aa94ae5d2dbf89b53cb8b14f470fbbed2b6200fc687b78d"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315202001.json",
-      "sha256": "ec1107f28f686dd2002df8446dc658fa834c1de17fe33788efb137ee7345e14d"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315202001.json",
+      "sha256": "fa0417d8b9c203861b6cb636a8c68f12259180222ca85a102f05e3d25348e9d9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315203001.json",
-      "sha256": "b2784aa44ef6b861b2df9c98629f5846987b4e0478d1a829320f048e72dddad4"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315203001.json",
+      "sha256": "bdfbb31cceca9405995885d9887312922087a8f101897bc50f1807d05aa91712"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315200001.json",
-      "sha256": "655c4bd351a8c7feec8feb45858f2afc1906b5ab85ae4834bcdb9f04c72be49d"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315200001.json",
+      "sha256": "c702e9b56308e7a4eace0a1c5788059df6c96aa609418d9f8ac669622b6b18ed"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315103001.json",
-      "sha256": "6719b8401fa247f03513ba3588c6e6f642d6c29418022a05564a949b802f1f79"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315103001.json",
+      "sha256": "8ed1a2129ca5236777bf41a0298c6870dcf190cf4f4c8040f35282a2e51e8fdc"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315132001.json",
-      "sha256": "3831947cf837ec5826faeaf2cfa99ba37f043851cadc0b479424906bf0ecc5c8"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315132001.json",
+      "sha256": "5a1e8862bb335c0b7dbe86b7034260e8d6d8dfd6e8168c27dc383f98dcb640ba"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315136001.json",
-      "sha256": "08ce368e047508a95eec666dc1e95215bc55ba41f43e97e72feec52ad760a9c2"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315136001.json",
+      "sha256": "a9e4b406b6fdda4085d67617adb5162b44e434b734a229c81c3eee8b12c12493"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315153001.json",
-      "sha256": "78bed32dd1e567af65019aeca385f128e663b19db1acb6b215180a84ba659acf"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315153001.json",
+      "sha256": "ff71652cc710d39a831efff480b4ed4d3c128f1439afb68af2332b801d213b02"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315157001.json",
-      "sha256": "e6e8da24ead9dd25eecb6a1bb427113117026b9ae006bbe66f52c625d34f27a5"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315157001.json",
+      "sha256": "e050b207bc61d4bcab8e298a164b270618100f2126cfba73670d871847c82a96"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315170001.json",
-      "sha256": "235cf688eb80df8121f8f072325eddb8b7b69d2d1e33d7218adf3b29acc87b2b"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315170001.json",
+      "sha256": "3aac2e8b3c07b1006f8821f920cbf76124f6aeec34a745931de62e1eb7d16821"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315181001.json",
-      "sha256": "fd2a53631a645370b1bcfc1df72c284589c82adce4e1164ccff988229a238638"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315181001.json",
+      "sha256": "7f2b036b04fe8d14da88431f53f953e859e59df37a573af4671a06eeabb7f644"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314126001.json",
-      "sha256": "c92e81bb5e85e55539030b68771cd0c73a8e6181c3c0e5e4bd86b11102ffd3d5"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314126001.json",
+      "sha256": "440ef9ae2bc924cc6ddfade9fe79ab35036161895f4c6063f6a7e38895faa839"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314131001.json",
-      "sha256": "344506a7a4627854c75fd080235d4e4b35d7834c558ddd2b8ef87742600cacdf"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314131001.json",
+      "sha256": "c254033f3facffe72fac4dbf09e6697352f4a5ca68a51a802637715703797482"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314145001.json",
-      "sha256": "31a01af1b246da9469ba048355aae31678d39382eba6330c116f1ed8a2f32fab"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314145001.json",
+      "sha256": "ed8e8a8d20d118568f4429a93604733edd87e5d0910e08ec8fba8898389b5a3c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314149001.json",
-      "sha256": "a66fe56a86c834c2bb6c5af1c49cd97c57565526810362bd1973a0ae197898bb"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314149001.json",
+      "sha256": "35ed065dcb58b4461e110efd6b174c04dc2f5c8550992dcaf0e5c3650c5f79f2"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314193001.json",
-      "sha256": "7ddb787f9fb0993a7462b6105dc7d637bdf0fb7b7baaeb2b61100021262a25c5"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314193001.json",
+      "sha256": "169eb18ac1e00e44b3c8c71e62b77bdcde3b458b29f7dcc0767b49a7f41d7e69"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314190001.json",
-      "sha256": "b6a7bb91cb10c4601fe9f5d3dfe223832fc3e99eb60da52864b381aff5f9a87a"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314190001.json",
+      "sha256": "83ad3309d9ae810028b90979d2466ab45780149d82941c04bacb5f9e21374b37"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313105001.json",
-      "sha256": "e11a6d4d7f071194bf4d205d663e18caee46cae9cdc8c1d830920cde52995149"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313105001.json",
+      "sha256": "396e41a53cd287be331c1d323a36756e7c3f4bb2ad470409b626b4231f05bdae"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313166001.json",
-      "sha256": "7eec4517c933ad436466c6ad6d00ff7a326fdd44e1489a70049561de10199260"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313166001.json",
+      "sha256": "dada9641b8bb73cae69c82daefba7b203f217fc874b4ce1ee8e1ec5ff7ac7390"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313110001.json",
-      "sha256": "ce8d1eb0d429f93aa3dd76a44d0b44f871aef9d91b270546bcefd1a806aa84b6"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313110001.json",
+      "sha256": "4f08074f7843becc9e7eb0bbc1b7e104fd5ad60816e4d72671817662cb57db9b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313114001.json",
-      "sha256": "2af191b1bcc950a191f193de0077d76b0186990245800a4a81a32b61cc05c2e7"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313114001.json",
+      "sha256": "839f923e67abae1a59fb660ea3ecaa848249e68b81c26df6df50be438b97ce37"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313155001.json",
-      "sha256": "59a40870277aec672a3389464a754abdfab391e2c9bfc7f3c80177070f38ded0"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313155001.json",
+      "sha256": "eef528378f636fb0d8155ff9e426d513adbfc20974f99091dbb63d754217fe6e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313194001.json",
-      "sha256": "c41b9cef13cadf143f098a223f1989559ceebb771c469399bd0f124ed0f96274"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313194001.json",
+      "sha256": "920a06197f71d1ca564ca13ef8233c55ca9f224f5f2d512f196286b89b13afde"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313144001.json",
-      "sha256": "f2da2236d6603c5087f0c06bd350d4cb8e7b639eb751418b8de5ea5911a65649"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313144001.json",
+      "sha256": "a22c2396b8431ddb6948c995fa4285649a8750a6d583a221edfaf20fd9f9dfdb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313126001.json",
-      "sha256": "8ab2e2a9f58e3b0624420c89f3a968c44d72070050b085d046eab85078be11ad"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313126001.json",
+      "sha256": "04fcacea191beb23676c5d1201babf7b23b18c4595dba2198c4b51dd8b2bcb86"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314108001.json",
-      "sha256": "daca6e58a6a6b4f462ead214842d16b9484825b781ea0b80eeea0a35bfc4fbe6"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314108001.json",
+      "sha256": "7ae110173a92d361887391f30540d25b9901fb88121458f2fd585477b5539901"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316193001.json",
-      "sha256": "ede4b89c1542e7ce0c16c68ac3f6354d196f75396f945a81cff68fb3ec0d2400"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316193001.json",
+      "sha256": "d848cee4d8d49465814a817c44027815011c84d2ef651605505ad3f0c3ab6bd8"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316182001.json",
-      "sha256": "e5709a0bbd5931c6137fe85ca1adb1fae28eb8d0fa467ae9b63d944ab4b05933"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316182001.json",
+      "sha256": "7e881b112ba7d966434c977da9d29c951b4d0c4a6594f9dc18dce5ae660e1884"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316183001.json",
-      "sha256": "fdc0fef25b904f0228b378dc45b2f38f7f706f27663fcd46f9a62072c6e5f2d3"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316183001.json",
+      "sha256": "2458359ab1d365284ecdf6159834b07e7efac9fa99683512d78ab6f4c59c9653"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316209001.json",
-      "sha256": "125a6dbb4327f1e122603e69b30d8ca18abb8740dbc77878661d2d72f6388311"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316209001.json",
+      "sha256": "4d9bbc8c8b470241e81350c1d34e3ab1b64ffa4e8fff6638336c0b2f1c693488"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316108001.json",
-      "sha256": "20c484e58ff5dc7aeac77825150ed3593bada6484d8240ee68372a9024727372"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316108001.json",
+      "sha256": "f8eb0b78d15bfc9fc87f48f84f0d99c019a40b3d2de0a2e9100a04f872937bb1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315108001.json",
-      "sha256": "c463981755eefe5b434538c5856e9bbf1643ff80ae7111ec346ffa263b85d201"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315108001.json",
+      "sha256": "2e5a96591a9309649161fb1cffc23d82b2d4c24aa2b3dc5ce113ef8aff3dd444"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/MG/MG_20006000030_WBH_HSYD/MGE/MGE_1312074003_HSYD.json",
-      "sha256": "b9a54d84353292fdb8a2e2e3cd321391b1d67d6b0672e5f4318b686e8f1d92ef"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/MG/MG_20006000030_WBH_HSYD/MGE/MGE_1312074003_HSYD.json",
+      "sha256": "0eba40ba8d02a819bb9be832087948dfbdf5bcd0610349070b816527d4629c94"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068002_HSQHY_DarkGoldPlugin.json",
-      "sha256": "6e64efcffb8be11ce91801a8a9e8f988668bd78c6b733b3597c90b5379123956"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068002_HSQHY_DarkGoldPlugin.json",
+      "sha256": "7d43b9c8b94394c1e3a822e9e8f2ddf5bff7d4fc8ff9f8dcca08ce536db70544"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312038001_YMDH.json",
-      "sha256": "7847c5570f18dd6ee45148714d4d90986d89df59d15327b0e7f14b64dda6d3ca"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312038001_YMDH.json",
+      "sha256": "8e8327dc939d470ef4071d21a9839a2693db524efb6d6405dad00d97769676c8"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056005_LYXW.json",
-      "sha256": "9ae1689813295c5d559d699cd6e58ec8f429ea344d7bf9762c3a86a6cce77f67"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056005_LYXW.json",
+      "sha256": "54de529a389cd424d7818e430da86915c56c4c82d1194ca1749ac9ce42d8cccd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057003_KUWU.json",
-      "sha256": "43e0eb7ea15c84c484575faf0332dd68ccb983039da4e0faee4122b7ff82066c"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057003_KUWU.json",
+      "sha256": "543b1f4ea8424e6f80bc0ed427d0d7b7a1d7a2426e54573582eed3fff9408a79"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000004_JG_XHKX/MGE/MGE_1312066001_XHKX.json",
-      "sha256": "97ad8acfd2d222804b1d9d1ebbc797865f7fa9cb440aef93499d24a9410995e0"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Rifle/Rifle_20001000004_JG_XHKX/MGE/MGE_1312066001_XHKX.json",
+      "sha256": "fd66d45331715a3a608e0ecb5a2c099ad1ad07287cd2358bcd55e503d2455a28"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SG/SG_20003000011_WBH_JFZL/MGE/MGE_1312032003_JFZL.json",
-      "sha256": "a4b98fbcb6d68ec2f9dc1d2d4160a825582316ca894edf65ac86a2d6317abd40"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/SG/SG_20003000011_WBH_JFZL/MGE/MGE_1312032003_JFZL.json",
+      "sha256": "7bd72d963a7d54581334407391ba8de8a37083490513bc0a8673ec59f5baf7f7"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/SG/SG_20003000024_null_YYZS/MGE/MGE_1312062001_YYZS.json",
-      "sha256": "d8659ca56d5f610352a9fde2ae927cf972b729379b8c5db6092b746393df2914"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/SG/SG_20003000024_null_YYZS/MGE/MGE_1312062001_YYZS.json",
+      "sha256": "124076831c797220c013465921f362d89ebc40b56bf7afebfef990d7ff0686cd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314192001.json",
-      "sha256": "4f31c7efba0515a00c54758b70b8ae083c5760fdfe528763c14a241547741ce0"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314192001.json",
+      "sha256": "14a0c1e3c1e8bc02eb7d498f6df0c3cea187e7be05931ac0ac9efb4e6618c250"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313195001.json",
-      "sha256": "8d92fc8fde8af8b1f7c44969d8a22013ae974d418c194280c6290034c321afcb"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313195001.json",
+      "sha256": "00bf2395e53282ba1486f19c0a0f10289af2271ef079bc57bdca5cd5ee45ec06"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313101001.json",
-      "sha256": "f489a8c23062e301de2783c78eeb878136df1940321122f2f17ac0a3268d1454"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313101001.json",
+      "sha256": "90a33d7bb0d6775c1b01c8effb441240b8f2cd2bd4409133ebf46c95de38b7f1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313106001.json",
-      "sha256": "27b601451e3a920660afba7b03fc602674cc8eb69c8b7c03c16561513b095837"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313106001.json",
+      "sha256": "65da716159742ebbf71684a04e272698bdb964c6bd7708d0649cba4bdd05e45b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313107001.json",
-      "sha256": "9a7f9957c9796a0506e24875a948e4d25b254c1a437c929f26f0c17d0cf4a908"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313107001.json",
+      "sha256": "4fff721585a781a53429fb901cd1fa91de5fd2e3b200aaa3a0480a192a8c4040"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314112001.json",
-      "sha256": "e9acd1ce0599ba78696d7b10a5f4628000a20167bc85afcfdb87d8489c012ace"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314112001.json",
+      "sha256": "6af23dd00d758545e24b7d208a78c705a50953673aa88aa6a195aef421b81b74"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314116001.json",
-      "sha256": "b75260511f33c19c0289fa832ea463b5ce7577f58a05861e2dc813616ab24020"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314116001.json",
+      "sha256": "21a180deb7e92e8167faf7bf281e8eeb26d59afdf9aac36b5297587daf1421fa"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314118001.json",
-      "sha256": "c6af4c362125a2f4d28a2550e02c9eec6304cd683ff2e35ed873129728a6a8bd"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314118001.json",
+      "sha256": "b49630f5581abb6d203308db11a0a72aaaeb7d9a2414f27143b4d289af028614"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314124001.json",
-      "sha256": "205e8fbf57cb6f698edde54be4daf0b0f50199545b4c46f12960398657b39a35"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314124001.json",
+      "sha256": "dacd189f251be7e440118fd0b7106eb71779f93c3e10ae916db07915b9632228"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315111001.json",
-      "sha256": "c9aafa8b7e1f5221ddba1b0c9dc25cf42fa18c7dbac42d4fe661b3b439dec968"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315111001.json",
+      "sha256": "5568a41f4a6374ff6af513febc249a0bdab32b37351570be6ddea03bdf222118"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315120001.json",
-      "sha256": "6590864904c10051f65099ee6f9d76f8c5b0ddc89ce96dc556f47a2ff205c5a4"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315120001.json",
+      "sha256": "fcfc071b8a7a88cecd380f45c9703a375a13ee7d424ea1671536e0850987b1a7"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315126001.json",
-      "sha256": "e26a148a0837124ca35830c4c52bbcf42ea3c23dd3b34b2492230669d0c04776"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315126001.json",
+      "sha256": "f81e4886dab126b7de4337efb299d533b6110c8779bf1fbfc6014c46ba8c5dbb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315127001.json",
-      "sha256": "227d1c47769d35cee246b06e6aae00d7b77b45c04fa4234d71cbe7b8864171c0"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315127001.json",
+      "sha256": "4c09d3aa6452f77ca7dd14174f8ba8b7374bdf458a014763140d02840f365828"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314127001.json",
-      "sha256": "c75aeb4af459ca9ea5876de47ce20c665114d957b1dfa3c771eeff8b31688023"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314127001.json",
+      "sha256": "84e32f6a57c65b6e02763aba9b80533bc991dcdd174889c6b2bf18d00041f8ae"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313140001.json",
-      "sha256": "f5da4439976b06a8a0ee33293f45c0c04e95f236122779eecbd65017577046db"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313140001.json",
+      "sha256": "0493eff562a3a4dff4418648c2629e7223e4ee53a3d8ee2801a0219148d61ef7"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314132001.json",
-      "sha256": "0a9baccdb1675faf0059fe789fdf8f9d12a01f7313b67c01cb673a0e80d4f602"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314132001.json",
+      "sha256": "113adb999384716cc30e1910eab728f9b49e54f71683c3274f181cbbc0f73bfc"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314135001.json",
-      "sha256": "d356a11637e1b24899e4861a506372bb1e7928052558f3ae7a5219fcf47f507a"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314135001.json",
+      "sha256": "11cf2aef7318ccf3dfb1bed19aad2808acd5c0f367187543422b3d71ae865860"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315139001.json",
-      "sha256": "fb977828bee4fd7cd6aef1b400e04c64191747315c4e2353a4c82abc4ad3acf2"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315139001.json",
+      "sha256": "0a023eef93037d9ef3d7a2ca6c1fde0683879590d286d00e48e3f71397344fc6"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315143001.json",
-      "sha256": "655fe74124abe2fdd2136fbaf5f803a58387bf6beaf897c517a00cac0d775fc1"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315143001.json",
+      "sha256": "f43d6c192c5faff4d75caa6562032d642408d6b2fa2ffec5e58e5839f81ef97e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315144001.json",
-      "sha256": "28204c527c6d693e7c6a94c2419f2cdbe7f99aa4fac033b31082b0488fc4c9d0"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315144001.json",
+      "sha256": "b0483f527978da44cd82f249ed41e42773f882c7973bb8755f523e62ccabaa2b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315171001.json",
-      "sha256": "46d8491b38b9d31c0f9c10e1df0c252a3694ec2d95bbe777929ac948ccd5cacc"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315171001.json",
+      "sha256": "30459deae8872badcd65c444d453c7987e8148275fd193a3e7c5a0e1406bff5c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316210001.json",
-      "sha256": "3721d189cb03ea02911100aabf7a8fe95360556494a7cce31dfa95adac7b10de"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316210001.json",
+      "sha256": "6191f089641b6c4e2a592ef174e34fba9eb4dfab155bef390251986861f09a4d"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316211001.json",
-      "sha256": "acac86adcce3e99761c2e0f87705e8ce337cac26a7ab605664391c1d24a18d8b"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316211001.json",
+      "sha256": "8a05f75156223226f1bce791f8c41544a7b50f43363aea74d8d960d37366cb23"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316212001.json",
-      "sha256": "a2ce47cbb5082f21f20ed25384c29d7c03df6aee37495a07d63d5e91b84cd2b8"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316212001.json",
+      "sha256": "5866737bf1222440df14dcb670396ea7b77deaf0d8f1783ca37114eb1ab9a3fe"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316213001.json",
-      "sha256": "8ea4f2258f137dd35a9e6939d1e220a8d650e9e3621a21c2c6da387b87e04467"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316213001.json",
+      "sha256": "443a033e023e0d046002ce928f18a9d7819cd6475fabc0a23ddca5f933c4afb7"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316214001.json",
-      "sha256": "7b2925bd60ed1b321be531c7dd7450699ac0917e57d75be98c3cb905aa954b55"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1316214001.json",
+      "sha256": "d2f93466ef8964f22fabaec74ab295eb112597845a7614d23b15aa26e98c63a5"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315240001.json",
-      "sha256": "39a41f9dfee4498e619ff2fade6060825b63a8d0715e9bacdcfa37a88bb2a285"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315240001.json",
+      "sha256": "5c3b7fe04dede6adf6c57b92ca4041a2d8de53fe68dd8192196ccd99e8321c73"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315241001.json",
-      "sha256": "6f7d14d7381cdd642c7e07f944b8b52b2d557c852d7ea1e4b65c6ce8b57e909c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315241001.json",
+      "sha256": "6b3b3df723773aa0a64ba370a3e4ae9abaea8c708a04efc13f920f98a9ee2ea4"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313209001.json",
-      "sha256": "3279e4225d279be8bf374d02cb28f3e04f1771880ac05e95997bb0426da647ce"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313209001.json",
+      "sha256": "f58e0cc11464efe1e4aa999d8bc6965771b397b0d410bc5cb3509dcd23dd0319"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313210001.json",
-      "sha256": "b53aa1c625922bb3e6688f341f6e435b547213e52b312ba65b140852b0a9a466"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk01/MGE_1313210001.json",
+      "sha256": "1c6c3127cc11dbc3a8c726c72f1d88228bb4ff6408e4d6c46cb8a621b35dad20"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316219001.json",
-      "sha256": "22667a5402f02c58b25feb36bfee3904eb4127805a0aa96e3fbf539bf55c3431"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316219001.json",
+      "sha256": "d5713f310225d804bedb8dbd50189a1f7a330cfbdfdb89796c1ab7bae6ba446d"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314206001.json",
-      "sha256": "661f2bdff68fecb11aae9a33ffec9ef2bedc10c2f5296ae1eb980e2c07463d33"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk02/MGE_1314206001.json",
+      "sha256": "d0b9c4f12e73f67e9d58b1d4acfc72088cfd08b4437b89f2a9b7ac5f4230a214"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316220001.json",
-      "sha256": "a0190194266a53bf49159264557912b8f53dd9e926fce4adcc3b27bd166b97f7"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316220001.json",
+      "sha256": "31df0c5e65351e27342075de59df9cd8a9a56a38d359a58019cdb3bb27171ba6"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316218001.json",
-      "sha256": "752e20c22fc0df17e76b5a61aba5e3ad32deeebabf82b3f55bd32f2e482d6e4f"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316218001.json",
+      "sha256": "f4eed28c7fc5a28a00259b6dfe663356ede9e30234db1911b28047566ca3c6f6"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315239001.json",
-      "sha256": "5000e22c7a5d8451455ddb08afc31da4fa48966ad6606088b15a62205720f47b"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315239001.json",
+      "sha256": "c336bb5c165e65e4420f3fc2e04bf3ab1a15577720cce5cdf0132b094cba959a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316217001.json",
-      "sha256": "6decf1b3b804c7ba99cda334d45aa508606dd75dcdc20ea9319e91afff1f6570"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316217001.json",
+      "sha256": "aafd3692cad887d33af9fc9583d8759f061f4f1a5468f7ad2122bd13bcf07deb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315238001.json",
-      "sha256": "8d8dfd856744504b6d2edf7f09831237a742e96ddb8999ed907aa9a558e30e66"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315238001.json",
+      "sha256": "accdccec7295e2aa1ad44a9fc8596170a29ffec3cd3915c2c90f23f0abf8c934"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315237001.json",
-      "sha256": "e91dacaf88a9d3d437da42892edaa73f48090cd8abbcbf8bc633b6c5b6417073"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315237001.json",
+      "sha256": "68d1bac944b07b46fb870f3f6d29a81da094b6a4a18232e5d054efc462f5744b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315250001.json",
-      "sha256": "297d83cf6ad3326c1eb3fb532ef7f2bca156fb90d1e57fedbd6b2d25459fd19d"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315250001.json",
+      "sha256": "5993fddb2ce5c09da7e7b985c7c8ef3a552f406a60b039b95a6b0824ffaf36e0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315229001.json",
-      "sha256": "fe56f7c2b53cbdc7ca320c9185b84f9d9c3532d6d7b41ec68cc8d2282b7de46e"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk03/MGE_1315229001.json",
+      "sha256": "a0330bf99135cac61d47425db02221ad03caca56016c1928b2a1853f05b5d629"
     },
     {
-      "path": "MD/_local/preload-20261214/Content/DataTables/MGE/MGEPassive_BD.json",
-      "sha256": "bf27a71a11ad066a9bf85c5cff48182869bb05dc55fcb12c7e451a02b6f7a030"
+      "path": "refs/Exports/NZM/Content/DataTables/MGE/MGEPassive_BD.json",
+      "sha256": "bfb36fb885aa5794fd26e6cd7b3f671cdf5387b64bbc5b9d549360b1342a35cc"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/DataTables/MGE/GPModularGameplayEffectTable.json",
-      "sha256": "72e8a07e876a8fbda6586b0763a87cee41d6116f821cd01138aa1c9300bc5ca4"
+      "path": "refs/Exports/NZM/Content/DataTables/MGE/GPModularGameplayEffectTable.json",
+      "sha256": "14e0c38d1e55eeff81ba64e40d75a41f6b2685dd732be8390023686e08c92854"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/DataTables/MGE/MGEConfig_Season.json",
-      "sha256": "3a4677f34a60f264a9a14e6182ff6f774e23d4b003907ebaef2fc63ba5b9a997"
+      "path": "refs/Exports/NZM/Content/DataTables/MGE/MGEConfig_Season.json",
+      "sha256": "c4fa16fe74ca75db45d022f3d40756910eb09db0e2ffefc4851178e666883572"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/manifest.json",
-      "sha256": "a7b771ed9e98a5896d0d54b41ef273855e6b42e7dfc5cd7376ec3aebd46cd6c3"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/manifest.json",
+      "sha256": "be8d2fe5433951e5f3eae8f22d300c3babb61ce5e76b7a52565a22ae3311b6f8"
     },
     {
-      "path": "kismet/test/20261030T094107Z-ad8201abe0ab46a59590e2b3e698119b/manifest.json",
-      "sha256": "c8210e9665497e10620771ef1966378078b0e767b4f2740c4e1381a06c4cf415"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136002.uasset.json",
+      "sha256": "01e85309a541e30dc6d9dfd454b5bc37a79a14ae7eea957c704f60f6ed171e3c"
     },
     {
-      "path": "kismet/test/20261030T094107Z-ad8201abe0ab46a59590e2b3e698119b/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136002.uasset.json",
-      "sha256": "2011c1cbb8fb603233ae894e970ba25cb9bf33f3d43ed342cc4e73c84e912a1c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_Projectile_1317137001.json",
+      "sha256": "02d46e2987d6f605f53291264a5bdeaf506bf98808c7100d2172bc857ddd0e0c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_Projectile_1317137001.json",
-      "sha256": "db308e738b89c8257e2b176ae7fdb1b2f16ee7758392e33ac87162535c1005cd"
+      "path": "refs/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json",
+      "sha256": "bf5dc6a8310d0e5c5b8c4876a45964caf7629d58527e9501e8b3f561a1d77900"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json",
-      "sha256": "89488392bd7ed4cf93365fbdbd7fb5b6a285ca8a1fe0be6e8f7e41124ebf0f1a"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317138001.uasset.json",
+      "sha256": "77e649088e8c225465e3dfcc9aaab40c70f8ea3bde11897823ff4e9fe62be944"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317138001.uasset.json",
-      "sha256": "dab3d0326e2ba85cbd74d64d119f147d6d8f3152ef35a6452323289076b74234"
-    },
-    {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317145001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317145001.uasset.json",
       "sha256": "34e453943840bca36b2219de4f9e2171d95eedb7051c207da6a376f1745b9742"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/BP_Projectile_MGE_1317146001.json",
-      "sha256": "954a75ac8f617a5d8c57b045974ebf2b3a057541f3a37038bd0e49fb0db73c0c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317146001.json",
+      "sha256": "0632dda88018a94ac72fae5be95791e73ae1bae5a2403a01c3faf6dc3cee2d1f"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030520.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317146001.uasset.json",
+      "sha256": "dd287520c1f53f9e34c2e2bc6d22f4662bb49828ce4223e1d4d2be5fe431298a"
+    },
+    {
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030520.uasset.json",
       "sha256": "debf842f5467ae3ed8e030e6dffc59940134454379869568dccccc48a984407e"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317131001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317131001.uasset.json",
       "sha256": "1561d4e3e902c3ad74bd02e2d73d99eb103dc7d5b7fd470ae7ef322bca58c6ef"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317131001.json",
-      "sha256": "3a438e6fb728337f1582d8369793a90f83734b99080a082599982839c156a013"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317131001.json",
+      "sha256": "20441019a5ce188ce48b37ebb3d170c280deb4e552218787d035a1d40725de82"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317132001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317132001.uasset.json",
       "sha256": "870a539954b4fe5354179b2606ecd28be4b6abd3c0e3e0e9746c07bfc4e93a57"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317133001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317133001.uasset.json",
       "sha256": "d683e2407cda5024691517a5de1b8ff63186686cde4b1529aee4d576a6a265d5"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317134001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317134001.uasset.json",
       "sha256": "e037c6f7a94d91e353ba2fdc58663a088c5fc5a818ffcb408f8b17e759fde1af"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317134001.json",
-      "sha256": "264ba4672f2b53cfcfa3b1aedc7a95043bcb89eb65df454b4dcb4500e4499e78"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317134001.json",
+      "sha256": "e9b0582fdc9a46258aaa9883fcc7b32dc418a845d8070dd61778aa538d4f50fb"
     },
     {
-      "path": "MD/_local/preload-20261214/Content/DataTables/numerical_config_composite.json",
-      "sha256": "b020657a2616fddb698c33d79b67440637e3cd8d88da889b1700e967040f2893"
+      "path": "refs/Exports/NZM/Content/DataTables/numerical_config_composite.json",
+      "sha256": "7fc9606bc86f95690f371a3787a1ff222f5b4510f571dd05812281296ae5d344"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317135001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317135001.uasset.json",
       "sha256": "96a9f2aaaaf1f3340e7179b35bd27ed37f086839aca25fcce6ac6e910fb13446"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317135001.json",
-      "sha256": "58df15c34ce6232c9b38d85cfe3f9abb6c61185d8b12e7fb51f35f7de5fd6630"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317135001.json",
+      "sha256": "20aeacb161c360babb37f84ae0ce89b29f60e35c15c389d61c2f1f0d9450bede"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136001.uasset.json",
-      "sha256": "8b5d166be676106990ec3a6bc3067bd81aa0fc6a4e0d89c5c2a3e16a1b73fda4"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136001.uasset.json",
+      "sha256": "c3459a9f7f7f3d8175c384efb31c8c4fbc9283b2aced5b2945e410a96eb6bb47"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136002.json",
-      "sha256": "7da810497f43ad618816b55594a294b592783173d48493354718d2fdb3eb6814"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317136002.json",
+      "sha256": "754eecd9621fd6bda694d0593baaccecdf3c5281e3bbbf3046f309a2f5e49b48"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137001.uasset.json",
-      "sha256": "9fd136fde5fcf8a4415a667183d3cd61eaf09d9e1272c4996ad0f6a0af588bb8"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137001.uasset.json",
+      "sha256": "7881ce1f0b636a0015f647e02a8ffbf8b60b500b958dd8727828c8339b9ad4eb"
     },
     {
-      "path": "kismet/test/20261030T094107Z-ad8201abe0ab46a59590e2b3e698119b/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137002.uasset.json",
-      "sha256": "72efd6aec3ce51d992d049835b020e7dc8b1d157619509fbf92931efc6a664e8"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137002.uasset.json",
+      "sha256": "ed40432978784913ef5cd858337efbba9f5ac8c0b14a50c942a88e64ca0e68cd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137002.json",
-      "sha256": "86f84fc3904071c7e0c7bc025f849a3258dfeb749ff541626ea9009ec7e6d254"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317137002.json",
+      "sha256": "c64dac28e8e342e19d3b52618c5fea21914a516cc2eabc69853cd3cdb6843ff0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317138001.json",
-      "sha256": "3eeea0bfedf0d68a6932f8377b611ed3977682f4dbd4854ad2b5b23f668b6b1c"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317138001.json",
+      "sha256": "4a42f534c4d2fe333bf15b91739305597c5211b8354c79bea86c16010a4d5545"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317139001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317139001.uasset.json",
       "sha256": "412a1056f095ae58e39bb2e55ac0336c785763746e7cb040dae5e7047e4407e9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/DataTables/AlwaysCook/DT_InfectionConfig.json",
-      "sha256": "69d77a2994d7bd6146f695021fa45243fd9e2e0f2d1860fedbc43d943a92abe5"
+      "path": "refs/Exports/NZM/Content/DataTables/AlwaysCook/DT_InfectionConfig.json",
+      "sha256": "4c94e4874e14677cd272fa2b5373bcd0625f958add29ba17e03cc93f09df8e45"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317140001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317140001.uasset.json",
       "sha256": "d9b8da55a55670fa67c4e9b1f7d70b0610b10146ae865c5a8337ba59816a75aa"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317141001.uasset.json",
-      "sha256": "baedf92708586c7cbb6cb2053b5a12dcf6961d9c85d76a7d065ffbd7d110bc68"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317141001.uasset.json",
+      "sha256": "75ee5f8afbd2128902543d48c50db0294a0be0d0bfb59d315b452400500b3bfd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317141001.json",
-      "sha256": "0f01fa429896250b506854c543488502b02e8c5f194bb9cd8f113ea843fb618c"
-    },
-    {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317142001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317142001.uasset.json",
       "sha256": "4975246204502749cf096baae55158e1fb03fc3f668876e515ff4526f69e0c14"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317143001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317143001.uasset.json",
       "sha256": "884712003a2a315a9b60cf6a115d73780e5d3629659f3df78979099e42f56040"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317143001.json",
-      "sha256": "6e74b0e2d7096477859a1a63043534289372959af1eae0cb37d613bb5dcaeaad"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317143001.json",
+      "sha256": "f6c79d8f15e60599b2465d805a60dd269379448376800a6eb4fc6d26397d8435"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317144001.uasset.json",
-      "sha256": "b75656f9e35a686a5fd9283cc6877c1c5b3f4192de5c5ef8e02c96e587f19e49"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317144001.uasset.json",
+      "sha256": "b41060e10b81250a442fc432d69781e37067b8f00feda965b44a84b77a609b3e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317144001.json",
-      "sha256": "1324cc1bd934a0e5555cd3192c794823d547cbf5112508fe5ac294197c3150e9"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317144001.json",
+      "sha256": "52b549805d6fcb041bf01cf0a172166ac259bb2c4eba674cf6a7d6e08c604a59"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317146001.uasset.json",
-      "sha256": "440f14ef9309047bf002ec006585ad948700f53ce3241b7a59c3e89b1cee27f1"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317147001.uasset.json",
+      "sha256": "e372f639ac4841ee9ad476f27296dcf3aab77c3187e4de3be1ff441c4088918f"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317147001.uasset.json",
-      "sha256": "52677970fb9c610220e0e33710f89d09fece8381de250844481c98c7dd92c5ff"
-    },
-    {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317148001.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317148001.uasset.json",
       "sha256": "acb50f74616f8694ba5b3033938099c9a406a28eeb1b2a6d705b20ac87a932b3"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030520.json",
-      "sha256": "72668240c5017b3b287bb2990eb48da4aba21a9f425fd76cbf094ce88592c3d7"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030520.json",
+      "sha256": "73e0395228c3c9a2e81dd0f695eee7af15aab3c9527b42a71a36c1c998f15143"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030530.uasset.json",
-      "sha256": "f3a619cf7836db6f5c7637e7def6f931e9b81a8da327e910ef06e4162fa758ed"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030530.uasset.json",
+      "sha256": "966dff1e970c9fd7ed56d82a077408957792c97e3d158ebfba0fa31b391f219d"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030540.uasset.json",
-      "sha256": "ccb69284db2144f0cab0326d9ae77ab1adc4f2ad325e81f1dc35873773b1d872"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030540.uasset.json",
+      "sha256": "c11e8d7bdfdea53ee0ed0d5e48bdeb0bcd9dcf70f3dd9c56f4676d2f68f2cc13"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030550.uasset.json",
-      "sha256": "5dbad81d8be0efbc2600e37aa855f18cc2b1475ade1413d1dedbfa82398408db"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030550.uasset.json",
+      "sha256": "f89e94f54288343bc38e999d3779e772b9966e464c99fe4275a954ef72db251a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030550.json",
-      "sha256": "06a9178ba5cf4fb09699650298f5d9598e523683979dc6e62f6be6550d630c04"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030550.json",
+      "sha256": "8a45acc7c5ac44e2de0d3bc548bd0cc108a59e7f253937846fe9bbb80ac63cbb"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030560.uasset.json",
-      "sha256": "340c8bd57384e5d9fbba1c2c65f68563da69df6791ecb681439c60072ccefbf8"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030560.uasset.json",
+      "sha256": "6163abc6bf257a5413cfab055abd276d456347b5506a5d232c32b4b546d1780f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030560.json",
-      "sha256": "c0867d687781d4c7bb963eb5631c6114c0a98ed463511f280461889638e94c14"
+      "path": "refs/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030560.json",
+      "sha256": "7a4c1c7dc5fb858a5864eb0a124027338b3f226ef56ed32f572f5253dffc9217"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030570.uasset.json",
-      "sha256": "1f1cfe568a18fb23f9465f4a0e6b637480e3413087037b3f363800440ef4c286"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030570.uasset.json",
+      "sha256": "70648fb9e7d3ea0f9105e08e97905342091f510f2890e1f3b0dedfe98e452d78"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030580.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030580.uasset.json",
       "sha256": "a9a31dbdc8755d663498752c087985dc5cbf030218513a1287a9fa1ba77ead4c"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030590.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030590.uasset.json",
       "sha256": "452161fdff5020516b4ed566a5d430bcbf6dcfe146c7fddd2e054d307f8c960e"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030600.uasset.json",
-      "sha256": "2316ee92e1c88397a19543ad931944d66a1010afdab0b587c4da49ff4f2ea9cf"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030600.uasset.json",
+      "sha256": "e06249d07d748407fdb6acc17c3cd556b373ee3fb9806c7228c6413595bf76df"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030610.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030610.uasset.json",
       "sha256": "c45bf8363681bdf7add1fd38f112da7ffc8c34fcdcd2a6692edc9aacf50bc215"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030620.uasset.json",
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030620.uasset.json",
       "sha256": "09f2f68c73535abeef585e725a652d35412c5ac89e78f5deb4bf34b8d8a92d9a"
     },
     {
-      "path": "kismet/test/20261030T085427Z-0dc278872de44f6fa29f5cf0aef62724/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030630.uasset.json",
-      "sha256": "6bfd4fe3ed0166de0869c6eede97e3fbc5917f3f167a8f8e78204425dc973a4c"
+      "path": "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030630.uasset.json",
+      "sha256": "c7989fa0883b89666042d62a29b6f7eaaeada49e53ba462d7b7a418a7ac4f78e"
     },
     {
-      "path": "MD/_local/preload-20261214/Content/DataTables/MGE/DT_GPMGESkillDesConfig_BD.json",
-      "sha256": "90374ccf932d426055683db19765a94a097c422a3410c64df88c19bd3f5ba8b5"
+      "path": "refs/Exports/NZM/Content/DataTables/HuntingGroundRoguelike/HuntingGroundRoguelikeWeaponModTable.json",
+      "sha256": "a11d49b85069293a3b410e391d44b6e68740a9a5a4096d415f846b856a617622"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314124001.png",
+      "path": "refs/Exports/NZM/Content/DataTables/MGE/DT_GPMGESkillDesConfig_BD.json",
+      "sha256": "f9213df25c0968ee2a50af5dacae8628abf9ada7889ccb856c8b706143aa7de0"
+    },
+    {
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314124001.png",
       "sha256": "04c04c3996686c79d7d0948493c007f0bbb09877c2daeada6a0e47347c13f82c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315135001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315135001.png",
       "sha256": "f2edcd87c1b59eb1c4ff567549475ad483ed050136af0b0286de1be1b9b50b6e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314130001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314130001.png",
       "sha256": "6e4d0ee65b96ca72873a948fcd44cbadc24742f830a535b38baa41bd4d3e4a35"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312062001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312062001.png",
       "sha256": "e2f2344a4dfc9b1a8220a7c197f0b8b0507a5eceeaa7687a966745f2d22cc1dd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312060001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312060001.png",
       "sha256": "489e75367b97afd7a3c3a2a38628ea65478257788591cc5c1666793626ae5425"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314206001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314206001.png",
       "sha256": "7cf2e10e52f7e6dfc30883b812811795ff96f5a327ee9ddd728f2bda3cd78d16"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316220001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316220001.png",
       "sha256": "8c9c0ac729c94ac18aa27c4334bb6ddc14a9e275746fb6c4235f8616339537d3"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315239001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315239001.png",
       "sha256": "7198314f03e986bcc0f1d27d6d80b86ac4eb31ea1fc427d76df337d938b649a9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316217001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316217001.png",
       "sha256": "c8167941b463407428d4223326e3425833be75afd7ae81733853e0aeaf2b26b1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315202001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315202001.png",
       "sha256": "1f3486ce29c2f46245826f3a7f32575160e4bfde79bfeeeba6001cbae17c72f1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315237001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315237001.png",
       "sha256": "49fadc01e3b6674a391b3292429dd38eb0d12ab22351be7a2dea261b3856c7f2"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315229001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315229001.png",
       "sha256": "500c447b0e8df02bd592a171b683a4c7e9a8951427db148545a6bacf86977c0f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315171001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315171001.png",
       "sha256": "d52d6828231e90b5dded071c3f055d5694b3df4de58bf9c7666b6c102ed0610a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316195001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316195001.png",
       "sha256": "d325e68713ad1986f44341ab97eaff1c33f3166749133788b06d275f0c171ca9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316196001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316196001.png",
       "sha256": "69053c95988f336862b3dd1ac8c91726cd5db55e88229345af5bb6bcca415c1b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315241001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315241001.png",
       "sha256": "95e49aea9a5e2d865d35f3371987571bdabc239e2633f0ff9a0cc358a5ab4431"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313209001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313209001.png",
       "sha256": "5c9a94d13ea755ec0a944adf3d67e3380082cac9709b6e743c6e069499320ace"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313210001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313210001.png",
       "sha256": "4260c668e283f0a7cadced6f9fce84b18574c339642db02c7ef697e928c44253"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316219001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316219001.png",
       "sha256": "a88aba8f8df703b84a48ff4d08d6a123782a8c80906c5bccac8e0f0a2803bfea"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315238001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315238001.png",
       "sha256": "9238e5a3d512a6bfa2363e7e991a6ec7847477db8c58beb9a30ce483da879d9f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315246001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315246001.png",
       "sha256": "2449660222b7fbee477df52fc39d427d70ca29f6f46571d261e14152873aab5f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315182001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315182001.png",
       "sha256": "cefb4508c61bdd89be60267f2ff1f065699a1fd0679028a863b403917520ee1c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315132001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315132001.png",
       "sha256": "e660bcfd425fdd64ccd5c7d1fdfe4e540976a31f99a46f42f8153700c7a6d7f8"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316168001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316168001.png",
       "sha256": "30f4d5d74fcb1ddc13bb905e4cd4c63dbb9716b0a5b6e57bc74aa1a0c2b7cfac"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314175001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314175001.png",
       "sha256": "cc0a9ed538dbf018ea20344640f38c91beedf095f2c9ee11a3d71dc257489720"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313178001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313178001.png",
       "sha256": "b47d55ceb94e0c9ec60347aa73542cc72c57215b0f1b46eab25e3e952fc2459f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312059001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312059001.png",
       "sha256": "ed5eb28c9982f3b0d3fa6967c26e9ca2e9c30ef019bc7e9116fc2fcf6871c7db"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316216001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316216001.png",
       "sha256": "5ebdad8aef890f8011599860d86538ebf4218dac24f8b96485a8cafda382b426"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057004.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312057004.png",
       "sha256": "8cbf77a0c950490d1de8b4280e5e6f77303e808f81e7b9230ba5c4b3d1b7176a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_20703010021.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_20703010021.png",
       "sha256": "4033a9091fbc210239d6777e18c0d65bb4b0b77c4fc9f7d69821e850fc460797"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312077001__1_.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312077001__1_.png",
       "sha256": "f627e06f4720d195b91aae21080f47b61335f4484722b0d8bb8a5b83e319e460"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315140001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315140001.png",
       "sha256": "74fac1acc4ac75d1d9297981d974459fafb0fa88abb8355f952db48412ae5f2c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313191001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313191001.png",
       "sha256": "a33d8f23d3e35dc260eb2bc531ae2c4b81bcf108ceb14351eea828a52b4499d4"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316190001__1_.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316190001__1_.png",
       "sha256": "c947fac706a5abb5d9279bd0c228be708fd9888c358b4eb7cf6632756fa4c460"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316193001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316193001.png",
       "sha256": "9be519ae25d2b9061cf9888c6ba8bf01d6a8cdde6e8e70672fcc1abb58268b9c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316149001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316149001.png",
       "sha256": "96328750dcd892fd246a6d27574ded1bbc592da4f2665bf2243028cd78fe75c4"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312066002.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312066002.png",
       "sha256": "087ccd1049ce1d898e4c3409cac54adcb4d5ca197ddfcabd42215abb33d375eb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316151001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316151001.png",
       "sha256": "11a6f01f3ee73a3ed4b3f86340bf9bbfc495049e93fdee53e356b5c1cb03bcdd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316197001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316197001.png",
       "sha256": "d1e7b1f9fcffcc245f6315c514bf10103a5ece8c3502e09c21ebed575071b3a7"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315240001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315240001.png",
       "sha256": "f1444244235d382f1b60bc05ded40cb7b387211fa8f091d456d6121c65c4ef15"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315203001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315203001.png",
       "sha256": "64c25fe4d78418a9e4551cbb42358a3c8e8ff69fa84257ec4db5aec15bc3bf90"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315126001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315126001.png",
       "sha256": "331abad39eccb29ebc0e283a1bdf51f2e4def515cb92d389151cbea5fa39df64"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315114001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315114001.png",
       "sha256": "f5d7289c53036e2e1b85385ccf57508a31bc0d0ecdade65e7b37762301a41769"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316107001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316107001.png",
       "sha256": "4991e3f4b3b8be2234b6fa8eb870ead22ed54bcf08deea43fc663fef9fb9340b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316115001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316115001.png",
       "sha256": "8a6d9b243da98927050452231a1e21a6869ff889d54af4598cc7dcd462e4db6f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312039001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312039001.png",
       "sha256": "5c94942485818f787c53565c560772734de7d1bf29d6f7d0fa964cba869e6b24"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312040001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312040001.png",
       "sha256": "0f9c463192e4c7a585f659554b7bb77ce0a497ec5b2cc543ec310085e6364aed"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316167001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316167001.png",
       "sha256": "1b7589f804df3816f1a9055e0df85750b0ecc94f4f1a72922267373948425314"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316103001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316103001.png",
       "sha256": "7989d893e99046b0e5213b4078829a25617596c7105c544185b5d52777deaf4e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316174001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316174001.png",
       "sha256": "2332898b74b943fc946248eadb602bb0a13c5c551333ab0ecb2e93329b4150c1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315119001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315119001.png",
       "sha256": "9521015fd2aee42577fc533d58642cc3150efc8953ed81e454ab328b62fa565b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312046001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312046001.png",
       "sha256": "cb8fa0bfc7b492bab1bd6dd5fcbafb74958156fdd93db5cbd064e83714c1e230"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316155001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316155001.png",
       "sha256": "6afeb6c950c6e978c5b9f94636cef29cff53ee6722d26eb0210ccbbd1dd95949"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312056001.png",
       "sha256": "6e850220ba9f01b140ca4d98b0cdf943a52b1bd52754872c7ade8725c7dd2eeb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056004.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312056004.png",
       "sha256": "2b76c588dfc5db29485ef3cbf6e5c129b1cec42c5e366ecf428b0351e62e47bd"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312057001.png",
       "sha256": "6b275597b838812d29347250e303a9d89dc819eaefb4ed5184e1ea78a89b7b61"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057002.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312057002.png",
       "sha256": "da05b9a58abba4e60e6b551ae400df06a8e2a3b2a3eaf10a53af54a2d04c20ab"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312063001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312063001.png",
       "sha256": "bada6b18a878903d45ff71cc299a6892c9e9795cc2e974f9abee83e4234c701b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316192001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316192001.png",
       "sha256": "3cf1a731da3ba6058bea957380dac7fd99a5f4f7c409bd71e98188d7c1bf7ab9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313031004.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313031004.png",
       "sha256": "363cd7a4d5edb30a7933b7eb17495c6761b5a96d0207c26bbde462f802fe8be1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315200001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315200001.png",
       "sha256": "4074557dd77df138ffd617a7e19f7292c2248782ab0659f1ba41189b5bbe49a2"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315103001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315103001.png",
       "sha256": "91d1139d165153de3ecd8cd4fe0532638f3225acefe75f8dadf9705668a92cfa"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315136001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315136001.png",
       "sha256": "e6336598808219bb96d9615afa556831968ee07e1ba0f2e123454c32100661fe"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315157001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315157001.png",
       "sha256": "0200138bfec3866ce5dbe895f6439d94c856125fa152e7818f1fb53d2625076b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315170001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315170001.png",
       "sha256": "64de119c4fe14979466820ca7a41ece249a2a797b986dd2708cad4d790ee4854"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315181001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315181001.png",
       "sha256": "74f064594e30c574848e5d802770e3fc8eb6909ceeb316639651f9637699a3b1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314126001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314126001.png",
       "sha256": "eb98b9426b09a851dec0792463fd24f35de3c10326d225d2b2bb40a86fa9b7e1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314149001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314149001.png",
       "sha256": "3e7f3d054803f5f1eee3b89c4a6f869e8595e09317473520b091927a134a1e39"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314193001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314193001.png",
       "sha256": "2f1f557e78853cccb5635337b9d8cc0d4957653b93953eecef1471cad03b5a29"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314190001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314190001.png",
       "sha256": "545b10a605893d39f7454ca246bc0758f105b250ac9907b2d9642403ec871fee"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313105001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313105001.png",
       "sha256": "69839fc9dc26100d0235cf99d3bb806133ff180cf449276091dc7694533e8fab"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313166001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313166001.png",
       "sha256": "af454005126b546932ba112d7931ed010c53ccfb49a9f96ce5c4e0a1b9dcb97b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313110001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313110001.png",
       "sha256": "14dfec1f4345463ee328220195e196099894f942fa8a5dab4c39e47dad919a5e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313114001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313114001.png",
       "sha256": "002d5b5ddd01425d6c06ddb983185b5ea3555bcf9595e49997f062710dc9686d"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313155001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313155001.png",
       "sha256": "68e7ae7f8157bbc4fca603ec1fb2512e5d0cdfbba96bb4db89c81a44ce78a1dc"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313194001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313194001.png",
       "sha256": "139073360cae3be03f2b73e0d876005a9af088986db7f9bf05e4e562bdcade2d"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313144001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313144001.png",
       "sha256": "6c09eeb025607d6ccd022711538a66e06a6dc7295cb1c70c3192de3ff4e77eb0"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313126001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313126001.png",
       "sha256": "47ec9db6548221fa757ee12747132d6b9d759323550672de66a6eedf1a15c53b"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314108001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314108001.png",
       "sha256": "561b6dfc5f14385e99cbf14bc0fa7ceec812a877b440889b79d2c0b22b171a42"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316182001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316182001.png",
       "sha256": "013447e5523c9b07383cedcb552c2f1d959ab6e2d677d3ee80ae66c44803bbc1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316183001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316183001.png",
       "sha256": "997f04a9906fd388b4674cd7398cf82f648cad2b541e5db18eaff77ab3ef4a83"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316108001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316108001.png",
       "sha256": "81d3c282f9ca9ae1d9b3d38b0279e5faa3db6b94758479f7e6f8d637587c8f4c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315108001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315108001.png",
       "sha256": "3bbccb769060358266ae4da9e274602510ad4b91c0c56839508b03c05d3879f9"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312074003.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312074003.png",
       "sha256": "863786519a9dc707cf025ef7bae9c392f9f2dd097774fa084a2471b237229aef"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312068002.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312068002.png",
       "sha256": "d1a86c1fd0185031281545d9d6f7a81362f27db247b2a85c4f319014f04b2ded"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312038001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312038001.png",
       "sha256": "29eef8e5bda429f2ff69367c7e36334882a234ebe061eb27b4028e87e7e1aa7a"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056005.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312056005.png",
       "sha256": "fa42cb3842a6cd74c0ea0587a824cb4ef762c888e8036fc99be3215367c38cea"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057003.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312057003.png",
       "sha256": "96a5c541df01fa98631320715fcd5df6af2899e4727a081c3c0be6295dfe5ac6"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312066001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312066001.png",
       "sha256": "99b6d7983421492bdb68ef5d9208628516e6f971cd200cadf191504a1d750ffb"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312032003.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312032003.png",
       "sha256": "860f7e938a93d72bf45ded0fb6142f49534ee824f737a2e4c8b8a0d24f6a3a90"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314192001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314192001.png",
       "sha256": "2fa2f32b2183d5162392bcde5b2875bb1e52e536ae5018e9c957360c3decff87"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313195001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313195001.png",
       "sha256": "f6f3b872b7893c3f0816d050b51f5f296f7053cacfbdbfb96b5842eb298cddc3"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313101001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313101001.png",
       "sha256": "0b72f759c6399a1772a2aae4a13c1cbd94dc7b4cfb0259cd323d245e357d57ab"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313106001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313106001.png",
       "sha256": "af91caaa1813ceab6a6a3318ca13fdb796c1c9502c91c992394a64e44076c66e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313107001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313107001.png",
       "sha256": "1ad9acf6dbc152d34ae486c518363f03d228b119002987d3d2945edfea7ae987"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314112001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314112001.png",
       "sha256": "19c8c4d047e62d729317eecac5daa6f50df99b6aadbd235b9b699005412b5af8"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314116001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314116001.png",
       "sha256": "61782f3a1673811c9e8458cb251752f2a0f7adb0ebade2c725193c2171d6c117"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314118001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314118001.png",
       "sha256": "742bee1bd4ef01dc4330a50f017c320b5116cfb44835688ec240a202b7cadd4f"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315111001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315111001.png",
       "sha256": "11048f4f13727f983e061c3786fbc7ed02d32fc0680270b1368e44a1f99594c4"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315120001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315120001.png",
       "sha256": "e649835c0c48f494150c5fd753b8c3fbaf12b39bfaab8a9e6e3c27e1ae65933c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315127001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315127001.png",
       "sha256": "348e524a1d6849e0a4d653798ed2b20dc705841416bbe99f886aeabb23912682"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314127001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314127001.png",
       "sha256": "d4f5c3b2c808e0b52949c93b8688992349d13de154883a076ebe649426067b07"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313140001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1313140001.png",
       "sha256": "6b7303cd3007b5b38b728d3ca99d7a5a6f82744438c1e8a1863f3cb5bccbf80c"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314132001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314132001.png",
       "sha256": "388595c8eb6de50bc131c976ae543d638abe0d9a8edd0d5ba3062b3753c0a1f1"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314135001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314135001.png",
       "sha256": "3bf2f10930f8465956c8e96275d23fef8312f7e8bbea9505835204db323bdcfc"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315139001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315139001.png",
       "sha256": "8a6495b7cce4622d3beab9dc38fd8455bbf296849727b2fabec435fb64ad69c2"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315143001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315143001.png",
       "sha256": "14d37854ca4c95438cbc80046b26ba7aa04ab6d7161365dd9cb4ed8bb1b2389e"
     },
     {
-      "path": "refs-test/Exports/NZM/Content/UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315144001.png",
+      "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1315144001.png",
       "sha256": "860e1ee3467fe49f042951b81860ff61d30739b614924b556d31fc38583af609"
     }
   ],
@@ -2450,12 +2446,6 @@
         "field": "base"
       }
     ],
-    "1378030570_1": [
-      {
-        "row": "lc:112041210_1_0",
-        "field": "coefficient"
-      }
-    ],
     "1378030580_1": [
       {
         "row": "lc:112041220_1_0",
@@ -2463,6 +2453,12 @@
       },
       {
         "row": "lc:112041221_1_0",
+        "field": "base"
+      }
+    ],
+    "1378030600_1": [
+      {
+        "row": "lc:112041240_1_0",
         "field": "base"
       }
     ],
@@ -2478,10 +2474,10 @@
         "field": "coefficient"
       }
     ],
-    "1378030600_1": [
+    "1378030570_1": [
       {
-        "row": "lc:112041240_1_0",
-        "field": "base"
+        "row": "lc:112041210_1_0",
+        "field": "coefficient"
       }
     ]
   },
@@ -2536,7 +2532,7 @@
       {
         "asset": "MGE_1317136002",
         "function": "ExecuteUbergraph_MGE_1317136002",
-        "offset": 2160,
+        "offset": 1750,
         "call": "SimulatedShoot",
         "parameter": 1,
         "value": 0
@@ -2544,7 +2540,7 @@
       {
         "asset": "MGE_1317136002",
         "function": "ExecuteUbergraph_MGE_1317136002",
-        "offset": 2446,
+        "offset": 2036,
         "call": "SimulatedShoot",
         "parameter": 1,
         "value": 0
@@ -2583,7 +2579,7 @@
       {
         "asset": "MGE_1317137002",
         "function": "ExecuteUbergraph_MGE_1317137002",
-        "offset": 364,
+        "offset": 1181,
         "call": "GreaterEqual_IntInt",
         "parameter": 1,
         "value": 5
@@ -2605,7 +2601,7 @@
       {
         "asset": "MGE_1317138001",
         "function": "ExecuteUbergraph_MGE_1317138001",
-        "offset": 573,
+        "offset": 1180,
         "call": "DoNZAOEAction",
         "parameter": 4,
         "value": 112044002
@@ -2633,6 +2629,24 @@
         "value": 0.75
       }
     ],
+    "1317141001": [
+      {
+        "asset": "MGE_1317141001",
+        "function": "ExecuteUbergraph_MGE_1317141001",
+        "offset": 728,
+        "call": "Delay",
+        "parameter": 1,
+        "value": 5
+      },
+      {
+        "asset": "MGE_1317141001",
+        "function": "ExecuteUbergraph_MGE_1317141001",
+        "offset": 68,
+        "call": "Delay",
+        "parameter": 1,
+        "value": 120
+      }
+    ],
     "1317145001": [
       {
         "asset": "MGE_1317145001",
@@ -2651,37 +2665,14 @@
     ],
     "1317146001": [
       {
-        "asset": "Abilities/Build/CBT3/Perk04/BP_Projectile_MGE_1317146001.json",
-        "name": "Default__BP_Projectile_MGE_1317146001_C",
-        "field": "NamedThrowableSettlementConfig",
-        "value": [
-          {
-            "Key": "Damage",
-            "Value": {
-              "RequiredTags": [],
-              "BlockedTags": [],
-              "BuffLevel": 1,
-              "BuffConfigs": [],
-              "Modifiers": [],
-              "GameplayEffectClass": {
-                "ObjectName": "Class'NumericalCommonSettlementEffect'",
-                "ObjectPath": "/Script/GameFramework"
-              },
-              "ApplyConfig": {
-                "bIgnoreApplyConfig": false,
-                "bApplyToEnemy": false,
-                "bApplyToNeutral": false,
-                "bApplyToFriend": true,
-                "bApplyToOwner": false
-              },
-              "NumericalID": 112044004
-            }
-          }
-        ]
+        "asset": "Abilities/Build/CBT3/Perk04/MGE_1317146001.json",
+        "name": "Default__MGE_1317146001_C",
+        "field": "NumericalID",
+        "value": 112044004
       },
       {
         "function": "ExecuteUbergraph_MGE_1317146001",
-        "basis": "Pickup@1417/1428 initializes loop to1; @31 pushes57 then15, calls LaunchSinglePrljectile@41 and@15; @237 loops through GetStackCount inclusive. Two projectiles per effect stack."
+        "basis": "GetStackCount@218, LessEqual_IntInt@246 and jump@294 to the two LaunchProjectile_ISM calls at 41 and 15. The MGE default supplies NumericalID 112044004."
       },
       {
         "table": "DataTables/numerical_config_composite.json",
@@ -2694,7 +2685,7 @@
       {
         "asset": "MGE_1317147001",
         "function": "ExecuteUbergraph_MGE_1317147001",
-        "offset": 4524,
+        "offset": 4696,
         "call": "GreaterEqual_IntInt",
         "parameter": 1,
         "value": 2
@@ -2734,18 +2725,6 @@
         "call": "Multiply_IntFloat",
         "parameter": 1,
         "value": 0.2
-      }
-    ],
-    "1378030570_1": [
-      {
-        "function": "ExecuteUbergraph_MGE_1378030570",
-        "basis": "预载 @566 将连击参数乘以0.02，@608 传给112041210。现仅有 HpCalScaleAdd 一行，CoefValue=0.01，移除旧射击及爆炸乘区。"
-      }
-    ],
-    "1378030600_1": [
-      {
-        "function": "ExecuteUbergraph_MGE_1378030600",
-        "basis": "预载 @197 动态应用112041240，B1，DamageRatio，BaseValue=1。"
       }
     ]
   },

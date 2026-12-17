@@ -1,5 +1,9 @@
 import contentVersion from "@/config/content-version.json";
 
+export const currentReleasePage = contentVersion.version === "s4.5"
+  ? { label: "S4.5 更新内容", href: "/s4-5", updatedAt: "2026-12-17" }
+  : null;
+
 export interface PreviewRelease {
   season: string;
   version: string;

@@ -12,12 +12,11 @@ test("official availability preserves card effects and map affixes and survives 
   assert.equal(superCritical.description, "每次暴击50%概率触发会心一击，伤害翻3倍。");
   assert.equal(original.bonds!.find(bond => bond.name === "瞬暴")!.effects.find(effect => effect.count === 8)!.description, superCritical.description);
   const periods = result.mapRotation!.periods;
-  assert.equal(periods.length, 17);
-  assert.equal(periods[0].startDate, "2026-09-22");
-  assert.deepEqual(periods.slice(0, 4).map(period => period.maps.map(map => map.name)), [
-    ["大都会", "樱之城"], ["大都会", "樱之渊"], ["大都会", "朔望计划"], ["大都会", "禁魔岛"],
-  ]);
-  assert.equal(periods.at(-1)!.endDate, null);
+  assert.deepEqual(periods.map(period => period.startDate), ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07"]);
+  for (const period of periods) {
+    assert.deepEqual(period.maps.map(map => map.name), ["樱之城", "樱之渊", "朔望计划", "禁魔岛", "大都会x灵笼"]);
+  }
+  assert.equal(periods.at(-1)!.endDate, "2027-01-20");
   assert.equal(periods.at(-1)!.maps.length, 5);
   for (const card of result.cards) {
     assert.deepEqual(card.effectValues, original.cards.find(entry => entry.id === card.id)!.effectValues);

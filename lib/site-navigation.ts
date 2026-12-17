@@ -1,7 +1,8 @@
-import { getActivePreview } from "@/lib/content-preview";
+import { currentReleasePage, getActivePreview } from "@/lib/content-preview";
 
 export type SiteNavItemId =
   | "preview"
+  | "release"
   | "weapons"
   | "perks"
   | "enemies"
@@ -73,6 +74,7 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
     id: "guides",
     label: "攻略资料",
     items: [
+      ...(currentReleasePage ? [{ id: "release" as const, label: currentReleasePage.label, href: currentReleasePage.href }] : []),
       ...(activePreview
         ? [{ id: "preview" as const, label: activePreview.label, href: "/preview" }]
         : []),
@@ -212,6 +214,7 @@ export function resolveSiteNavigation({
     return resolveItem("lighthouse");
   }
 
+  if (currentReleasePage && normalizedPathname === currentReleasePage.href) return resolveItem("release");
   if (activePreview && normalizedPathname === "/preview") {
     return resolveItem("preview");
   }

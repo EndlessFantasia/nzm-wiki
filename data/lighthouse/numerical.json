@@ -2,8 +2,8 @@
   "schema_version": 1,
   "season": "s4.5",
   "source": {
-    "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
-    "sha256": "99e9c12c25bcf85d20937eee8485231d804be646a2fd9608d278caa949d98168"
+    "path": "refs/Exports/NZM/Content/Attributes/AutoGenerate/numerical_modifier_config.json",
+    "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
   },
   "rows": {
     "131520400_1_0": {
@@ -2250,17 +2250,6 @@
       "IFBeAttackOnceModifier": false,
       "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
     },
-    "112041210_1_0": {
-      "ID": 112041210,
-      "Level": 1,
-      "AttributeName": "Numerical.ExecutionCtx.HpCalScaleAdd",
-      "Description": "肉鸽4.3羁绊-连杀流-射击伤害倍率=连杀值*2",
-      "GPModifierOp": "B1",
-      "BaseValue": 0,
-      "CoefValue": 0.01,
-      "IFBeAttackOnceModifier": false,
-      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-    },
     "112041220_1_0": {
       "ID": 112041220,
       "Level": 1,
@@ -2279,6 +2268,17 @@
       "Description": "肉鸽4.3羁绊-技能流-技能伤害提升 25%",
       "GPModifierOp": "B1",
       "BaseValue": 0.25,
+      "CoefValue": 0,
+      "IFBeAttackOnceModifier": false,
+      "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+    },
+    "112041240_1_0": {
+      "ID": 112041240,
+      "Level": 1,
+      "AttributeName": "GPAttributeSetGiveDamageRatio.DamageRatio",
+      "Description": "肉鸽4.3羁绊-技能流-技能攻击力提升100%",
+      "GPModifierOp": "B1",
+      "BaseValue": 1,
       "CoefValue": 0,
       "IFBeAttackOnceModifier": false,
       "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
@@ -2316,14 +2316,14 @@
       "IFBeAttackOnceModifier": false,
       "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
     },
-    "112041240_1_0": {
-      "ID": 112041240,
+    "112041210_1_0": {
+      "ID": 112041210,
       "Level": 1,
-      "AttributeName": "GPAttributeSetGiveDamageRatio.DamageRatio",
-      "Description": "肉鸽4.3羁绊-技能流-技能攻击力提升100%",
+      "AttributeName": "Numerical.ExecutionCtx.HpCalScaleAdd",
+      "Description": "肉鸽4.3羁绊-连杀流-射击伤害倍率=连杀值*2",
       "GPModifierOp": "B1",
-      "BaseValue": 1,
-      "CoefValue": 0,
+      "BaseValue": 0,
+      "CoefValue": 0.01,
       "IFBeAttackOnceModifier": false,
       "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
     }

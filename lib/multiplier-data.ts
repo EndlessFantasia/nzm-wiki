@@ -603,7 +603,7 @@ export function resolveMultiplierSourceHref(source: MultiplierSource): string {
     case "post":
       return withAnchor(`/posts/${encodeURIComponent(source.slug)}`, source.anchor);
     case "season-talent": {
-      const routeSeason = source.season === "s4.5-preview" && source.tree === "rift-focus" ? "s4" : source.season;
+      const routeSeason = source.season === "s4.5" && source.tree === "rift-focus" ? "s4" : source.season;
       const suffix = [routeSeason, source.tree]
         .filter(Boolean)
         .map((part) => encodeURIComponent(part as string))

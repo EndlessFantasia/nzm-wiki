@@ -7,20 +7,18 @@ import { getPerkByItemId } from "./perks";
 import { getResolvedFieldValue } from "./weapon-consumers";
 import { getWeaponExclusivePerks } from "./weapon-perks";
 import { getPerkPreviewCatalog } from "./perk-preview";
-import { getPerkModifierResolver, NUM_MODIFIER_RESOLVER } from "./num-modifier-data";
+import { NUM_MODIFIER_RESOLVER } from "./num-modifier-data";
 import { getProviderRelationsForSource, resolveMultiplierSourceHref } from "./multiplier-data";
 import registry from "../data/modifier-providers.json";
 
-test("S4.5 changes are isolated from current values and retain exact selected damage sources", () => {
-  assert.ok(getPerkByItemId("20703040540")?.description?.includes("70%"));
-  assert.ok(getPerkByItemId("20703040540", "preview")?.description?.includes("100%"));
-  assert.ok(getPerkByItemId("20703040551", "preview")?.description?.includes("300%"));
-  assert.ok(getPerkByItemId("20703040537", "preview")?.description?.includes("130%"));
-  assert.equal(getPerkByItemId("20703040537", "preview")!.skillVariants![0].skill.parameters.duration, 20);
-  assert.equal(getPerkByItemId("20703040537")!.skillVariants![0].skill.parameters.duration, 12);
-  assert.ok(getPerkByItemId("20703040545")?.description?.includes("40%"));
-  assert.ok(getPerkByItemId("20703040545", "preview")?.description?.includes("70%"));
-  assert.equal(getPerkByItemId("20703040780"), undefined);
+test("S4.5 formal perks and weapons use the live numerical values", () => {
+  assert.ok(getPerkByItemId("20703040579")?.description?.includes("0.7"));
+  assert.ok(getPerkByItemId("20703040540")?.description?.includes("100%"));
+  assert.ok(getPerkByItemId("20703040551")?.description?.includes("300%"));
+  assert.ok(getPerkByItemId("20703040537")?.description?.includes("130%"));
+  assert.equal(getPerkByItemId("20703040537")!.skillVariants![0].skill.parameters.duration, 20);
+  assert.ok(getPerkByItemId("20703040545")?.description?.includes("70%"));
+  assert.equal(getPerkByItemId("20703040780")?.name, "雷击强化");
   for (const mode of ["lc", "td"] as const) {
     const weapon = getResolvedWeaponBySlugSync("四维势", mode)!;
     assert.equal(getResolvedFieldValue(weapon.damageSources[0].damage.base), 0.122);
@@ -37,10 +35,10 @@ test("S4.5 changes are isolated from current values and retain exact selected da
     assert.ok(fs.existsSync(`public/icons/weapons/normal/${name}.png`));
     assert.ok(fs.existsSync(`public/webp/icons/weapons/normal/${name}.webp`));
   }
-  const perks = getPerkPreviewCatalog()!.entries.map(entry => entry.perk);
-  assert.equal(getWeaponExclusivePerks(perks, "四维势").online.length, 0);
-  assert.equal(getWeaponExclusivePerks(perks, "四维势", "preview").online.length, 2);
-  const variant = getPerkByItemId("20703040781", "preview")!.skillVariants![0];
+  const perks = getReleasePreview()!.perks.map(entry => entry.perk);
+  assert.equal(getWeaponExclusivePerks(perks, "四维势").online.length, 2);
+  assert.equal(getWeaponExclusivePerks(perks, "四维势", "preview").online.length, 0);
+  const variant = getPerkByItemId("20703040781")!.skillVariants![0];
   assert.equal(variant.reference.operation, "modify");
   assert.equal(variant.skill.gameSkillId, 5004900);
   assert.equal(variant.skill.parameters.duration, 15);
@@ -74,17 +72,18 @@ test("balance history preserves interim changes, missing stages and zero values"
     assert.ok(row, `${target} · ${label}`);
     return [row.before, row.initial, row.after].map(value => formatPreviewBalance(value, row.format));
   };
+  assert.deepEqual(stages("弱点汲弹", "命中印记回弹冷却"), ["—", "0.5 秒", "0.7 秒"]);
   assert.deepEqual(stages("纯白之光", "弱点伤害增加"), ["70%", "150%", "100%"]);
   assert.deepEqual(stages("层流冷焰", "冷焰飞弹·攻击力系数"), ["20%", "50%", "20%"]);
   assert.deepEqual(stages("光暗死神", "光能量加成持续时间"), ["15 秒", "10 秒", "15 秒"]);
   assert.deepEqual(stages("光暗雷击", "主目标·攻击力系数", "猎场"), ["—", "90%", "65%"]);
   assert.deepEqual(stages("光暗雷击", "主目标·攻击力系数", "塔防"), ["—", "80%", "55%"]);
   assert.deepEqual(stages("极寒领域", "冰凌弹直击伤害提升"), ["—", "—", "130%"]);
-  assert.deepEqual(stages("夜影之逝", "换弹结束至可开火间隔"), ["0 秒", "0.794302 秒", "0.794302 秒"]);
+  assert.deepEqual(stages("夜影之逝", "换弹结束至可开火间隔"), ["0 秒", "0.794302 秒", "0 秒"]);
   assert.equal(new Set(balance.map(change => change.source)).size, balance.length);
 });
 
-test("preload deltas use the original release even when the initial preview changed direction", () => {
+test("official deltas include live reversals of interim changes", () => {
   const { balance } = getReleasePreview()!;
   const delta = (target: string, label?: string) => {
     const row = balance.find(change => change.target === target && (!label || change.label === label));
@@ -94,28 +93,30 @@ test("preload deltas use the original release even when the initial preview chan
   assert.equal(delta("纯白之光"), "较原服 +30 个百分点");
   assert.equal(delta("层流冷焰"), "恢复原服数值");
   assert.equal(delta("光暗雷击"), "原服无此项");
-  assert.equal(delta("极寒领域", "冰凌弹直击伤害提升"), "预载新增");
+  assert.equal(delta("极寒领域", "冰凌弹直击伤害提升"), "正式版新增");
   assert.equal(delta("光暗死神", "光能量加成层数上限"), "较原服 -2");
-  assert.equal(delta("精绝兽神"), "较原服 -0.01632 秒");
-  assert.equal(delta("夜影之逝"), "较原服 +0.794302 秒");
+  assert.equal(delta("精绝兽神"), "恢复原服数值");
+  assert.equal(delta("夜影之逝"), "恢复原服数值");
+  assert.equal(delta("幽冥毒皇"), "较原服 +0.021676 秒");
 });
 
-test("S4.5 talent rows and providers never borrow today's same-ID values", () => {
-  assert.equal(NUM_MODIFIER_RESOLVER.getRow("lc:111031069_1_0").baseValue, 0.004);
-  assert.equal(getPerkModifierResolver("s4.5-preview").getRow("lc:111031069_1_0").baseValue, 0.015);
+test("S4.5 talent rows use the official lock and the original talent route", () => {
+  assert.equal(NUM_MODIFIER_RESOLVER.getRow("lc:111031069_1_0").baseValue, 0.015);
   const { tree, passives } = getReleasePreview()!.talent;
-  const reviews = [...registry.providers, ...registry.exclusions].filter(row => row.source.type === "season-talent" && row.source.season === "s4.5-preview");
+  const reviews = [...registry.providers, ...registry.exclusions].filter(row => row.source.type === "season-talent" && row.source.season === "s4.5");
   assert.equal(reviews.length, tree.nodes.length + passives.length);
-  const source = { type: "season-talent" as const, season: "s4.5-preview", tree: "rift-focus", nodeId: "4040301" };
+  const source = { type: "season-talent" as const, season: "s4.5", tree: "rift-focus", nodeId: "4040301" };
   assert.ok(getProviderRelationsForSource(source).length > 0);
   assert.equal(resolveMultiplierSourceHref(source), "/guides/season-talents/s4/rift-focus?node=4040301");
 });
 
 test("unfinished preview drafts stay out of the frozen catalog and parallel detail owners are removed", () => {
-  const catalog = getPerkPreviewCatalog()!;
-  assert.equal(catalog.entries.filter(entry => entry.perk.previewChange === "new").length, 16);
-  assert.equal(catalog.entries.filter(entry => entry.perk.previewChange === "changed").length, 5);
-  assert.ok(catalog.entries.every(entry => !entry.metadata.draft && entry.perk.description));
+  assert.equal(getPerkPreviewCatalog(), null);
+  const { perks } = getReleasePreview()!;
+  assert.equal(perks.filter(entry => entry.change === "new").length, 16);
+  assert.equal(perks.filter(entry => entry.change === "changed").length, 5);
+  assert.ok(perks.every(entry => !entry.perk.slug.startsWith("preview/") && entry.perk.description));
+  assert.equal(getPerkByItemId("20703040657"), undefined);
   assert.equal(getPerkByItemId("20703040657", "preview"), undefined);
   assert.equal(fs.existsSync("data/release-preview/weapon-lock.json"), false);
   assert.equal(fs.existsSync("data/release-preview/talent.json"), false);

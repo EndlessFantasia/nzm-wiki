@@ -2,14 +2,16 @@
 
 状态：active。
 
-`/lighthouse` 独立展示 S4.5前瞻「灵笼·灯塔保卫战」。入口由 `NewEntranceInfoTable[2001174]` 指向 `LC02_LightTowerDefense`，使用 `RogueAffixesId=2006201`。卡池来源是 `LightTowerRoguelikeWeaponModTable`，不能用超限的 `HuntingGroundRoguelikeWeaponModTable` 代替。
+`/lighthouse` 独立展示 S4.5「灵笼·灯塔保卫战」。入口由 `NewEntranceInfoTable[2001174]` 指向 `LC02_LightTowerDefense`，使用 `RogueAffixesId=2006201`。卡池来源是 `LightTowerRoguelikeWeaponModTable`，不能用超限的 `HuntingGroundRoguelikeWeaponModTable` 代替。
+
+2026-12-17 正式版在同一 Content 下对照灯塔与超限表。九张共用卡的措辞不同，逐项核对被动身份并固定两份文本的摘要。图标引用未变，保留已有发布图片。拾弹随行从 `MGE_1317146001` 默认对象读取 NumericalID 112044004。不屈求生的 `MGE_1317141001` 在 @728 等待 5 秒，经 @30、@35 结束免死，@68 再等待 120 秒，@123 跳回 @15 执行 ReActive。不能把默认对象的 5 秒直接当作重新激活间隔。
 
 `data/lighthouse/catalog.json` 拥有冻结发布投影，`mode: lighthouse` 标明玩法身份。共用现有卡片、筛选和羁绊组件；页面、搜索与详情只读取该投影，不从当前超限卡池或 refs 回填。相同卡片 ID 的羁绊搭配可以不同。乘区来源使用独立的 `lighthouse-card / lighthouse-bond` 类型与显式赛季，组件传入 `sourceMode="lighthouse"` 和投影赛季，不借用超限来源。
 
 维护入口：
 
 ```powershell
-pnpm exec tsx scripts/lighthouse/project.ts --content-root <前瞻Content> --against <正式服Content> --bytecode <主Kismet快照> --supplement <选定依赖快照> --updated-at YYYY-MM-DD --write
+pnpm exec tsx scripts/lighthouse/project.ts --content-root <正式服Content> --against <正式服Content> --bytecode <正式服Kismet快照> --updated-at YYYY-MM-DD --write
 pnpm exec tsx scripts/lighthouse/providers.ts --write
 pnpm num-modifier:project
 ```

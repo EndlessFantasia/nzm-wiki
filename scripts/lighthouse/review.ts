@@ -20,17 +20,21 @@ export function reviewLighthouse(v: LighthouseEvidenceReader) {
       "1317134001": () => `提升生命上限；生命值高于${v.call("1317134001", 455, "Greater_FloatFloat", 1, 10)}时，每${v.cdo("1317134001", "LoopTimer")}秒扣除${v.value("DataTables/numerical_config_composite.json", "112044001_1", "HpCalBase")}点生命值。`,
       "1317135001": () => `每造成${v.constant("1317135001", "EqualEqual_IntInt", 20)}次伤害或受到伤害时，获得${v.cdo("1317135001", "AddChargeRatio")}%武器技能能量。`,
       "1317136001": () => `射线类武器暴击时产生一次跳弹，沿用当前武器的模拟射击结算，冷却${v.cdo("1317136002", "CoolDownTimer")}秒。`,
-      "1317137001": () => `每命中弱点${v.call("1317137002", 364, "GreaterEqual_IntInt", 1, 5)}次发射飞刃，冷却${v.cdo("1317137002", "CooldownDuration")}秒；飞刃可弹射${v.property("Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json", "NZProjectileBouncingEnemy_GEN_VARIABLE", "BounceNum")}次，基础伤害为${v.damage("121900101_1")}%攻击力。`,
+      "1317137001": () => `每命中弱点${v.call("1317137002", 1181, "GreaterEqual_IntInt", 1, 5)}次发射飞刃，冷却${v.cdo("1317137002", "CooldownDuration")}秒；飞刃可弹射${v.property("Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json", "NZProjectileBouncingEnemy_GEN_VARIABLE", "BounceNum")}次，基础伤害为${v.damage("121900101_1")}%攻击力。`,
       "1317138001": () => `每${v.cdo("1317138001", "LoopTimer")}秒标记场上生命值最高的目标；命中标记目标${v.constant("1317138001", "EqualEqual_IntInt", 5)}次触发冲击环，造成${v.damage("112044002_1")}%攻击力的技能伤害。`,
       "1317139001": () => `使用技能时连接前方目标，持续${v.call("1317139001", 635, "AddInfectedCharacter", 5, 12)}秒；伤害传递比例为${v.value("DataTables/AlwaysCook/DT_InfectionConfig.json", "Buff_Rogue_1317139001", "DamageShareRatio") * 100}%。`,
       "1317140001": () => `每击杀${v.constant("1317140001", "EqualEqual_IntInt", 20)}个目标，全伤害+${p("130040001_1_0")}，持续${v.buff("Buff_Rogue_1317140001", "Duration")}秒。`,
-      "1317141001": () => `免疫死亡${v.buff("Buff_Rogue_1317141001", "Duration")}秒，期间全伤害+${p("130041001_1_0")}，冷却${v.cdo("1317141001", "CooldownDuration")}秒。`,
+      "1317141001": () => {
+        const duration = v.buff("Buff_Rogue_1317141001", "Duration");
+        if (duration !== v.call("1317141001", 728, "Delay", 1, 5)) throw new Error("Recheck immune death duration");
+        return `免疫死亡${duration}秒，期间全伤害+${p("130041001_1_0")}，效果结束${v.call("1317141001", 68, "Delay", 1, 120)}秒后重新激活。`;
+      },
       "1317142001": () => `全伤害+${p("130042002_1_0")}，伤害抗性${p("130042001_1_0")}。`,
       "1317143001": () => `命中弱点获得${v.cdo("1317143001", "AddGold")}金币；暴击额外获得${v.cdo("1317143001", "ExtraGold")}金币。`,
       "1317144001": () => `消耗金币时，有${v.cdo("1317144001", "Probability") * 100}%概率返还。`,
       "1317145001": () => `拾取道具时产生冲击环，造成${v.damage("112044003_1")}%攻击力的技能伤害。`,
       "1317146001": () => `拾取道具时，每层卡片效果发射2枚跟踪导弹，每枚造成${v.damage("112044004_1")}%攻击力的技能伤害。`,
-      "1317147001": () => `击杀带有火焰、寒冷、腐蚀或电弧异常的目标，叠加对应元素伤害，每层+${p("130047001_1_0")}；各元素初始上限${v.buff("Buff_Rogue_1317147001", "StackLimitCount")}层，至少${v.call("1317147001", 4524, "GreaterEqual_IntInt", 1, 2)}种元素达到层数上限后，提高四种元素的层数上限。`,
+      "1317147001": () => `击杀带有火焰、寒冷、腐蚀或电弧异常的目标，叠加对应元素伤害，每层+${p("130047001_1_0")}；各元素初始上限${v.buff("Buff_Rogue_1317147001", "StackLimitCount")}层，至少${v.call("1317147001", 4696, "GreaterEqual_IntInt", 1, 2)}种元素达到层数上限后，提高四种元素的层数上限。`,
       "1317148001": () => `切换武器时，为被换下的武器补满弹匣；手持武器弹匣前半段子弹的射击和爆炸伤害+${p("130048001_1_0")}，换弹后失效。`,
     } satisfies Record<string, () => string>,
     bonds: {

@@ -3,9 +3,9 @@
   "mode": "lighthouse",
   "season": {
     "id": "s4.5",
-    "label": "S4.5前瞻",
-    "status": "preload",
-    "updatedAt": "2026-12-14"
+    "label": "S4.5",
+    "status": "current",
+    "updatedAt": "2026-12-17"
   },
   "cards": [
     {
@@ -1320,7 +1320,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "持续时间和暴击率转换已核验；机械之舞独立基础伤害待核验。"
+        "note": "已确认技能参数覆写；技能内部调用和攻击频率尚缺执行字节码"
       },
       "weaponType": [],
       "weaponItems": [],
@@ -2069,7 +2069,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "触发阈值、传入原伤害和冷却已核验；额外Numerical结算的最终倍率待核验。"
+        "note": "自定义结算的最终倍率尚未核到 Native 实现，不宣称必定复制等量最终伤害"
       },
       "weaponType": [],
       "weaponItems": [],
@@ -2403,7 +2403,7 @@
       "applicabilityKnown": false,
       "id": "1317141001",
       "name": "不屈求生",
-      "description": "免疫死亡5秒，期间全伤害+300%，冷却120秒。",
+      "description": "免疫死亡5秒，期间全伤害+300%，效果结束120秒后重新激活。",
       "icon": "/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1312077001__1_.png",
       "quality": 5,
       "slot": 4,
@@ -2617,7 +2617,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "移动距离和发射次数已核验；导弹独立伤害待核验。"
+        "note": "已沿投射物或父类配置收录独立伤害；父类内部执行未重新展开。"
       },
       "weaponType": [],
       "weaponItems": [],
@@ -2722,7 +2722,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "触发次数、弹数及冷却已核验；导弹独立伤害待核验。"
+        "note": "已沿投射物或父类配置收录独立伤害；父类内部执行未重新展开。"
       },
       "weaponType": [],
       "weaponItems": [],
@@ -2798,7 +2798,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "弹数和冷却已核验；导弹独立伤害待核验。"
+        "note": "已沿投射物或父类配置收录独立伤害；父类内部执行未重新展开。"
       },
       "weaponType": [],
       "weaponItems": [],
@@ -2939,10 +2939,6 @@
       "icon": "/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1316219001.png",
       "quality": 5,
       "applicabilityKnown": false,
-      "verification": {
-        "status": "partial",
-        "note": "触发概率、距离检查和冷却已核验；冲击波独立伤害待核验。"
-      },
       "weaponType": [],
       "weaponItems": [],
       "weaponNames": [],
@@ -6467,10 +6463,6 @@
       "quality": 5,
       "slot": 4,
       "applicabilityKnown": false,
-      "verification": {
-        "status": "partial",
-        "note": "换弹速度转换增伤、冲击波间隔与持续时间已核实；冲击波基础伤害仍待核实。"
-      },
       "weaponType": [],
       "weaponItems": [],
       "weaponNames": [],
@@ -6544,7 +6536,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "卡片执行参数尚未完成审定。"
+        "note": "表中只列已核到的毒池配置；投射物自身继承的爆炸是否对敌生效尚缺父类执行证据"
       },
       "weaponType": [],
       "weaponItems": [],
@@ -6884,10 +6876,6 @@
       "quality": 5,
       "slot": 3,
       "applicabilityKnown": false,
-      "verification": {
-        "status": "partial",
-        "note": "爆炸增伤、标记目标和额外卡层加成已核实；冲击波基础伤害仍待核实。"
-      },
       "weaponType": [],
       "weaponItems": [],
       "weaponNames": [],
@@ -7284,7 +7272,7 @@
       "applicabilityKnown": false,
       "verification": {
         "status": "partial",
-        "note": "每层增伤与层数上限已核实；光能贯穿的独立伤害仍待核实。"
+        "note": "基础伤害与虚拟枪引用已核验；实际弱点倍率仍缺关联武器覆写证据。"
       },
       "weaponType": [],
       "weaponItems": [],

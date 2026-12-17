@@ -97,7 +97,7 @@ async function main() {
   const bytecode = new Map<string, Row[]>();
   const snapshots = [values.bytecode, ...(values.supplement ?? [])].map(value => {
     const snapshot = path.resolve(value), manifest = pin(path.join(snapshot, "manifest.json"));
-    if (manifest.dataset !== "test" || manifest.status !== "exported") throw new Error("A completed preview Kismet snapshot is required");
+    if (manifest.dataset !== "live" || manifest.status !== "exported") throw new Error("A completed live Kismet snapshot is required");
     return { snapshot, manifest };
   });
   function script(id: string): Row[] {
@@ -200,8 +200,8 @@ async function main() {
   const reviewed = reviewLighthouse(reader);
   // Direct execution and inheritance facts needed by the reviewed summaries.
   owner = "1317136001";
-  call("1317136002", 2160, "SimulatedShoot", 1, 0);
-  call("1317136002", 2446, "SimulatedShoot", 1, 0);
+  call("1317136002", 1750, "SimulatedShoot", 1, 0);
+  call("1317136002", 2036, "SimulatedShoot", 1, 0);
   owner = "1317137001";
   const bladeParent = "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/BP_KUWU_Projectile.json";
   const bladeChild: Row[] = read("Abilities/Build/RoguePerk/S4/MGE_Projectile_1317137001.json");
@@ -209,12 +209,14 @@ async function main() {
     bladeChild.some(item => item.Type === "InheritableComponentHandler" && item.Properties)) throw new Error("Re-review blade inheritance overrides");
   const bladeDamage = property(bladeParent, "Default__BP_KUWU_Projectile_C", "NamedThrowableSettlementConfig");
   if (!Array.isArray(bladeDamage) || object(object(bladeDamage[0]).Value).NumericalID !== 121900101) throw new Error("Re-review inherited blade damage");
-  owner = "1317138001"; call("1317138001", 573, "DoNZAOEAction", 4, 112044002);
+  owner = "1317138001"; call("1317138001", 1180, "DoNZAOEAction", 4, 112044002);
   owner = "1317145001"; call("1317145001", 195, "DoNZAOEAction", 4, 112044003);
   owner = "1317146001";
-  const missileDamage = property("Abilities/Build/CBT3/Perk04/BP_Projectile_MGE_1317146001.json", "Default__BP_Projectile_MGE_1317146001_C", "NamedThrowableSettlementConfig");
-  if (!Array.isArray(missileDamage) || object(object(missileDamage[0]).Value).NumericalID !== 112044004) throw new Error("Re-review missile damage");
-  record({ function: "ExecuteUbergraph_MGE_1317146001", basis: "Pickup@1417/1428 initializes loop to1; @31 pushes57 then15, calls LaunchSinglePrljectile@41 and@15; @237 loops through GetStackCount inclusive. Two projectiles per effect stack." });
+  const missileDamage = property("Abilities/Build/CBT3/Perk04/MGE_1317146001.json", "Default__MGE_1317146001_C", "NumericalID");
+  const missileCode = script(owner).find(item => item.Name === "ExecuteUbergraph_MGE_1317146001")?.ScriptBytecode as Row[];
+  if (missileDamage !== 112044004 || ![15, 41].every(offset => missileCode.some(node =>
+    node.StatementIndex === offset && node.Function === "LaunchProjectile_ISM"))) throw new Error("Re-review missile damage");
+  record({ function: "ExecuteUbergraph_MGE_1317146001", basis: "GetStackCount@218, LessEqual_IntInt@246 and jump@294 to the two LaunchProjectile_ISM calls at 41 and 15. The MGE default supplies NumericalID 112044004." });
   owner = "1378030520_1"; call("1378030520", 540, "DoNZAOEAction", 4, 112044101);
   for (const [id, describe] of Object.entries(reviewed.cards)) {
     owner = id;
@@ -261,18 +263,28 @@ async function main() {
   const copies = new Map<string, string>();
   const image = (reference: unknown, directory: string) => {
     const asset = String(object(reference).AssetPathName).split(".")[0].replace(/^\/Game\//, "");
-    const input = path.join(root, asset + ".png");
+    const output = `/icons/lighthouse/${directory}/${path.basename(asset)}.png`;
+    const sourceImage = path.join(root, asset + ".png");
+    // Reuse the published artwork for the selected icon path. refs may contain older texture exports.
+    const published = path.join("public", output);
+    const input = fs.existsSync(published) ? published : sourceImage;
     if (!fs.existsSync(input) && directory === "bonds") return "";
     if (!fs.existsSync(input)) throw new Error(`Missing selected Lighthouse image: ${asset}`);
     files.set(path.relative(process.cwd(), input).replaceAll("\\", "/"), sha(input));
-    const output = `/icons/lighthouse/${directory}/${path.basename(asset)}.png`;
-    copies.set(output, input);
+    if (input !== published || !fs.existsSync(path.join("public/webp", output.replace(/\.png$/, ".webp")))) copies.set(output, input);
     return output;
   };
+  // Nine S4.5 shared cards have mode-specific wording. Pin both texts and still check passive identity.
+  const wording = Object.keys(source).filter(id => source[id].IsShow === true && baselineSource[id] &&
+    localized(baselineSource[id].OverrideDesc) !== localized(source[id].OverrideDesc)).sort()
+    .map(id => [id, localized(baselineSource[id].OverrideDesc), localized(source[id].OverrideDesc)]);
+  if (createHash("sha256").update(JSON.stringify(wording)).digest("hex") !== "e60bf9744c96a29f295a25bfd0a04534c035e349ee497ef7466fef46f1afd75f") {
+    throw new Error("Re-review shared Lighthouse descriptions");
+  }
   const cards = Object.entries(source).filter(([, row]) => row.IsShow === true).map(([id, row]) => {
     const old = cardById.get(id);
     if (old) {
-      for (const field of ["Name", "OverrideDesc", "IconPath", "Quality", "bSlot4", "IsShow"]) {
+      for (const field of ["Name", "PassiveSkillId", "IconPath", "Quality", "bSlot4", "IsShow"]) {
         const before = baselineSource[id]?.[field], after = row[field];
         const clean = (value: unknown) => value && typeof value === "object" && "LocalizedString" in value ? localized(value) : value;
         if (!isDeepStrictEqual(clean(before), clean(after))) throw new Error(`Re-review changed Lighthouse card: ${id}/${field}`);
@@ -312,7 +324,7 @@ async function main() {
         mergeType: String(effect.MergeType), overrides: effect.OverrideEffectLevels };
     }) };
   });
-  const catalog = { schemaVersion: 1, mode: "lighthouse", season: { id: "s4.5", label: "S4.5前瞻", status: "preload", updatedAt: values["updated-at"] }, cards, bonds, newCardIds: newIds };
+  const catalog = { schemaVersion: 1, mode: "lighthouse", season: { id: "s4.5", label: "S4.5", status: "current", updatedAt: values["updated-at"] }, cards, bonds, newCardIds: newIds };
   const projection = { "data/lighthouse/catalog.json": catalog,
     "data/lighthouse/numerical.json": { schema_version: 1, season: "s4.5", source: { path: `${values["content-root"]}/Attributes/AutoGenerate/numerical_modifier_config.json`, sha256: sha(path.join(root, "Attributes/AutoGenerate/numerical_modifier_config.json")) }, rows: selected },
     "data/lighthouse/evidence.json": { schemaVersion: 1, sourceTable: table, files: [...files].map(([file, sha256]) => ({ path: file, sha256 })), selections, constants, facts, damageRows,

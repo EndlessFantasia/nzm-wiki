@@ -19,11 +19,15 @@ skill_variants:
 independent_damage_sources:
   - weapon_slug: 极寒冰神
     damage_source_id: cold-field
-    trigger: 主动技能替换为持续12秒的冰霜光环，影响周围9米敌人
+    trigger: 主动技能替换为持续20秒的冰霜光环，影响周围9米敌人
     interval: 每1秒
-description: 主动技能变为一个跟随玩家的冰霜光环，每<strong>1秒</strong>对周围<strong>9米</strong>敌人造成<strong>{GPNumericalID:120300174:HpCalScale:13}攻击力</strong>伤害，持续<strong>12秒</strong>。主动技能生效期间，冰凌弹爆炸伤害提升<strong>{{num:ice-explosion-damage|percent}}</strong>。
+description: 主动技能变为跟随玩家的冰霜光环，持续<strong>20秒</strong>。光环每秒对周围<strong>9米</strong>的敌人造成<strong>{GPNumericalID:120300174:HpCalScale:13}攻击力</strong>伤害。生效期间，冰凌弹爆炸伤害提升<strong>{{num:explosion|percent}}</strong>，直击伤害提升<strong>{{num:direct|percent}}</strong>。
 num_modifier_values:
-  ice-explosion-damage:
+  explosion:
     row: lc:120300175_1_0
     field: base
+  direct:
+    row: lc:120300176_1_0
+    field: base
+description_override: true
 ---

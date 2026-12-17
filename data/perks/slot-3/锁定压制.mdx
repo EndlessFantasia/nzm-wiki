@@ -1,0 +1,33 @@
+---
+title: 锁定压制
+id: "20703040589"
+slot: 3
+rarity: 3
+icon: 1315246001-s45
+weaponType: []
+weaponNames: []
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5
+description: 单次开火对同一目标命中<strong>3</strong>发以上时为敌人叠加<strong>1</strong>层锁定（最多<strong>10</strong>层，每层武器射击伤害增加<strong>{{num:modifier-111051067-0-coefficient|percent}}</strong>）；对锁定层数至少<strong>6</strong>层的目标释放武器技能，本次技能对其伤害额外增加<strong>{{num:modifier-111051068-0-base|percent}}</strong>。
+num_modifier_values:
+  modifier-111051067-0-coefficient:
+    row: lc:111051067_1_0
+    field: coefficient
+  modifier-111051068-0-base:
+    row: lc:111051068_1_0
+    field: base
+description_override: true
+effect_values:
+  - stages:
+      - condition: 目标每层锁定，最多10层
+        value:
+          ref: modifier-111051067-0-coefficient
+          format: signed-percent
+  - stages:
+      - condition: 目标锁定至少6层时，武器技能伤害
+        value:
+          ref: modifier-111051068-0-base
+          format: signed-percent
+---

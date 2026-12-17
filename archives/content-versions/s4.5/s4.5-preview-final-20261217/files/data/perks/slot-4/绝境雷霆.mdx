@@ -1,0 +1,53 @@
+---
+title: 绝境雷霆
+id: "20703040570"
+slot: 4
+rarity: 3
+icon: "1001019002"
+weaponType: []
+weaponNames:
+  - 雷霆999
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4
+num_modifier_values:
+  weapon-damage-per-percent:
+    row: lc:120600190_1_0
+    field: coefficient
+    scale: 0.01
+  weapon-damage-max:
+    row: lc:120600190_1_0
+    field: coefficient
+    scale: 0.7
+  fire-rate-per-percent:
+    row: lc:120600191_1_0
+    field: coefficient
+    scale: 0.01
+  fire-rate-max:
+    row: lc:120600191_1_0
+    field: coefficient
+    scale: 0.7
+effect_values:
+  - label: 武器伤害
+    stages:
+      - condition: 每消耗1%主弹匣弹药
+        value:
+          ref: weapon-damage-per-percent
+          format: signed-percent
+      - condition: 主弹匣剩余不高于30%
+        value:
+          ref: weapon-damage-max
+          format: signed-percent
+  - label: 射速
+    stages:
+      - condition: 每消耗1%主弹匣弹药
+        value:
+          ref: fire-rate-per-percent
+          format: signed-percent
+      - condition: 主弹匣剩余不高于30%
+        value:
+          ref: fire-rate-max
+          format: signed-percent
+description: 雷霆999按主弹匣弹药消耗比例获得增益：每消耗主弹匣最大弹药量的<strong>1%</strong>，射击伤害、技能伤害提高<strong>{{num:weapon-damage-per-percent|percent}}</strong>，射速提高<strong>{{num:fire-rate-per-percent|percent}}</strong>，最多计算<strong>70%</strong>的弹药消耗，因此主弹匣剩余弹药不高于<strong>30%</strong>时，伤害提高<strong>{{num:weapon-damage-max|percent}}</strong>，射速提高<strong>{{num:fire-rate-max|percent}}</strong>。主动技能期间，雷霆999开火不消耗弹药。
+---

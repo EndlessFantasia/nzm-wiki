@@ -84,6 +84,7 @@ type StructureRow = {
 const repoRoot = process.cwd();
 const contentRootArg = process.argv.indexOf("--content-root");
 const selectedTalentArg = process.argv.indexOf("--talent");
+const bytecodeArg = process.argv.indexOf("--bytecode");
 const selectedTalent = selectedTalentArg >= 0 ? process.argv[selectedTalentArg + 1] : undefined;
 const contentRoot = contentRootArg >= 0 ? path.resolve(process.argv[contentRootArg + 1]) : path.join(repoRoot, "refs", "Exports", "NZM", "Content");
 // Refresh configuration by default; --images also requires the selected HUD PNGs.
@@ -294,7 +295,7 @@ async function main() {
           tags: splitIds(text(row.TagList)),
         };
       });
-    if (slug === "rift-focus") reviewRiftFocus(contentRoot, tree, treePassives);
+    if (slug === "rift-focus") reviewRiftFocus(contentRoot, tree, treePassives, bytecodeArg >= 0 ? process.argv[bytecodeArg + 1] : undefined);
     fs.writeFileSync(path.join(dataOutput, `${slug}.json`), `${JSON.stringify(tree, null, 2)}\n`);
     passivesByTree[slug] = {
       light: treePassives.filter((passive) => passive.energy === "light"),

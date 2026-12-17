@@ -4,7 +4,7 @@
   "talentType": 4,
   "name": "裂空焦点",
   "subtitle": "强化单体爆发能力",
-  "applicableWeapons": "适配武器：全方面<qiangdiao>适配于所有武器</>",
+  "applicableWeapons": "",
   "icon": "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_01.webp",
   "pointLimit": 40,
   "nodes": [

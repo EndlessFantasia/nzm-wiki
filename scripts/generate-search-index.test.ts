@@ -77,7 +77,7 @@ test("overlimit search keeps the card summary and structured values", () => {
 
 test("S4 official content replaces archived S3 and indexes only published preview channels", (t) => {
   const catalog = getOverlimitCatalog();
-  assert.equal(catalog.season.id, "s4");
+  assert.equal(catalog.season.id, "s4.5");
   assert.equal(catalog.withdrawn, undefined);
   let captured: SearchItem[] | undefined;
   t.mock.method(fs, "writeFileSync", (file: fs.PathOrFileDescriptor, data: string | NodeJS.ArrayBufferView) => {
@@ -92,6 +92,9 @@ test("S4 official content replaces archived S3 and indexes only published previe
     assert.ok(!paths.has(`/overlimit/${card.id}`), card.id);
   }
   assert.ok(paths.has("/perks/slot-4/极寒领域"));
+  assert.ok(paths.has("/s4-5"));
+  assert.ok(paths.has("/perks/slot-4/光暗雷击"));
+  assert.ok(!paths.has("/preview"));
   assert.ok(paths.has("/overlimit#bonds"));
   assert.ok(paths.has("/origin#runes"));
   const runeItems = captured.filter((item) => item.path.startsWith("/origin/runes/"));

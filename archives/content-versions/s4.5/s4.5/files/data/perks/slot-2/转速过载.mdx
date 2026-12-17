@@ -1,0 +1,25 @@
+---
+title: 转速过载
+id: "20703040644"
+slot: 2
+rarity: 3
+icon: 1314210001-s45
+weaponType: []
+weaponNames: []
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5
+description: 持续射击<strong>3</strong>秒后，后续每持续开火<strong>1</strong>秒武器充能速率增加<strong>{{num:modifier-111051065-0-base|percent}}</strong>（最高增加<strong>60%</strong>，停火则层数清零）。
+num_modifier_values:
+  modifier-111051065-0-base:
+    row: lc:111051065_1_0
+    field: base
+description_override: true
+effect_values:
+  - stages:
+      - condition: 每层，最多5层，停火清空
+        value:
+          ref: modifier-111051065-0-base
+          format: signed-percent
+---

@@ -2,32 +2,8 @@
   "schema_version": 1,
   "variants": [
     {
-      "key": "s4.5-preview:5004900:1312081002",
-      "channel": "s4.5-preview",
-      "base_game_skill_id": 5004900,
-      "operation": "modify",
-      "skill": {
-        "id": "light-dark-lightning",
-        "kind": "active",
-        "name": "次元雷击",
-        "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_2.png",
-        "game_skill_id": 5004900,
-        "parameters": {
-          "cooldown": { "row": "s4.5-preview:gp:5004900", "field": "CooldownDuration" },
-          "count": { "row": "s4.5-preview:gp:5004900", "field": "MaxChargeStackCount" },
-          "duration": { "runtime": "s4.5-preview:5004900:duration" }
-        }
-      },
-      "evidence": [
-        "WeaponModItemData:20703040781.PassiveSkill_ID=1312081002:1，修改5004900本身，不伪造新技能ID。",
-        "docs/architecture/s45-content-evidence.md#四维势",
-        "SKT_SWSNEWActiveSkill.CalacSkillDurationTime@71/94检查HasMGE1312081002，无锁定目标分支在@108写入15秒，@131返回；ExecuteUbergraph@13144消费返回值。"
-      ]
-    },
-    {
       "key": "current:5104901",
       "channel": "current",
-      "base_game_skill_id": 5000901,
       "skill": {
         "id": "thunder-amplification",
         "kind": "active",
@@ -39,13 +15,13 @@
             "row": "current:pve:5104901_1",
             "field": "ChargeNeedTime"
           },
-          "count": {
-            "row": "current:pve:5104901_1",
-            "field": "SkillCount"
-          },
           "duration": {
             "row": "current:gp:5104901",
             "field": "Duration"
+          },
+          "count": {
+            "row": "current:pve:5104901_1",
+            "field": "SkillCount"
           },
           "blocking": {
             "row": "current:gp:5104901",
@@ -57,101 +33,32 @@
         "DataTables/LuaDataTable/WeaponModItemData.json#20703040569.PassiveSkill_ID=1312082001:1",
         "DataTables/SkillConfigTable_Weapon_PVE.json#5104901_1.SkillName=雷霆增幅",
         "DataTables/GPActiveSkillDataTable.json#5104901.SkillOverview=雷霆之怒-雷霆之影MGE替换"
-      ]
-    },
-    {
-      "key": "s4.5-preview:5104301",
-      "channel": "s4.5-preview",
-      "base_game_skill_id": 5103401,
-      "skill": {
-        "id": "cold-field",
-        "kind": "active",
-        "name": "极寒领域",
-        "game_skill_id": 5104301,
-        "display": false,
-        "parameters": {
-          "cooldown": {
-            "row": "s4.5-preview:pve:5104301_1",
-            "field": "ChargeNeedTime"
-          },
-          "count": {
-            "row": "s4.5-preview:pve:5104301_1",
-            "field": "SkillCount"
-          },
-          "duration": {
-            "row": "s4.5-preview:gp:5104301",
-            "field": "Duration"
-          },
-          "blocking": {
-            "row": "s4.5-preview:gp:5104301",
-            "field": "bPauseChargeDuringActivation"
-          }
-        }
-      },
-      "evidence": [
-        "WeaponModItemData:20703040537 → MGE_1312078003_JHBS → 5104301。",
-        "预载 SkillConfigTable_Weapon_PVE:5104301_1.ChargeNeedTime 和 BuffDuration 均为20，GPActiveSkillDataTable:5104301.Duration 与 BuffConfigDatatableNew:Weapon_20003000017_1.Duration 一致。"
-      ]
-    },
-    {
-      "key": "current:5104301",
-      "channel": "current",
-      "base_game_skill_id": 5103401,
-      "skill": {
-        "id": "cold-field",
-        "kind": "active",
-        "name": "极寒领域",
-        "game_skill_id": 5104301,
-        "display": false,
-        "parameters": {
-          "cooldown": {
-            "row": "current:pve:5104301_1",
-            "field": "ChargeNeedTime"
-          },
-          "count": {
-            "row": "current:pve:5104301_1",
-            "field": "SkillCount"
-          },
-          "duration": {
-            "row": "current:gp:5104301",
-            "field": "Duration"
-          },
-          "blocking": {
-            "row": "current:gp:5104301",
-            "field": "bPauseChargeDuringActivation"
-          }
-        }
-      },
-      "evidence": [
-        "docs/architecture/perk-skill-variant-evidence.md",
-        "WeaponModItemData#20703040537 -> 1312078003 -> MGE_1312078003_JHBS.ActiveSkill=5104301",
-        "SKT_Coldfield.ExecuteUbergraph@1144 EffectZoneInitParam.Duration=12; @1579 GenerateEffectZoneV2"
-      ]
+      ],
+      "base_game_skill_id": 5000901
     },
     {
       "key": "current:5104401",
       "channel": "current",
-      "base_game_skill_id": 5103601,
       "skill": {
         "id": "fire-burst",
         "kind": "active",
         "name": "火神爆发",
-        "duration_is_base": true,
         "game_skill_id": 5104401,
         "display": false,
+        "duration_is_base": true,
         "parameters": {
           "cooldown": {
             "row": "current:pve:5104401_1",
             "field": "ChargeNeedTime"
-          },
-          "count": {
-            "row": "current:pve:5104401_1",
-            "field": "SkillCount"
           },
           "duration": {
             "literal": 7,
             "reason": "基础持续时间；SK_HSYDActiveSkill_2.GetSkillDuration 动态计算7+floor(层数/50)，覆盖GP Duration=6。效果MGE另用ceil，非整50层分支不合并推断。",
             "evidence": "docs/architecture/perk-skill-variant-evidence.md"
+          },
+          "count": {
+            "row": "current:pve:5104401_1",
+            "field": "SkillCount"
           },
           "blocking": {
             "row": "current:gp:5104401",
@@ -162,13 +69,12 @@
       "evidence": [
         "docs/architecture/perk-skill-variant-evidence.md",
         "WeaponModItemData#20703040549 -> 1312074004 -> 5104401"
-      ]
+      ],
+      "base_game_skill_id": 5103601
     },
     {
       "key": "current:5104201:1312079001",
       "channel": "current",
-      "base_game_skill_id": 5104201,
-      "operation": "modify",
       "skill": {
         "id": "cold-fury",
         "kind": "active",
@@ -180,14 +86,14 @@
             "row": "current:pve:5104201_1",
             "field": "ChargeNeedTime"
           },
-          "count": {
-            "row": "current:pve:5104201_1",
-            "field": "SkillCount"
-          },
           "duration": {
             "literal": 12,
             "reason": "SK_ColdFury.BuffDuration=12 经父类写入AbilityDuration并调用DoDurationForEnd；MGE_510410101添加12秒增益Weapon_20107000038_7。",
             "evidence": "docs/architecture/perk-skill-variant-evidence.md"
+          },
+          "count": {
+            "row": "current:pve:5104201_1",
+            "field": "SkillCount"
           },
           "blocking": {
             "row": "current:gp:5104201",
@@ -198,13 +104,13 @@
       "evidence": [
         "docs/architecture/perk-skill-variant-evidence.md",
         "WeaponModItemData#20703040535 -> 1312079001; retains skill 5104201"
-      ]
+      ],
+      "base_game_skill_id": 5104201,
+      "operation": "modify"
     },
     {
       "key": "current:5104201:1312079002",
       "channel": "current",
-      "base_game_skill_id": 5104201,
-      "operation": "modify",
       "skill": {
         "id": "cold-cooperation",
         "kind": "active",
@@ -216,14 +122,14 @@
             "row": "current:pve:5104201_1",
             "field": "ChargeNeedTime"
           },
-          "count": {
-            "row": "current:pve:5104201_1",
-            "field": "SkillCount"
-          },
           "duration": {
             "literal": 6,
             "reason": "SK_ColdFury 检查1312079002并添加1312079004，将BuffDuration覆写为6；自身与队友Timer均引用6秒Weapon_20107000038_5，消失时清理效果。",
             "evidence": "docs/architecture/perk-skill-variant-evidence.md"
+          },
+          "count": {
+            "row": "current:pve:5104201_1",
+            "field": "SkillCount"
           },
           "blocking": {
             "row": "current:gp:5104201",
@@ -234,13 +140,13 @@
       "evidence": [
         "docs/architecture/perk-skill-variant-evidence.md",
         "WeaponModItemData#20703040536 -> 1312079002; retains skill 5104201"
-      ]
+      ],
+      "base_game_skill_id": 5104201,
+      "operation": "modify"
     },
     {
       "key": "current:5000801",
       "channel": "current",
-      "scope": "all-weapons-active",
-      "operation": "replace",
       "skill": {
         "id": "flash-away",
         "kind": "active",
@@ -253,13 +159,13 @@
             "reason": "MGE_1314102001.ExecuteUbergraph@1122 调用ModifyChargeDurationBySlot，显式参数15/0覆盖插槽充能；不能直接采用PVE基础8秒。",
             "evidence": "docs/architecture/perk-skill-variant-evidence.md"
           },
-          "count": {
-            "row": "current:pve:5000801_1",
-            "field": "SkillCount"
-          },
           "duration": {
             "row": "current:gp:5000801",
             "field": "Duration"
+          },
+          "count": {
+            "row": "current:pve:5000801_1",
+            "field": "SkillCount"
           },
           "blocking": {
             "row": "current:gp:5000801",
@@ -270,13 +176,13 @@
       "evidence": [
         "docs/architecture/perk-skill-variant-evidence.md",
         "WeaponModItemData#20703040015 -> 1314102001; MGE_1314102001.ActiveSkill=5000801"
-      ]
+      ],
+      "scope": "all-weapons-active",
+      "operation": "replace"
     },
     {
       "key": "current:5101901",
       "channel": "current",
-      "scope": "all-weapons-active",
-      "operation": "replace",
       "skill": {
         "id": "throw-gun",
         "kind": "active",
@@ -288,13 +194,13 @@
             "row": "current:pve:5101901_1",
             "field": "ChargeNeedTime"
           },
-          "count": {
-            "row": "current:pve:5101901_1",
-            "field": "SkillCount"
-          },
           "duration": {
             "row": "current:gp:5101901",
             "field": "Duration"
+          },
+          "count": {
+            "row": "current:pve:5101901_1",
+            "field": "SkillCount"
           },
           "blocking": {
             "row": "current:gp:5101901",
@@ -305,7 +211,74 @@
       "evidence": [
         "docs/architecture/perk-skill-variant-evidence.md",
         "WeaponModItemData#20703040086 -> 1316132001; MGE_1316132001.SkillID=5101901; parent MGE_SwitchWeaponAbility"
-      ]
+      ],
+      "scope": "all-weapons-active",
+      "operation": "replace"
+    },
+    {
+      "key": "current:5004900:1312081002",
+      "channel": "current",
+      "skill": {
+        "id": "light-dark-lightning",
+        "kind": "active",
+        "name": "次元雷击",
+        "icon": "/icons/weapons/skills/T_Weapon_Skill_20001000049_2.png",
+        "game_skill_id": 5004900,
+        "parameters": {
+          "cooldown": {
+            "row": "current:gp:5004900",
+            "field": "CooldownDuration"
+          },
+          "duration": {
+            "runtime": "current:5004900:duration"
+          },
+          "count": {
+            "row": "current:gp:5004900",
+            "field": "MaxChargeStackCount"
+          }
+        }
+      },
+      "evidence": [
+        "WeaponModItemData:20703040781.PassiveSkill_ID=1312081002:1，修改5004900本身，不伪造新技能ID。",
+        "docs/architecture/s45-content-evidence.md#四维势",
+        "SKT_SWSNEWActiveSkill.CalacSkillDurationTime@71/94检查HasMGE1312081002，无锁定目标分支在@108写入15秒，@131返回；ExecuteUbergraph@12949/12981消费返回值。"
+      ],
+      "base_game_skill_id": 5004900,
+      "operation": "modify"
+    },
+    {
+      "key": "current:5104301",
+      "channel": "current",
+      "skill": {
+        "id": "cold-field",
+        "kind": "active",
+        "name": "极寒领域",
+        "game_skill_id": 5104301,
+        "display": false,
+        "parameters": {
+          "cooldown": {
+            "row": "current:pve:5104301_1",
+            "field": "ChargeNeedTime"
+          },
+          "duration": {
+            "row": "current:gp:5104301",
+            "field": "Duration"
+          },
+          "count": {
+            "row": "current:pve:5104301_1",
+            "field": "SkillCount"
+          },
+          "blocking": {
+            "row": "current:gp:5104301",
+            "field": "bPauseChargeDuringActivation"
+          }
+        }
+      },
+      "evidence": [
+        "WeaponModItemData:20703040537 → MGE_1312078003_JHBS → 5104301。",
+        "正式服 SkillConfigTable_Weapon_PVE:5104301_1.ChargeNeedTime 和 BuffDuration 均为20，GPActiveSkillDataTable:5104301.Duration 与 BuffConfigDatatableNew:Weapon_20003000017_1.Duration 一致。"
+      ],
+      "base_game_skill_id": 5103401
     }
   ]
 }

@@ -47,7 +47,12 @@ test("S4 上新名单对应预览身份，首发名单固定为正式发布时�
     .filter(perk => s4NewPerks.itemIds.includes(perk.itemId) && perk.collectModItem === 1)
     .map(perk => perk.itemId).sort());
   const perks = getAllPerks();
-  const grouped = perks.filter(perk => getS4PerkLaunchGroup(perk) !== undefined);
+  const grouped = perks.filter(perk => perk.season === "s4" && getS4PerkLaunchGroup(perk) !== undefined);
+  const midseason = perks.filter(perk => perk.season === "s4.5");
+  assert.equal(midseason.length, 16);
+  for (const perk of midseason) {
+    assert.equal(getS4PerkLaunchGroup(perk), perk.collectModItem === 1 ? "midseason-new" : "season-unreleased");
+  }
   for (const perk of grouped) {
     assert.ok(s4NewPerks.itemIds.includes(perk.itemId));
     assert.equal(getS4PerkLaunchGroup(perk), perk.collectModItem !== 1 ? "season-unreleased"
@@ -67,7 +72,7 @@ test("S4 上新名单对应预览身份，首发名单固定为正式发布时�
 test("赛季未上线只收纳普通新插件，排除尚未上线的超级插件", () => {
   const unreleased = getAllPerks().filter(perk => getS4PerkLaunchGroup(perk) === "season-unreleased");
   assert.deepEqual(unreleased.map(perk => perk.itemId).sort(), [
-    "20703040083", "20703040084", "20703040540", "20703040541", "20703040544",
+    "20703040083", "20703040084", "20703040592", "20703040593",
   ]);
   for (const perk of unreleased) {
     assert.notEqual(perk.collectModItem, 1);

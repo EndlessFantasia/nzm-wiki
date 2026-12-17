@@ -540,6 +540,36 @@
     }
   },
   "attributes": {
+    "GPAttributeSetHealth.HealingRecoveryInterval": {
+      "status": "unmapped",
+      "label": "GPAttributeSetHealth.HealingRecoveryInterval",
+      "reason": "S4.5 正式服 Numerical 存在该属性，AttributeDescMapTable 缺少对应行，暂不推断单位或乘区。"
+    },
+    "GPAttributeSetHumanSkill.WeaponSkillMaxCharge1": {
+      "status": "unmapped",
+      "label": "GPAttributeSetHumanSkill.WeaponSkillMaxCharge1",
+      "reason": "S4.5 正式服 Numerical 存在该属性，AttributeDescMapTable 缺少对应行，暂不推断单位或乘区。"
+    },
+    "GPAttributeSetHumanSkill.WeaponSkillMaxCharge2": {
+      "status": "unmapped",
+      "label": "GPAttributeSetHumanSkill.WeaponSkillMaxCharge2",
+      "reason": "S4.5 正式服 Numerical 存在该属性，AttributeDescMapTable 缺少对应行，暂不推断单位或乘区。"
+    },
+    "GPAttributeSetHumanSkill.TheFinalSeasonSkillMaxCharge": {
+      "status": "unmapped",
+      "label": "GPAttributeSetHumanSkill.TheFinalSeasonSkillMaxCharge",
+      "reason": "S4.5 正式服 Numerical 存在该属性，AttributeDescMapTable 缺少对应行，暂不推断单位或乘区。"
+    },
+    "GPAttributeSetHumanSkill.TheFinalSeasonSkillChargeSpeed": {
+      "status": "known-unindexed",
+      "label": "专精天赋充能速度",
+      "reason": "AttributeDescMapTable 第 2332 行已确认名称，暂未审定计算规则。"
+    },
+    "GPAttributeSetBearDamageRatio.VulnerableDamageRatio": {
+      "status": "known-unindexed",
+      "label": "真易伤",
+      "reason": "AttributeDescMapTable 第 2333 行已确认名称，暂未审定计算规则。"
+    },
     "GPAttributeSetQuestGold.PersonalGoldEfficiencyExtraBonus": {
       "status": "known-unindexed",
       "label": "金币全产出加成（肉鸽）",

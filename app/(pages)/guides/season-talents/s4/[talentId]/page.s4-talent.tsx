@@ -56,7 +56,7 @@ export async function generateMetadata({
   if (!isS4TalentId(talentId) || !isS4TalentVisible(talentId)) return {};
   const tree = TREES[talentId];
   return {
-    title: `${tree.name}天赋树（${talentId === "rift-focus" ? "S4.5前瞻" : "S4"}）`,
+    title: `${tree.name}天赋树（${talentId === "rift-focus" ? "S4.5" : "S4"}）`,
     description: `逆战未来 S4 赛季天赋${tree.name}的完整节点、加点方案和光暗被动技能。`,
     alternates: { canonical: `/guides/season-talents/s4/${talentId}` },
   };
@@ -76,7 +76,6 @@ export default async function S4SeasonTalentPage({
     <S4SeasonTalentBuilder
       tree={tree}
       passives={[...treePassives.light, ...treePassives.dark]}
-      previewLabel={talentId === "rift-focus" ? "S4.5前瞻" : undefined}
     />
   );
 }

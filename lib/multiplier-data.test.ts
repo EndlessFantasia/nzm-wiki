@@ -31,12 +31,19 @@ test("perk links and relations isolate preview while ordinary season labels reta
   assert.ok(currentRelations.length > 0);
   assert.deepEqual(getProviderRelationsForSource({ ...source, season: "s3" }), currentRelations);
   assert.equal(resolveMultiplierSourceHref({ ...source, season: "s3" }), resolveMultiplierSourceHref(source));
-  const previewSeason = getPreviewSeasonKey(getActivePreview()!);
+  const active = getActivePreview();
+  const previewSeason = active ? getPreviewSeasonKey(active) : "s5-preview";
   const previewSource = { ...source, season: previewSeason };
   assert.ok(resolveMultiplierSourceHref(previewSource).startsWith("/perks/preview/slot-"));
   assert.ok(getProviderRelationsForSource(previewSource).every(relation => relation.effectId !== current.id));
 
-  const preview = MULTIPLIER_PROVIDERS.find(provider => provider.source.type === "perk" && provider.source.season === previewSeason)!;
+  const preview = MULTIPLIER_PROVIDERS.find(provider => provider.source.type === "perk" && provider.source.season === previewSeason);
+  if (!active) {
+    assert.equal(preview, undefined);
+    assert.deepEqual(getProviderRelationsForSource(previewSource), []);
+    return;
+  }
+  assert.ok(preview);
   assert.ok(getProviderRelationsForSource(preview.source).every(relation => relation.sourceHref?.startsWith("/perks/preview/")));
 });
 

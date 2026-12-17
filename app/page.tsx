@@ -113,14 +113,14 @@ export default function Home() {
 
         {preview && (
           <Link
-            href="/preview"
+            href={preview.href}
             className="home-preview group flex min-h-11 w-full max-w-md shrink-0 items-center gap-3 rounded-xl border px-4 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none"
           >
             <span className="shrink-0 rounded border border-amber-400/50 px-1.5 py-0.5 text-[11px] leading-none text-amber-300">
               {preview.label}
             </span>
             <span className="home-preview-label min-w-0 flex-1 truncate text-zinc-100">
-              新内容与平衡调整预览
+              新武器、天赋、插件与平衡调整
             </span>
             <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-zinc-400 transition-colors group-hover:text-zinc-100" />
           </Link>

@@ -535,7 +535,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
     const addPreview = (title: string, route: string, keywords: string[], category = release.label) => items.push({
       title, slug: route.slice(1), path: route, category, keywords: [release.label, ...keywords], pinyin: buildPinyin([title, ...keywords]),
     });
-    addPreview(`${release.label}：新内容与平衡调整`, "/preview", ["S4.5", "平衡调整", "新武器", "新插件"]);
+    addPreview(`${release.label}与平衡调整`, release.href, ["S4.5", "平衡调整", "新武器", "新插件"]);
   }
   items.push(...getAllPublishedPerks().map((perk) =>
     createPerkSearchItem(perk, getPerkDocument(perk.slug).metadata)));
@@ -742,7 +742,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       ...talent.nodes.map((node) => node.name),
     ];
     items.push({
-      title: `${talent.name}天赋树（${slug === "rift-focus" ? "S4.5前瞻" : "S4"}）`,
+      title: `${talent.name}天赋树（${slug === "rift-focus" ? "S4.5" : "S4"}）`,
       slug: `season-talents/s4/${slug}`,
       path: `/guides/season-talents/s4/${slug}`,
       category: "赛季天赋",

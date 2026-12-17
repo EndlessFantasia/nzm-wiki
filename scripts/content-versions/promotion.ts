@@ -12,6 +12,7 @@ import { parseNumModifierSemantics } from "../../lib/num-modifier-semantics";
 import { numSkillDefinitionsSchema, resolveNumSkill } from "../../lib/num-skill";
 import { planPerkPromotion, perkFiles, type PerkPromotionOptions } from "../perks/promotion";
 import { prepareSkillRows } from "../num-skills/lock";
+import { auditRuntimeBinding, exportSchema } from "../num-skills/audit-runtime";
 import { archiveCatalog, checkCatalog, readCatalog, reviewedCatalog, sha256, verifyArchive } from "../overlimit/catalog";
 import { runContentSync } from "../sync-content";
 import { planSharedPromotion, readPromotionProviders } from "./shared-promotion";
@@ -19,7 +20,7 @@ import { readRelease, releaseSchema } from "./release";
 import { verifyVersion } from "./store";
 
 export interface PromotionOptions extends PerkPromotionOptions {
-  version: string; candidate: string; review: string; perkProviders?: string;
+  version: string; candidate: string; review: string; perkProviders?: string; runtimeManifest?: string;
 }
 type Writes = Record<string, Buffer | null>;
 const json = (value: unknown) => Buffer.from(JSON.stringify(value, null, 2) + "\n");
@@ -109,10 +110,30 @@ export function planPromotion(options: PromotionOptions) {
     .filter(file => file.endsWith(".mdx")).flatMap(file => numSkillDefinitionsSchema.parse(matter.read(path.join(root, "data/weapons", file)).data.skills ?? [])) : [];
   definitions.push(...shared.variants.variants.map(variant => variant.skill));
   shared.lock = prepareSkillRows(options.contentRoot, "current", shared.lock, definitions);
+  // Runtime hashes identify decoded Kismet JSON, not the raw .uasset package.
+  const runtimeFiles = new Map<string, { sha256: string; exports: ReturnType<typeof exportSchema.parse> }>();
+  if (options.runtimeManifest) {
+    const directory = path.dirname(options.runtimeManifest);
+    const manifest = read(directory, path.basename(options.runtimeManifest));
+    assert.equal(manifest.dataset, "live");
+    assert.equal(manifest.status, "exported");
+    for (const file of manifest.files) {
+      assert.match(file.asset, /^NZM\/Content\/(?!.*\.\.)[^:\\]+\.uasset$/);
+      assert.equal(file.path, `json/${file.asset}.json`);
+      assert.ok(!runtimeFiles.has(file.asset), `Duplicate runtime asset ${file.asset}`);
+      const bytes = fs.readFileSync(path.join(directory, file.path));
+      assert.equal(sha256(bytes), file.sha256.toLowerCase());
+      runtimeFiles.set(file.asset, { sha256: sha256(bytes), exports: exportSchema.parse(JSON.parse(bytes.toString("utf8"))) });
+    }
+  }
   for (const variant of shared.variants.variants.filter(entry => entry.channel === "current")) {
     for (const expression of Object.values(variant.skill.parameters ?? {})) if ("runtime" in expression) {
       const binding = shared.lock.runtime?.[expression.runtime];
       assert.ok(binding?.dataset === "live", `Missing audited official runtime binding ${expression.runtime}`);
+      if (options.runtimeManifest) {
+        auditRuntimeBinding(binding, runtimeFiles);
+        continue;
+      }
       for (const flow of [binding.flow, ...binding.modifiers.map(modifier => modifier.flow)]) {
         const relative = flow.asset.replace(/^NZM\/Content\//, "");
         assert.equal(sha256(fs.readFileSync(path.join(options.contentRoot, relative))), flow.sha256, `Stale runtime flow ${expression.runtime}`);

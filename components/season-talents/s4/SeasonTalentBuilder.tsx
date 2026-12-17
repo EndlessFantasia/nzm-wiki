@@ -324,7 +324,7 @@ function NodeDetail({ talentId, node, level, unlocked, spentPoints, pointLimit, 
     {!node.isRoot && <TalentLevelPreview level={previewLevel} maxLevel={node.maxLevel} onChange={setPreviewLevel} />}
     <p className="whitespace-pre-line"><RichText>{node.descriptions[previewLevel - 1] ?? "暂无技能说明"}</RichText></p>
     <div id={`multiplier-provider-node-${node.id}`} data-multiplier-provider-target={`node-${node.id}`} className="mt-3">
-      <MultiplierSourceBadges source={{ type: "season-talent", season: talentId === "rift-focus" ? "s4.5-preview" : "s4", tree: talentId, nodeId: node.id }} />
+      <MultiplierSourceBadges source={{ type: "season-talent", season: talentId === "rift-focus" ? "s4.5" : "s4", tree: talentId, nodeId: node.id }} />
     </div>
   </TalentDetails>;
 }
@@ -340,7 +340,7 @@ function PassiveSelector({ talentId, energy, passives, equippedId, previewId, on
     options={passives} previewId={previewId} equippedId={equippedId} onPreview={onPreview} onApply={onApply} onClose={onClose}>
     <p className="whitespace-pre-line"><RichText>{selected?.description ?? ""}</RichText></p>
     {selected && <div id={`multiplier-provider-passive-${selected.id}`} data-multiplier-provider-target={`passive-${selected.id}`} className="mt-3">
-      <MultiplierSourceBadges source={{ type: "season-talent", season: talentId === "rift-focus" ? "s4.5-preview" : "s4", tree: talentId, passiveId: selected.id }} />
+      <MultiplierSourceBadges source={{ type: "season-talent", season: talentId === "rift-focus" ? "s4.5" : "s4", tree: talentId, passiveId: selected.id }} />
     </div>}
   </TalentPassiveSelector>;
 }
@@ -348,11 +348,9 @@ function PassiveSelector({ talentId, energy, passives, equippedId, previewId, on
 export function S4SeasonTalentBuilder({
   tree,
   passives,
-  previewLabel,
 }: {
   tree: SeasonTalentTreeData;
   passives: SeasonTalentPassiveData[];
-  previewLabel?: string;
 }) {
   const talentId = tree.id as BuilderTalentId;
   const rootNode = tree.nodes.find((node) => node.isRoot) ?? tree.nodes[0];
@@ -517,7 +515,6 @@ export function S4SeasonTalentBuilder({
           }`}
         />
       </div>
-      {previewLabel && <p className="text-xs leading-5 text-amber-200/80">{previewLabel} · 以正式上线为准</p>}
       <TalentHeader season="s4"
         links={TREE_LINKS} activeId={talentId} name={tree.name} icon={tree.icon}
         points={spentPoints} limit={tree.pointLimit} weapons={<RichText>{tree.applicableWeapons}</RichText>} onInspect={() => selectNode(rootNode)}>

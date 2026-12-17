@@ -114,7 +114,9 @@ export async function generatePreviewCards(contentRoot: string, options: {
   for (const [id, raw] of Object.entries(cardRows)) {
     if (raw.IsShow !== true) continue;
     const mod = modsById.get(id);
-    const passiveKey = mod ? String(mod.PassiveSkill_ID).replace(":", "_") : `${id}_1`;
+    const cardPassive = object(raw.PassiveSkillId).Id;
+    const passiveKey = cardPassive && cardPassive !== "None" ? String(cardPassive)
+      : mod ? String(mod.PassiveSkill_ID).replace(":", "_") : `${id}_1`;
     const passive = passives[passiveKey];
     if (!passive) throw new Error(`Missing passive identity ${id}/${passiveKey}`);
     const mgeId = String(object(passive.MGE).Id);

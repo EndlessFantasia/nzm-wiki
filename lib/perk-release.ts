@@ -2,6 +2,7 @@ import type { Perk } from "@/types";
 import { isDateKeyWithinPastDays } from "@/lib/date-key";
 import { isPreviewSeason } from "@/lib/content-preview";
 import s4NewPerks from "@/data/s4-new-perks.json";
+import s45Perks from "@/data/release-preview/perks.json";
 
 const s4NewItemIds = new Set(s4NewPerks.itemIds);
 const s4SeasonLaunchItemIds = new Set(s4NewPerks.seasonLaunchItemIds);
@@ -33,6 +34,9 @@ export function isSuperPerk(perk: Pick<Perk, "icon">): boolean {
 export function getS4PerkLaunchGroup(
   perk: Pick<Perk, "itemId" | "season" | "collectModItem">,
 ): "season-new" | "midseason-new" | "season-unreleased" | undefined {
+  if (perk.season === "s4.5" && perk.itemId && s45Perks.new.includes(perk.itemId)) {
+    return getPerkConfiguredAvailability(perk) === "offline" ? "season-unreleased" : "midseason-new";
+  }
   if (perk.season !== "s4" || !perk.itemId || !s4NewItemIds.has(perk.itemId)) return undefined;
   if (getPerkConfiguredAvailability(perk) === "offline") {
     return s4SuperItemIds.has(perk.itemId) ? undefined : "season-unreleased";

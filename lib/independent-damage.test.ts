@@ -36,6 +36,8 @@ test("专属插件显式引用全部独立武器伤害来源", () => {
     ["slot-4/极寒领域", ["极寒冰神", "cold-field"]],
     ["slot-4/极寒之触", ["极寒冰神", "cryo-touch"]],
     ["slot-4/极寒之痕", ["极寒冰神", "ice-orb"]],
+    ["slot-4/光暗雷击", ["四维势", "light-dark-strike"]],
+    ["slot-4/光暗雷击", ["四维势", "light-dark-splash"]],
   ];
   const byReference = (a: unknown, b: unknown) =>
     JSON.stringify(a).localeCompare(JSON.stringify(b));

@@ -5,13 +5,12 @@ import { createHash } from "node:crypto";
 import type { SeasonTalentTreeData, SeasonTalentPassiveData } from "../../lib/season-talent-builder";
 
 type Row = Record<string, unknown>;
-const snapshot = "kismet/test/20261030T075739Z-79d4d4c394c84428a496d9277f88dce5";
 
 /** Review the selected tree after the shared S4 extractor has joined its identities.
  * Descriptions retain complete game conditions; attribute values come from Numerical.
  * This maintenance-only module never participates in page rendering.
  */
-export function reviewRiftFocus(root: string, tree: SeasonTalentTreeData, passives: SeasonTalentPassiveData[]) {
+export function reviewRiftFocus(root: string, tree: SeasonTalentTreeData, passives: SeasonTalentPassiveData[], snapshot = "kismet/live/20261217T041439Z-9e7e50a2ef304b72a0c8bad5190b17af") {
   const provenance = new Map<string, string>();
   const read = <T>(relative: string): T => {
     const bytes = fs.readFileSync(path.join(root, relative));
@@ -51,7 +50,7 @@ export function reviewRiftFocus(root: string, tree: SeasonTalentTreeData, passiv
     const relative = `json/NZM/Content/Abilities/Skills/Season/S5/${file}.uasset.json`;
     const bytes = fs.readFileSync(`${snapshot}/${relative}`);
     const manifest = JSON.parse(fs.readFileSync(`${snapshot}/manifest.json`, "utf8")) as { dataset: string; status: string; files: { path: string; sha256: string }[] };
-    assert.equal(manifest.dataset, "test");
+    assert.equal(manifest.dataset, "live");
     assert.equal(manifest.status, "exported");
     assert.equal(createHash("sha256").update(bytes).digest("hex"), manifest.files.find(row => row.path === relative)?.sha256.toLowerCase());
     const objects = JSON.parse(bytes.toString("utf8")) as { Name: string; ScriptBytecode?: { StatementIndex: number }[] }[];
@@ -134,7 +133,7 @@ export function reviewRiftFocus(root: string, tree: SeasonTalentTreeData, passiv
   }
   assert.equal(passives.length, 12);
   fs.writeFileSync("data/season-talents/s4/rift-focus-evidence.json", JSON.stringify({
-    version: "s4.5-preview", source: "S4.5，来源见各文件 SHA-256", basis,
+    version: "s4.5", source: "S4.5，来源见各文件 SHA-256", basis,
     conflicts: numerical["111031069_1_0"].BaseValue === 0.03
       ? ["破隙增幅描述1.5/2/2.5%，Numerical为3/4/5%，采用Numerical。", "裂解过载描述每层7%，Numerical为10%，采用Numerical。"] : [],
     limitations: ["炽痕烙印的基础时间仅有描述更新，不发布未核实的时长。", "Phase7不在SeasonTalentStructure4Table的现有可加点布局中，未接入。", "40点沿用S4模拟器预算。"],

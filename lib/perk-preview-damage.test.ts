@@ -14,18 +14,14 @@ import review from "../scripts/s4-preview-perks-review.json";
 
 test("released cryo perks share Numerical coefficients between descriptions and damage panels", async () => {
   for (const [name, id, percent, damage, type] of [
-    ["极寒领域", "120300174", "60%", "300", "武器技能伤害"],
+    ["极寒领域", "120300174", "80%", "400", "武器技能伤害"],
     ["极寒之触", "120300175", "20%", "100", "技能伤害"],
     ["极寒之痕", "120300176", "45%", "225", "技能伤害"],
   ]) {
     const perk = getPerkByName(name)!;
     const preview = getPerkByName(name, "preview");
-    if (name === "极寒领域") {
-      assert.ok(preview?.slug.startsWith("preview/"));
-      assert.equal(preview?.skillVariants?.[0].skill.parameters.cooldown, 20);
-    } else {
-      assert.equal(preview, null);
-    }
+    assert.equal(preview, null);
+    if (name === "极寒领域") assert.equal(perk.skillVariants?.[0].skill.parameters.cooldown, 20);
     assert.ok(!perk.slug.startsWith("preview/"));
     assert.ok(perk.description?.includes(`${percent}攻击力`), name);
     assert.doesNotMatch(perk.description!, /\{GPNumericalID:/);
@@ -51,8 +47,8 @@ test("released cryo perks share Numerical coefficients between descriptions and 
 test("formal damage requires exact reviewed references and inactive preview tokens fail", () => {
   const token = "{GPNumericalID:120300174:HpCalScale:13}";
   const references = getPerkByName("极寒领域")!.independentDamageSources;
-  assert.equal(resolvePreviewDamageDescription(token, "20703040537", "s4", references), "60%");
-  assert.equal(resolvePreviewDamageDescription(token, "20703040537", undefined, references), "60%");
+  assert.equal(resolvePreviewDamageDescription(token, "20703040537", "s4", references), "80%");
+  assert.equal(resolvePreviewDamageDescription(token, "20703040537", undefined, references), "80%");
   assert.throws(() => resolvePreviewDamageDescription(token, "20703040537", "s4-preview", references, null), /Unconfigured/);
   const unrelatedReferences = getPerkByName("极寒之触")!.independentDamageSources;
   assert.throws(() => resolvePreviewDamageDescription(token, "20703040538", "s4", unrelatedReferences));
@@ -82,7 +78,7 @@ test("formal publication retains the reviewed weapon references", () => {
     const references = review[id].independent_damage_sources.map(reference => ({
       weaponSlug: reference.weapon_slug,
       damageSourceId: reference.damage_source_id,
-      trigger: reference.trigger,
+      trigger: id === "20703040537" ? "主动技能替换为持续20秒的冰霜光环，影响周围9米敌人" : reference.trigger,
       interval: reference.interval,
     }));
     assert.deepEqual(getPerkByName(name)!.independentDamageSources, references);
@@ -113,14 +109,14 @@ test("explicit frozen snapshot remains stable while formal rebuild respects Nume
     String(args[0]) === weaponPath ? overridden : originalRead(...args),
   );
 
-  assert.match(frozenDescription!, /60%攻击力/);
+  assert.match(frozenDescription!, /80%攻击力/);
   const sources = parsePerkIndependentDamageSnapshot(frozenSnapshot);
-  assert.equal(sources[0].damageValue, "300");
+  assert.equal(sources[0].damageValue, "400");
   const candidate = getPerkSourceEntries("current").find(entry => entry.perk.itemId === perk.itemId)!.perk;
   assert.match(candidate.description!, /75%攻击力/);
   assert.equal((await resolvePerkReferences(candidate))[0].damageValue, "375");
   const weapon = await getResolvedWeaponBySlug("极寒冰神", "lc");
   const source = weapon!.damageSources.find(entry => entry.id === "cold-field")!;
-  assert.equal(source.raw.numerical?.HpCalScale, 0.6);
+  assert.equal(source.raw.numerical?.HpCalScale, 0.8);
   assert.equal(getResolvedFieldValue(source.damage.base), 0.75);
 });

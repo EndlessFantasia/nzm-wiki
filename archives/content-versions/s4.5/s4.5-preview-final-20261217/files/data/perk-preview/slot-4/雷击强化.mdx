@@ -1,0 +1,35 @@
+---
+title: 雷击强化
+id: "20703040780"
+slot: 4
+rarity: 3
+icon: 1312081001-s45
+weaponType: []
+weaponNames:
+  - 四维势
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5-preview
+preview_change: new
+description: 技能强化期间，每次<strong>雷击</strong>将使<strong>雷击</strong>的伤害提升<strong>{{num:modifier-120100495-0-coefficient|percent}}</strong>，最高提升到<strong>{{num:lightning-max|percent}}</strong>。主动技能激活期间，射击<strong>命中弱点</strong>时，触发<strong>雷击</strong>的命中计数额外<strong>加2</strong>，每次开火但<strong>未命中</strong>触发<strong>雷击</strong>的命中计数将<strong>减1</strong>。
+num_modifier_values:
+  lightning-max:
+    row: lc:120100495_1_0
+    field: coefficient
+    scale: 3
+  modifier-120100495-0-coefficient:
+    row: lc:120100495_1_0
+    field: coefficient
+description_override: true
+effect_values:
+  - stages:
+      - condition: 连续雷击的伤害提升上限
+        value:
+          ref: lightning-max
+          format: signed-percent
+      - condition: 每次雷击，动态系数上限3
+        value:
+          ref: modifier-120100495-0-coefficient
+          format: signed-percent
+---

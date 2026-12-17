@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import review from "../scripts/s4-perk-index-review.json";
+import midseason from "../data/release-preview/perks.json";
 import { validateS4Review } from "../scripts/project-s4-perk-index";
 import { getAllPerks } from "./perks";
 import { getPerkModifierResolver } from "./num-modifier-data";
@@ -36,8 +37,14 @@ test("S4 coverage follows local reviewed Numerical chains and explicit exclusion
   for (const entry of local.providers) {
     const registered = registry.providers.find(provider => provider.id === entry.id);
     assert.ok(registered, entry.label);
-    assert.ok(entry.evidence?.basis?.every((basis) => registered.evidence?.basis?.includes(basis)), entry.label);
-    assert.deepEqual({ ...registered, evidence: { ...registered.evidence, basis: entry.evidence?.basis } }, officialEntry(entry), entry.label);
+    if (midseason.changed.includes(entry.id.slice(5))) {
+      assert.equal(registered.evidence?.passiveSkillId, `${entry.evidence?.passiveSkillId}:1`);
+      assert.deepEqual(registered.applications?.map(a => a.expression.row), entry.applications?.map(a => a.expression.row));
+      assert.deepEqual(registered.source, officialEntry(entry).source);
+    } else {
+      assert.ok(entry.evidence?.basis?.every((basis) => registered.evidence?.basis?.includes(basis)), entry.label);
+      assert.deepEqual({ ...registered, evidence: { ...registered.evidence, basis: entry.evidence?.basis } }, officialEntry(entry), entry.label);
+    }
     const provider = MULTIPLIER_PROVIDERS.find(provider => provider.id === entry.id);
     assert.ok(provider, entry.label);
     assert.equal(provider.source.type, "perk");
@@ -57,18 +64,18 @@ test("S4 coverage follows local reviewed Numerical chains and explicit exclusion
     }
   }
   for (const entry of local.exclusions) {
+    if (entry.id === "perk:20703040537") {
+      const current = registry.providers.find(provider => provider.id === entry.id);
+      const expectedRows = ["lc:120300175_1_0", "lc:120300176_1_0"] as const;
+      assert.deepEqual(current?.applications?.map(a => a.expression.row), expectedRows);
+      for (const row of expectedRows) assert.equal(resolver.getRow(row).baseValue, 1.3);
+      assert.ok(MULTIPLIER_PROVIDERS.some(provider => provider.id === entry.id));
+      assert.ok(!registry.exclusions.some(exclusion => exclusion.id === entry.id));
+      continue;
+    }
     assert.ok(!MULTIPLIER_PROVIDERS.some(provider => provider.id === entry.id), entry.label);
     const registered = registry.exclusions.find(exclusion => exclusion.id === entry.id);
     assert.ok(registered, entry.label);
-    if (entry.id === "perk:20703040537") {
-      // Live text gained a real Numerical token, but no reviewed execution path consumes it.
-      assert.equal(registered.reasonCode, "unverified-evidence");
-      assert.match(JSON.stringify(registered.evidence), /120300175/);
-      assert.match(JSON.stringify(registered.evidence), /[a-f0-9]{64}/);
-      assert.equal(resolver.getRow("lc:120300175_1_0").baseValue, 0.7);
-      assert.equal(getPerkModifierResolver("s4.5-preview").getRow("lc:120300175_1_0").baseValue, 1.3);
-      continue;
-    }
     assert.ok(entry.evidence?.basis?.every((basis) => registered.evidence?.basis?.includes(basis)), entry.label);
     assert.deepEqual({ ...registered, evidence: { ...registered.evidence, basis: entry.evidence?.basis } }, officialEntry(entry), entry.label);
     for (const application of entry.evidence?.applications ?? []) {

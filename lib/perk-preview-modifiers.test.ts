@@ -87,8 +87,7 @@ test("numeric icon suffixes survive across current and preview channels", () => 
   ]) {
     const perk = getPerkByName(name);
     const preview = getPerkByName(name, "preview");
-    if (name === "光暗死神") assert.equal(preview?.icon, icon);
-    else assert.equal(preview, null);
+    assert.equal(preview, null);
     assert.equal(perk?.icon, icon);
     assert.ok(existsSync(`public/icons/perks/${icon}.png`));
     assert.ok(existsSync(`public/webp/icons/perks/${icon}.webp`));

@@ -16,20 +16,23 @@ const basics = table("DataTables/SeasonTalent/SeasonTalentBasicTable");
 const passives = table("DataTables/SeasonTalent/SeasonTalentPassiveConfigTable");
 const buffs = table("DataTables/Buff/BuffConfigDatatableNew");
 const registry = parseModifierProviderRegistry(JSON.parse(fs.readFileSync("data/modifier-providers.json","utf8")));
-const season = "s4.5-preview";
+const season = "s4.5";
 const belongs = (entry: { source: { type: string; season?: string } }) => entry.source.type === "season-talent" && entry.source.season === season;
 registry.providers = registry.providers.filter(row => !belongs(row));
 registry.exclusions = registry.exclusions.filter(row => !belongs(row));
 const resolver = getPerkModifierResolver(season);
-const snapshots = ["20261030T075739Z-79d4d4c394c84428a496d9277f88dce5", "20261030T081510Z-80dc1fd7217f4fb4b743d2648204ca7a"];
+const snapshotArg = process.argv.indexOf("--bytecode");
+assert.ok(snapshotArg >= 0 && process.argv[snapshotArg + 1], "Explicit live --bytecode snapshot required");
+const snapshots = [process.argv[snapshotArg + 1]];
 const proof = (relative: string, token: string) => {
   for (const snapshot of snapshots) {
     const file = `json/NZM/Content/Abilities/Skills/Season/S5/${relative}.uasset.json`;
-    const source = `kismet/test/${snapshot}/${file}`;
+    const source = `${snapshot}/${file}`;
     if (!fs.existsSync(source)) continue;
     const bytes = fs.readFileSync(source);
-    const manifest = JSON.parse(fs.readFileSync(`kismet/test/${snapshot}/manifest.json`,"utf8"));
-    assert.equal(manifest.dataset,"test");
+    const manifest = JSON.parse(fs.readFileSync(`${snapshot}/manifest.json`,"utf8"));
+    assert.equal(manifest.dataset,"live");
+    assert.equal(manifest.status,"exported");
     assert.equal(createHash("sha256").update(bytes).digest("hex"),manifest.files.find((row: { path: string })=>row.path===file)?.sha256.toLowerCase());
     const objects = JSON.parse(bytes.toString("utf8")) as { Name: string; ScriptBytecode?: { StatementIndex: number }[] }[];
     for (const object of objects) {
@@ -60,7 +63,7 @@ for (const entry of [...tree.nodes.map(node=>({node,passive:false})),...[...opti
   const level = "maxLevel" in entry.node ? entry.node.maxLevel : 1;
   const identity = { id: `season:${season}:rift-focus:${entry.passive?"passive:":""}${entry.node.id}`, label: `S4.5 裂空焦点·${entry.node.name}`,
     source: { type: "season-talent" as const, season, tree: "rift-focus", ...(entry.passive ? {passiveId:entry.node.id} : {nodeId:entry.node.id}) } };
-  const basis = [`refs-test/Exports/NZM/Content/DataTables/SeasonTalent/${entry.passive?"SeasonTalentPassiveConfigTable":"SeasonTalentBasicTable"}.json:SeasonID4/Type4/TalentID${entry.node.id} → Skill${skill}；最高等级${level}`,"data/season-talents/s4/rift-focus-evidence.json"];
+  const basis = [`${path.relative(process.cwd(), root).replaceAll("\\", "/")}/DataTables/SeasonTalent/${entry.passive?"SeasonTalentPassiveConfigTable":"SeasonTalentBasicTable"}.json:SeasonID4/Type4/TalentID${entry.node.id} → Skill${skill}；最高等级${level}`,"data/season-talents/s4/rift-focus-evidence.json"];
   const effect = effects[skill];
   if (effect) {
     const applications = effect.modifiers.flatMap(id=>{

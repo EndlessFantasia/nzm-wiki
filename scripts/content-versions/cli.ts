@@ -13,7 +13,7 @@ const { values, positionals } = parseArgs({ allowPositionals: true, options: {
   season: { type: "string" }, version: { type: "string" }, archive: { type: "string" },
   left: { type: "string" }, right: { type: "string" }, output: { type: "string" },
   "content-root": { type: "string" }, baseline: { type: "string" }, candidate: { type: "string" },
-  review: { type: "string" }, "perk-providers": { type: "string" }, write: { type: "boolean" },
+  review: { type: "string" }, "perk-providers": { type: "string" }, "runtime-manifest": { type: "string" }, write: { type: "boolean" },
 } });
 const root = process.cwd();
 function required(key: keyof typeof values): string {
@@ -22,7 +22,7 @@ function required(key: keyof typeof values): string {
   return value;
 }
 
-async function archiveCurrent(includePreview = false) {
+async function archiveCurrent(includePreview = false, archiveVersion?: string) {
   const release = readRelease(root);
   if (release.phase !== "current") throw new Error("Finalize a candidate before archiving it as a release");
   const [{ getAllPublishedPerks }, { getOverlimitCatalog }] = await Promise.all([
@@ -41,7 +41,8 @@ async function archiveCurrent(includePreview = false) {
     dirty: Boolean(git(root, ["status", "--porcelain", "--", "data", "lib", "components", "app", "public", "config"])),
     note: "The archived file bytes and resolved results are authoritative; commit records code provenance.",
   }, null, 2) + "\n");
-  return saveVersion(root, includePreview ? { season: preview!.season, version: preview!.version } : { season: release.season, version: release.version }, {
+  const source = includePreview ? preview! : release;
+  return saveVersion(root, { season: source.season, version: archiveVersion ?? source.version }, {
     ...snapshot,
     summary: { ...snapshot.summary, channel: includePreview ? "preview" : "current",
       ...(includePreview ? { preview, baseRelease: { season: release.season, version: release.version } } : {}) },
@@ -55,6 +56,7 @@ async function main() {
         contentRoot: path.resolve(required("content-root")), archive: path.resolve(required("archive")),
         baseline: path.resolve(required("baseline")), candidate: path.resolve(required("candidate")),
         review: path.resolve(required("review")),
+        runtimeManifest: values["runtime-manifest"] ? path.resolve(values["runtime-manifest"]) : undefined,
         perkProviders: values["perk-providers"] ? path.resolve(values["perk-providers"]) : undefined };
       const plan = planPromotion(options);
       console.log(JSON.stringify({ ...plan.report, blockers: plan.blockers }, null, 2));
@@ -71,10 +73,10 @@ async function main() {
       })) }, null, 2));
       break;
     case "archive":
-      console.log(`Archived perks and all overlimit modules: ${await archiveCurrent()}`);
+      console.log(`Archived perks and all overlimit modules: ${await archiveCurrent(false, values.version)}`);
       break;
     case "archive-preview":
-      console.log(`Archived transition snapshot (current base plus preview): ${await archiveCurrent(true)}`);
+      console.log(`Archived transition snapshot (current base plus preview): ${await archiveCurrent(true, values.version)}`);
       break;
     case "verify":
       console.log(`Verified ${verifyVersion(required("archive")).files.length} archived files.`);

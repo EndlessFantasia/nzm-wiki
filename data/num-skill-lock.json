@@ -1,60 +1,32 @@
 {
   "schema_version": 1,
   "runtime": {
-    "s4.5-preview:5004900:duration": {
-      "game_skill_id": 5004900,
-      "source": {
-        "kind": "blueprint_constant",
-        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
-        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
-        "function": "CalacSkillDurationTime",
-        "statement": 108,
-        "value": 15
-      },
-      "flow": {
-        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
-        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
-        "read": {
-          "function": "CalacSkillDurationTime",
-          "statement": 108
-        },
-        "apply": {
-          "function": "ExecuteUbergraph_SKT_SWSNEWActiveSkill",
-          "statement": 13144
-        },
-        "boundary": "native-call",
-        "evidence": "docs/architecture/s45-content-evidence.md#四维势"
-      },
-      "dataset": "test",
-      "build": "client0.0.0.102/res1.14.1735.0",
-      "modifiers": []
-    },
     "weapons:5004900:duration": {
       "game_skill_id": 5004900,
       "source": {
         "kind": "blueprint_default",
         "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
-        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
+        "sha256": "89728112889bd5bcabf67615180810b4ed331257f76c4b28e6e22bce19659c23",
         "object": "Default__SKT_SWSNEWActiveSkill_C",
         "field": "BaseStrengthenTime",
         "value": 9
       },
       "flow": {
         "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
-        "sha256": "781d1e06a2302196097795a8b7d0ec8e9bbe86e9851eafff859c725c3dd7e19b",
+        "sha256": "89728112889bd5bcabf67615180810b4ed331257f76c4b28e6e22bce19659c23",
         "read": {
           "function": "CalacSkillDurationTime",
           "statement": 234
         },
         "apply": {
           "function": "ExecuteUbergraph_SKT_SWSNEWActiveSkill",
-          "statement": 13144
+          "statement": 12981
         },
         "boundary": "native-call",
         "evidence": "docs/architecture/s45-content-evidence.md#四维势"
       },
-      "dataset": "test",
-      "build": "client0.0.0.102/res1.14.1735.0",
+      "dataset": "live",
+      "build": "1.0.70.439.0 / 5257983",
       "modifiers": []
     },
     "weapons:5000201:duration": {
@@ -215,6 +187,34 @@
       },
       "dataset": "live",
       "modifiers": []
+    },
+    "current:5004900:duration": {
+      "game_skill_id": 5004900,
+      "source": {
+        "kind": "blueprint_constant",
+        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
+        "sha256": "89728112889bd5bcabf67615180810b4ed331257f76c4b28e6e22bce19659c23",
+        "function": "CalacSkillDurationTime",
+        "statement": 108,
+        "value": 15
+      },
+      "flow": {
+        "asset": "NZM/Content/Abilities/WeaponSkill/Gold/SWSNEWActiveSkill/SKT_SWSNEWActiveSkill.uasset",
+        "sha256": "89728112889bd5bcabf67615180810b4ed331257f76c4b28e6e22bce19659c23",
+        "read": {
+          "function": "CalacSkillDurationTime",
+          "statement": 108
+        },
+        "apply": {
+          "function": "ExecuteUbergraph_SKT_SWSNEWActiveSkill",
+          "statement": 12981
+        },
+        "boundary": "native-call",
+        "evidence": "docs/architecture/s45-content-evidence.md#四维势"
+      },
+      "dataset": "live",
+      "build": "1.0.70.439.0 / 5257983",
+      "modifiers": []
     }
   },
   "rows": {
@@ -259,549 +259,16 @@
         },
         "bAutoSwitchWeapon": false,
         "bAutoSwitchToPrevWeapon": false,
-        "bShowCountDownText": false,
-        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-      },
-      "source": {
-        "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
-      }
-    },
-    "current:gp:5101901": {
-      "row_name": "5101901",
-      "raw": {
-        "AbilityID": 5101901,
-        "DerivativeSkillId": -1,
-        "AbilityTag": {
-          "TagName": "None"
-        },
-        "AbilityName": "出其不意",
-        "SkillOverview": "扔枪爆炸",
-        "Description": "将枪械扔出去，命中敌人后爆炸，并将弹夹填满",
-        "Duration": 0,
-        "CooldownDuration": 25,
-        "KillChargeValue": 0,
-        "AssistChargeValue": 0,
-        "CostRatio": 1,
-        "bPauseChargeDuringActivation": false,
-        "MaxChargeStackCount": 1,
-        "MaxStrengthLevel": 0,
-        "DefaultStrengthLevelConditionCount": 0,
-        "AbilityAssetSoftPath": {
-          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ThrowGunExplosion/DA_ThrowGunExplosion.DA_ThrowGunExplosion",
-          "SubPathString": ""
-        },
-        "SkillCrossHair": "GPSkillCrossHair",
-        "ElementIcon": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "SkillType": "EGPSkillType::Normal",
-        "SkillPosition": "EGPSkillPositioningType::Guardian",
-        "bCanRotateCamera": true,
-        "bShowActiveWidgetWhenSkillAvailable": true,
-        "bAutoActiveSkill": true,
-        "BranchAbilities": [],
-        "SkillSlotLogic": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "bAutoSwitchWeapon": false,
-        "bAutoSwitchToPrevWeapon": false,
-        "bShowCountDownText": false,
-        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-      },
-      "source": {
-        "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
-      }
-    },
-    "current:gp:5104201": {
-      "row_name": "5104201",
-      "raw": {
-        "AbilityID": 5104201,
-        "DerivativeSkillId": -1,
-        "AbilityTag": {
-          "TagName": "None"
-        },
-        "AbilityName": "极寒之怒",
-        "SkillOverview": "极地夜曲主动技能",
-        "Description": "",
-        "Duration": 0,
-        "CooldownDuration": 0,
-        "KillChargeValue": 0,
-        "AssistChargeValue": 0,
-        "CostRatio": 1,
-        "bPauseChargeDuringActivation": false,
-        "MaxChargeStackCount": 1,
-        "MaxStrengthLevel": 0,
-        "DefaultStrengthLevelConditionCount": 0,
-        "AbilityAssetSoftPath": {
-          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ColdFury/DA_ColdFury.DA_ColdFury",
-          "SubPathString": ""
-        },
-        "SkillCrossHair": "None",
-        "ElementIcon": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "SkillType": "EGPSkillType::Normal",
-        "SkillPosition": "EGPSkillPositioningType::Guardian",
-        "bCanRotateCamera": true,
-        "bShowActiveWidgetWhenSkillAvailable": true,
-        "bAutoActiveSkill": true,
-        "BranchAbilities": [],
-        "SkillSlotLogic": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "bAutoSwitchWeapon": false,
-        "bAutoSwitchToPrevWeapon": false,
-        "bShowCountDownText": false,
-        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-      },
-      "source": {
-        "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
-      }
-    },
-    "current:gp:5104301": {
-      "row_name": "5104301",
-      "raw": {
-        "AbilityID": 5104301,
-        "DerivativeSkillId": -1,
-        "AbilityTag": {
-          "TagName": "None"
-        },
-        "AbilityName": "极寒领域",
-        "SkillOverview": "极地夜曲插件技能",
-        "Description": "",
-        "Duration": 12,
-        "CooldownDuration": 0,
-        "KillChargeValue": 0,
-        "AssistChargeValue": 0,
-        "CostRatio": 1,
-        "bPauseChargeDuringActivation": true,
-        "MaxChargeStackCount": 1,
-        "MaxStrengthLevel": 0,
-        "DefaultStrengthLevelConditionCount": 0,
-        "AbilityAssetSoftPath": {
-          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ColdField/DA_Coldfield.DA_Coldfield",
-          "SubPathString": ""
-        },
-        "SkillCrossHair": "None",
-        "ElementIcon": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "SkillType": "EGPSkillType::Normal",
-        "SkillPosition": "EGPSkillPositioningType::Guardian",
-        "bCanRotateCamera": true,
-        "bShowActiveWidgetWhenSkillAvailable": true,
-        "bAutoActiveSkill": true,
-        "BranchAbilities": [],
-        "SkillSlotLogic": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "bAutoSwitchWeapon": true,
-        "bAutoSwitchToPrevWeapon": false,
-        "bShowCountDownText": false,
-        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-      },
-      "source": {
-        "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
-      }
-    },
-    "current:gp:5104401": {
-      "row_name": "5104401",
-      "raw": {
-        "AbilityID": 5104401,
-        "DerivativeSkillId": -1,
-        "AbilityTag": {
-          "TagName": "AbilityType.Activated.HSYDActiveSkill2"
-        },
-        "AbilityName": "火神爆发",
-        "SkillOverview": "火神炎帝插件技能",
-        "Description": "",
-        "Duration": 6,
-        "CooldownDuration": 30,
-        "KillChargeValue": 0,
-        "AssistChargeValue": 0,
-        "CostRatio": 1,
-        "bPauseChargeDuringActivation": true,
-        "MaxChargeStackCount": 1,
-        "MaxStrengthLevel": 0,
-        "DefaultStrengthLevelConditionCount": 0,
-        "AbilityAssetSoftPath": {
-          "AssetPathName": "/Game/Abilities/WeaponSkill/Purple/HSYDActiveskill/DA_HSYDActiveSkill_2.DA_HSYDActiveSkill_2",
-          "SubPathString": ""
-        },
-        "SkillCrossHair": "None",
-        "ElementIcon": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "SkillType": "EGPSkillType::Normal",
-        "SkillPosition": "EGPSkillPositioningType::Guardian",
-        "bCanRotateCamera": true,
-        "bShowActiveWidgetWhenSkillAvailable": true,
-        "bAutoActiveSkill": true,
-        "BranchAbilities": [],
-        "SkillSlotLogic": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "bAutoSwitchWeapon": true,
-        "bAutoSwitchToPrevWeapon": false,
-        "bShowCountDownText": false,
-        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-      },
-      "source": {
-        "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
-      }
-    },
-    "current:gp:5104901": {
-      "row_name": "5104901",
-      "raw": {
-        "AbilityID": 5104901,
-        "DerivativeSkillId": -1,
-        "AbilityTag": {
-          "TagName": "None"
-        },
-        "AbilityName": "雷霆之怒",
-        "SkillOverview": "雷霆之怒-雷霆之影MGE替换",
-        "Description": "雷霆之怒-雷霆之影MGE替换",
-        "Duration": 10,
-        "CooldownDuration": 40,
-        "KillChargeValue": 0,
-        "AssistChargeValue": 0,
-        "CostRatio": 1,
-        "bPauseChargeDuringActivation": false,
-        "MaxChargeStackCount": 1,
-        "MaxStrengthLevel": 0,
-        "DefaultStrengthLevelConditionCount": 0,
-        "AbilityAssetSoftPath": {
-          "AssetPathName": "/Game/Abilities/WeaponSkill/Purple/LTZYActivate/DA_LTZYActivate.DA_LTZYActivate",
-          "SubPathString": ""
-        },
-        "SkillCrossHair": "None",
-        "ElementIcon": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "SkillType": "EGPSkillType::Normal",
-        "SkillPosition": "EGPSkillPositioningType::Destroyer",
-        "bCanRotateCamera": true,
-        "bShowActiveWidgetWhenSkillAvailable": true,
-        "bAutoActiveSkill": true,
-        "BranchAbilities": [],
-        "SkillSlotLogic": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "bAutoSwitchWeapon": false,
-        "bAutoSwitchToPrevWeapon": false,
-        "bShowCountDownText": false,
-        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
-      },
-      "source": {
-        "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
-      }
-    },
-    "current:pve:5000801_1": {
-      "row_name": "5000801_1",
-      "raw": {
-        "SkillID": 5000801,
-        "Level": 1,
-        "SkillName": "闪身",
-        "ChargeNeedTime": 8,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": [
-          {
-            "Name": "DodgeDistance",
-            "Value": "600",
-            "Tags": [
-              "SkillParamConfig.MoveDistance"
-            ],
-            "Description": "位移距离"
-          }
-        ]
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
-      }
-    },
-    "current:pve:5101901_1": {
-      "row_name": "5101901_1",
-      "raw": {
-        "SkillID": 5101901,
-        "Level": 1,
-        "SkillName": "出奇不易",
-        "ChargeNeedTime": 25,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": []
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
-      }
-    },
-    "current:pve:5104201_1": {
-      "row_name": "5104201_1",
-      "raw": {
-        "SkillID": 5104201,
-        "Level": 1,
-        "SkillName": "极寒之怒",
-        "ChargeNeedTime": 30,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": [
-          {
-            "Name": "BuffDuration",
-            "Value": "12",
-            "Tags": [
-              "SkillParamConfig.EffectDuration"
-            ],
-            "Description": ""
-          }
-        ]
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
-      }
-    },
-    "current:pve:5104301_1": {
-      "row_name": "5104301_1",
-      "raw": {
-        "SkillID": 5104301,
-        "Level": 1,
-        "SkillName": "极寒领域",
-        "ChargeNeedTime": 30,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": [
-          {
-            "Name": "BuffDuration",
-            "Value": "12",
-            "Tags": [
-              "SkillParamConfig.EffectDuration"
-            ],
-            "Description": ""
-          }
-        ]
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
-      }
-    },
-    "current:pve:5104401_1": {
-      "row_name": "5104401_1",
-      "raw": {
-        "SkillID": 5104401,
-        "Level": 1,
-        "SkillName": "火力爆发",
-        "ChargeNeedTime": 30,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": []
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
-      }
-    },
-    "current:pve:5104901_1": {
-      "row_name": "5104901_1",
-      "raw": {
-        "SkillID": 5104901,
-        "Level": 1,
-        "SkillName": "雷霆增幅",
-        "ChargeNeedTime": 40,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": []
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747"
-      }
-    },
-    "s4.5-preview:gp:5104301": {
-      "row_name": "5104301",
-      "raw": {
-        "AbilityID": 5104301,
-        "DerivativeSkillId": -1,
-        "AbilityTag": {
-          "TagName": "None"
-        },
-        "AbilityName": "极寒领域",
-        "SkillOverview": "极地夜曲插件技能",
-        "Description": "",
-        "Duration": 20,
-        "CooldownDuration": 20,
-        "KillChargeValue": 0,
-        "AssistChargeValue": 0,
-        "CostRatio": 1,
-        "bPauseChargeDuringActivation": true,
-        "MaxChargeStackCount": 1,
-        "MaxStrengthLevel": 0,
-        "DefaultStrengthLevelConditionCount": 0,
-        "AbilityAssetSoftPath": {
-          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ColdField/DA_Coldfield.DA_Coldfield",
-          "SubPathString": ""
-        },
-        "SkillCrossHair": "None",
-        "ElementIcon": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "SkillType": "EGPSkillType::Normal",
-        "SkillPosition": "EGPSkillPositioningType::Guardian",
-        "bCanRotateCamera": true,
-        "bShowActiveWidgetWhenSkillAvailable": true,
-        "bAutoActiveSkill": true,
-        "BranchAbilities": [],
-        "SkillSlotLogic": {
-          "AssetPathName": "None",
-          "SubPathString": ""
-        },
-        "bAutoSwitchWeapon": true,
-        "bAutoSwitchToPrevWeapon": false,
         "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "fa44cbf867a3664ef7199fb9807c2b67ce3c5bc67003f1242271fc3ed923d4ce"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
-    "s4.5-preview:pve:5104301_1": {
-      "row_name": "5104301_1",
-      "raw": {
-        "SkillID": 5104301,
-        "Level": 1,
-        "SkillName": "极寒领域",
-        "ChargeNeedTime": 20,
-        "ChargeNeedTimeTags": [
-          "SkillParamConfig.ChargeNeedTime"
-        ],
-        "KillChargeValue": -1,
-        "KillChargeValueTags": [
-          "SkillParamConfig.KillChargeValue"
-        ],
-        "AssistChargeValue": -1,
-        "AssistChargeValueTags": [
-          "SkillParamConfig.AssistChargeValue"
-        ],
-        "SkillCount": 1,
-        "SkillCountTags": [
-          "SkillParamConfig.SkillCount"
-        ],
-        "Parameters": [
-          {
-            "Name": "BuffDuration",
-            "Value": "20",
-            "Tags": [
-              "SkillParamConfig.EffectDuration"
-            ],
-            "Description": ""
-          }
-        ]
-      },
-      "source": {
-        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "2e62b3dbc4f09fea7e9c3d8b47599a63d1d223a4623984563b59aff32d884f95"
-      }
-    },
-    "s4.5-preview:gp:5004900": {
+    "current:gp:5004900": {
       "row_name": "5004900",
       "raw": {
         "AbilityID": 5004900,
@@ -848,12 +315,463 @@
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "74d18183a00ae9b6d699c1edc51a6db3af30a8d1e8a2c02537351727dfa3d1ba"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       },
       "pve_absence": {
         "row_name": "5004900_1",
         "source_path": "DataTables/SkillConfigTable_Weapon_PVE.json",
-        "sha256": "c5612853611edb399f9a247f8b3b1bf17febfb983cc92e3c10862665e25c396e"
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
+      }
+    },
+    "current:gp:5101901": {
+      "row_name": "5101901",
+      "raw": {
+        "AbilityID": 5101901,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "None"
+        },
+        "AbilityName": "出其不意",
+        "SkillOverview": "扔枪爆炸",
+        "Description": "将枪械扔出去，命中敌人后爆炸，并将弹夹填满",
+        "Duration": 0,
+        "CooldownDuration": 25,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": false,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ThrowGunExplosion/DA_ThrowGunExplosion.DA_ThrowGunExplosion",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "GPSkillCrossHair",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Guardian",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": false,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
+      }
+    },
+    "current:gp:5104201": {
+      "row_name": "5104201",
+      "raw": {
+        "AbilityID": 5104201,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "None"
+        },
+        "AbilityName": "极寒之怒",
+        "SkillOverview": "极地夜曲主动技能",
+        "Description": "",
+        "Duration": 0,
+        "CooldownDuration": 0,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": false,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ColdFury/DA_ColdFury.DA_ColdFury",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "None",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Guardian",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": false,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
+      }
+    },
+    "current:gp:5104301": {
+      "row_name": "5104301",
+      "raw": {
+        "AbilityID": 5104301,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "None"
+        },
+        "AbilityName": "极寒领域",
+        "SkillOverview": "极地夜曲插件技能",
+        "Description": "",
+        "Duration": 20,
+        "CooldownDuration": 20,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": true,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Gold/ColdField/DA_Coldfield.DA_Coldfield",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "None",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Guardian",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": true,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
+      }
+    },
+    "current:gp:5104401": {
+      "row_name": "5104401",
+      "raw": {
+        "AbilityID": 5104401,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "AbilityType.Activated.HSYDActiveSkill2"
+        },
+        "AbilityName": "火神爆发",
+        "SkillOverview": "火神炎帝插件技能",
+        "Description": "",
+        "Duration": 6,
+        "CooldownDuration": 30,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": true,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Purple/HSYDActiveskill/DA_HSYDActiveSkill_2.DA_HSYDActiveSkill_2",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "None",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Guardian",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": true,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
+      }
+    },
+    "current:gp:5104901": {
+      "row_name": "5104901",
+      "raw": {
+        "AbilityID": 5104901,
+        "DerivativeSkillId": -1,
+        "AbilityTag": {
+          "TagName": "None"
+        },
+        "AbilityName": "雷霆之怒",
+        "SkillOverview": "雷霆之怒-雷霆之影MGE替换",
+        "Description": "雷霆之怒-雷霆之影MGE替换",
+        "Duration": 10,
+        "CooldownDuration": 40,
+        "KillChargeValue": 0,
+        "AssistChargeValue": 0,
+        "CostRatio": 1,
+        "bPauseChargeDuringActivation": false,
+        "MaxChargeStackCount": 1,
+        "MaxStrengthLevel": 0,
+        "DefaultStrengthLevelConditionCount": 0,
+        "AbilityAssetSoftPath": {
+          "AssetPathName": "/Game/Abilities/WeaponSkill/Purple/LTZYActivate/DA_LTZYActivate.DA_LTZYActivate",
+          "SubPathString": ""
+        },
+        "SkillCrossHair": "None",
+        "ElementIcon": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "SkillType": "EGPSkillType::Normal",
+        "SkillPosition": "EGPSkillPositioningType::Destroyer",
+        "bCanRotateCamera": true,
+        "bShowActiveWidgetWhenSkillAvailable": true,
+        "bAutoActiveSkill": true,
+        "BranchAbilities": [],
+        "SkillSlotLogic": {
+          "AssetPathName": "None",
+          "SubPathString": ""
+        },
+        "bAutoSwitchWeapon": false,
+        "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
+        "bShowCountDownText": false,
+        "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+      },
+      "source": {
+        "path": "DataTables/GPActiveSkillDataTable.json",
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
+      }
+    },
+    "current:pve:5000801_1": {
+      "row_name": "5000801_1",
+      "raw": {
+        "SkillID": 5000801,
+        "Level": 1,
+        "SkillName": "闪身",
+        "ChargeNeedTime": 8,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": [
+          {
+            "Name": "DodgeDistance",
+            "Value": "600",
+            "Tags": [
+              "SkillParamConfig.MoveDistance"
+            ],
+            "Description": "位移距离"
+          }
+        ]
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
+      }
+    },
+    "current:pve:5101901_1": {
+      "row_name": "5101901_1",
+      "raw": {
+        "SkillID": 5101901,
+        "Level": 1,
+        "SkillName": "出奇不易",
+        "ChargeNeedTime": 25,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": []
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
+      }
+    },
+    "current:pve:5104201_1": {
+      "row_name": "5104201_1",
+      "raw": {
+        "SkillID": 5104201,
+        "Level": 1,
+        "SkillName": "极寒之怒",
+        "ChargeNeedTime": 30,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": [
+          {
+            "Name": "BuffDuration",
+            "Value": "12",
+            "Tags": [
+              "SkillParamConfig.EffectDuration"
+            ],
+            "Description": ""
+          }
+        ]
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
+      }
+    },
+    "current:pve:5104301_1": {
+      "row_name": "5104301_1",
+      "raw": {
+        "SkillID": 5104301,
+        "Level": 1,
+        "SkillName": "极寒领域",
+        "ChargeNeedTime": 20,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": [
+          {
+            "Name": "BuffDuration",
+            "Value": "20",
+            "Tags": [
+              "SkillParamConfig.EffectDuration"
+            ],
+            "Description": ""
+          }
+        ]
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
+      }
+    },
+    "current:pve:5104401_1": {
+      "row_name": "5104401_1",
+      "raw": {
+        "SkillID": 5104401,
+        "Level": 1,
+        "SkillName": "火力爆发",
+        "ChargeNeedTime": 30,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": []
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
+      }
+    },
+    "current:pve:5104901_1": {
+      "row_name": "5104901_1",
+      "raw": {
+        "SkillID": 5104901,
+        "Level": 1,
+        "SkillName": "雷霆增幅",
+        "ChargeNeedTime": 40,
+        "ChargeNeedTimeTags": [
+          "SkillParamConfig.ChargeNeedTime"
+        ],
+        "KillChargeValue": -1,
+        "KillChargeValueTags": [
+          "SkillParamConfig.KillChargeValue"
+        ],
+        "AssistChargeValue": -1,
+        "AssistChargeValueTags": [
+          "SkillParamConfig.AssistChargeValue"
+        ],
+        "SkillCount": 1,
+        "SkillCountTags": [
+          "SkillParamConfig.SkillCount"
+        ],
+        "Parameters": []
+      },
+      "source": {
+        "path": "DataTables/SkillConfigTable_Weapon_PVE.json",
+        "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8"
       }
     },
     "weapons:gp:5000201": {
@@ -897,12 +815,13 @@
         },
         "bAutoSwitchWeapon": false,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5001301": {
@@ -946,12 +865,13 @@
         },
         "bAutoSwitchWeapon": true,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5001401": {
@@ -995,12 +915,13 @@
         },
         "bAutoSwitchWeapon": false,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5004801": {
@@ -1044,12 +965,13 @@
         },
         "bAutoSwitchWeapon": true,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5100501": {
@@ -1093,12 +1015,13 @@
         },
         "bAutoSwitchWeapon": true,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5100801": {
@@ -1142,12 +1065,13 @@
         },
         "bAutoSwitchWeapon": false,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5101101": {
@@ -1191,12 +1115,13 @@
         },
         "bAutoSwitchWeapon": false,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5102101": {
@@ -1240,12 +1165,13 @@
         },
         "bAutoSwitchWeapon": true,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     },
     "weapons:gp:5102601": {
@@ -1289,12 +1215,13 @@
         },
         "bAutoSwitchWeapon": true,
         "bAutoSwitchToPrevWeapon": false,
+        "ForbidLoadGameModeIDs": [],
         "bShowCountDownText": false,
         "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
       },
       "source": {
         "path": "DataTables/GPActiveSkillDataTable.json",
-        "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6"
+        "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26"
       }
     }
   }

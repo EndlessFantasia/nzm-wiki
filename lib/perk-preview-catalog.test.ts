@@ -36,7 +36,7 @@ function previewFixture(): PerkPreviewCatalog {
 
 test("released active variants retain audited effective parameters", () => {
   for (const [name, cooldown, duration, blocking] of [
-    ["雷霆增幅", 40, 10, false], ["极寒领域", 30, 12, true],
+    ["雷霆增幅", 40, 10, false], ["极寒领域", 20, 20, true],
     ["火神爆发", 30, 7, true], ["寒霜之怒", 30, 12, false],
     ["寒霜协同", 30, 6, false], ["闪身", 15, 0, false], ["出其不意", 25, 0, false],
   ] as const) {

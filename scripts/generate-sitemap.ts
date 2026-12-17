@@ -108,7 +108,7 @@ function generateSitemap() {
 
   const pages = scanDirectory(baseDir);
   const release = getReleasePreview();
-  if (release) pages.push({ url: "/preview", lastmod: release.updatedAt });
+  if (release) pages.push({ url: release.href, lastmod: release.updatedAt });
   pages.push(...getAllPublishedPerks().map((perk) => ({ url: `/perks/${perk.slug}` })));
   const overlimit = getOverlimitCatalog();
   const overlimitPreview = getOverlimitPreviewCatalog();

@@ -5292,11 +5292,7 @@
           "WeaponSprintMovingScaleBase": 0.9,
           "WeaponZoomMovingScaleBase": 1
         },
-        "row_name": "419",
-        "source": {
-          "sha256": "76cc0715ab999d745fd61711e97258d80128433fd6fee06efb6ca9020e15096f",
-          "source_path": "Attributes/AutoGenerate/attr_weapon_asc.json"
-        }
+        "row_name": "419"
       },
       "422": {
         "raw": {
@@ -5335,11 +5331,7 @@
           "WeaponSprintMovingScaleBase": 0.9,
           "WeaponZoomMovingScaleBase": 1
         },
-        "row_name": "422",
-        "source": {
-          "sha256": "76cc0715ab999d745fd61711e97258d80128433fd6fee06efb6ca9020e15096f",
-          "source_path": "Attributes/AutoGenerate/attr_weapon_asc.json"
-        }
+        "row_name": "422"
       },
       "430": {
         "raw": {
@@ -5417,11 +5409,7 @@
           "WeaponSprintMovingScaleBase": 0.9,
           "WeaponZoomMovingScaleBase": 1
         },
-        "row_name": "435",
-        "source": {
-          "sha256": "76cc0715ab999d745fd61711e97258d80128433fd6fee06efb6ca9020e15096f",
-          "source_path": "Attributes/AutoGenerate/attr_weapon_asc.json"
-        }
+        "row_name": "435"
       }
     },
     "feel": {
@@ -10514,7 +10502,7 @@
           "SpreadReturnTime": 0,
           "WeaponAfterChangeClipTimeBase": 0,
           "WeaponBeforeChangeClipTimeBase": 0,
-          "WeaponChangeClipEndToFireTime": 0.278324,
+          "WeaponChangeClipEndToFireTime": 0.3,
           "WeaponChangeClipTimeBase": 2.5,
           "WeaponFeelParamID": "223",
           "ZoomInChangeLODTimeBase": 0.1,
@@ -12164,7 +12152,7 @@
           "SpreadReturnTime": 0,
           "WeaponAfterChangeClipTimeBase": 0,
           "WeaponBeforeChangeClipTimeBase": 0,
-          "WeaponChangeClipEndToFireTime": 0.527327,
+          "WeaponChangeClipEndToFireTime": 0.5273,
           "WeaponChangeClipTimeBase": 1.36,
           "WeaponFeelParamID": "339",
           "ZoomInChangeLODTimeBase": 0.1,
@@ -15098,11 +15086,7 @@
           "ZoomTimeBase": 0.192,
           "ZoomingShotSpreadRatio": 0.3
         },
-        "row_name": "419",
-        "source": {
-          "sha256": "5817c9f411b59ab5c35d882b01ecddba0fe0c7fb4143de2a0d62be069ce3da4b",
-          "source_path": "DataTables/WeaponFeelParamTable.json"
-        }
+        "row_name": "419"
       },
       "422": {
         "raw": {
@@ -15177,11 +15161,7 @@
           "ZoomTimeBase": 0.25,
           "ZoomingShotSpreadRatio": 0
         },
-        "row_name": "422",
-        "source": {
-          "sha256": "5817c9f411b59ab5c35d882b01ecddba0fe0c7fb4143de2a0d62be069ce3da4b",
-          "source_path": "DataTables/WeaponFeelParamTable.json"
-        }
+        "row_name": "422"
       },
       "430": {
         "raw": {
@@ -15331,11 +15311,7 @@
           "ZoomTimeBase": 0.25,
           "ZoomingShotSpreadRatio": 0
         },
-        "row_name": "435",
-        "source": {
-          "sha256": "5817c9f411b59ab5c35d882b01ecddba0fe0c7fb4143de2a0d62be069ce3da4b",
-          "source_path": "DataTables/WeaponFeelParamTable.json"
-        }
+        "row_name": "435"
       }
     },
     "gp-active-skill": {
@@ -15362,6 +15338,7 @@
             "AssetPathName": "None",
             "SubPathString": ""
           },
+          "ForbidLoadGameModeIDs": [],
           "KillChargeValue": 0,
           "MaxChargeStackCount": 1,
           "MaxStrengthLevel": 0,
@@ -15428,11 +15405,7 @@
           "bShowActiveWidgetWhenSkillAvailable": true,
           "bShowCountDownText": false
         },
-        "row_name": "5004900",
-        "source": {
-          "sha256": "74d18183a00ae9b6d699c1edc51a6db3af30a8d1e8a2c02537351727dfa3d1ba",
-          "source_path": "DataTables/GPActiveSkillDataTable.json"
-        }
+        "row_name": "5004900"
       },
       "5004901": {
         "raw": {
@@ -15457,6 +15430,7 @@
             "AssetPathName": "None",
             "SubPathString": ""
           },
+          "ForbidLoadGameModeIDs": [],
           "KillChargeValue": 0,
           "MaxChargeStackCount": 1,
           "MaxStrengthLevel": 0,
@@ -15502,6 +15476,7 @@
             "AssetPathName": "None",
             "SubPathString": ""
           },
+          "ForbidLoadGameModeIDs": [],
           "KillChargeValue": 0,
           "MaxChargeStackCount": 1,
           "MaxStrengthLevel": 0,
@@ -15547,6 +15522,7 @@
             "AssetPathName": "None",
             "SubPathString": ""
           },
+          "ForbidLoadGameModeIDs": [],
           "KillChargeValue": 0,
           "MaxChargeStackCount": 1,
           "MaxStrengthLevel": 0,
@@ -16460,11 +16436,7 @@
           },
           "property_style_id": 0
         },
-        "row_name": "20101000049",
-        "source": {
-          "sha256": "4d295510287baa9ad007db2eecdba71bf306f91b5728c01e026bc31c9a44bfea",
-          "source_path": "DataTables/LuaDataTable/WeaponItemConfigTable.json"
-        }
+        "row_name": "20101000049"
       },
       "20102000005": {
         "raw": {
@@ -24155,7 +24127,7 @@
           "ModelOffset": {
             "X": -1.207161,
             "Y": 0,
-            "Z": 0
+            "Z": -4
           },
           "ModelRotation": {
             "Pitch": 0.516205,
@@ -24192,7 +24164,7 @@
           "Radar_Mobility": 9,
           "Radar_Range": 1,
           "Radar_Reload": 8,
-          "Scaling_Ratio": 0.8,
+          "Scaling_Ratio": 0.75,
           "Score": 0,
           "ShowAttr": "",
           "SpecialFireIntervalAdjust": 1,
@@ -25701,7 +25673,10 @@
           "ChargeTime": 0,
           "ColumnChart": "",
           "Description": {
-            "CultureInvariantString": null
+            "Key": "20113000039_Description",
+            "LocalizedString": "节日将至，基地的后勤人员为太空站换上了新装饰，就连户外工作常用的冰镐也不例外。后勤人员说，希望这把特别的冰镐，能让远在月球之上的逆行者，感受到节日的氛围与陪伴。",
+            "Namespace": "WeaponItemConfigTable",
+            "SourceString": "节日将至，基地的后勤人员为太空站换上了新装饰，就连户外工作常用的冰镐也不例外。后勤人员说，希望这把特别的冰镐，能让远在月球之上的逆行者，感受到节日的氛围与陪伴。"
           },
           "EnergyObtainType": 0,
           "EquipAttrList": "",
@@ -25755,9 +25730,9 @@
           "Mod_Num": 4,
           "ModelID": 20013000039,
           "ModelOffset": {
-            "X": 2.204926,
+            "X": 0,
             "Y": 0,
-            "Z": -2.757521
+            "Z": 0
           },
           "ModelRotation": {
             "Pitch": 0,
@@ -30152,7 +30127,7 @@
           "ModelOffset": {
             "X": 5,
             "Y": 0,
-            "Z": -2
+            "Z": 8
           },
           "ModelRotation": {
             "Pitch": 1.5,
@@ -30192,7 +30167,7 @@
           "Radar_Mobility": 9,
           "Radar_Range": 7,
           "Radar_Reload": 5,
-          "Scaling_Ratio": 1,
+          "Scaling_Ratio": 0.8,
           "Score": 0,
           "ShowAttr": "",
           "SpecialFireIntervalAdjust": 1,
@@ -30232,7 +30207,10 @@
           "Active_Skill_Abbreviation": "5000101",
           "Active_Skill_Detail": "5000101",
           "Active_Skill_Tag": {
-            "CultureInvariantString": null
+            "Key": "20116000002_Active_Skill_Tag",
+            "LocalizedString": "主动技能",
+            "Namespace": "WeaponItemConfigTable",
+            "SourceString": "主动技能"
           },
           "AdaptNodeOffset": {
             "X": 0,
@@ -30376,7 +30354,10 @@
           "Active_Skill_Abbreviation": "5101901",
           "Active_Skill_Detail": "5101901",
           "Active_Skill_Tag": {
-            "CultureInvariantString": null
+            "Key": "20116000004_Active_Skill_Tag",
+            "LocalizedString": "主动技能",
+            "Namespace": "WeaponItemConfigTable",
+            "SourceString": "主动技能"
           },
           "AdaptNodeOffset": {
             "X": 0,
@@ -30954,11 +30935,7 @@
           },
           "property_style_id": 0
         },
-        "row_name": "20120000001",
-        "source": {
-          "sha256": "4d295510287baa9ad007db2eecdba71bf306f91b5728c01e026bc31c9a44bfea",
-          "source_path": "DataTables/LuaDataTable/WeaponItemConfigTable.json"
-        }
+        "row_name": "20120000001"
       }
     },
     "numerical-lc": {
@@ -31749,11 +31726,7 @@
           "bEnableParry": false,
           "id": 120100490
         },
-        "row_name": "120100490_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100490_1"
       },
       "lc:120100491_1": {
         "raw": {
@@ -31822,11 +31795,7 @@
           "bEnableParry": false,
           "id": 120100491
         },
-        "row_name": "120100491_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100491_1"
       },
       "lc:120100492_1": {
         "raw": {
@@ -31895,11 +31864,7 @@
           "bEnableParry": false,
           "id": 120100492
         },
-        "row_name": "120100492_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100492_1"
       },
       "lc:120100493_1": {
         "raw": {
@@ -31968,11 +31933,7 @@
           "bEnableParry": false,
           "id": 120100493
         },
-        "row_name": "120100493_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100493_1"
       },
       "lc:120100494_1": {
         "raw": {
@@ -32041,11 +32002,7 @@
           "bEnableParry": false,
           "id": 120100494
         },
-        "row_name": "120100494_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100494_1"
       },
       "lc:120100496_1": {
         "raw": {
@@ -32114,11 +32071,7 @@
           "bEnableParry": false,
           "id": 120100496
         },
-        "row_name": "120100496_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100496_1"
       },
       "lc:120100497_1": {
         "raw": {
@@ -32187,11 +32140,7 @@
           "bEnableParry": false,
           "id": 120100497
         },
-        "row_name": "120100497_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100497_1"
       },
       "lc:120100498_1": {
         "raw": {
@@ -32260,11 +32209,7 @@
           "bEnableParry": false,
           "id": 120100498
         },
-        "row_name": "120100498_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100498_1"
       },
       "lc:120100499_1": {
         "raw": {
@@ -32333,11 +32278,7 @@
           "bEnableParry": false,
           "id": 120100499
         },
-        "row_name": "120100499_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120100499_1"
       },
       "lc:120199491_1": {
         "raw": {
@@ -32406,11 +32347,7 @@
           "bEnableParry": false,
           "id": 120199491
         },
-        "row_name": "120199491_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120199491_1"
       },
       "lc:120199492_1": {
         "raw": {
@@ -32479,11 +32416,7 @@
           "bEnableParry": false,
           "id": 120199492
         },
-        "row_name": "120199492_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120199492_1"
       },
       "lc:120199493_1": {
         "raw": {
@@ -32552,11 +32485,7 @@
           "bEnableParry": false,
           "id": 120199493
         },
-        "row_name": "120199493_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120199493_1"
       },
       "lc:120199494_1": {
         "raw": {
@@ -32625,11 +32554,7 @@
           "bEnableParry": false,
           "id": 120199494
         },
-        "row_name": "120199494_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120199494_1"
       },
       "lc:120199495_1": {
         "raw": {
@@ -32698,11 +32623,7 @@
           "bEnableParry": false,
           "id": 120199495
         },
-        "row_name": "120199495_1",
-        "source": {
-          "sha256": "b020657a2616fddb698c33d79b67440637e3cd8d88da889b1700e967040f2893",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120199495_1"
       },
       "lc:120199496_1": {
         "raw": {
@@ -32771,11 +32692,7 @@
           "bEnableParry": false,
           "id": 120199496
         },
-        "row_name": "120199496_1",
-        "source": {
-          "sha256": "b020657a2616fddb698c33d79b67440637e3cd8d88da889b1700e967040f2893",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "120199496_1"
       },
       "lc:120200020_1": {
         "raw": {
@@ -33008,7 +32925,7 @@
           "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
-              "TagName": "Numerical.SettlementType.Health.WeaponSkillDamage"
+              "TagName": "Numerical.SettlementType.Health.WeaponExplosionDamage"
             },
             {
               "TagName": "None"
@@ -33895,7 +33812,7 @@
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
           "Description": "冰霜光环命中结算",
-          "ElementAddRate": 0.4,
+          "ElementAddRate": 1,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Cryo",
           "EnableAttributes": [],
@@ -33903,7 +33820,7 @@
           "FleshDamageBase": 1.25,
           "FriendlyCoefficient": -1,
           "HpCalBase": 0,
-          "HpCalScale": 0.6,
+          "HpCalScale": 0.8,
           "HpFloatCoef": 0,
           "HurtableBase": 1.25,
           "ImpulseBase": 0,
@@ -44694,7 +44611,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "圣诞雪镐（重）",
+          "Description": "冬日冰镐（重）",
           "ElementAddRate": 0.96,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Cryo",
@@ -44714,7 +44631,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -44763,7 +44680,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "圣诞雪镐（轻1）",
+          "Description": "冬日冰镐（轻1）",
           "ElementAddRate": 0.36,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Cryo",
@@ -44832,7 +44749,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "圣诞雪镐（轻2）",
+          "Description": "冬日冰镐（轻2）",
           "ElementAddRate": 0.432,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Cryo",
@@ -49688,7 +49605,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -49895,7 +49812,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -50331,7 +50248,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "蝮蛇短剑（重）",
+          "Description": "未名之刃（重）",
           "ElementAddRate": 1,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Corossive",
@@ -50351,7 +50268,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -50400,7 +50317,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "蝮蛇短剑（轻1）",
+          "Description": "未名之刃（轻1）",
           "ElementAddRate": 0.396,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Corossive",
@@ -50469,7 +50386,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "蝮蛇短剑（轻2）",
+          "Description": "未名之刃（轻2）",
           "ElementAddRate": 0.396,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Corossive",
@@ -52032,7 +51949,7 @@
           "FleshDamageBase": 0,
           "FriendlyCoefficient": -1,
           "HpCalBase": 0,
-          "HpCalScale": 0.15,
+          "HpCalScale": 1,
           "HpFloatCoef": 0,
           "HurtableBase": 0,
           "ImpulseBase": 0,
@@ -52257,11 +52174,7 @@
           "bEnableParry": false,
           "id": 122000011
         },
-        "row_name": "122000011_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "122000011_1"
       },
       "lc:122000012_1": {
         "raw": {
@@ -52327,11 +52240,7 @@
           "bEnableParry": false,
           "id": 122000012
         },
-        "row_name": "122000012_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "122000012_1"
       },
       "lc:122000013_1": {
         "raw": {
@@ -52397,11 +52306,7 @@
           "bEnableParry": false,
           "id": 122000013
         },
-        "row_name": "122000013_1",
-        "source": {
-          "sha256": "085f5d3d33300e5678e25221cd40572742f6e1bf49ff03a8cd853891b0488c3c",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "122000013_1"
       },
       "lc:1400030101_1": {
         "raw": {
@@ -52530,11 +52435,7 @@
           "bEnableParry": false,
           "id": 1400100101
         },
-        "row_name": "1400100101_1",
-        "source": {
-          "sha256": "e10148a5a6e2c3429f97246745ede8db0d3846baa2a27e9d9ea48de0eb656ccf",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "1400100101_1"
       },
       "lc:1400100102_1": {
         "raw": {
@@ -52795,11 +52696,7 @@
           "bEnableParry": false,
           "id": 1410080101
         },
-        "row_name": "1410080101_1",
-        "source": {
-          "sha256": "e10148a5a6e2c3429f97246745ede8db0d3846baa2a27e9d9ea48de0eb656ccf",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "1410080101_1"
       },
       "lc:1410080102_1": {
         "raw": {
@@ -52856,11 +52753,7 @@
           "bEnableParry": false,
           "id": 1410080102
         },
-        "row_name": "1410080102_1",
-        "source": {
-          "sha256": "e10148a5a6e2c3429f97246745ede8db0d3846baa2a27e9d9ea48de0eb656ccf",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "1410080102_1"
       },
       "lc:1410110101_1": {
         "raw": {
@@ -53164,11 +53057,7 @@
           "bEnableParry": false,
           "id": 90023
         },
-        "row_name": "90023_1",
-        "source": {
-          "sha256": "e10148a5a6e2c3429f97246745ede8db0d3846baa2a27e9d9ea48de0eb656ccf",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "90023_1"
       },
       "lc:90024_1": {
         "raw": {
@@ -53226,11 +53115,7 @@
           "bEnableParry": false,
           "id": 90024
         },
-        "row_name": "90024_1",
-        "source": {
-          "sha256": "e10148a5a6e2c3429f97246745ede8db0d3846baa2a27e9d9ea48de0eb656ccf",
-          "source_path": "DataTables/numerical_config_composite.json"
-        }
+        "row_name": "90024_1"
       }
     },
     "numerical-td": {
@@ -54087,11 +53972,7 @@
           "bEnableParry": false,
           "id": 120100490
         },
-        "row_name": "120100490_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100490_1"
       },
       "td:120100491_1": {
         "raw": {
@@ -54160,11 +54041,7 @@
           "bEnableParry": false,
           "id": 120100491
         },
-        "row_name": "120100491_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100491_1"
       },
       "td:120100492_1": {
         "raw": {
@@ -54233,11 +54110,7 @@
           "bEnableParry": false,
           "id": 120100492
         },
-        "row_name": "120100492_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100492_1"
       },
       "td:120100493_1": {
         "raw": {
@@ -54306,11 +54179,7 @@
           "bEnableParry": false,
           "id": 120100493
         },
-        "row_name": "120100493_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100493_1"
       },
       "td:120100494_1": {
         "raw": {
@@ -54379,11 +54248,7 @@
           "bEnableParry": false,
           "id": 120100494
         },
-        "row_name": "120100494_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100494_1"
       },
       "td:120100496_1": {
         "raw": {
@@ -54452,11 +54317,7 @@
           "bEnableParry": false,
           "id": 120100496
         },
-        "row_name": "120100496_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100496_1"
       },
       "td:120100497_1": {
         "raw": {
@@ -54525,11 +54386,7 @@
           "bEnableParry": false,
           "id": 120100497
         },
-        "row_name": "120100497_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100497_1"
       },
       "td:120100498_1": {
         "raw": {
@@ -54598,11 +54455,7 @@
           "bEnableParry": false,
           "id": 120100498
         },
-        "row_name": "120100498_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100498_1"
       },
       "td:120100499_1": {
         "raw": {
@@ -54671,11 +54524,7 @@
           "bEnableParry": false,
           "id": 120100499
         },
-        "row_name": "120100499_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120100499_1"
       },
       "td:120199491_1": {
         "raw": {
@@ -54744,11 +54593,7 @@
           "bEnableParry": false,
           "id": 120199491
         },
-        "row_name": "120199491_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120199491_1"
       },
       "td:120199492_1": {
         "raw": {
@@ -54817,11 +54662,7 @@
           "bEnableParry": false,
           "id": 120199492
         },
-        "row_name": "120199492_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120199492_1"
       },
       "td:120199493_1": {
         "raw": {
@@ -54890,11 +54731,7 @@
           "bEnableParry": false,
           "id": 120199493
         },
-        "row_name": "120199493_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120199493_1"
       },
       "td:120199494_1": {
         "raw": {
@@ -54963,11 +54800,7 @@
           "bEnableParry": false,
           "id": 120199494
         },
-        "row_name": "120199494_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120199494_1"
       },
       "td:120199495_1": {
         "raw": {
@@ -55036,11 +54869,7 @@
           "bEnableParry": false,
           "id": 120199495
         },
-        "row_name": "120199495_1",
-        "source": {
-          "sha256": "2730cd7822e8d6be74125a21546bdc7545d230e78846035376edb586243cf7e5",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120199495_1"
       },
       "td:120199496_1": {
         "raw": {
@@ -55109,11 +54938,7 @@
           "bEnableParry": false,
           "id": 120199496
         },
-        "row_name": "120199496_1",
-        "source": {
-          "sha256": "2730cd7822e8d6be74125a21546bdc7545d230e78846035376edb586243cf7e5",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "120199496_1"
       },
       "td:120200020_1": {
         "raw": {
@@ -55346,7 +55171,7 @@
           "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
-              "TagName": "Numerical.SettlementType.Health.WeaponSkillDamage"
+              "TagName": "Numerical.SettlementType.Health.WeaponExplosionDamage"
             },
             {
               "TagName": "None"
@@ -56073,7 +55898,7 @@
           "ToughnessBase": 3.4,
           "ToughnessDamageType": "EHardStrightWeaknessType::Impulse",
           "ToughnessScale": 0,
-          "WeaknessDamageAddScale": 1,
+          "WeaknessDamageAddScale": 0.5,
           "bDamageIgnoreShield": false,
           "bEnableCriticalDamage": true,
           "bEnableParry": false,
@@ -56274,7 +56099,7 @@
           "DamageAttenuationStart": 0,
           "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
-          "Description": "激光强化冰爆炸命中结算",
+          "Description": "激光强化冰环命中结算",
           "ElementAddRate": 0,
           "ElementDebuffTypeID": 0,
           "ElementType": "EElementEffectType::EDamageType_Cryo",
@@ -60250,7 +60075,7 @@
           "EnableAttributes": [],
           "EnableWeaknessDamage": true,
           "FleshDamageBase": 2.7,
-          "FriendlyCoefficient": -1,
+          "FriendlyCoefficient": 0,
           "HpCalBase": 0,
           "HpCalScale": 0.22,
           "HpFloatCoef": 0,
@@ -66922,7 +66747,7 @@
           "DamageAttenuationEnd": 0,
           "DamageAttenuationRatio": 0,
           "DamageAttenuationStart": 0,
-          "DamageSourceType": 0,
+          "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
           "Description": "圣诞雪镐（重）",
           "ElementAddRate": 0.96,
@@ -66944,7 +66769,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -66991,7 +66816,7 @@
           "DamageAttenuationEnd": 0,
           "DamageAttenuationRatio": 0,
           "DamageAttenuationStart": 0,
-          "DamageSourceType": 0,
+          "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
           "Description": "圣诞雪镐（轻1）",
           "ElementAddRate": 0.36,
@@ -67060,7 +66885,7 @@
           "DamageAttenuationEnd": 0,
           "DamageAttenuationRatio": 0,
           "DamageAttenuationStart": 0,
-          "DamageSourceType": 0,
+          "DamageSourceType": 1,
           "DamageTextType": "EDamageTextType::EDamageTextType_Normal",
           "Description": "圣诞雪镐（轻2）",
           "ElementAddRate": 0.432,
@@ -71951,7 +71776,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -72158,7 +71983,7 @@
           "KnockupLevel": 2,
           "Level": 1,
           "MaxDamageAttackRatio": 0,
-          "OnlyKnockUpWhenKill": true,
+          "OnlyKnockUpWhenKill": false,
           "Settlements": [
             {
               "TagName": "Numerical.SettlementType.Impulse.Base"
@@ -74463,11 +74288,7 @@
           "bEnableParry": false,
           "id": 122000011
         },
-        "row_name": "122000011_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "122000011_1"
       },
       "td:122000012_1": {
         "raw": {
@@ -74533,11 +74354,7 @@
           "bEnableParry": false,
           "id": 122000012
         },
-        "row_name": "122000012_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "122000012_1"
       },
       "td:122000013_1": {
         "raw": {
@@ -74603,11 +74420,7 @@
           "bEnableParry": false,
           "id": 122000013
         },
-        "row_name": "122000013_1",
-        "source": {
-          "sha256": "f0c364e67de92c9cfd69ca40c7fed9abed82ceb38180a9c6bc1c67665b914d88",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "122000013_1"
       },
       "td:1400030101_1": {
         "raw": {
@@ -74736,11 +74549,7 @@
           "bEnableParry": false,
           "id": 1400100101
         },
-        "row_name": "1400100101_1",
-        "source": {
-          "sha256": "e3e4b8e9b0829f99301be12cf89dd85be0d5f3720de9cf9224183d1b591e2ba5",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "1400100101_1"
       },
       "td:1400100102_1": {
         "raw": {
@@ -75001,11 +74810,7 @@
           "bEnableParry": false,
           "id": 1410080101
         },
-        "row_name": "1410080101_1",
-        "source": {
-          "sha256": "e3e4b8e9b0829f99301be12cf89dd85be0d5f3720de9cf9224183d1b591e2ba5",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "1410080101_1"
       },
       "td:1410080102_1": {
         "raw": {
@@ -75065,11 +74870,7 @@
           "bEnableParry": false,
           "id": 1410080102
         },
-        "row_name": "1410080102_1",
-        "source": {
-          "sha256": "e3e4b8e9b0829f99301be12cf89dd85be0d5f3720de9cf9224183d1b591e2ba5",
-          "source_path": "DataTables/TD_numerical_config_composite.json"
-        }
+        "row_name": "1410080102_1"
       },
       "td:1410110101_1": {
         "raw": {
@@ -77154,42 +76955,38 @@
           "SkillID": 5105101,
           "SkillName": "反异形装置主动"
         },
-        "row_name": "5105101_1",
-        "source": {
-          "sha256": "c5612853611edb399f9a247f8b3b1bf17febfb983cc92e3c10862665e25c396e",
-          "source_path": "DataTables/SkillConfigTable_Weapon_PVE.json"
-        }
+        "row_name": "5105101_1"
       }
     }
   },
   "schema_version": 1,
   "sources": {
     "asc": {
-      "sha256": "9a54f9d4580ef7447a13d68425e1fd5a475d13263750fba04329ed03ef4d09b4",
+      "sha256": "ce72dc1aac0ad86933f180f371224819a88460a53998f36cf044a2c5e9c910b8",
       "source_path": "Attributes/AutoGenerate/attr_weapon_asc.json"
     },
     "feel": {
-      "sha256": "0dc71d436729fa828a74772ad8d36d0d4c508b19757caff6f3a7df9fb649bcb6",
+      "sha256": "85e8f03f599c7abe34f0ddaebc587dfe33a65dbbbe7c252de3aa8ba5b9c2a120",
       "source_path": "DataTables/WeaponFeelParamTable.json"
     },
     "gp-active-skill": {
-      "sha256": "11ebf9a96fa16d40e9f7897e355821e7380043774ceb5af0ec3d786e28fa3fe6",
+      "sha256": "16d535cc1c3e8e5a6ff79a7ba151d942443105fbcf20f92cb6b3f93d40df5d26",
       "source_path": "DataTables/GPActiveSkillDataTable.json"
     },
     "item": {
-      "sha256": "7feeb119a8de646a833683024ce74d5f8b13b8a1d2d1854e45a01c94a2699d67",
+      "sha256": "c1e6813f39e9ea948db4b5f94b323e197582fe042fd0a64380180166122b3128",
       "source_path": "DataTables/LuaDataTable/WeaponItemConfigTable.json"
     },
     "numerical-lc": {
-      "sha256": "e10148a5a6e2c3429f97246745ede8db0d3846baa2a27e9d9ea48de0eb656ccf",
+      "sha256": "7fc9606bc86f95690f371a3787a1ff222f5b4510f571dd05812281296ae5d344",
       "source_path": "DataTables/numerical_config_composite.json"
     },
     "numerical-td": {
-      "sha256": "e3e4b8e9b0829f99301be12cf89dd85be0d5f3720de9cf9224183d1b591e2ba5",
+      "sha256": "76be24e317d16f354cb33ea9234969ca151069ced9628d89002ac4f5cab1dfec",
       "source_path": "DataTables/TD_numerical_config_composite.json"
     },
     "skill-pve": {
-      "sha256": "768172e2f162503982fb7ac1d79c663a3085145ad9c8b268231078d841b6b747",
+      "sha256": "61a85f702de3df09ff593a26453580c50b5520d9e6ba1f24f92f9725983d05a8",
       "source_path": "DataTables/SkillConfigTable_Weapon_PVE.json"
     }
   }

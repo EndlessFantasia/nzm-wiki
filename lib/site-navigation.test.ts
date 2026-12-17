@@ -24,7 +24,7 @@ test("站点导航配置保持预期分组和顺序", () => {
       { label: "玩法", items: ["塔防图鉴", "超限图鉴", "灯塔保卫战", "原点图鉴", "生存战图鉴"] },
       {
         label: "攻略资料",
-        items: [...(preview ? [preview.label] : []), "游戏乘区", "赛季天赋", "搭配攻略", "攻略文章"],
+        items: ["S4.5 更新内容", ...(preview ? [preview.label] : []), "游戏乘区", "赛季天赋", "搭配攻略", "攻略文章"],
       },
     ],
   );
@@ -33,6 +33,7 @@ test("站点导航配置保持预期分组和顺序", () => {
 
 test("前瞻入口只在登记预览时出现并高亮", () => {
   assert.equal(active("/preview"), preview ? "preview" : null);
+  assert.equal(active("/s4-5"), "release");
   assert.equal(active("/perks/preview"), "perks");
 });
 

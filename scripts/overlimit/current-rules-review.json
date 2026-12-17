@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "scheduleStart": "2026-09-21",
+  "scheduleStart": "2026-12-17",
   "files": [
     {
       "path": "Abilities/Build/RoguePerk/S3/1378030310/BP_1378030310_Weakness.json",
@@ -37,11 +37,11 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030150.uasset",
-      "sha256": "0a9f0ae244578d78656d73b66019404a6ce6377a21b1d425a4b79e16814d4184"
+      "sha256": "740a7994122e93ec1d7973ae4149228e25a661282ae2e628032a254b2b7bb1e0"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030150.uexp",
-      "sha256": "666a8c9cae568f008447aa5c514648e60a5614b413f88f4475f5b259e219cab2"
+      "sha256": "ce305cde1974c37653e9973f1b729f52a0aab3d3010493146350070cf872911d"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030220.json",
@@ -61,11 +61,11 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030230.uasset",
-      "sha256": "d27555d05311ff1068b1f87a60890eb128b3457c936b53d0865b8cac4d7396f8"
+      "sha256": "d50a9aac524493ab16d0cf5c35a3c50dccf657ddcfa2255cacdde228b41b07bb"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030230.uexp",
-      "sha256": "867facce3199340c4c3162e637da300a37338cf5daca9469a0df05178e22d2af"
+      "sha256": "2d6159350bc1f05ae028694593ebfa30851dbe31f9729bc16f1ddd85aead1b21"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030240.json",
@@ -81,7 +81,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030250.json",
-      "sha256": "b234a5a25346e5caea4c5602a7edf3b6825bd67e5f65b1f9f13411b712f8e1d4"
+      "sha256": "3ba6997f80b9e949cf0731230b21e446c8bd3f98648f8bfa03c9f3b9769bdb13"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030250.uasset",
@@ -89,23 +89,23 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030250.uexp",
-      "sha256": "abdf1342a026c51f45f560ec716e5a0bfc0d1198df04f27e920b9cf32876ed4a"
+      "sha256": "d2efe8810534192881214cd8cb1b6d7030395210b91303b4f94ebdd8369f130e"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030260.json",
-      "sha256": "88fdbcad4c26bee4bdac317e45e2c792ddf118397be22ec2f138498f1cfb23bf"
+      "sha256": "6e8a160465651fc0f14315bf816d0fb646ba2b8b80910064d8b2080366059829"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030260.uasset",
-      "sha256": "88f8046c9f381ee4c0f10f1e618af74c6a040737c63f16c74cb2f1d8823836b2"
+      "sha256": "040decd12af875f486e22d9af5517f5b7943238e389572cde721af11be87dcee"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030260.uexp",
-      "sha256": "19d416f265c446ae2833cfab68ced22d49fe85aae670bd4a875c5b4682ba7e08"
+      "sha256": "5f02c17d94bd3629b36ca0b049ba25dbed3f7ca78b299cb7190ea5aa78e6ad83"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030270.json",
-      "sha256": "f36246d01267dab913fcf246e515dc1e3de772877424a04b45b8f90e33cc5b84"
+      "sha256": "edb9f559366334faec6019051d7d8d4fa81defc896ef2b7bf13eb4c8b23fdefd"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030270.uasset",
@@ -113,7 +113,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030270.uexp",
-      "sha256": "5e917b9247742bf3f074b7437ebe90a995b9a9113ef807a1fa3219e742d7b6d2"
+      "sha256": "ff5f8f8d3e801ebaa973660ee28986d375c0f7a38e52e9581a851f981d35a623"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030280.json",
@@ -129,7 +129,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030290.json",
-      "sha256": "11cfdf458d5650494a02cf78b6a06c31e48ff6d63eb0d2023016082fe1240349"
+      "sha256": "e59c3c02ce983174720a5fac3cc94db644f184fa0fa2ee614dd47b369e9667a5"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030290.uasset",
@@ -137,7 +137,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030290.uexp",
-      "sha256": "8549afb90ee29463026210c613c589334e0a531a47010f65164719504c7175dc"
+      "sha256": "f3127b83f1ef46c6f7f8a2349a9335d834f57fc3c84c63f03fcf87f4129349b5"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030300.json",
@@ -153,7 +153,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030310.json",
-      "sha256": "1d567a9065a871a6093171574acc901561c644bbfa861e75ba6cc6d43f3e967a"
+      "sha256": "37c67772388ef841f4d40b7b1e82c11a86e8c268221564588157e918ad2f2576"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030310.uasset",
@@ -161,7 +161,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030310.uexp",
-      "sha256": "ad4bdc1cf79fdf755989625a5722c8103c89e0e40f008c719fce819ff7a31307"
+      "sha256": "1db8e47f5e5f18f5df96da3b07abe422975ca412c55abf79faa67af35b5a1907"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320.json",
@@ -177,7 +177,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320_ForTeammate.json",
-      "sha256": "4226bc3862b6e86b37e3abd191e38ad5212d0917de4bd4b5c74449555b2317f2"
+      "sha256": "7100b65418f7748ac12616d24820af2dfd024445bc80904a73a612243f80d73f"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320_ForTeammate.uasset",
@@ -185,7 +185,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320_ForTeammate.uexp",
-      "sha256": "8e87373bdc7a31b80c325e0fe7bfeb442fc97667aef0363bdecc647015341d48"
+      "sha256": "2f73db35ee69c9754a3c6399bc6bc557eb5d1c3524a2cc710d0420a3392e7ffb"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030330.json",
@@ -197,7 +197,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030330.uexp",
-      "sha256": "6b0c96391205733755a622218d493573a7c1e4a7f283830ff81e5e6b0a2e0ba1"
+      "sha256": "351d5b4b4512e1de1f27ea21df11112b6ecd45a484f8b8822d002d581356a126"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030330_AddDamage.json",
@@ -213,7 +213,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030340.json",
-      "sha256": "b280c0528b177ff54740749423894028ff9263dcfe87fae25bb515b2254bfb50"
+      "sha256": "4aae803ffc13878f87442eb1e06893021d9a09f77dc11155b77e051a98d24226"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030340.uasset",
@@ -221,19 +221,19 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030340.uexp",
-      "sha256": "db5c7fd2d9c98ce0472b9121b3bede4ae0fec2e615032d9a095899960200f642"
+      "sha256": "5ad466c1825ff97160242cb82d9ff1e11e6f182c8b7c5e8da718be564c9f030e"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030350.json",
-      "sha256": "67ed62a83e47b99ff9f767bfb51dbd7f26fd1e4ab12f25d5caaef202b43464b2"
+      "sha256": "c1ec49969d06cb9e32d59ceb5a6f32134a183ce134c2e1a32f2110cbc3c7c7c6"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030350.uasset",
-      "sha256": "f6b17ed8c1954a534e65ae0a3cd733790113645b98b49bda78e0c5e090c269fe"
+      "sha256": "7b4ca1f08608c9f1592d086a9cd784afbdda3d8ff0e18f2d945a7357f4a58dc3"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030350.uexp",
-      "sha256": "79955a9920a79f169af51d179acacd22251197f26118bff323021b4300295d82"
+      "sha256": "bebdc70d19527a090c5202886ae43a16098d9b7ce60a4dffb845450299c3a955"
     },
     {
       "path": "Abilities/Build/RoguePerk/S3/MGE_1378030360.json",
@@ -249,7 +249,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030370.json",
-      "sha256": "424272475c498b31412ddaa1fde07144fd5f378d7eee940707f6f387f905b5f2"
+      "sha256": "b98aa86a5e9fadf1d9dedb07a16c5af3c9aaea36f4c5daa6dd06729e9534cb93"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030370.uasset",
@@ -257,7 +257,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030370.uexp",
-      "sha256": "a80be12d52bb55840861313a10e3e80e37f163e1deec64ee2756a80fb5421d3c"
+      "sha256": "0126dad33854383fc2757f7f8c918186c446a9dd3e4227aed198d892a7f5b803"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030371.json",
@@ -301,7 +301,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030410.json",
-      "sha256": "7f347e88bba45d886ac58adc85b4e123ba235951d292b9d62281fef9a2935a4c"
+      "sha256": "e7ad824ed7a5e3aa7a2a4fbd1dd40b4ce6c3f50cc33a7c2189a203913d6f1842"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030410.uasset",
@@ -309,7 +309,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030410.uexp",
-      "sha256": "12fde1cf22eb190153cb21701fcca985aa1446366c0f36404f8b692959990fe7"
+      "sha256": "2d43f1c9e6cc3083867fa652d1e9f9f6b43c4cce033060a83ec9fbf4adfcb226"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030420.json",
@@ -325,7 +325,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030430.json",
-      "sha256": "e01151e43ed36d85906d34e63da90e20f6ddb1715035e2de7cdce79e8b120f28"
+      "sha256": "088e44ecd6893b662f441fc60c435488ebe5ecdba9029508708e48ecc173ac4a"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030430.uasset",
@@ -333,11 +333,11 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030430.uexp",
-      "sha256": "f731bd3621a41dedd2a7a5258f576f8e0d78ac4e6c26da8f4b7af3c9038cb931"
+      "sha256": "9b709a403d92b29d57628bdec10732114ab0dbe109491cbd0b9a190e50c5e296"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030440.json",
-      "sha256": "1948ecc39031a9473a2e88eee8642d74b658479c9ec3501c258fb0d920810aef"
+      "sha256": "ed8982a17a6783655669e9c1db53ce6d5db8646b74437c538cb2c17f626baf26"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030440.uasset",
@@ -345,7 +345,7 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030440.uexp",
-      "sha256": "ad0684ff478e99fc1b38b4170fa1ea1a0af295eefccec77cbfe10076dc0685dd"
+      "sha256": "d5fecdc9f311ad7748283e7ffbb3b1d454250dca31ad8ba6691798db0191dda0"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030450.json",
@@ -365,11 +365,11 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030460.uasset",
-      "sha256": "923b2724b0f8163e8f50e54748530044debd48069d4062a6a497adc179281efe"
+      "sha256": "a44e1fe2c5bb692ca46d44b43da7dbe836b20f84bd0def06b2b0fe63e0ff0f7b"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030460.uexp",
-      "sha256": "62a62e6522177ba5cb089ddd182ce2da34ddf2976939469245c2b77e98cd51a5"
+      "sha256": "d67ce59edacdceeb8f9f3cfc58ae2e0313173c372f2ea158df598a00ac90f3ea"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030470.json",
@@ -377,11 +377,11 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030470.uasset",
-      "sha256": "ef3ceac1f761252dce7380df5cfd956519419c8719ff96fbe9d510c8dd83fae9"
+      "sha256": "658cac67642b41ab2e80d2b9abd5fa236154e1238100a0bba5749c6addf7b8ee"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030470.uexp",
-      "sha256": "2dc2016260a262665670199cd2077a8c7f0a0f04d244b7878ce029b72444c80c"
+      "sha256": "766ad895e001bfbe34cafaa7bebae837ddea79a569a143664cae36db92752c0a"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030480.json",
@@ -389,31 +389,31 @@
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030480.uasset",
-      "sha256": "f8b943e20091b9374f5b59cb2910c0d39560a7c0130294c32f8915c97ee3caf7"
+      "sha256": "c06960e87cbee3d9adcd7b041c64faf24d1067a36e4c1b241e4747fb19419715"
     },
     {
       "path": "Abilities/Build/RoguePerk/S4/MGE_1378030480.uexp",
-      "sha256": "68463e0028f9742a040ec85a9b9d9c1209058d691280f5de5d83b9cab65bf5ab"
+      "sha256": "af9797641e59411a76aa50ef2aaa6f2aa13dbfa1d961dc68481a87f3ec1c3967"
     },
     {
       "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
-      "sha256": "5d4ee1f7f051aa6181d8c74d5e34e8bfdeb393a5b301dc05eb12efbf04da0492"
+      "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
     },
     {
       "path": "DataTables/Buff/BuffConfigDatatableNew.json",
-      "sha256": "d1944d1fd18050e34007f8ded30e5bf9e4ea98f36a069e7016b46dd3db3dba65"
+      "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
     },
     {
       "path": "DataTables/LuaDataTable/WeaponModSetTable.json",
-      "sha256": "e4d2106bb6914e7b877a0734cdbdbf1e8154aed25e3d60b22facfc17c6a0f7b5"
+      "sha256": "4700d3ee23648e4cf748ebd8dfcfc15622012fcae30699645d0048a60ec4e2b7"
     },
     {
       "path": "DataTables/MGE/GPModularGameplayEffectTable.json",
-      "sha256": "6ffe985668574ef868c4f4637ff01e3bcdb6357c425f46de961fa46fe22c29c3"
+      "sha256": "14e0c38d1e55eeff81ba64e40d75a41f6b2685dd732be8390023686e08c92854"
     },
     {
       "path": "DataTables/MGE/MGEPassive_BD.json",
-      "sha256": "5abc9732987c2e1542c12ddd861fe6089a7bc3109b6fb15158d7f2c3f62f4a76"
+      "sha256": "bfb36fb885aa5794fd26e6cd7b3f671cdf5387b64bbc5b9d549360b1342a35cc"
     },
     {
       "path": "DataTables/NumericalSettlementConstantConfig_SuperRogue.json",
@@ -421,15 +421,19 @@
     },
     {
       "path": "DataTables/System/Dungeon/NewEntranceInfoTable.json",
-      "sha256": "2965deae657f3f4efc0bd02648e3893f45ff059abf3642ad6e7b3ce18ec07719"
+      "sha256": "640177c451ccb3073e66d4bdc356b63007061b0b5af64209811dd35bc6b7a224"
     },
     {
       "path": "DataTables/System/Dungeon/RogueAffixesTable.json",
-      "sha256": "d6a41b2ed245b394eb338fc72dad0a65003ea0643b1713e17aa48665aebb380c"
+      "sha256": "0a792382182569d64a21463f3659895824d6d94194dce18852c2e865c8246f27"
     },
     {
       "path": "DataTables/numerical_config_playerskill.json",
-      "sha256": "456c835132f08c45ab53a68e66da5aa6b31ac227c86d7a8c380af711ef36c0e2"
+      "sha256": "22a58546093fba818042163b78cae7ab18645332fa275111b34c7572b350faa0"
+    },
+    {
+      "path": "DataTables/HuntingGroundRoguelike/HuntingGroundRoguelikeWeaponModTable.json",
+      "sha256": "a11d49b85069293a3b410e391d44b6e68740a9a5a4096d415f846b856a617622"
     }
   ],
   "effects": {
@@ -585,7 +589,7 @@
       ]
     },
     "1378030260_1": {
-      "description": "每次受到伤害或者近身超过5个怪物的情况下，会产生一个 1000% 攻击力的范围爆炸伤害并击飞，内置CD 10秒。",
+      "description": "受到伤害，或5米内怪物数达到5个时，产生1000%攻击力的范围爆炸伤害并击飞，配置冷却20秒。",
       "evidence": [
         "Abilities/Build/RoguePerk/S3/MGE_1378030260.uasset+uexp#ExecuteUbergraph@670 AOE Numerical130103010; @1680 query radius500; @2101 monster count>=5; damage-received event@1134",
         "DataTables/numerical_config_playerskill.json#Rows.130103010_1.HpCalScale=10",
@@ -959,13 +963,13 @@
     }
   },
   "notes": [
-    "Reviewed against the supplied 2026-09-16 S4 preload export. These are preview rules, not a claim of live rollout. Numerical values come from explicit rows/Ability CDO/Buff fields and the selected local Blueprint execution evidence.",
-    "Rotation begins at the first upcoming source change boundary 2026-09-21 02:00 Asia/Shanghai, not an inferred September 22 release timestamp. Baseline rows begin August 1; evidence retains original times. The final configured boundary is January 21, 2027; no perpetual schedule inferred.",
     "NewEntranceInfoTable.RogueAffixesId is the relation key, not dungeon_id: 禁魔岛 dungeon2006131 uses RogueAffixesId2006111.",
     "瞬暴8档：Numerical112041060 BaseValue=.5 对应50%概率；用户确认会心伤害为3倍并要求以游戏内描述为准，发布文案采用3倍。旧导出SuperCriticalDamageRatio=2仅保留为来源记录，不再作为展示倍率；未声称已完成运行时实测。瞬暴5按CriticalDamageRatioMaxAdd展示上限额外+500%。",
     "狙击4: CDO cooldown20s overrides obsolete description10s. Trigger query uses >=5 monsters. 共振2 wound actor lifetime5.2s is not asserted as a rounded 5s effect duration.",
     "力场8 replaces stage2; 叠叠乐5 replaces stage1 and8 replaces stages1+2. Preserve raw OverrideEffectLevels (stage indices, not piece counts).",
-    "Blueprint evidence exported directly from the selected loose uasset/uexp files with Convert-LocalAsset.ps1 -ReadScriptData under MD/_local/overlimit/s4-rules-bytecode. Review pins original pair hashes; no game directory was remounted.",
-    "2026-09-22正式客户端复核：374份执行uasset/uexp与预载审定字节完全相同；力场、叠叠乐档位改为2/4/6；所有已审定Numerical行保持一致。"
+    "2026-12-17 正式客户端 1.0.70.439.0。只投影猎场卡表引用的羁绊，排除灯塔入口 2006201。轮换按 RogueAffixesTable 与正式入口关联，客户端时间不代表实际开放承诺。"
+  ],
+  "excludedAffixIds": [
+    2006201
   ]
 }

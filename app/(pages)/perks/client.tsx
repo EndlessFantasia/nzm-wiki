@@ -203,7 +203,7 @@ export default function PerksPageClient({
       BASE_QUICK_FILTER_OPTIONS[1],
       ...(recentPerkCount > 0 ? [RECENT_QUICK_FILTER_OPTION] : []),
       BASE_QUICK_FILTER_OPTIONS[2],
-      ...(contentVersion.season === "s4" ? [
+      ...(contentVersion.season === "s4" || contentVersion.season === "s4.5" ? [
         { type: "season-new" as const, label: "赛季上新" },
         { type: "midseason-new" as const, label: "季中上新" },
         { type: "season-unreleased" as const, label: "赛季未上线" },

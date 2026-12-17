@@ -87,7 +87,7 @@ export function planPerkPromotion(options: PerkPromotionOptions): PerkPromotionP
     else if (before) delete data.season;
     else data.season = season;
     delete data.preview_change;
-    delete data.draft;
+    if (data.draft !== true) delete data.draft;
     const snapshotRemoved = data.independent_damage_snapshot !== undefined;
     delete data.independent_damage_snapshot;
     for (const field of ["CollectMODItem", "MakeMODItem", "IsCooked"]) data[field] = mods[id][field];

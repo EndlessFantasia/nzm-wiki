@@ -11,34 +11,23 @@ CollectMODItem: 1
 MakeMODItem: 1
 IsCooked: true
 season: s4
-description: 死神猎手满充能时不再获得射速、换弹速度增加的被动效果。死神之光的爆炸范围大幅减小，同时飞行速度大幅提升。获得光能量时，根据当前光能量层数提升射速和换弹速度：每层分别提升<strong>{{num:fire-rate-per-stack|percent}}</strong>和<strong>{{num:reload-per-stack|percent}}</strong>，最多<strong>5层</strong>，持续<strong>15秒</strong>。持有暗能量时，根据暗能量层数提升死神之光技能伤害，每层提升<strong>{{num:skill-per-stack|percent}}</strong>，最多提升<strong>{{num:skill-at-five-stacks|percent}}</strong>。
+description: 死神猎手满充能时不再获得射速和换弹速度加成。死神之光的爆炸范围缩小，飞行速度提高。获得光能量后，每层提升<strong>{{num:fire-rate|percent}}</strong>射速和<strong>{{num:reload|percent}}</strong>换弹速度，最多<strong>3层</strong>，持续<strong>15秒</strong>。获得暗能量时，为死神猎手恢复<strong>45%</strong>技能充能。持有暗能量时，每层提高死神之光<strong>{{num:skill|percent}}</strong>技能伤害。
 num_modifier_values:
-  fire-rate-per-stack:
+  fire-rate:
     row: lc:1410210103_1_0
     field: base
-  fire-rate-max:
-    row: lc:1410210103_1_0
-    field: base
-    scale: 5
-  reload-per-stack:
+  reload:
     row: lc:1410210104_1_0
     field: base
-  skill-per-stack:
+  skill:
     row: lc:130044411_1_0
     field: coefficient
-  skill-at-five-stacks:
-    row: lc:130044411_1_0
-    field: coefficient
-    scale: 5
 effect_values:
-  - label: 射速
+  - label: 技能伤害
     stages:
-      - condition: 光能量每层（替代满充能加成）
+      - condition: 每层暗能量
         value:
-          ref: fire-rate-per-stack
+          ref: skill
           format: signed-percent
-      - condition: 5层（持续15秒）
-        value:
-          ref: fire-rate-max
-          format: signed-percent
+description_override: true
 ---

@@ -3,13 +3,12 @@
   "providers": [
     {
       "id": "weapon:四维势:电势注入",
-      "label": "四维势·电势注入（S4.5前瞻）",
+      "label": "四维势·电势注入",
       "source": {
         "type": "weapon",
         "slug": "四维势",
         "skillName": "电势注入",
-        "component": "PassiveSkill",
-        "season": "s4.5-preview"
+        "component": "PassiveSkill"
       },
       "modifierTypeIds": [
         "weapon-damage"
@@ -2064,20 +2063,6 @@
       ]
     },
     {
-      "id": "perk:20703040544",
-      "label": "光暗冥河",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040544",
-        "slot": 4,
-        "slug": "光暗冥河",
-        "overlimitCard": false
-      },
-      "modifierTypeIds": [
-        "weakness"
-      ]
-    },
-    {
       "id": "perk:20703040546",
       "label": "光暗冷焰",
       "source": {
@@ -2090,20 +2075,6 @@
       "modifierTypeIds": [
         "weapon-explode-damage",
         "all-damage"
-      ]
-    },
-    {
-      "id": "perk:20703040551",
-      "label": "光暗死神",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040551",
-        "slot": 4,
-        "slug": "光暗死神",
-        "overlimitCard": false
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage"
       ]
     },
     {
@@ -2223,20 +2194,6 @@
       "modifierTypeIds": [
         "weapon-hit-damage",
         "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "perk:20703040545",
-      "label": "致命骨矛",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040545",
-        "slot": 4,
-        "slug": "致命骨矛",
-        "overlimitCard": false
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
       ]
     },
     {
@@ -2486,20 +2443,6 @@
       },
       "modifierTypeIds": [
         "weapon-damage"
-      ]
-    },
-    {
-      "id": "perk:20703040540",
-      "label": "纯白之光",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040540",
-        "slot": 4,
-        "slug": "纯白之光",
-        "overlimitCard": false
-      },
-      "modifierTypeIds": [
-        "weakness"
       ]
     },
     {
@@ -3993,1226 +3936,6 @@
       },
       "modifierTypeIds": [
         "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315204001",
-      "label": "射击碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315204001"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315205001",
-      "label": "技能碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315205001"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage",
-        "skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315208001",
-      "label": "暴伤碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315208001"
-      },
-      "modifierTypeIds": [
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315210001",
-      "label": "弱点碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315210001"
-      },
-      "modifierTypeIds": [
-        "weakness"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315211001",
-      "label": "爆炸碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315211001"
-      },
-      "modifierTypeIds": [
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315212001",
-      "label": "射击碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315212001"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315213001",
-      "label": "技能碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315213001"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage",
-        "skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315214001",
-      "label": "伤害碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315214001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315215001",
-      "label": "伤害碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315215001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315216001",
-      "label": "射击碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315216001"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315217001",
-      "label": "技能碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315217001"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage",
-        "skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315220001",
-      "label": "暴伤碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315220001"
-      },
-      "modifierTypeIds": [
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315222001",
-      "label": "弱点碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315222001"
-      },
-      "modifierTypeIds": [
-        "weakness"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315223001",
-      "label": "爆炸碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315223001"
-      },
-      "modifierTypeIds": [
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315224001",
-      "label": "射击碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315224001"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315225001",
-      "label": "技能碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315225001"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage",
-        "skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315226001",
-      "label": "伤害碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315226001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1315227001",
-      "label": "伤害碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315227001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317100001",
-      "label": "多弹强化（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317100001"
-      },
-      "modifierTypeIds": [
-        "correction"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317101001",
-      "label": "弱点连击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317101001"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317104001",
-      "label": "切枪速攻（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317104001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317105001",
-      "label": "物法互博（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317105001"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage",
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317106001",
-      "label": "碾压之势（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317106001"
-      },
-      "modifierTypeIds": [
-        "weakness"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317107001",
-      "label": "秒杀（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317107001"
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317108001",
-      "label": "最后一枪（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317108001"
-      },
-      "modifierTypeIds": [
-        "correction"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317109001",
-      "label": "迷你弹夹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317109001"
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317110001",
-      "label": "死神时刻（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317110001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317111001",
-      "label": "换弹增强（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317111001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317113001",
-      "label": "不喜欢动粗（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317113001"
-      },
-      "modifierTypeIds": [
-        "all-damage",
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317114001",
-      "label": "大富翁（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317114001"
-      },
-      "modifierTypeIds": [
-        "all-damage",
-        "weakness",
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317115001",
-      "label": "会心属性（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317115001"
-      },
-      "modifierTypeIds": [
-        "super-critical-rate"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317116001",
-      "label": "会心属性（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317116001"
-      },
-      "modifierTypeIds": [
-        "super-critical-rate"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317117001",
-      "label": "会心属性（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317117001"
-      },
-      "modifierTypeIds": [
-        "super-critical-rate"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317122001",
-      "label": "换武增伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317122001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317123001",
-      "label": "主副增幅（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317123001"
-      },
-      "modifierTypeIds": [
-        "critical",
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317124001",
-      "label": "近战增伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317124001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317125001",
-      "label": "近战叠伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317125001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317126001",
-      "label": "巨人杀手（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317126001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317127001",
-      "label": "滑铲易伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317127001"
-      },
-      "modifierTypeIds": [
-        "vulnerability"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317130001",
-      "label": "弹容增伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317130001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317231001",
-      "label": "爆炸直击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317231001"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317233001",
-      "label": "超强技能（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317233001"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage",
-        "skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317235001",
-      "label": "暴力切换（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317235001"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317236001",
-      "label": "隐匿出击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317236001"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:1317238001",
-      "label": "爆发（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317238001"
-      },
-      "modifierTypeIds": [
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040435",
-      "label": "我只射击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040435"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040436",
-      "label": "哑枪（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040436"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040043",
-      "label": "聚能弹药（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040043"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040215",
-      "label": "兽躯双衍（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040215"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040254",
-      "label": "独弹强化（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040254"
-      },
-      "modifierTypeIds": [
-        "correction"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040071",
-      "label": "协频共振（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040071"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040085",
-      "label": "致命节拍（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040085"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040329",
-      "label": "协同（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040329"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040432",
-      "label": "肾上腺素（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040432"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040407",
-      "label": "狂轰乱炸（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040407"
-      },
-      "modifierTypeIds": [
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040409",
-      "label": "狂暴连击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040409"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040406",
-      "label": "暴走永动（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040406"
-      },
-      "modifierTypeIds": [
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040408",
-      "label": "弱肉强食（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040408"
-      },
-      "modifierTypeIds": [
-        "weakness"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040390",
-      "label": "独爆增伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040390"
-      },
-      "modifierTypeIds": [
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040112",
-      "label": "过载膛压（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040112"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040116",
-      "label": "裁决充能（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040116"
-      },
-      "modifierTypeIds": [
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040184",
-      "label": "技能增涌（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040184"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040201",
-      "label": "重峦叠势（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040201"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040302",
-      "label": "模式增幅（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040302"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040424",
-      "label": "哈士奇支援（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040424"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040093",
-      "label": "腐蚀榴弹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040093"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040334",
-      "label": "炎刃（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040334"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040346",
-      "label": "贯长虹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040346"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040001",
-      "label": "幸运装填（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040001"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040036",
-      "label": "正中红心（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040036"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040072",
-      "label": "近距增幅（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040072"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040081",
-      "label": "钝化增伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040081"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040082",
-      "label": "精密追击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040082"
-      },
-      "modifierTypeIds": [
-        "weakness"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040140",
-      "label": "解构增幅（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040140"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040150",
-      "label": "终焉序列（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040150"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040257",
-      "label": "远距增伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040257"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040472",
-      "label": "换弹冲击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040472"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040475",
-      "label": "飞毛腿（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040475"
-      },
-      "modifierTypeIds": [
-        "all-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040524",
-      "label": "驰射淬锋（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040524"
-      },
-      "modifierTypeIds": [
-        "critical",
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040525",
-      "label": "近战衔接（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040525"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040526",
-      "label": "战术速装（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040526"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040527",
-      "label": "弹链供给（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040527"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040528",
-      "label": "换弹引爆（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040528"
-      },
-      "modifierTypeIds": [
-        "skill-damage",
-        "correction",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040529",
-      "label": "积光成辉（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040529"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040530",
-      "label": "余烬积势（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040530"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040522",
-      "label": "动能释放（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040522"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage",
-        "weapon-skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040518",
-      "label": "铲杀冲击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040518"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040514",
-      "label": "爆破强化（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040514"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040478",
-      "label": "光辉贯穿（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040478"
-      },
-      "modifierTypeIds": [
-        "weapon-hit-damage",
-        "weapon-explode-damage"
-      ]
-    },
-    {
-      "id": "overlimit-card:20703040482",
-      "label": "耀光爆破（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040482"
-      },
-      "modifierTypeIds": [
-        "weapon-skill-damage"
-      ]
-    },
-    {
-      "id": "overlimit-bond:游击:4",
-      "label": "游击 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "游击",
-        "count": 4
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:游击:6",
-      "label": "游击 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "游击",
-        "count": 6
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:壁垒:4",
-      "label": "壁垒 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "壁垒",
-        "count": 4
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狙击:2",
-      "label": "狙击 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狙击",
-        "count": 2
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狙击:6",
-      "label": "狙击 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狙击",
-        "count": 6
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:爆韧:6",
-      "label": "爆韧 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "爆韧",
-        "count": 6
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:共振:6",
-      "label": "共振 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "共振",
-        "count": 6
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狂战:2",
-      "label": "狂战 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狂战",
-        "count": 2
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狂战:6",
-      "label": "狂战 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狂战",
-        "count": 6
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:力场:2",
-      "label": "力场 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "力场",
-        "count": 2
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:力场:4",
-      "label": "力场 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "力场",
-        "count": 4
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:力场:6",
-      "label": "力场 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "力场",
-        "count": 6
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:瞬暴:5",
-      "label": "瞬暴 5件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "瞬暴",
-        "count": 5
-      },
-      "modifierTypeIds": [
-        "critical"
-      ]
-    },
-    {
-      "id": "overlimit-bond:瞬暴:8",
-      "label": "瞬暴 8件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "瞬暴",
-        "count": 8
-      },
-      "modifierTypeIds": [
-        "super-critical-rate"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狩猎:2",
-      "label": "狩猎 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狩猎",
-        "count": 2
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狩猎:5",
-      "label": "狩猎 5件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狩猎",
-        "count": 5
-      },
-      "modifierTypeIds": [
-        "game-mode"
-      ]
-    },
-    {
-      "id": "overlimit-bond:狩猎:8",
-      "label": "狩猎 8件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狩猎",
-        "count": 8
-      },
-      "modifierTypeIds": [
-        "game-mode"
       ]
     },
     {
@@ -7199,15 +5922,1234 @@
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040582",
-      "label": "炽热烙印（S4.5前瞻）",
+      "id": "overlimit-card:1315204001",
+      "label": "射击碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315204001"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315205001",
+      "label": "技能碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315205001"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage",
+        "skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315208001",
+      "label": "暴伤碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315208001"
+      },
+      "modifierTypeIds": [
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315210001",
+      "label": "弱点碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315210001"
+      },
+      "modifierTypeIds": [
+        "weakness"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315211001",
+      "label": "爆炸碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315211001"
+      },
+      "modifierTypeIds": [
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315212001",
+      "label": "射击碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315212001"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315213001",
+      "label": "技能碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315213001"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage",
+        "skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315214001",
+      "label": "伤害碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315214001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315215001",
+      "label": "伤害碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315215001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315216001",
+      "label": "射击碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315216001"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315217001",
+      "label": "技能碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315217001"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage",
+        "skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315220001",
+      "label": "暴伤碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315220001"
+      },
+      "modifierTypeIds": [
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315222001",
+      "label": "弱点碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315222001"
+      },
+      "modifierTypeIds": [
+        "weakness"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315223001",
+      "label": "爆炸碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315223001"
+      },
+      "modifierTypeIds": [
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315224001",
+      "label": "射击碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315224001"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315225001",
+      "label": "技能碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315225001"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage",
+        "skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315226001",
+      "label": "伤害碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315226001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1315227001",
+      "label": "伤害碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315227001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317100001",
+      "label": "多弹强化（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317100001"
+      },
+      "modifierTypeIds": [
+        "correction"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317101001",
+      "label": "弱点连击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317101001"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317104001",
+      "label": "切枪速攻（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317104001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317105001",
+      "label": "物法互搏（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317105001"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage",
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317106001",
+      "label": "碾压之势（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317106001"
+      },
+      "modifierTypeIds": [
+        "weakness"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317107001",
+      "label": "秒杀（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317107001"
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317108001",
+      "label": "最后一枪（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317108001"
+      },
+      "modifierTypeIds": [
+        "correction"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317109001",
+      "label": "迷你弹夹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317109001"
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317110001",
+      "label": "死神时刻（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317110001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317111001",
+      "label": "换弹增强（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317111001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317113001",
+      "label": "不喜欢动粗（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317113001"
+      },
+      "modifierTypeIds": [
+        "all-damage",
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317114001",
+      "label": "大富翁（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317114001"
+      },
+      "modifierTypeIds": [
+        "all-damage",
+        "weakness",
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317115001",
+      "label": "会心属性（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317115001"
+      },
+      "modifierTypeIds": [
+        "super-critical-rate"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317116001",
+      "label": "会心属性（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317116001"
+      },
+      "modifierTypeIds": [
+        "super-critical-rate"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317117001",
+      "label": "会心属性（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317117001"
+      },
+      "modifierTypeIds": [
+        "super-critical-rate"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317122001",
+      "label": "换武增伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317122001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317123001",
+      "label": "主副增幅（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317123001"
+      },
+      "modifierTypeIds": [
+        "critical",
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317124001",
+      "label": "近战增伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317124001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317125001",
+      "label": "近战叠伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317125001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317126001",
+      "label": "巨人杀手（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317126001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317127001",
+      "label": "滑铲易伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317127001"
+      },
+      "modifierTypeIds": [
+        "vulnerability"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317130001",
+      "label": "弹容增伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317130001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317231001",
+      "label": "爆炸直击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317231001"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317233001",
+      "label": "超强技能（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317233001"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage",
+        "skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317235001",
+      "label": "暴力切换（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317235001"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317236001",
+      "label": "隐匿出击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317236001"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:1317238001",
+      "label": "爆发（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317238001"
+      },
+      "modifierTypeIds": [
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040435",
+      "label": "我只射击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040435"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040436",
+      "label": "哑枪（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040436"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040043",
+      "label": "聚能弹药（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040043"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040215",
+      "label": "兽躯双衍（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040215"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040254",
+      "label": "独弹强化（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040254"
+      },
+      "modifierTypeIds": [
+        "correction"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040071",
+      "label": "协频共振（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040071"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040085",
+      "label": "致命节拍（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040085"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040329",
+      "label": "协同（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040329"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040432",
+      "label": "肾上腺素（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040432"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040407",
+      "label": "狂轰乱炸（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040407"
+      },
+      "modifierTypeIds": [
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040409",
+      "label": "狂暴连击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040409"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040406",
+      "label": "暴走永动（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040406"
+      },
+      "modifierTypeIds": [
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040408",
+      "label": "弱肉强食（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040408"
+      },
+      "modifierTypeIds": [
+        "weakness"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040390",
+      "label": "独爆增伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040390"
+      },
+      "modifierTypeIds": [
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040112",
+      "label": "过载膛压（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040112"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040116",
+      "label": "裁决充能（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040116"
+      },
+      "modifierTypeIds": [
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040184",
+      "label": "技能增涌（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040184"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040201",
+      "label": "重峦叠势（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040201"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040302",
+      "label": "模式增幅（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040302"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040424",
+      "label": "哈士奇支援（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040424"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040093",
+      "label": "腐蚀榴弹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040093"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040334",
+      "label": "炎刃（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040334"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040346",
+      "label": "贯长虹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040346"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040001",
+      "label": "幸运装填（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040001"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040036",
+      "label": "正中红心（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040036"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040072",
+      "label": "近距增幅（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040072"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040081",
+      "label": "钝化增伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040081"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040082",
+      "label": "精密追击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040082"
+      },
+      "modifierTypeIds": [
+        "weakness"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040140",
+      "label": "解构增幅（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040140"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040150",
+      "label": "终焉序列（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040150"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040257",
+      "label": "远距增伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040257"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040472",
+      "label": "换弹冲击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040472"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040475",
+      "label": "飞毛腿（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040475"
+      },
+      "modifierTypeIds": [
+        "all-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040524",
+      "label": "驰射淬锋（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040524"
+      },
+      "modifierTypeIds": [
+        "critical",
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040525",
+      "label": "近战衔接（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040525"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040526",
+      "label": "战术速装（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040526"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040527",
+      "label": "弹链供给（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040527"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040528",
+      "label": "换弹引爆（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040528"
+      },
+      "modifierTypeIds": [
+        "skill-damage",
+        "correction",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040529",
+      "label": "积光成辉（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040529"
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040530",
+      "label": "余烬积势（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040530"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040522",
+      "label": "动能释放（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040522"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage",
+        "weapon-skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040518",
+      "label": "铲杀冲击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040518"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040514",
+      "label": "爆破强化（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040514"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040478",
+      "label": "光辉贯穿（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040478"
+      },
+      "modifierTypeIds": [
+        "weapon-hit-damage",
+        "weapon-explode-damage"
+      ]
+    },
+    {
+      "id": "overlimit-card:20703040482",
+      "label": "耀光爆破（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040482"
+      },
+      "modifierTypeIds": [
+        "weapon-skill-damage"
+      ]
+    },
+    {
+      "id": "overlimit-bond:游击:4",
+      "label": "游击 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "游击",
+        "count": 4
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:游击:6",
+      "label": "游击 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "游击",
+        "count": 6
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:壁垒:4",
+      "label": "壁垒 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "壁垒",
+        "count": 4
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狙击:2",
+      "label": "狙击 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狙击",
+        "count": 2
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狙击:6",
+      "label": "狙击 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狙击",
+        "count": 6
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:爆韧:6",
+      "label": "爆韧 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "爆韧",
+        "count": 6
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:共振:6",
+      "label": "共振 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "共振",
+        "count": 6
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狂战:2",
+      "label": "狂战 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狂战",
+        "count": 2
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狂战:6",
+      "label": "狂战 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狂战",
+        "count": 6
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:力场:2",
+      "label": "力场 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "力场",
+        "count": 2
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:力场:4",
+      "label": "力场 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "力场",
+        "count": 4
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:力场:6",
+      "label": "力场 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "力场",
+        "count": 6
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:瞬暴:5",
+      "label": "瞬暴 5件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "瞬暴",
+        "count": 5
+      },
+      "modifierTypeIds": [
+        "critical"
+      ]
+    },
+    {
+      "id": "overlimit-bond:瞬暴:8",
+      "label": "瞬暴 8件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "瞬暴",
+        "count": 8
+      },
+      "modifierTypeIds": [
+        "super-critical-rate"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狩猎:2",
+      "label": "狩猎 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狩猎",
+        "count": 2
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狩猎:5",
+      "label": "狩猎 5件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狩猎",
+        "count": 5
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "overlimit-bond:狩猎:8",
+      "label": "狩猎 8件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狩猎",
+        "count": 8
+      },
+      "modifierTypeIds": [
+        "game-mode"
+      ]
+    },
+    {
+      "id": "perk:20703040582",
+      "label": "炽热烙印",
       "source": {
         "type": "perk",
         "itemId": "20703040582",
         "slot": 3,
         "slug": "炽热烙印",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-hit-damage",
@@ -7215,15 +7157,14 @@
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040585",
-      "label": "狂涛叠加（S4.5前瞻）",
+      "id": "perk:20703040585",
+      "label": "狂涛叠加",
       "source": {
         "type": "perk",
         "itemId": "20703040585",
         "slot": 3,
         "slug": "狂涛叠加",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-hit-damage",
@@ -7231,45 +7172,42 @@
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040590",
-      "label": "猎杀疾步（S4.5前瞻）",
+      "id": "perk:20703040590",
+      "label": "猎杀疾步",
       "source": {
         "type": "perk",
         "itemId": "20703040590",
         "slot": 3,
         "slug": "猎杀疾步",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-damage"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040581",
-      "label": "破绽洞悉（S4.5前瞻）",
+      "id": "perk:20703040581",
+      "label": "破绽洞悉",
       "source": {
         "type": "perk",
         "itemId": "20703040581",
         "slot": 3,
         "slug": "破绽洞悉",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-skill-damage"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040589",
-      "label": "锁定压制（S4.5前瞻）",
+      "id": "perk:20703040589",
+      "label": "锁定压制",
       "source": {
         "type": "perk",
         "itemId": "20703040589",
         "slot": 3,
         "slug": "锁定压制",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-hit-damage",
@@ -7278,45 +7216,42 @@
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040544",
-      "label": "光暗冥河（S4.5前瞻）",
+      "id": "perk:20703040544",
+      "label": "光暗冥河",
       "source": {
         "type": "perk",
         "itemId": "20703040544",
         "slot": 4,
         "slug": "光暗冥河",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weakness"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040781",
-      "label": "光暗雷击（S4.5前瞻）",
+      "id": "perk:20703040781",
+      "label": "光暗雷击",
       "source": {
         "type": "perk",
         "itemId": "20703040781",
         "slot": 4,
         "slug": "光暗雷击",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-skill-damage"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040537",
-      "label": "极寒领域（S4.5前瞻）",
+      "id": "perk:20703040537",
+      "label": "极寒领域",
       "source": {
         "type": "perk",
         "itemId": "20703040537",
         "slot": 4,
         "slug": "极寒领域",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-explode-damage",
@@ -7324,71 +7259,81 @@
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040551",
-      "label": "光暗死神（S4.5前瞻）",
+      "id": "perk:20703040551",
+      "label": "光暗死神",
       "source": {
         "type": "perk",
         "itemId": "20703040551",
         "slot": 4,
         "slug": "光暗死神",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-skill-damage"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040540",
-      "label": "纯白之光（S4.5前瞻）",
+      "id": "perk:20703040540",
+      "label": "纯白之光",
       "source": {
         "type": "perk",
         "itemId": "20703040540",
         "slot": 4,
         "slug": "纯白之光",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weakness"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040545",
-      "label": "致命骨矛（S4.5前瞻）",
+      "id": "perk:20703040545",
+      "label": "致命骨矛",
       "source": {
         "type": "perk",
         "itemId": "20703040545",
         "slot": 4,
         "slug": "致命骨矛",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-damage"
       ]
     },
     {
-      "id": "perk:s4.5-preview:20703040780",
-      "label": "雷击强化（S4.5前瞻）",
+      "id": "perk:20703040780",
+      "label": "雷击强化",
       "source": {
         "type": "perk",
         "itemId": "20703040780",
         "slot": 4,
         "slug": "雷击强化",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "modifierTypeIds": [
         "weapon-skill-damage"
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040301",
+      "id": "perk:20703040592",
+      "label": "锁定倾泻",
+      "source": {
+        "type": "perk",
+        "itemId": "20703040592",
+        "slot": 3,
+        "slug": "锁定倾泻",
+        "overlimitCard": false
+      },
+      "modifierTypeIds": [
+        "weapon-damage"
+      ]
+    },
+    {
+      "id": "season:s4.5:rift-focus:4040301",
       "label": "S4.5 裂空焦点·破隙增幅",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040301"
       },
@@ -7397,11 +7342,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040402",
+      "id": "season:s4.5:rift-focus:4040402",
       "label": "S4.5 裂空焦点·裂解过载",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040402"
       },
@@ -7410,11 +7355,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040501",
+      "id": "season:s4.5:rift-focus:4040501",
       "label": "S4.5 裂空焦点·过载迸发",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040501"
       },
@@ -7423,11 +7368,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040507",
+      "id": "season:s4.5:rift-focus:4040507",
       "label": "S4.5 裂空焦点·蓄能重击",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040507"
       },
@@ -7436,11 +7381,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041403",
+      "id": "season:s4.5:rift-focus:passive:2041403",
       "label": "S4.5 裂空焦点·迫近护体",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041403"
       },
@@ -7449,11 +7394,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041404",
+      "id": "season:s4.5:rift-focus:passive:2041404",
       "label": "S4.5 裂空焦点·炽热弹链",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041404"
       },
@@ -7462,11 +7407,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041411",
+      "id": "season:s4.5:rift-focus:passive:2041411",
       "label": "S4.5 裂空焦点·暗蚀噬弱",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041411"
       },
@@ -7476,11 +7421,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041413",
+      "id": "season:s4.5:rift-focus:passive:2041413",
       "label": "S4.5 裂空焦点·守势增幅",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041413"
       },
@@ -7489,11 +7434,11 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041415",
+      "id": "season:s4.5:rift-focus:passive:2041415",
       "label": "S4.5 裂空焦点·猎场跃升",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041415"
       },
@@ -7502,28 +7447,13 @@
       ]
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041416",
+      "id": "season:s4.5:rift-focus:passive:2041416",
       "label": "S4.5 裂空焦点·暗能补弹",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041416"
-      },
-      "modifierTypeIds": [
-        "weapon-damage"
-      ]
-    },
-    {
-      "id": "perk:s4.5-preview:20703040592",
-      "label": "锁定倾泻（S4.5前瞻）",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040592",
-        "slot": 3,
-        "slug": "锁定倾泻",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
       },
       "modifierTypeIds": [
         "weapon-damage"
@@ -8862,8 +8792,7 @@
         "type": "weapon",
         "slug": "四维势",
         "skillName": "次元雷击",
-        "component": "ActiveSkill",
-        "season": "s4.5-preview"
+        "component": "ActiveSkill"
       },
       "reasonCode": "independent-damage-event",
       "reason": "次元雷击和强化雷电为独立伤害结算，由武器V2 damage_sources承载，不作为增伤属性。"
@@ -13132,19 +13061,6 @@
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "效果只改变主动技能的团队适用范围和持续时间，不提供可注册的伤害倍率通道。"
-    },
-    {
-      "id": "perk:20703040537",
-      "label": "极寒领域",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040537",
-        "slot": 4,
-        "slug": "极寒领域",
-        "overlimitCard": false
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "正式服描述新增120300175增伤Token，但已读取的MGE替换技能与Coldfield施加Buff链尚未找到消费该Modifier的配置；不因描述Token直接宣称生效。"
     },
     {
       "id": "perk:20703040543",
@@ -17658,1019 +17574,6 @@
       "reason": "The selected local numerical_modifier_config contains no ID=121400017 row. The observer write proves identity only, not an attribute/facet or numeric value; omit external reviewed facets until a matching structured row is available."
     },
     {
-      "id": "overlimit-card:1315206001",
-      "label": "充能碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315206001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1315207001",
-      "label": "暴击碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315207001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1315209001",
-      "label": "减免碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315209001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1315218001",
-      "label": "充能碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315218001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1315219001",
-      "label": "暴击碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315219001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1315221001",
-      "label": "减免碎片（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1315221001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1317112001",
-      "label": "换弹无感（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317112001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1317118001",
-      "label": "爆射弱点（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317118001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317119001",
-      "label": "最大弹容（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317119001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317120001",
-      "label": "霰化改装（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317120001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1317121001",
-      "label": "扩弹道散布（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317121001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1317128001",
-      "label": "滑铲弹道（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317128001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317129001",
-      "label": "二重高伤（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317129001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317229001",
-      "label": "游击飞弹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317229001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317230001",
-      "label": "弱点必爆（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317230001"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:1317232001",
-      "label": "飞弹狂射（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317232001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317234001",
-      "label": "暴击飞弹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317234001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:1317240001",
-      "label": "近战冲击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "1317240001"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040440",
-      "label": "反弹转化（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040440"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040090",
-      "label": "闪电轰击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040090"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040405",
-      "label": "弹道过载（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040405"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040437",
-      "label": "致命爆炸（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040437"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040438",
-      "label": "武器穿透（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040438"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040439",
-      "label": "技能魔术（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040439"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040441",
-      "label": "狂战（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040441"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040442",
-      "label": "切换手法（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040442"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040443",
-      "label": "连发（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040443"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040444",
-      "label": "物加法（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040444"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040051",
-      "label": "穿针引线（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040051"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040214",
-      "label": "五方兽临（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040214"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040088",
-      "label": "百万伏特（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040088"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040284",
-      "label": "狙盾生成（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040284"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040115",
-      "label": "概率坍缩（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040115"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040092",
-      "label": "反哺（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040092"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040202",
-      "label": "地龙惊破（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040202"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040263",
-      "label": "伤害回血（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040263"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040330",
-      "label": "腾焰（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040330"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040332",
-      "label": "折射（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040332"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040333",
-      "label": "蔓延（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040333"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040341",
-      "label": "狂热兽魂（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040341"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040469",
-      "label": "模式特化（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040469"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040391",
-      "label": "独爆产暴（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040391"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040028",
-      "label": "联动提升（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040028"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040256",
-      "label": "无衰射程（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040256"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040102",
-      "label": "川流不息（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040102"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040107",
-      "label": "暴击涌流（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040107"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040182",
-      "label": "超频蓄能（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040182"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040200",
-      "label": "梯山架壑（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040200"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040404",
-      "label": "永动核心（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040404"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040385",
-      "label": "速充增效（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040385"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040003",
-      "label": "战术装填（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040003"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040252",
-      "label": "殒命补给（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040252"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040008",
-      "label": "充能弹药（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040008"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040012",
-      "label": "狂暴装填（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040012"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040199",
-      "label": "万钧过载（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040199"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040384",
-      "label": "越射越快（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040384"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040152",
-      "label": "余震速装（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040152"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040078",
-      "label": "弱点续弹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040078"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040021",
-      "label": "精确能量（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040021"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040395",
-      "label": "击杀掉货（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040395"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040351",
-      "label": "合圈震荡（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040351"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040355",
-      "label": "定时震波（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040355"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040470",
-      "label": "不稳定弹道（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040470"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040044",
-      "label": "聚能速度（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040044"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040033",
-      "label": "烈焰冲击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040033"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040416",
-      "label": "火力阵线（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040416"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040331",
-      "label": "蝎刺（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040331"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040338",
-      "label": "霜华（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040338"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040339",
-      "label": "索命龙炎（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040339"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040393",
-      "label": "捡货充能（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040393"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040388",
-      "label": "独爆回弹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040388"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040004",
-      "label": "危机装填（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040004"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040005",
-      "label": "猎杀装填（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040005"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040025",
-      "label": "猎杀充能（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040025"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040066",
-      "label": "备弹返流（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040066"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040068",
-      "label": "多重激返（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040068"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040080",
-      "label": "钝化充能（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040080"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040103",
-      "label": "共鸣射击（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040103"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040127",
-      "label": "解构装填（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040127"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040129",
-      "label": "层积涌流（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040129"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040132",
-      "label": "崩解回涌（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040132"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040136",
-      "label": "重装弹头（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040136"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-card:20703040471",
-      "label": "导弹轰炸（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040471"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040473",
-      "label": "万伤掷弹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040473"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040474",
-      "label": "爆毒蚀域（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040474"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040523",
-      "label": "疾风残影（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040523"
-      },
-      "reasonCode": "unverified-evidence",
-      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
-    },
-    {
-      "id": "overlimit-card:20703040519",
-      "label": "地裂轨迹（S4超限）",
-      "source": {
-        "type": "overlimit-card",
-        "id": "20703040519"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-bond:游击:2",
-      "label": "游击 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "游击",
-        "count": 2
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-bond:壁垒:2",
-      "label": "壁垒 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "壁垒",
-        "count": 2
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-bond:壁垒:6",
-      "label": "壁垒 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "壁垒",
-        "count": 6
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "生存与治疗/护盾机制；不新增伤害乘区。免死Buff与MaxShield覆写由独立执行链管理。"
-    },
-    {
-      "id": "overlimit-bond:狙击:4",
-      "label": "狙击 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狙击",
-        "count": 4
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "新增独立爆炸结算Numerical130103010，不是既有伤害的Modifier。"
-    },
-    {
-      "id": "overlimit-bond:爆韧:2",
-      "label": "爆韧 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "爆韧",
-        "count": 2
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-bond:爆韧:4",
-      "label": "爆韧 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "爆韧",
-        "count": 4
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "新增按破韧贡献结算的Numerical130103011，不是既有伤害的Modifier。"
-    },
-    {
-      "id": "overlimit-bond:共振:2",
-      "label": "共振 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "共振",
-        "count": 2
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "生成可受击弱点Actor；未发现此入口直接施加增伤Modifier，不从弱点语义伪造易伤来源。"
-    },
-    {
-      "id": "overlimit-bond:共振:4",
-      "label": "共振 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "共振",
-        "count": 4
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "队友非致死伤害转移/减伤机制，不发布为攻击增伤。112031029与130103012负责承伤及转移结算。"
-    },
-    {
-      "id": "overlimit-bond:狂战:4",
-      "label": "狂战 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "狂战",
-        "count": 4
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "低血量斩杀独立结算Numerical130103013，不是增伤Modifier。"
-    },
-    {
-      "id": "overlimit-bond:瞬暴:2",
-      "label": "瞬暴 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "瞬暴",
-        "count": 2
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
-    },
-    {
-      "id": "overlimit-bond:叠叠乐:2",
-      "label": "叠叠乐 2件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "叠叠乐",
-        "count": 2
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "叠层事件额外增加Buff层数，目标Buff取运行时事件；没有固定属性或固定增伤Modifier。"
-    },
-    {
-      "id": "overlimit-bond:叠叠乐:4",
-      "label": "叠叠乐 4件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "叠叠乐",
-        "count": 4
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "叠层事件额外增加Buff层数，目标Buff取运行时事件；没有固定属性或固定增伤Modifier。"
-    },
-    {
-      "id": "overlimit-bond:叠叠乐:6",
-      "label": "叠叠乐 6件（S4）",
-      "source": {
-        "type": "overlimit-bond",
-        "name": "叠叠乐",
-        "count": 6
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "叠层事件额外增加Buff层数，目标Buff取运行时事件；没有固定属性或固定增伤Modifier。"
-    },
-    {
       "id": "perk:20703040160",
       "label": "连锁电环",
       "source": {
@@ -21417,319 +20320,1323 @@
       "reason": "独立伤害来源；基础伤害不作为增伤属性登记。"
     },
     {
-      "id": "perk:s4.5-preview:20703040648",
-      "label": "复数回填（S4.5前瞻）",
+      "id": "overlimit-card:1315206001",
+      "label": "充能碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315206001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1315207001",
+      "label": "暴击碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315207001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1315209001",
+      "label": "减免碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315209001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1315218001",
+      "label": "充能碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315218001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1315219001",
+      "label": "暴击碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315219001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1315221001",
+      "label": "减免碎片（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1315221001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1317112001",
+      "label": "换弹无感（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317112001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1317118001",
+      "label": "爆射弱点（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317118001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317119001",
+      "label": "最大弹容（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317119001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317120001",
+      "label": "霰化改装（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317120001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1317121001",
+      "label": "扩弹道散布（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317121001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1317128001",
+      "label": "滑铲弹道（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317128001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317129001",
+      "label": "二重高伤（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317129001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317229001",
+      "label": "游击飞弹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317229001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317230001",
+      "label": "弱点必爆（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317230001"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:1317232001",
+      "label": "飞弹狂射（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317232001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317234001",
+      "label": "暴击飞弹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317234001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:1317240001",
+      "label": "近战冲击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "1317240001"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040440",
+      "label": "反弹转化（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040440"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040090",
+      "label": "闪电轰击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040090"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040405",
+      "label": "弹道过载（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040405"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040437",
+      "label": "致命爆炸（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040437"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040438",
+      "label": "武器穿透（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040438"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040439",
+      "label": "技能魔术（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040439"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040441",
+      "label": "狂战（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040441"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040442",
+      "label": "切换手法（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040442"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040443",
+      "label": "连发（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040443"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040444",
+      "label": "物加法（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040444"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040051",
+      "label": "穿针引线（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040051"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040214",
+      "label": "五方兽临（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040214"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040088",
+      "label": "百万伏特（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040088"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040284",
+      "label": "狙盾生成（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040284"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040115",
+      "label": "概率坍缩（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040115"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040092",
+      "label": "反哺（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040092"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040202",
+      "label": "地龙惊破（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040202"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040263",
+      "label": "伤害回血（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040263"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040330",
+      "label": "腾焰（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040330"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040332",
+      "label": "折射（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040332"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040333",
+      "label": "蔓延（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040333"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040341",
+      "label": "狂热兽魂（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040341"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040469",
+      "label": "模式特化（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040469"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040391",
+      "label": "独爆产暴（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040391"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040028",
+      "label": "联动提升（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040028"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040256",
+      "label": "无衰射程（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040256"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040102",
+      "label": "川流不息（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040102"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040107",
+      "label": "暴击涌流（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040107"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040182",
+      "label": "超频蓄能（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040182"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040200",
+      "label": "梯山架壑（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040200"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040404",
+      "label": "永动核心（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040404"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040385",
+      "label": "速充增效（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040385"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040003",
+      "label": "战术装填（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040003"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040252",
+      "label": "殒命补给（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040252"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040008",
+      "label": "充能弹药（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040008"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040012",
+      "label": "狂暴装填（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040012"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040199",
+      "label": "万钧过载（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040199"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040384",
+      "label": "越射越快（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040384"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040152",
+      "label": "余震速装（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040152"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040078",
+      "label": "弱点续弹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040078"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040021",
+      "label": "精确能量（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040021"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040395",
+      "label": "击杀掉货（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040395"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040351",
+      "label": "合圈震荡（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040351"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040355",
+      "label": "定时震波（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040355"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040470",
+      "label": "不稳定弹道（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040470"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040044",
+      "label": "聚能速度（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040044"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040033",
+      "label": "烈焰冲击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040033"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040416",
+      "label": "火力阵线（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040416"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040331",
+      "label": "蝎刺（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040331"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040338",
+      "label": "霜华（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040338"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040339",
+      "label": "索命龙炎（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040339"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040393",
+      "label": "捡货充能（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040393"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040388",
+      "label": "独爆回弹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040388"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040004",
+      "label": "危机装填（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040004"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040005",
+      "label": "猎杀装填（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040005"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040025",
+      "label": "猎杀充能（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040025"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040066",
+      "label": "备弹返流（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040066"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040068",
+      "label": "多重激返（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040068"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040080",
+      "label": "钝化充能（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040080"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040103",
+      "label": "共鸣射击（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040103"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040127",
+      "label": "解构装填（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040127"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040129",
+      "label": "层积涌流（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040129"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040132",
+      "label": "崩解回涌（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040132"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040136",
+      "label": "重装弹头（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040136"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-card:20703040471",
+      "label": "导弹轰炸（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040471"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040473",
+      "label": "万伤掷弹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040473"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040474",
+      "label": "爆毒蚀域（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040474"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040523",
+      "label": "疾风残影（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040523"
+      },
+      "reasonCode": "unverified-evidence",
+      "reason": "本版尚无可发布的 Numerical 属性引用；机制与直接执行参数单独保存在本版审定证据，不借用同名普通插件来源。"
+    },
+    {
+      "id": "overlimit-card:20703040519",
+      "label": "地裂轨迹（S4.5超限）",
+      "source": {
+        "type": "overlimit-card",
+        "id": "20703040519"
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-bond:游击:2",
+      "label": "游击 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "游击",
+        "count": 2
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-bond:壁垒:2",
+      "label": "壁垒 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "壁垒",
+        "count": 2
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-bond:壁垒:6",
+      "label": "壁垒 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "壁垒",
+        "count": 6
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "生存与治疗/护盾机制；不新增伤害乘区。免死Buff与MaxShield覆写由独立执行链管理。"
+    },
+    {
+      "id": "overlimit-bond:狙击:4",
+      "label": "狙击 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狙击",
+        "count": 4
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "新增独立爆炸结算Numerical130103010，不是既有伤害的Modifier。"
+    },
+    {
+      "id": "overlimit-bond:爆韧:2",
+      "label": "爆韧 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "爆韧",
+        "count": 2
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-bond:爆韧:4",
+      "label": "爆韧 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "爆韧",
+        "count": 4
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "新增按破韧贡献结算的Numerical130103011，不是既有伤害的Modifier。"
+    },
+    {
+      "id": "overlimit-bond:共振:2",
+      "label": "共振 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "共振",
+        "count": 2
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "生成可受击弱点Actor；未发现此入口直接施加增伤Modifier，不从弱点语义伪造易伤来源。"
+    },
+    {
+      "id": "overlimit-bond:共振:4",
+      "label": "共振 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "共振",
+        "count": 4
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "队友非致死伤害转移/减伤机制，不发布为攻击增伤。112031029与130103012负责承伤及转移结算。"
+    },
+    {
+      "id": "overlimit-bond:狂战:4",
+      "label": "狂战 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "狂战",
+        "count": 4
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "低血量斩杀独立结算Numerical130103013，不是增伤Modifier。"
+    },
+    {
+      "id": "overlimit-bond:瞬暴:2",
+      "label": "瞬暴 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "瞬暴",
+        "count": 2
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "审定 Numerical 行仅提供属性效果，不产生增伤乘区；表达式保留供属性审计。"
+    },
+    {
+      "id": "overlimit-bond:叠叠乐:2",
+      "label": "叠叠乐 2件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "叠叠乐",
+        "count": 2
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "叠层事件额外增加Buff层数，目标Buff取运行时事件；没有固定属性或固定增伤Modifier。"
+    },
+    {
+      "id": "overlimit-bond:叠叠乐:4",
+      "label": "叠叠乐 4件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "叠叠乐",
+        "count": 4
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "叠层事件额外增加Buff层数，目标Buff取运行时事件；没有固定属性或固定增伤Modifier。"
+    },
+    {
+      "id": "overlimit-bond:叠叠乐:6",
+      "label": "叠叠乐 6件（S4.5）",
+      "source": {
+        "type": "overlimit-bond",
+        "name": "叠叠乐",
+        "count": 6
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "叠层事件额外增加Buff层数，目标Buff取运行时事件；没有固定属性或固定增伤Modifier。"
+    },
+    {
+      "id": "perk:20703040648",
+      "label": "复数回填",
       "source": {
         "type": "perk",
         "itemId": "20703040648",
         "slot": 1,
         "slug": "复数回填",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "获取光能量，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040579",
-      "label": "弱点汲弹（S4.5前瞻）",
+      "id": "perk:20703040579",
+      "label": "弱点汲弹",
       "source": {
         "type": "perk",
         "itemId": "20703040579",
         "slot": 1,
         "slug": "弱点汲弹",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "回复弹药与汲取状态，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040583",
-      "label": "弹仓倾泻（S4.5前瞻）",
+      "id": "perk:20703040583",
+      "label": "弹仓倾泻",
       "source": {
         "type": "perk",
         "itemId": "20703040583",
         "slot": 1,
         "slug": "弹仓倾泻",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "弹药消耗与装填，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040588",
-      "label": "专注充能（S4.5前瞻）",
+      "id": "perk:20703040588",
+      "label": "专注充能",
       "source": {
         "type": "perk",
         "itemId": "20703040588",
         "slot": 2,
         "slug": "专注充能",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "光能量和技能回充，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040644",
-      "label": "转速过载（S4.5前瞻）",
+      "id": "perk:20703040644",
+      "label": "转速过载",
       "source": {
         "type": "perk",
         "itemId": "20703040644",
         "slot": 2,
         "slug": "转速过载",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "武器技能充能速度，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040580",
-      "label": "高能共振（S4.5前瞻）",
+      "id": "perk:20703040580",
+      "label": "高能共振",
       "source": {
         "type": "perk",
         "itemId": "20703040580",
         "slot": 2,
         "slug": "高能共振",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "技能能量及充能速度，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040647",
-      "label": "横扫狂热（S4.5前瞻）",
+      "id": "perk:20703040647",
+      "label": "横扫狂热",
       "source": {
         "type": "perk",
         "itemId": "20703040647",
         "slot": 3,
         "slug": "横扫狂热",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "not-damage-multiplier",
       "reason": "狂热射击的弹药与射速效果，不属于伤害乘区。"
     },
     {
-      "id": "perk:s4.5-preview:20703040659",
+      "id": "perk:20703040659",
       "label": "冥河过载（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040659",
         "slot": 4,
         "slug": "冥河过载",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "冥河过载只有临时机制文案；Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054006_MHZM.json未提供对应新效果的完整参数和执行链，保留草稿，不发布文案中的数值。"
     },
     {
-      "id": "perk:s4.5-preview:20703040652",
+      "id": "perk:20703040652",
       "label": "哈士奇成长（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040652",
         "slot": 4,
         "slug": "哈士奇成长",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "哈士奇成长的描述行1312068006_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040653",
+      "id": "perk:20703040653",
       "label": "哈士奇过载（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040653",
         "slot": 4,
         "slug": "哈士奇过载",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "哈士奇过载的描述行1312068007_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040575",
+      "id": "perk:20703040575",
       "label": "急速升温（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040575",
         "slot": 4,
         "slug": "急速升温",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "急速升温的描述行1312080007_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040649",
+      "id": "perk:20703040649",
       "label": "易伤装置（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040649",
         "slot": 4,
         "slug": "易伤装置",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "易伤装置的描述行1312084001_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040571",
+      "id": "perk:20703040571",
       "label": "极寒冲击（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040571",
         "slot": 4,
         "slug": "极寒冲击",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "极寒冲击的描述行1312078006_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040658",
+      "id": "perk:20703040658",
       "label": "湍流冥河（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040658",
         "slot": 4,
         "slug": "湍流冥河",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "湍流冥河只有临时机制文案；Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054005_MHZM.json未提供对应新效果的完整参数和执行链，保留草稿，不发布文案中的数值。"
     },
     {
-      "id": "perk:s4.5-preview:20703040573",
+      "id": "perk:20703040573",
       "label": "聚能射线（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040573",
         "slot": 4,
         "slug": "聚能射线",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "聚能射线的描述行1312078008_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040657",
+      "id": "perk:20703040657",
       "label": "腐蚀满溢（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040657",
         "slot": 4,
         "slug": "腐蚀满溢",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "腐蚀满溢只有临时机制文案；Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312067007_YMDH.json未提供对应新效果的完整参数和执行链，保留草稿，不发布文案中的数值。"
     },
     {
-      "id": "perk:s4.5-preview:20703040650",
+      "id": "perk:20703040650",
       "label": "自动化装置（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040650",
         "slot": 4,
         "slug": "自动化装置",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "自动化装置的描述行1312084002_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040574",
+      "id": "perk:20703040574",
       "label": "超载弹仓（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040574",
         "slot": 4,
         "slug": "超载弹仓",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "超载弹仓的描述行1312080006_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040576",
+      "id": "perk:20703040576",
       "label": "过载增压（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040576",
         "slot": 4,
         "slug": "过载增压",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "过载增压的描述行1312080008_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040656",
+      "id": "perk:20703040656",
       "label": "过载毒皇（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040656",
         "slot": 4,
         "slug": "过载毒皇",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "过载毒皇只有临时机制文案；Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312067006_YMDH.json未提供对应新效果的完整参数和执行链，保留草稿，不发布文案中的数值。"
     },
     {
-      "id": "perk:s4.5-preview:20703040651",
+      "id": "perk:20703040651",
       "label": "过载装置（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040651",
         "slot": 4,
         "slug": "过载装置",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "过载装置的描述行1312084003_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "perk:s4.5-preview:20703040572",
+      "id": "perk:20703040572",
       "label": "高压射线（草稿）",
       "source": {
         "type": "perk",
         "itemId": "20703040572",
         "slot": 4,
         "slug": "高压射线",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
+        "overlimitCard": false
       },
       "reasonCode": "unverified-evidence",
       "reason": "高压射线的描述行1312078007_1仍为占位文本，不能据名称或相邻插件推定效果，保留草稿。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040102",
+      "id": "perk:20703040593",
+      "label": "命中蓄能",
+      "source": {
+        "type": "perk",
+        "itemId": "20703040593",
+        "slot": 2,
+        "slug": "命中蓄能",
+        "overlimitCard": false
+      },
+      "reasonCode": "not-damage-multiplier",
+      "reason": "自然充能开关与命中回充只改变武器技能充能。"
+    },
+    {
+      "id": "season:s4.5:rift-focus:4040102",
       "label": "S4.5 裂空焦点·裂空焦点",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040102"
       },
@@ -21737,11 +21644,11 @@
       "reason": "独立伤害结算，不作为增伤属性登记。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040202",
+      "id": "season:s4.5:rift-focus:4040202",
       "label": "S4.5 裂空焦点·炽痕烙印",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040202"
       },
@@ -21749,11 +21656,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040205",
+      "id": "season:s4.5:rift-focus:4040205",
       "label": "S4.5 裂空焦点·精准锁定",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040205"
       },
@@ -21761,11 +21668,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040206",
+      "id": "season:s4.5:rift-focus:4040206",
       "label": "S4.5 裂空焦点·群伤聚能",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040206"
       },
@@ -21773,11 +21680,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040207",
+      "id": "season:s4.5:rift-focus:4040207",
       "label": "S4.5 裂空焦点·近身倾泻",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040207"
       },
@@ -21785,11 +21692,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040208",
+      "id": "season:s4.5:rift-focus:4040208",
       "label": "S4.5 裂空焦点·连射共振",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040208"
       },
@@ -21797,11 +21704,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040303",
+      "id": "season:s4.5:rift-focus:4040303",
       "label": "S4.5 裂空焦点·烙印装填",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040303"
       },
@@ -21809,11 +21716,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040305",
+      "id": "season:s4.5:rift-focus:4040305",
       "label": "S4.5 裂空焦点·广域虹吸",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040305"
       },
@@ -21821,11 +21728,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040306",
+      "id": "season:s4.5:rift-focus:4040306",
       "label": "S4.5 裂空焦点·精密拾取",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040306"
       },
@@ -21833,11 +21740,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040307",
+      "id": "season:s4.5:rift-focus:4040307",
       "label": "S4.5 裂空焦点·击裂聚能",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040307"
       },
@@ -21845,11 +21752,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040308",
+      "id": "season:s4.5:rift-focus:4040308",
       "label": "S4.5 裂空焦点·拾光续能",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040308"
       },
@@ -21857,11 +21764,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040405",
+      "id": "season:s4.5:rift-focus:4040405",
       "label": "S4.5 裂空焦点·光能潮汐",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040405"
       },
@@ -21869,11 +21776,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040406",
+      "id": "season:s4.5:rift-focus:4040406",
       "label": "S4.5 裂空焦点·无伤蓄光",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040406"
       },
@@ -21881,11 +21788,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040407",
+      "id": "season:s4.5:rift-focus:4040407",
       "label": "S4.5 裂空焦点·技能萃光",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040407"
       },
@@ -21893,11 +21800,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040408",
+      "id": "season:s4.5:rift-focus:4040408",
       "label": "S4.5 裂空焦点·灵光先兆",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040408"
       },
@@ -21905,11 +21812,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040503",
+      "id": "season:s4.5:rift-focus:4040503",
       "label": "S4.5 裂空焦点·熔能充盈",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040503"
       },
@@ -21917,11 +21824,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040505",
+      "id": "season:s4.5:rift-focus:4040505",
       "label": "S4.5 裂空焦点·暗能回流",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040505"
       },
@@ -21929,11 +21836,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040506",
+      "id": "season:s4.5:rift-focus:4040506",
       "label": "S4.5 裂空焦点·急速充能",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040506"
       },
@@ -21941,11 +21848,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040508",
+      "id": "season:s4.5:rift-focus:4040508",
       "label": "S4.5 裂空焦点·迅捷充能",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040508"
       },
@@ -21953,11 +21860,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040602",
+      "id": "season:s4.5:rift-focus:4040602",
       "label": "S4.5 裂空焦点·轨痕延续",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040602"
       },
@@ -21965,11 +21872,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040605",
+      "id": "season:s4.5:rift-focus:4040605",
       "label": "S4.5 裂空焦点·溢能回充",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040605"
       },
@@ -21977,11 +21884,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040606",
+      "id": "season:s4.5:rift-focus:4040606",
       "label": "S4.5 裂空焦点·赛季续航",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040606"
       },
@@ -21989,11 +21896,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040607",
+      "id": "season:s4.5:rift-focus:4040607",
       "label": "S4.5 裂空焦点·节律共振",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040607"
       },
@@ -22001,11 +21908,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:4040608",
+      "id": "season:s4.5:rift-focus:4040608",
       "label": "S4.5 裂空焦点·满溢转化",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "nodeId": "4040608"
       },
@@ -22013,11 +21920,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041401",
+      "id": "season:s4.5:rift-focus:passive:2041401",
       "label": "S4.5 裂空焦点·弱点补正",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041401"
       },
@@ -22025,11 +21932,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041402",
+      "id": "season:s4.5:rift-focus:passive:2041402",
       "label": "S4.5 裂空焦点·殉爆连锁",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041402"
       },
@@ -22037,11 +21944,11 @@
       "reason": "独立伤害结算，不作为增伤属性登记。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041405",
+      "id": "season:s4.5:rift-focus:passive:2041405",
       "label": "S4.5 裂空焦点·拾光生金",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041405"
       },
@@ -22049,11 +21956,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041406",
+      "id": "season:s4.5:rift-focus:passive:2041406",
       "label": "S4.5 裂空焦点·光能补弹",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041406"
       },
@@ -22061,11 +21968,11 @@
       "reason": "印记、弹药、能量、充能速度、持续时间或拾取规则，不属于伤害乘区。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041412",
+      "id": "season:s4.5:rift-focus:passive:2041412",
       "label": "S4.5 裂空焦点·虚空裂变",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041412"
       },
@@ -22073,30 +21980,16 @@
       "reason": "独立伤害结算，不作为增伤属性登记。"
     },
     {
-      "id": "season:s4.5-preview:rift-focus:passive:2041414",
+      "id": "season:s4.5:rift-focus:passive:2041414",
       "label": "S4.5 裂空焦点·暗能过充",
       "source": {
         "type": "season-talent",
-        "season": "s4.5-preview",
+        "season": "s4.5",
         "tree": "rift-focus",
         "passiveId": "2041414"
       },
       "reasonCode": "independent-damage-event",
       "reason": "独立伤害结算，不作为增伤属性登记。"
-    },
-    {
-      "id": "perk:s4.5-preview:20703040593",
-      "label": "命中蓄能（S4.5前瞻）",
-      "source": {
-        "type": "perk",
-        "itemId": "20703040593",
-        "slot": 2,
-        "slug": "命中蓄能",
-        "overlimitCard": false,
-        "season": "s4.5-preview"
-      },
-      "reasonCode": "not-damage-multiplier",
-      "reason": "自然充能开关与命中回充只改变武器技能充能。"
     },
     {
       "id": "lighthouse-card:s4.5:1315206001",
@@ -22447,8 +22340,8 @@
         "season": "s4.5",
         "id": "1317240001"
       },
-      "reasonCode": "unverified-evidence",
-      "reason": "已确认机制仍有数值或执行语义缺口，未得到可登记的增伤属性链。"
+      "reasonCode": "not-damage-multiplier",
+      "reason": "已审选定属性不产生增伤分面；额外伤害事件、跳弹与功能效果不作为伤害倍率登记。"
     },
     {
       "id": "lighthouse-card:s4.5:20703040440",

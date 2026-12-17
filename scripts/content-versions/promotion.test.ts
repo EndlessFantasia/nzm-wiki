@@ -24,7 +24,7 @@ function catalog(version: string) {
     cards: [{ id: "100", name: "Card", description: "Reviewed", icon: "/icons/card.svg", quality: 4, weaponType: [], weaponItems: [], weaponNames: [], tags: [] }],
     independentDamage: {}, bonds: null, levels: null, mapRotation: null };
 }
-function fixture(t: { after: (callback: () => void) => void }) {
+function fixture(t: { after: (callback: () => void) => void }, draft = false) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "content-promotion-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const release = { schemaVersion: 1, season: "s5", version: "s5", phase: "candidate", basedOn: "s4",
@@ -33,7 +33,7 @@ function fixture(t: { after: (callback: () => void) => void }) {
   write(root, "data/overlimit/current.json", json(catalog("s4")));
   write(root, "data/overlimit/preview.json", json({ ...catalog("s5-preview"), season: { ...catalog("s5-preview").season, status: "preload" } }));
   write(root, "public/icons/card.svg", "<svg />");
-  const source = "---\ntitle: Fixture\nid: '200'\nseason: s5-preview\nslot: 1\nrarity: 1\npreview_change: existing\nnum_modifier_values:\n  value: { row: 'lc:111010083_1_0', field: base }\nskill_variants:\n  - { scope: all-weapons-active, variant: 's5-preview:variant', operation: replace }\n---\nBody\n";
+  const source = "---\n" + (draft ? "draft: true\n" : "") + "title: Fixture\nid: '200'\nseason: s5-preview\nslot: 1\nrarity: 1\npreview_change: existing\nnum_modifier_values:\n  value: { row: 'lc:111010083_1_0', field: base }\nskill_variants:\n  - { scope: all-weapons-active, variant: 's5-preview:variant', operation: replace }\n---\nBody\n";
   write(root, "data/perk-preview/slot-1/Fixture.mdx", source);
   write(root, "data/perk-preview/preview.json", json({ season: { key: "s5-preview" } }));
   const modifier = { schema_version: 2, sources: { lc: { modifiers: { source_path: "Attributes/AutoGenerate/numerical_modifier_config.json", sha256: "a".repeat(64), row_count: 1 },
@@ -72,6 +72,12 @@ function fixture(t: { after: (callback: () => void) => void }) {
   const options: PromotionOptions = { root, contentRoot, archive, baseline, candidate, review, season: "s5", version: "s5" };
   return { root, options, source, variants, modifier, read: (file: string) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")) };
 }
+
+test("promotion preserves drafts even when collection and crafting are enabled", t => {
+  const f = fixture(t, true);
+  const plan = planPromotion(f.options);
+  assert.equal(matter(plan.writes["data/perks/slot-1/Fixture.mdx"]!).data.draft, true);
+});
 
 test("read-only promotion plans all migrations without touching files, and writes once", t => {
   const f = fixture(t);

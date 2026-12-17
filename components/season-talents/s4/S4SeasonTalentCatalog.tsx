@@ -22,7 +22,7 @@ const S4_TALENTS: readonly S4Talent[] = [
   {
     id: "rift-focus",
     name: "裂空焦点",
-    subtitle: "强化单体爆发 · S4.5前瞻",
+    subtitle: "强化单体爆发 · S4.5",
     icon: "/webp/images/season-talents/s4/details/T_Talent_S4_TKJJZT_01.webp",
     accent: "#f6bd61",
     desktopPosition: "left-[39%] top-[20%]",

@@ -8,6 +8,7 @@ interface RuleReview {
   schemaVersion: 1;
   season: number;
   scheduleStart: string;
+  excludedAffixIds?: number[];
   files: { path: string; sha256: string }[];
   effects: Record<string, { description: string; evidence: string[];
     applications?: { expression: { row: string; field: "base" | "coefficient" }; context: { recipient: "self" | "target" } }[];
@@ -62,12 +63,17 @@ export function buildPreviewRules(contentRoot: string, reviewPath = "scripts/ove
     return tables.get(relative)!;
   }
   const sets = rows("DataTables/LuaDataTable/WeaponModSetTable.json");
+  // The shared set table also contains Lighthouse-only bonds.
+  const cardTable = "DataTables/HuntingGroundRoguelike/HuntingGroundRoguelikeWeaponModTable.json";
+  const activeSets = expected.has(cardTable) ? new Set(Object.values(rows(cardTable))
+    .filter(card => card.IsShow === true)
+    .flatMap(card => (object(card.ModSetIdList).Values as number[]).map(String))) : undefined;
   const passives = rows("DataTables/MGE/MGEPassive_BD.json");
   const bonds: OverlimitBondCatalog = [];
   const identities: Record<string, unknown> = {};
   const providerEvidence: { name: string; count: number; passive: string; applications?: RuleReview["effects"][string]["applications"]; exclusion?: string; evidence: string[] }[] = [];
   for (const [id, set] of Object.entries(sets)) {
-    if (set.IsShow !== true) continue;
+    if (set.IsShow !== true || (activeSets && !activeSets.has(id))) continue;
     const name = localized(set.SetName);
     if (!Array.isArray(set.Effects)) throw new Error(`Missing effects: ${id}`);
     bonds.push({ name, effects: set.Effects.map((raw) => {
@@ -91,6 +97,7 @@ export function buildPreviewRules(contentRoot: string, reviewPath = "scripts/ove
   for (const entry of Object.values(entrances)) {
     if (entry.is_open !== 1 || entry.is_hidden !== 0 || !Number(entry.RogueAffixesId)) continue;
     const key = Number(entry.RogueAffixesId);
+    if (review.excludedAffixIds?.includes(key)) continue;
     const name = localized(entry.map_name);
     if (maps.has(key) && maps.get(key) !== name) throw new Error(`Ambiguous map for rogue affixes ${key}`);
     maps.set(key, name);
@@ -111,7 +118,7 @@ export function buildPreviewRules(contentRoot: string, reviewPath = "scripts/ove
       if (!matches.length) return [];
       const activeBonds = String(matches[0].value.AffixesGroup_Id).split(",").map((id) => {
         const set = sets[id.trim()];
-        if (!set || set.IsShow !== true) throw new Error(`Inactive bond in preview rotation: ${id}`);
+        if (!set || set.IsShow !== true || (activeSets && !activeSets.has(id.trim()))) throw new Error(`Inactive bond in preview rotation: ${id}`);
         return localized(set.SetName);
       });
       return [{ name, activeBonds }];

@@ -304,10 +304,10 @@ const currentSkillCorrections = [
   { sourceKind: "skill-pve", sourceKey: "5104101_1", sourceField: "ChargeNeedTime", after: 30 },
 ] as const;
 
-test("全部63把主动技能武器的LC/TD充能只由已提交Lock决定：59 PVE、4 GP", () => {
+test("全部65把主动技能武器的LC/TD充能只由已提交Lock决定：60 PVE、5 GP", () => {
   const resolver = createWeaponResolver(committedLock);
   const counts = { weapon_pve: 0, gp_fallback: 0 };
-  assert.equal(activeWeapons.length, 63);
+  assert.equal(activeWeapons.length, 65);
   for (const { fileName, data } of activeWeapons) {
     const reference = committedLock.active_skills[`${data.active_skill_id}_1`];
     assert.ok(reference, fileName);
@@ -319,7 +319,7 @@ test("全部63把主动技能武器的LC/TD充能只由已提交Lock决定：59 
       assert.deepEqual(getActiveSkillDisplay(weapon.activeSkill), { cooldown: row[pve ? "ChargeNeedTime" : "CooldownDuration"], count: row[pve ? "SkillCount" : "MaxChargeStackCount"] }, `${fileName}/${mode}`);
     }
   }
-  assert.deepEqual(counts, { weapon_pve: 59, gp_fallback: 4 });
+  assert.deepEqual(counts, { weapon_pve: 60, gp_fallback: 5 });
 });
 
 test(
@@ -391,9 +391,10 @@ test(
       }
     }
 
-    assert.equal(weapons.length, 63);
-    assert.deepEqual(sourceCounts, { weapon_pve: 59, gp_fallback: 4 });
+    assert.equal(weapons.length, 65);
+    assert.deepEqual(sourceCounts, { weapon_pve: 60, gp_fallback: 5 });
     assert.deepEqual(fallbackWeapons.sort(), [
+      ["四维势.mdx", 5004900, 30],
       ["振弦.mdx", 5004901, 30],
       ["春雷震.mdx", 5003101, 0],
       ["火神炎帝.mdx", 5103601, 0],

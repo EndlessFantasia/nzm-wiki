@@ -29,6 +29,9 @@ export function assertStaticExport(root = process.cwd()): number {
     requiredPages.push(...["black-hole", "dual-star", "matrix-symbiosis"].map(id => `/guides/season-talents/s4/${id}`));
   }
   const versionFile = path.join(root, "config/content-version.json");
+  if (fs.existsSync(versionFile) && JSON.parse(fs.readFileSync(versionFile, "utf8")).version === "s4.5") {
+    requiredPages.push("/s4-5", "/guides/season-talents/s4/rift-focus", "/weapons/四维势", "/weapons/td/四维势");
+  }
   if (fs.existsSync(versionFile) && JSON.parse(fs.readFileSync(versionFile, "utf8")).preview?.version === "s4.5") {
     requiredPages.push("/preview", "/guides/season-talents/s4/rift-focus", "/perks/preview", "/weapons/四维势", "/weapons/td/四维势");
   }

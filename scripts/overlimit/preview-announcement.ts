@@ -12,7 +12,7 @@ export function applyPreviewAnnouncement(catalog: OverlimitCatalog, source = ann
   if (catalog.season.id !== source.version) return catalog;
   if (!catalog.mapRotation) throw new Error("Missing preview affix schedule");
   const sourcePeriods = catalog.mapRotation.periods;
-  catalog.mapRotation.periods = source.periods.map(period => {
+  if (source.periods.length) catalog.mapRotation.periods = source.periods.map(period => {
     const source = sourcePeriods.find(entry => entry.startDate <= period.startDate &&
       (!entry.endDate || period.startDate <= entry.endDate));
     if (!source) throw new Error(`Missing affix period: ${period.startDate}`);
@@ -36,7 +36,8 @@ export function applyPreviewAnnouncement(catalog: OverlimitCatalog, source = ann
   }
   catalog.season.updatedAt = source.reviewedAt;
   catalog.provenance.note = catalog.season.status === "current"
-    ? "正式客户端审定投影；副本开放日期按官方公告，地图羁绊、槽位及已审定数值已复核正式包。服务端概率及未审定数值不作推断。"
+    ? source.periods.length ? "正式客户端审定投影；副本开放日期按官方公告，地图羁绊、槽位及已审定数值已复核正式包。服务端概率及未审定数值不作推断。"
+      : "地图羁绊轮换来自正式客户端配置，副本开放时间及投放以游戏内为准。"
     : "S4 预览：副本开放日期按最新官方公告；地图羁绊与已审定数值来自预载配置。公告与配置冲突处单独标注，服务端概率及未审定数值不作推断。";
   const file = sourcePath;
   catalog.provenance.files = catalog.provenance.files.filter(entry => entry.path !== file);

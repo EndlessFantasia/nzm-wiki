@@ -1,0 +1,26 @@
+---
+title: 高能共振
+id: "20703040580"
+slot: 2
+rarity: 3
+icon: 1314209001-s45
+weaponType: []
+weaponNames: []
+CollectMODItem: 1
+MakeMODItem: 1
+IsCooked: true
+season: s4.5-preview
+preview_change: new
+description: 释放裂空焦点后为武器提供<strong>60%</strong>武器技能充能；命中印记时武器充能速率增加<strong>{{num:modifier-111051061-0-base|percent}}</strong>（可叠<strong>3</strong>层，各持续<strong>3</strong>秒，重新命中可重复刷新）。
+num_modifier_values:
+  modifier-111051061-0-base:
+    row: lc:111051061_1_0
+    field: base
+description_override: true
+effect_values:
+  - stages:
+      - condition: 每层，最多3层，持续3秒
+        value:
+          ref: modifier-111051061-0-base
+          format: signed-percent
+---

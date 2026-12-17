@@ -6,7 +6,7 @@ import { z } from "zod";
 import { numSkillLockSchema } from "../../lib/num-skill";
 import type { RuntimeBinding } from "../../lib/num-skill-runtime";
 
-const exportSchema = z.array(z.object({ Name: z.string(), Properties: z.record(z.string(), z.json()).optional(), ScriptBytecode: z.array(z.record(z.string(), z.json())).optional() }));
+export const exportSchema = z.array(z.object({ Name: z.string(), Properties: z.record(z.string(), z.json()).optional(), ScriptBytecode: z.array(z.record(z.string(), z.json())).optional() }));
 type Evidence = { sha256: string; exports: z.infer<typeof exportSchema> };
 
 function nodes(value: unknown): Record<string, unknown>[] {

@@ -22,6 +22,8 @@ pnpm content-version verify --archive <归档目录>
 
 `archive` 仅保存正式版，`archive-preview` 保存正式底座与已登记预览，不能将过渡快照当作下一季正式归档。快照描述归档时维护数据的实际状态，不证明某一天完整客户端的状态。超限单次操作的本地备份仍可使用 `overlimit archive`，不替代正式版本归档。
 
+同版本有多次归档，或预览和正式版本同名时，使用 `archive --version s4-final-20261217` 和 `archive-preview --version s4.5-preview-final-20261217` 指定独立归档名。快照中的版本配置仍保留原始版本，正式定版继续使用正式版本号。
+
 ## 候选工作区与预览
 
 先归档并提交当前版本，再执行：
@@ -50,7 +52,7 @@ pnpm content-version prepare --season <下一赛季> --version <下一版本>
 pnpm content-version promote --season <赛季> --version <版本> --content-root <正式Content> --archive <已发布预览归档> --baseline <上一正式归档> --candidate <已审超限候选目录> --review <超限审定文件>
 ```
 
-默认只读，输出插件、来源、技能、配置差异和阻塞项；增加 `--write` 才应用。`--perk-providers <文件>` 可提供已审正式插件来源替换项。来源候选沿用现有协议，不需要复制全站目录或创建新的审批文件。
+默认只读，输出插件、来源、技能、配置差异和阻塞项。增加 `--write` 才应用。`--perk-providers <文件>` 可提供已审正式插件来源替换项。技能绑定采用 Kismet 快照哈希时传入 `--runtime-manifest <正式服快照 manifest.json>`，验证 live 快照、文件哈希和执行位置。来源候选沿用现有协议，不需要复制全站目录或创建新的审批文件。
 
 入口先完成归档、版本、资源、正式 Lock 和技能预检。插件按 ItemID 定位目标并核对插槽；相同内容跳过且保留原字节，不同内容列出冲突并阻止全部写入。工具不覆盖已有编辑；先人工合并对应正式与预览来源再重试。
 

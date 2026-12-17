@@ -1,7 +1,18 @@
 [
   {
+    "target": "弱点汲弹",
+    "href": "/perks/slot-1/弱点汲弹",
+    "label": "命中印记回弹冷却",
+    "before": null,
+    "initial": 0.5,
+    "after": 0.7,
+    "format": "seconds",
+    "mode": "猎场 / 塔防",
+    "source": "Abilities/Build/CBT3/Perk01/MGE_1313213001.json#Default__MGE_1313213001_C.CustomCD_Hit"
+  },
+  {
     "target": "光暗冥河",
-    "href": "/perks/preview/slot-4/光暗冥河",
+    "href": "/perks/slot-4/光暗冥河",
     "label": "每层弱点伤害加成",
     "before": 0.25,
     "initial": 0.5,
@@ -12,7 +23,7 @@
   },
   {
     "target": "致命骨矛",
-    "href": "/perks/preview/slot-4/致命骨矛",
+    "href": "/perks/slot-4/致命骨矛",
     "label": "强化状态伤害提升",
     "before": 0.4,
     "initial": 0.7,
@@ -23,7 +34,7 @@
   },
   {
     "target": "纯白之光",
-    "href": "/perks/preview/slot-4/纯白之光",
+    "href": "/perks/slot-4/纯白之光",
     "label": "弱点伤害增加",
     "before": 0.7,
     "initial": 1.5,
@@ -45,7 +56,7 @@
   },
   {
     "target": "光暗雷击",
-    "href": "/perks/preview/slot-4/光暗雷击",
+    "href": "/perks/slot-4/光暗雷击",
     "label": "主目标·攻击力系数",
     "before": null,
     "initial": 0.9,
@@ -56,7 +67,7 @@
   },
   {
     "target": "光暗雷击",
-    "href": "/perks/preview/slot-4/光暗雷击",
+    "href": "/perks/slot-4/光暗雷击",
     "label": "主目标·攻击力系数",
     "before": null,
     "initial": 0.8,
@@ -67,7 +78,7 @@
   },
   {
     "target": "光暗雷击",
-    "href": "/perks/preview/slot-4/光暗雷击",
+    "href": "/perks/slot-4/光暗雷击",
     "label": "溅射·攻击力系数",
     "before": null,
     "initial": 0.8,
@@ -78,7 +89,7 @@
   },
   {
     "target": "光暗雷击",
-    "href": "/perks/preview/slot-4/光暗雷击",
+    "href": "/perks/slot-4/光暗雷击",
     "label": "溅射·攻击力系数",
     "before": null,
     "initial": 0.7,
@@ -100,7 +111,7 @@
   },
   {
     "target": "极寒领域",
-    "href": "/perks/preview/slot-4/极寒领域",
+    "href": "/perks/slot-4/极寒领域",
     "label": "冰霜光环·攻击力系数",
     "before": 0.6,
     "initial": 0.6,
@@ -111,7 +122,7 @@
   },
   {
     "target": "极寒领域",
-    "href": "/perks/preview/slot-4/极寒领域",
+    "href": "/perks/slot-4/极寒领域",
     "label": "冰凌弹爆炸伤害提升",
     "before": 0.7,
     "initial": 0.7,
@@ -122,7 +133,7 @@
   },
   {
     "target": "极寒领域",
-    "href": "/perks/preview/slot-4/极寒领域",
+    "href": "/perks/slot-4/极寒领域",
     "label": "冰凌弹直击伤害提升",
     "before": null,
     "initial": null,
@@ -133,7 +144,7 @@
   },
   {
     "target": "极寒领域",
-    "href": "/perks/preview/slot-4/极寒领域",
+    "href": "/perks/slot-4/极寒领域",
     "label": "持续时间",
     "before": 12,
     "initial": 12,
@@ -144,7 +155,7 @@
   },
   {
     "target": "极寒领域",
-    "href": "/perks/preview/slot-4/极寒领域",
+    "href": "/perks/slot-4/极寒领域",
     "label": "基础充能时间",
     "before": 30,
     "initial": 30,
@@ -155,7 +166,7 @@
   },
   {
     "target": "光暗死神",
-    "href": "/perks/preview/slot-4/光暗死神",
+    "href": "/perks/slot-4/光暗死神",
     "label": "每层光能量射速加成",
     "before": 0.05,
     "initial": 0.05,
@@ -166,7 +177,7 @@
   },
   {
     "target": "光暗死神",
-    "href": "/perks/preview/slot-4/光暗死神",
+    "href": "/perks/slot-4/光暗死神",
     "label": "光能量加成层数上限",
     "before": 5,
     "initial": 5,
@@ -177,7 +188,7 @@
   },
   {
     "target": "光暗死神",
-    "href": "/perks/preview/slot-4/光暗死神",
+    "href": "/perks/slot-4/光暗死神",
     "label": "光能量加成持续时间",
     "before": 15,
     "initial": 10,
@@ -188,7 +199,7 @@
   },
   {
     "target": "光暗死神",
-    "href": "/perks/preview/slot-4/光暗死神",
+    "href": "/perks/slot-4/光暗死神",
     "label": "每层暗能量技能伤害加成",
     "before": 0.55,
     "initial": 0.55,
@@ -258,7 +269,7 @@
     "label": "换弹结束至可开火间隔",
     "before": 0.111,
     "initial": 0.09468,
-    "after": 0.09468,
+    "after": 0.111,
     "format": "seconds",
     "mode": "猎场 / 塔防",
     "source": "WeaponFeelParamTable#200.WeaponChangeClipEndToFireTime"
@@ -269,7 +280,7 @@
     "label": "换弹结束至可开火间隔",
     "before": 0.278324,
     "initial": 0.4,
-    "after": 0.4,
+    "after": 0.3,
     "format": "seconds",
     "mode": "猎场 / 塔防",
     "source": "WeaponFeelParamTable#223.WeaponChangeClipEndToFireTime"
@@ -280,7 +291,7 @@
     "label": "换弹结束至可开火间隔",
     "before": 0.505062,
     "initial": 0.17,
-    "after": 0.17,
+    "after": 0.505062,
     "format": "seconds",
     "mode": "猎场 / 塔防",
     "source": "WeaponFeelParamTable#239.WeaponChangeClipEndToFireTime"
@@ -291,7 +302,7 @@
     "label": "换弹结束至可开火间隔",
     "before": 0.527327,
     "initial": 0.16,
-    "after": 0.16,
+    "after": 0.5273,
     "format": "seconds",
     "mode": "猎场 / 塔防",
     "source": "WeaponFeelParamTable#339.WeaponChangeClipEndToFireTime"
@@ -302,7 +313,7 @@
     "label": "换弹结束至可开火间隔",
     "before": 0,
     "initial": 0.794302,
-    "after": 0.794302,
+    "after": 0,
     "format": "seconds",
     "mode": "猎场 / 塔防",
     "source": "WeaponFeelParamTable#342.WeaponChangeClipEndToFireTime"

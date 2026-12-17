@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "season": {
-    "id": "s4",
-    "label": "S4",
+    "id": "s4.5",
+    "label": "S4.5",
     "status": "current",
-    "updatedAt": "2026-11-11"
+    "updatedAt": "2026-12-17"
   },
   "provenance": {
     "contentRoot": "refs/Exports/NZM/Content",
-    "note": "正式客户端审定投影；副本开放日期按官方公告，地图羁绊、槽位及已审定数值已复核正式包。服务端概率及未审定数值不作推断。",
+    "note": "地图羁绊轮换来自正式客户端配置，副本开放时间及投放以游戏内为准。",
     "files": [
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313101001.json",
@@ -24,7 +24,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313105001.json",
-        "sha256": "687173ec2bd0bc2a5cba8b27012f66d67927f8492b705664a37402c71a85b84c"
+        "sha256": "396e41a53cd287be331c1d323a36756e7c3f4bb2ad470409b626b4231f05bdae"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313105001.uasset",
@@ -32,11 +32,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313105001.uexp",
-        "sha256": "ffe6c6cbd35eb429eda82baf9c96dcbad339340d9a7813b7199b3830e09c2a17"
+        "sha256": "6e839be884f8a39cf931c872393223b920e34c323f46902128496ec287dbf078"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313106001.json",
-        "sha256": "4027768c25b839bb0bf16403375cebd250bd89f8ba864190cbed0ea76892d555"
+        "sha256": "65da716159742ebbf71684a04e272698bdb964c6bd7708d0649cba4bdd05e45b"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313106001.uasset",
@@ -44,11 +44,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313106001.uexp",
-        "sha256": "3f7118a79f95d1bafd0ae1808bc2129c979ac0632d7a69852359cad946cf0c03"
+        "sha256": "3db6d545e2625e08094cf259c221c8ed17a133b61430323cc17874961eb9ce10"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313107001.json",
-        "sha256": "abbedb77dc774c7b38382f63f6ad3170bea562fbafe00fbe24b419ccb16dfc1f"
+        "sha256": "4fff721585a781a53429fb901cd1fa91de5fd2e3b200aaa3a0480a192a8c4040"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313107001.uasset",
@@ -56,7 +56,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313107001.uexp",
-        "sha256": "15f9aaefc9170b529ed932dc509d687c51224a1f62e265a3e721ceb79f0d76b5"
+        "sha256": "e63dffc406936c6851e7e41a69f19621d73d87c60ad108824967511fc1510bcc"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313110001.json",
@@ -68,11 +68,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313110001.uexp",
-        "sha256": "629d94c03bda5a22d822a026dc6e7f261b028e6b216e5e314a93802d8e9a5df8"
+        "sha256": "06d4703fd10e3a7546853108378b3d0986383ff03769dbe7552c0c8eab7c0852"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313114001.json",
-        "sha256": "353d500c810fb314d845e80cce8314a48cde339acc5f0ae90e2e172b6b1c0e67"
+        "sha256": "839f923e67abae1a59fb660ea3ecaa848249e68b81c26df6df50be438b97ce37"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313114001.uasset",
@@ -80,7 +80,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313114001.uexp",
-        "sha256": "3aaaf0ec0d5bb80a4caca26e784e475415d7f9c5758cd47fa720ca354d1b4960"
+        "sha256": "e4a50487dd0fa8755cbfcfd9a70b5a07f585040cf64a1941fd98385aeff2cf5f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313126001.json",
@@ -116,7 +116,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313144001.uexp",
-        "sha256": "9a29b338b0e37b14d09d5fe02d051f4fb8484def7f9ac267aca0639340146914"
+        "sha256": "8e1ae6417751112ef0f0ae8854445178051979465d1947ac10b19509870f9651"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313155001.json",
@@ -132,7 +132,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313166001.json",
-        "sha256": "55f67123d7ccb5f71f52386f1f5e556147aed210c91fcd80604a79d70057af39"
+        "sha256": "dada9641b8bb73cae69c82daefba7b203f217fc874b4ce1ee8e1ec5ff7ac7390"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313166001.uasset",
@@ -140,7 +140,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313166001.uexp",
-        "sha256": "fea8def5cb3c0283dc9b4bcc8f0f07f0115c02ad332f2d6226b3cc4b1402bd4d"
+        "sha256": "ec3c8de955651bb1be95d8ff317ace53e762e1d5da1f68e423547935f2d58723"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313194001.json",
@@ -172,23 +172,23 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313209001.uasset",
-        "sha256": "d650bb1676f9905c290bf7d3ebe20fd78c92d7e2dde770b915617109fd1b5a6b"
+        "sha256": "5d38bd7c163c1920767600628131b4d842b5acd0c84257ef9074332d3e577982"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313209001.uexp",
-        "sha256": "bcda14f6caf9e229673d56a56e6f7bbe3acc9650c0e8fff67164ec23dc76e634"
+        "sha256": "6c4613aa744a9edc009da5e1a472ccad572f563f164cf73e3056918ab9c72090"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313210001.json",
-        "sha256": "6c0b37c3214c5f835b6f076ff5f5a563883e7d4198368eec99b00905a5360972"
+        "sha256": "1c6c3127cc11dbc3a8c726c72f1d88228bb4ff6408e4d6c46cb8a621b35dad20"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313210001.uasset",
-        "sha256": "cc7105b14a4c86b832298ff6de90b07ffd039fc04448172fa6c28965686103f4"
+        "sha256": "d0d7e5e1f4b049f3ce8c648acdf726c8484a1cb765861e203dafb2328ffb7975"
       },
       {
         "path": "Abilities/Build/CBT3/Perk01/MGE_1313210001.uexp",
-        "sha256": "70c4f14bce7c23fa97cfc0dd67d5fdda47f356c024eaa7b1634e79e041f90efa"
+        "sha256": "d587e41d680f039e05f719267bf2f539f02b3f9c9003559d03e3a91e5afbc316"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314108001.json",
@@ -204,7 +204,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314112001.json",
-        "sha256": "25f2c2a4e691b7128630e83f431da8c7f93ed2586a0c75ed17ed140998f7fd02"
+        "sha256": "6af23dd00d758545e24b7d208a78c705a50953673aa88aa6a195aef421b81b74"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314112001.uasset",
@@ -212,7 +212,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314112001.uexp",
-        "sha256": "ce5f046d88f75217f85e5a1cbcc7747f31d20ee26c7463e7320b481dd189aea9"
+        "sha256": "23159b91f5b76f1085a8247b90fa7eac758099c2a78689917129596cd2019667"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314116001.json",
@@ -228,7 +228,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314118001.json",
-        "sha256": "fd5d62e27e08401d6cafac2e01fe362ee8735e36aa7ea98aec1735676bf3392a"
+        "sha256": "b49630f5581abb6d203308db11a0a72aaaeb7d9a2414f27143b4d289af028614"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314118001.uasset",
@@ -236,7 +236,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314118001.uexp",
-        "sha256": "fc056ab53b2e394999f161e726753c46cee8a17c014910e445ff13a9ce7abe08"
+        "sha256": "2530e45ebe338bab79bdd941438a96baa06a478f59945b295034c065611a5a20"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314124001.json",
@@ -276,7 +276,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314131001.json",
-        "sha256": "2f631a64ab26b8e6b871f8166de00a332096942d4e019ac4c375770930d59965"
+        "sha256": "c254033f3facffe72fac4dbf09e6697352f4a5ca68a51a802637715703797482"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314131001.uasset",
@@ -284,7 +284,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314131001.uexp",
-        "sha256": "e455b27482e0d8085746e740f545943a5c0ac04bce942ec15f7d031ab6472077"
+        "sha256": "39ab64315b2927f0c5e24e75e79445dc1ed66f12b0cf73da7ae70076767b1d0b"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314132001.json",
@@ -360,7 +360,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314193001.json",
-        "sha256": "4640ca4870a37de28a25db0a010d0d64ae4ea66674d4e625b73acd82e71d4776"
+        "sha256": "169eb18ac1e00e44b3c8c71e62b77bdcde3b458b29f7dcc0767b49a7f41d7e69"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314193001.uasset",
@@ -368,11 +368,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314193001.uexp",
-        "sha256": "3c6e4e0cb912a68c074bf31a7c36d2b0a23dd8da522f7027512369ae17251826"
+        "sha256": "fdef90e5a4e5d45b062eb2f4c45ff762a643268343647f14f534c0c21cd08a34"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314206001.json",
-        "sha256": "eddc4469c909bf020e86837e5e9ebca1909cda7acc29ecc47d78e4bb3b43d522"
+        "sha256": "d0b9c4f12e73f67e9d58b1d4acfc72088cfd08b4437b89f2a9b7ac5f4230a214"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314206001.uasset",
@@ -380,7 +380,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1314206001.uexp",
-        "sha256": "c96d19ecd2c97ca05acee1260253cf63487e8c4343095bad54302f9aa0d6cce4"
+        "sha256": "f8500518625eccd7e9735569793db96c4f0da1042938b0a64b410820d034faa6"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1315237001.json",
@@ -404,11 +404,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316198001.uexp",
-        "sha256": "55005ddba1ee42bb6261ef17af01f64b047da4d55942dcf8751477bd15159fe4"
+        "sha256": "72455be667bcba564f84a5c9436ebae508f3991f3f15c6c410ebcc86da5f451d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316199001.json",
-        "sha256": "19abc28f556619272484c358a615b1877c4c51c178bc5b1abc7684aac7be1373"
+        "sha256": "7f1d6befc2adaf9c91e49863a5f960cfa852bfec4f16ed21b2af836e5c198dd0"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316199001.uasset",
@@ -416,19 +416,19 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316199001.uexp",
-        "sha256": "3a50607f08746a6c58d218af3d62e5895f1b899f139f86c63a44e441bf61dc4f"
+        "sha256": "e70dd06621304c779d17bff2f5ae03cd206a5fed3a009d171fb1448272b526e7"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316200001.json",
-        "sha256": "1c25e45291795e5697c99a0d1d265802c3d49b486369b297322002e86b698c88"
+        "sha256": "4a89b44771625c27226ee9ea532c9297f35a4e7d72a8d2299eed2747a4739e45"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316200001.uasset",
-        "sha256": "f0ea496ddd1860832a609d2cba7e2e6702fed30e45c023b560cbca22a30a259b"
+        "sha256": "64f76043c5cdfe8e3a00dfe8fc7fd54eb0b2f7349420d371452d16672bf6c73a"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316200001.uexp",
-        "sha256": "4db29fd8589322e9003973040fc9e416d6d6ecc4e753a84cb824b14d03126375"
+        "sha256": "960a514a43f073b26285538c99e22949aee1889e348b2a21596f08bbf2ca8a3f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316201001.json",
@@ -452,7 +452,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316202001.uexp",
-        "sha256": "115e7419ce3e1e0c1e7f6a6ebd6022e0f490a617c2962acaf2af4f3775d03a4b"
+        "sha256": "60586ea2e242ca3095ae27bd45a09375a981844eb12026f9e1dcd1c245a04256"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316203001.json",
@@ -460,15 +460,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316203001.uasset",
-        "sha256": "4f911d8339df52c122cc1c54b4e20d7830fb86660eba4cdc08ca4bb6e1aba654"
+        "sha256": "8bb1069fe16a7fcdfb8c7c83b363443a1be5f32dab2237e5492a625694536cbf"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316203001.uexp",
-        "sha256": "7d66f7cf4f6903acc38a55feb7698cd815e0f4f2da697d4ab1f0e48620917e77"
+        "sha256": "d67a200040b687d2b7a29fc1df16b02350c463838304276c78c1caa313e42d83"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316204001.json",
-        "sha256": "aaa9840714dc04348a526eb06badc3d58b7546eda3f4a40afb74d77f03272339"
+        "sha256": "734e90ced22b4fdc0f8abae4fba5c55695bc3626b48c5d19c1ef348c3a481a56"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316204001.uasset",
@@ -476,7 +476,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316204001.uexp",
-        "sha256": "a8f0f408c05128f7c4f47d9b5337b3c1853337cbd0e2fb2e221352f3321f92db"
+        "sha256": "c12103bc2d01d919855f534e9856ed9953ef240f257a79f769c3671670e39b8a"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316205001.json",
@@ -504,15 +504,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316207001.json",
-        "sha256": "16a6e9319c90fb31661031ca630d10d3eaf730fa7019f10a782996da0219d0f0"
+        "sha256": "805508705312bf909e5766ce53276a3c075c2404300f55a30952b797baa32d71"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316207001.uasset",
-        "sha256": "740ff8e01f9e3409ba1407981acf871ddfef9ff30a08dc4ad5db9f0975bcc12a"
+        "sha256": "1a4b0bb3b84a39c5de474e7528fbdf9a738eb004e74248487c3321a75706551f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316207001.uexp",
-        "sha256": "390df961c4ff22ffd328540061c7f3b298cdc38c36862920f34dd146894185bf"
+        "sha256": "7f1128caebf01db31ff90b3e53803e82c372ad5f475cf5ba4d8e2b90358d122c"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316208001.json",
@@ -540,15 +540,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316210001.json",
-        "sha256": "99d2a7f06d6c06f03f2f04ab2cc200c456cfd33c76e2ab0e2c4ec80b5eb45105"
+        "sha256": "6191f089641b6c4e2a592ef174e34fba9eb4dfab155bef390251986861f09a4d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316210001.uasset",
-        "sha256": "8a3c55652538693d835ddb2ace525649b2cb6ed689861db44e25e95484fc4ca2"
+        "sha256": "c28abdbd148a200e124b226cf84dc7392f6bb51350ebf37e3e149a0b3a377fbf"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316210001.uexp",
-        "sha256": "d79cb4974106cc4e5f03ce8c9fccd6578a6616aa7a4187d6b0bc819bf21adea5"
+        "sha256": "6252f29b9484d5b83ea85f84fd7b561a5e7bfd03e0da1a2ab0534c762dc4a297"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316211001.json",
@@ -556,15 +556,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316211001.uasset",
-        "sha256": "840bdda2077b419be580eadb510ce59637668be917ce192e876d2adbf80c5c8f"
+        "sha256": "b32fab83d8e6bc32cc8deacad550a0dc7cc98186551b4c507ec8df7e917e92a4"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316211001.uexp",
-        "sha256": "f48f460e1cb9878489983c420d6cb49cfa889398a920903a04aace1450674eed"
+        "sha256": "ffe2a4a4b04ae9fa176c21e5521302991f90df10991e332d9265cc6b1aa642d7"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316212001.json",
-        "sha256": "18436445844f96edee2091e46ee64513641681250a1467dd3ec000204e9304c1"
+        "sha256": "5866737bf1222440df14dcb670396ea7b77deaf0d8f1783ca37114eb1ab9a3fe"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316212001.uasset",
@@ -572,11 +572,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316212001.uexp",
-        "sha256": "ae2c8a1743c978293120af64b89003a9db91c667f6b3fe5402afcc9f6b900cbf"
+        "sha256": "0916fd94df7c22abc021867db2a019be398882f5de28463ec8674ea9020df0c6"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316213001.json",
-        "sha256": "45ecf705dc38b3f9c65d7f3835c67dca69b33f475c9c391f0d3f85ec7820e482"
+        "sha256": "443a033e023e0d046002ce928f18a9d7819cd6475fabc0a23ddca5f933c4afb7"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316213001.uasset",
@@ -584,11 +584,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316213001.uexp",
-        "sha256": "2e012ae3ef5fd8aca725df396833aeddf2b4751bdfcb3d3366582acbb6be53a4"
+        "sha256": "5a8f3301a89be836ae80d54d529030ed2da4a8962a71a1df5aa6432d9070d22e"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316214001.json",
-        "sha256": "52f6dd1c96b12105e63f326ea17a7b535432245f81a1601af693ec70d486ee0e"
+        "sha256": "d2f93466ef8964f22fabaec74ab295eb112597845a7614d23b15aa26e98c63a5"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316214001.uasset",
@@ -596,19 +596,19 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1316214001.uexp",
-        "sha256": "d93db4f13ff73282a7d5b97e22c8261c42785ec8722af55e3678d1b09ece3e04"
+        "sha256": "d8c4d41b3a1c4713a3bcb99f05123b22f0cfddbeb235821c8058e4b92bc5e0cd"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317042221.json",
-        "sha256": "b26b0ef36049ab18ae92a63be1a51de3651093138b74ab199ebb47961535d999"
+        "sha256": "fa3ffe4651319023f626212df640838f648109ab62dc08c259e19415c5b02864"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317042221.uasset",
-        "sha256": "3bc9e9bc5d4b72f91f47a78e61e57e9cefc97c8a5f6c3b5e7680532217188849"
+        "sha256": "dc062d3ec11c1480e080e318b914ff492c70b0c8649bc8365be3df85388b51d4"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317042221.uexp",
-        "sha256": "32f90c830387bd74c124f40989d7b48e2ec332c20c2e76ba82edd7b87a69f487"
+        "sha256": "e861a4f5d11dd097de774ff37332b6fd1973e3b2a783f4e38565ddd16eb40a3f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317229001.json",
@@ -624,7 +624,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317230001.json",
-        "sha256": "a1b60622e0c236f445fd0951de3ae23b03d853924bfe9b5e5d447bef9c2c09af"
+        "sha256": "4944fe302b5c0becca59824e177997187072cf89b2ba73f796c129d18372dd03"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317230001.uasset",
@@ -632,11 +632,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317230001.uexp",
-        "sha256": "ea23d60da7d1b8398df5319a20cae20035a12ed6386ffba87fff9d253039894a"
+        "sha256": "adb2fa7d3132e5c7190362e754664ea0014e55817d3fd2c8b92696749a360ea1"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317231001.json",
-        "sha256": "c5428455dd2f6460d1758197f0378d73bffe11d9d3fac3b958ac1bbb6016cf7a"
+        "sha256": "6d0b0e6cf1f83cc99403169182efb3725b985f7d59fcf20ddd0420d9049531ff"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317231001.uasset",
@@ -644,11 +644,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317231001.uexp",
-        "sha256": "484ec46be44bfaffeb0ab91790ea96f19a0784a2a1383e9e28ef82041239d9bd"
+        "sha256": "2e2f9151c56f51697e828691669894dcb7986f911b7ad83214345bf33c26b111"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317232001.json",
-        "sha256": "674553a1897566d4890cb2e03c54900384788c5aaddb9750f33ea7e3cce2e832"
+        "sha256": "ab507d26ada7de0d2756a632b78975427f4e54afc308ffd32dc6266035d3165c"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317232001.uasset",
@@ -656,11 +656,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317232001.uexp",
-        "sha256": "b36e1a63b0b4e5c65f60d6322cb74d664c25110bcfda627db5b0c84b12149ea5"
+        "sha256": "376251d4a988d22a72a0f3be64c35d73e198e7314d32e15824da73f7e1817f8f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317233001.json",
-        "sha256": "c25733258d9525e631178767b2dc3f8777a03201514b1f35a12e3e2941240d48"
+        "sha256": "f67ecc25cfa826bfe74fc0ae61a76bff0b7a62af88e66d85c7bf356dd23697ff"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317233001.uasset",
@@ -668,11 +668,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317233001.uexp",
-        "sha256": "b73f5e602c3667b3f2c0f68fb9dddeb37a7fe425d5dfc9247df55024a9100750"
+        "sha256": "a5c1a488c989862edbf0d5fe04d2349ad59c3cbb6e2f079e63228fbbd7c703ad"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317234001.json",
-        "sha256": "edd106d743ac0a96dd590de97303656bc1f40183b3e6a7a0f6c38a340819eb48"
+        "sha256": "2e8a808d32ee2b75fc995dce137de1c46c1d5141fb7bbe018ee28671f71f4443"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317234001.uasset",
@@ -680,7 +680,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317234001.uexp",
-        "sha256": "4823e0132f8d5fcfc66bd4f4566e63974eb63c69584471c247223605c28d065c"
+        "sha256": "d855eb2173104ad889cc16bc590d745680ececa1c88f0e0e5534cd20a16ad4e1"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317235001.json",
@@ -696,19 +696,19 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317236001.json",
-        "sha256": "02963c2cf9040142dd61f45ad8653aadda2ab4d60de54e7586491b56fcee14f6"
+        "sha256": "5ee969a7ff45926cee1a27067f434ed6cbe4f04cc37245b33292482b5372debd"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317236001.uasset",
-        "sha256": "285221b08b0f052f68cf20cd6405f4763916faf6dc4dd8b3899e774bcf5f28a4"
+        "sha256": "14108e6df9e6c5797cd75dc5fbcb17d87174d5037caf1e31192358e0cf18c151"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317236001.uexp",
-        "sha256": "84f85e8482140ad0cdf76f60ffd8f14373180347f55a1518e7f9d0e260f70c9e"
+        "sha256": "573bc008c76d2d77d7818c539a3525660adae464c42dbecf90692970adc97ef8"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317238001.json",
-        "sha256": "2d29b08e5ed6242860ce66d237ab00f00c59f537cdc4b039daaf7ea13c8e39ce"
+        "sha256": "ca27f9a979df57d4c333ac3888c41be0f865f02c0c68c79ea774840286bce9f9"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317238001.uasset",
@@ -716,7 +716,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317238001.uexp",
-        "sha256": "b64089424bb0bf6f67bc0788c25e6696d48d6d6fd83b396c705c2106f272f63e"
+        "sha256": "c1aa8f93da8ad6e032e756df447ca82db214e02cc2933a761486700344f06c9b"
       },
       {
         "path": "Abilities/Build/CBT3/Perk02/MGE_1317240001.json",
@@ -740,7 +740,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315103001.uexp",
-        "sha256": "964e29734c83caa23f7450827bc50df69ee5771f05a8a8efe6fed726f09df3d1"
+        "sha256": "44a12fc3d67cbe99830c5d4e22ce1d82a42e6dc9fc56d1b0206786d16aa7c35e"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315108001.json",
@@ -748,15 +748,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315108001.uasset",
-        "sha256": "9252a1efbaefa716dda80c41883b835d78139a53d6cb48ed26cf0e81f142a3d3"
+        "sha256": "dd31e1b704c77cf9e879194a0b167cdd557fc0a6eda58d6281c586f5708629dd"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315108001.uexp",
-        "sha256": "a1d8fe09ba387a2228ea17b77ab422c2f3d45b3ed2bb69f2e0f90623ce2fc357"
+        "sha256": "b1c801fc1f71c38d330d8a5afceae99b8cc8267282d3aaf7046bc20b5ccd846c"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315111001.json",
-        "sha256": "29e072a246654fcb3c3a39bc177ecffdc773919537e7ce791f2f52bedc0617ef"
+        "sha256": "5568a41f4a6374ff6af513febc249a0bdab32b37351570be6ddea03bdf222118"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315111001.uasset",
@@ -764,7 +764,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315111001.uexp",
-        "sha256": "36136184638d93bd14c038f7edd3f496ca31dfc2f3d38a9fa8e275020ba4b090"
+        "sha256": "ddb5630f53f035b984dcd2c20418e7b56b63de59d58f24fc707c6b132cd8af38"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315114001.json",
@@ -792,7 +792,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315120001.json",
-        "sha256": "d0ffee8e49dcec77d2fd0aba6d40dbb33cd9f747b7c0625edfc43e849d327785"
+        "sha256": "fcfc071b8a7a88cecd380f45c9703a375a13ee7d424ea1671536e0850987b1a7"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315120001.uasset",
@@ -800,7 +800,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315120001.uexp",
-        "sha256": "fd211ea3296fb7ca4c2fda77d6373f9872de7dc374f3ad38b9f266a9993e012a"
+        "sha256": "9bb309eefefb7a20588e1defc86b98f51c25196e0319016f09f8e21fd12d2df9"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315125001.json",
@@ -852,7 +852,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315135001.json",
-        "sha256": "c50c4f0f75062395e02dbd975745113d03e0dc1782a83e62911e203bed1150bb"
+        "sha256": "6778dafd2ffaaf6a0771e4e6d1fee81ae27c0f45bac97715828070fdcc294f32"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315135001.uasset",
@@ -860,7 +860,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315135001.uexp",
-        "sha256": "00eb48937a296b79007e24248a1ef6818eefa316c4be724064cc1c70dc4d1f54"
+        "sha256": "ef23471e47c615456cbb0498508aa20257e2b2f76d98a79800ed6a36e14c0ae2"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315136001.json",
@@ -912,7 +912,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315153001.json",
-        "sha256": "368846667e224c82470fb9ce6105b3b037dd4b424d9e55888445d731db6f6ab6"
+        "sha256": "ff71652cc710d39a831efff480b4ed4d3c128f1439afb68af2332b801d213b02"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315153001.uasset",
@@ -920,7 +920,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315153001.uexp",
-        "sha256": "fa63bfec0d09a5b6bc53ba7fff3d3df1a19c365c957d8142821788d199799006"
+        "sha256": "d660c5aa27b5fb6bff6369a007b01a0190d881bb758533f54b70cc6cb2850015"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315157001.json",
@@ -984,7 +984,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315202001.json",
-        "sha256": "6f1c566159b148303bad13f082093fbd67e27c70c436ec5a5a6dc51530149910"
+        "sha256": "fa0417d8b9c203861b6cb636a8c68f12259180222ca85a102f05e3d25348e9d9"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315202001.uasset",
@@ -992,11 +992,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315202001.uexp",
-        "sha256": "357e29632566830964fe32ffcb2349f1da21241b79ad5e1bc06147b642386ebd"
+        "sha256": "124aab0353fd37966c84930e092a76c06904eb1f69503beca0175d26a13d7fb8"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315203001.json",
-        "sha256": "78b62307cbea947604bd68b5e9b50b950676844abe936d30ccc7b5523899053f"
+        "sha256": "bdfbb31cceca9405995885d9887312922087a8f101897bc50f1807d05aa91712"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315203001.uasset",
@@ -1004,11 +1004,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315203001.uexp",
-        "sha256": "6c15acd5a76889304a8f247decc1fd330030bdf644a5c5a14be6d665eb2f1df1"
+        "sha256": "c3ec3f93fe11390bfd304ff5ba5b042a32ac5eeac53ac506c76abe1e2eb7f2eb"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315229001.json",
-        "sha256": "e036a5801192deea5260ecc9a43dab0447744a3c3e84e3f287c4bfcf67d87941"
+        "sha256": "a0330bf99135cac61d47425db02221ad03caca56016c1928b2a1853f05b5d629"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315229001.uasset",
@@ -1016,19 +1016,19 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315229001.uexp",
-        "sha256": "a7d94c31b5fae92273c582ccd16c59c27057b1d13b4a62617e3531e41b278b4e"
+        "sha256": "6b446aa6b1e432a22725f92bdb63d9d06d24b8dee98da37393e9a74c9db3f2a0"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315237001.json",
-        "sha256": "19b9f7b31d59a556cc05f3f4de18dd0978fadb5fe8717e28b0b8fc05180ec8ba"
+        "sha256": "68d1bac944b07b46fb870f3f6d29a81da094b6a4a18232e5d054efc462f5744b"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315237001.uasset",
-        "sha256": "ac23f349df6de49b22c3dbe4c395701a042191aa0b2950da099f5e5b457def3b"
+        "sha256": "04e830b95e2e08057c6d9d6d53ff24b355a767860b56bfc4ee51a37dc467e762"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315237001.uexp",
-        "sha256": "8bb40264fd2989fe6c5df2c518123bc9f9858b2aac078a037436b77216bd4bc0"
+        "sha256": "7c29a4406877ff0a1336df468affd8845ae10e169ec3155ccc9ccf93475de8b5"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315238001.json",
@@ -1036,11 +1036,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315238001.uasset",
-        "sha256": "7fbb0960705b3a9dd19ff375caac1d90cf6625acdb06bd1493f4e4d7eb98cd47"
+        "sha256": "88277512d7c7bcbd0fd951cb141f2e71911524e479ed9abddf56f8c5f5b98253"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315238001.uexp",
-        "sha256": "e7a1845aaed088b9157bf304605e4c4619570f9d1b0410aede20485697bee82c"
+        "sha256": "9a6f2e215d777b2914dc8d25253f7ba03340202abdffcd5a96050288567846a7"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315239001.json",
@@ -1048,35 +1048,35 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315239001.uasset",
-        "sha256": "37156d997d993bdc764f9f4e49540bce8ecdb3f2b2cfa41466349f21a740263e"
+        "sha256": "df65dcd531be733e31eeebc19bcf8487a6c2788221de5f5243ce06362b1b8503"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315239001.uexp",
-        "sha256": "5521941a664e8c52601c010767aa35f4d088bf6e2e8deb01f087728374b0ba6f"
+        "sha256": "b419a89e740810cc80f400909d58c032275882999c15eb409844c95200f24fa0"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315240001.json",
-        "sha256": "f3fb327c3f5845337565ec71cbb079b71448c6ed939f0ed365dfa6a2fe9296fd"
+        "sha256": "5c3b7fe04dede6adf6c57b92ca4041a2d8de53fe68dd8192196ccd99e8321c73"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315240001.uasset",
-        "sha256": "02475c5c4f29c3e95592fb103ed8a0b6ca4b08f88ca7ed7d62a9e49d84d16e3b"
+        "sha256": "c277aaed38d495771ea8b2a5df881e4c25be906f44373fec682c9da8870968c1"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315240001.uexp",
-        "sha256": "bc0e074c68bb0df415d34822ccd007cf583eae4998effc211c19e0babfd38dea"
+        "sha256": "a051239d58f832ef22dde74d216aab1c789d9544010e0caed9e011a1c468465b"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315241001.json",
-        "sha256": "8f12c2e82e8815005ce6953a954ff62d3ddbc78da76876a26b2af0a2bc81bb07"
+        "sha256": "6b3b3df723773aa0a64ba370a3e4ae9abaea8c708a04efc13f920f98a9ee2ea4"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315241001.uasset",
-        "sha256": "a1aff4e62fe3c68308fd782099c1fb7608454e361488357f4e96ce8082cba14f"
+        "sha256": "105acbc38147ded9b773287f71145e030a38cbd1e8d1ccfeef6cdc56c992ef81"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315241001.uexp",
-        "sha256": "2e527e4a797635c1796169a1a2733c86f3e53506492ceb74ce7aa9f07bdbe7a6"
+        "sha256": "f0595ec81157501aaf38e6ab12c2f10493e6b9f2f9da6d97f5e50e83ec102541"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315250001.json",
@@ -1084,23 +1084,23 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315250001.uasset",
-        "sha256": "22d87964beea636be782b9f7bfe5564a78d89bf6e80af070f194464304ee00a0"
+        "sha256": "3307a637c7a7d428fa9efbdeb4c95436a189d3f050e6d7a145d09819efdb7398"
       },
       {
         "path": "Abilities/Build/CBT3/Perk03/MGE_1315250001.uexp",
-        "sha256": "5f3068539dc55262827e3a4597bf96f5c740d717f58df70b095be5107d636f83"
+        "sha256": "187dc9768e5c056d23071c19e149f367224d2549112565693f22ee6aac9e2037"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316103001.json",
-        "sha256": "34bfa0d29a5727ad1c1d391def54c5b7d8b648220a84d55d1a86551a034e5642"
+        "sha256": "c3bfa7e14f07b449b8e1f96ae22f95c739dec6dd3f2889fd8ae59483f4e00bb1"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316103001.uasset",
-        "sha256": "c95145b89cc2c5ba6b9792236a4cfef712eb2f9b2af91a5c432b39aea1922401"
+        "sha256": "621ec54fc1a2ac0770fc14ff7cd60501e74e53b3f370fd9fa8fee2432069dc86"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316103001.uexp",
-        "sha256": "cc80ef36840b2c99e5f8993f9bfd964a481dad739798ebf41b6c00e73afc601f"
+        "sha256": "d6d44ed82300e6b496e314da5dad632e72d50332a6776448cad259b2c1128aab"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316107001.json",
@@ -1132,11 +1132,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316155001.uasset",
-        "sha256": "da6f0aa72c1ad26ef153733abfb4b6c3a6f07bb745ae25b1720f59b160cd8e58"
+        "sha256": "0c893d02d2683e51be58777796f72b8eec379fcb379da053f0c3904806e22a37"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316155001.uexp",
-        "sha256": "ce14a8026a1312616a048cdcec9d606403872236a621058001b4627d5feea7ec"
+        "sha256": "79656126fc75142b03711c8694523e9b035524c52cb04822554708ef543fc961"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316167001.json",
@@ -1152,7 +1152,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316168001.json",
-        "sha256": "336e8fb5ffe7dd392aa5bbdf2c0bb4119b083a8db62be26c4c2ab024ad1bc123"
+        "sha256": "9d55e3aec3d23d1b518e175c5d0cc414c44a524df8af8e18d1fd8ed8a1305228"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316168001.uasset",
@@ -1160,11 +1160,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316168001.uexp",
-        "sha256": "f42c8f9b8aa01124e2354bdc3c90a99921e231e2159eaaaf40eed3176341552c"
+        "sha256": "513a28b0c3c1c9724c4b2adf9ead50b5d060b13b6d47f5a65b7b4326f4e3e443"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316174001.json",
-        "sha256": "919f6cb75a5af9c1b6970c45599214456dc0a6e491d38f2d50972a2f650b9495"
+        "sha256": "dbd0bc8472786e7f5f8b3bff399f2154093291fe730bcc83c8ce41b465eee1b0"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316174001.uasset",
@@ -1172,19 +1172,19 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316174001.uexp",
-        "sha256": "f1fc9f0aa8f4b27811ecc70d28276a129a94336bd81bc5be4bff497706b6f739"
+        "sha256": "2d6b07f2ec831b96a2e6c1b1a75ee6489b44a414ef69753f34850a4ab1a40205"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316182001.json",
-        "sha256": "a3b4f20cba45588654d31f71a8913090358804f316260fe703daea61ffb9b557"
+        "sha256": "7e881b112ba7d966434c977da9d29c951b4d0c4a6594f9dc18dce5ae660e1884"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316182001.uasset",
-        "sha256": "a1178a90087c84bea2eb47cfa384085486a22087986c488271f170c418093414"
+        "sha256": "634731069b9ad77c54ea95fbc761741d3dd84d423aaae3b45cdee4b43cddc05e"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316182001.uexp",
-        "sha256": "512570aac647c353fdf643e1c741b1d74204746934e1870f3338c72fd691acb1"
+        "sha256": "dc79b459baa06caa009713310ebeca31307bdb3e2c71572c1becbfa038165729"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316183001.json",
@@ -1192,11 +1192,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316183001.uasset",
-        "sha256": "d56adcdff02464ce2998f4bdbf7b643b9ffe2115c98fa3985be6bec900794995"
+        "sha256": "e0e73172a21f552f57d5812c95cc6f2bcd0ae713197ba83f28e316b9f9696448"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316183001.uexp",
-        "sha256": "9f6e2cfe4d86c8669d35e8a4ff4c1dc17e4c32b5d29eaf4126a29d7a62d3c702"
+        "sha256": "af45527c70be661b337a00e02807ec2f962a4b4778301c986312c5b2cf3b9afd"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316192001.json",
@@ -1212,15 +1212,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316193001.json",
-        "sha256": "0478e91b1bb74e796e52c9f36d216a3ad62be0a487cd42d7ca2afdc41193dde2"
+        "sha256": "d848cee4d8d49465814a817c44027815011c84d2ef651605505ad3f0c3ab6bd8"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316193001.uasset",
-        "sha256": "fd0541c4def9e365365ef3637bafd6f65ec67645756f7daf775c0ea10d176ba8"
+        "sha256": "515cbbe3bdf4e75e891a4d9d87e3a7459d305a76587ffb33bf8e61ebe9bc4a88"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316193001.uexp",
-        "sha256": "cd18f8d197af6220f5960fe41abf311d701196b0899464449861cc06a04fde80"
+        "sha256": "a57d349ca1c21384a95fea41061f1431e79f2a236ec29343e9866d6c79145fc4"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316194001.json",
@@ -1236,7 +1236,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316195001.json",
-        "sha256": "c2985c1ce0af0298f1806a5564e8c66d7ac3caeb188226127bbce861be3f64d7"
+        "sha256": "c6903b9356d82265b67a73d673016a970f57e0923c0b1c85d2dc1ad0f76ced06"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316195001.uasset",
@@ -1244,11 +1244,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316195001.uexp",
-        "sha256": "dd52f91bf106b983465034e91490b2f0fcf8c9025f8293832b8ef68176640ea9"
+        "sha256": "607bf8042fceef3a2322d09d1ad1428738f73c846a443c1b0712e06c6c367a6a"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316196001.json",
-        "sha256": "7be37672fa579c42d09c46642fa5ba0cdf3dc0d6cbceddd723428c61a3a9044e"
+        "sha256": "3d3f67879ee95f0f5aa94ae5d2dbf89b53cb8b14f470fbbed2b6200fc687b78d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316196001.uasset",
@@ -1256,7 +1256,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316196001.uexp",
-        "sha256": "61d79a92cdd21393c4ac934d717ec745b7f9dfcb6c71013c914ab2e58b974d40"
+        "sha256": "c30aee84188c34dc9897388ddbe2617f3c37937987ac577a39bf0e2e5680a4fc"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316217001.json",
@@ -1284,31 +1284,31 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316219001.json",
-        "sha256": "4c4fd0ed492b9839bac29d3c87ca161709a40caebbfacb6794c89ed18f34dde9"
+        "sha256": "d5713f310225d804bedb8dbd50189a1f7a330cfbdfdb89796c1ab7bae6ba446d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316219001.uasset",
-        "sha256": "d546f2b4dd250b8962dc5c816136b7d82aaf747f8c22f7b93c4aa0c18c73d5ad"
+        "sha256": "87a114f4d536839985a9c7e6968bc12e87a6ed8107cc85b712f5c4ef2ab4d64f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316219001.uexp",
-        "sha256": "0ba5124707dd1aeed0b96c97410e20c8768a0f11c9dc99d8e4444abf211dbd41"
+        "sha256": "04e99bb8e6754353b80773e776636432087a3d7d4010b080c07e2a6843f7591c"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316220001.json",
-        "sha256": "e8a9c5d12574651c7a642a3d7c19cbd842de88b82cac49bc445fbed2fad8cf90"
+        "sha256": "31df0c5e65351e27342075de59df9cd8a9a56a38d359a58019cdb3bb27171ba6"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316220001.uasset",
-        "sha256": "de06b4f2a0de3d3429817e030acc4919d1920a6ba8e9070450a57552bfaac894"
+        "sha256": "f049f83d30703c655c501f86af4f5fc72c39a971e4c9952343255873399fe995"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1316220001.uexp",
-        "sha256": "be9229368c21ef9b8b293c04d5d881ce6a2d4cbe6ad4755d0c1fa67141f0ce69"
+        "sha256": "32ea6931f88df6cb545edd5756d97932214c7a0367efb8497df24eb9dfb25b3a"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317100001.json",
-        "sha256": "25ad9795940504b55554b909262d087e685357fa3d788e8b69984b6334e7f4f0"
+        "sha256": "6429183a19b6fe0705e6152caecbe28481716a3c4e1bbc269bab1d5cc6e04b51"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317100001.uasset",
@@ -1316,11 +1316,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317100001.uexp",
-        "sha256": "54be81352d5067fff73308eb603e31885ede5d0b605ee4f0adad0e9da03ab92f"
+        "sha256": "44548944499dba484d6bb2c456334427333bd0923d0d65f71277154bf33b3ee9"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317101001.json",
-        "sha256": "574d730434e3f337d28c31373a2b2e6273865f74d605183bab751bbb9d5e292d"
+        "sha256": "d98216111f3a5a5bebcf93c3967125a8fbc07aa77a2f0a9d0c24935e845ea47f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317101001.uasset",
@@ -1328,7 +1328,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317101001.uexp",
-        "sha256": "7c8540bd8f725f6371b7dca083a8b9d8cfb26b098de030f47ab6d81fe173e70b"
+        "sha256": "020957dd9c48034343c1ec3134772b8a3b3a64f3f34fe7e87270d91f7bfd5bd8"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317104001.json",
@@ -1336,15 +1336,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317104001.uasset",
-        "sha256": "f7bbcf9133d7fc69f89b942fef3ae5c53f2c3823d2e2527a45a369ad171d3efc"
+        "sha256": "712ac4c773d2beb360276c8f5e6e8e14c479cab9efaa9a98cce9b2bc3fd64c0d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317104001.uexp",
-        "sha256": "f3054542d789e4fbe60917b1ddd19290ae89cb6db3576ac282b72e8465be737a"
+        "sha256": "321f6bb8cebfab535e2a23f60478bf3882e5fc8531b307e24ed99900d5a085e0"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317105001.json",
-        "sha256": "790046446d3bd20b11bcf0132314bf002589ef7fc8c6ec6989bf3dd636b186f0"
+        "sha256": "4de1eff40eceffbebedb4eab9e3c44e1bc12f44aa6bf7caf2e7e62f90f67f14f"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317105001.uasset",
@@ -1352,11 +1352,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317105001.uexp",
-        "sha256": "12b90d58e12ccc8967d44eeba9090f0e78eaba32c6d0be33f0f0318d435feb68"
+        "sha256": "e7d7ec2e081e64251d55ab76453813dab6458146c966a8beef5d05621ec36d05"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317106001.json",
-        "sha256": "3af701ad58c3a6e5451c2c5c3988ca9fb0b83ff8e16ec58d8681c7f814e4b264"
+        "sha256": "e966b5bc3a3eb91b2d1ca154df644793553923646eb25bceb2ea39f9278742f2"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317106001.uasset",
@@ -1364,11 +1364,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317106001.uexp",
-        "sha256": "08795e70ed008e3e7bfb0c464ee7904d202eefd9f97085d0a5c9c993793684c2"
+        "sha256": "5d75af29b2f840ef3ecaa98041d8dec84ad8211e58412073b5c19f266d6a08fc"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317107001.json",
-        "sha256": "42af34e8c0825c04b9b505359c5748c8955d11d84044f4addeb44b006010365b"
+        "sha256": "38dcdcf0cf8cc1d8686206da5ba323d5562a0cbe03bc9cff4dc431e8ee676561"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317107001.uasset",
@@ -1376,7 +1376,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317107001.uexp",
-        "sha256": "b1688313ae368353d6ce1f095680b3a62edb2b837ed8d38b3584d0d0a36d8f2b"
+        "sha256": "407df2e277faf51465de00e8255f4f51dcee58677a47e7def3e182937a135eae"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317108001.json",
@@ -1384,11 +1384,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317108001.uasset",
-        "sha256": "2db44f9ed0f1fdf34c4d5580ad579db6e24a9b2e1ce253310a75a490e3aaf02b"
+        "sha256": "1989d8747c6043e408ad9eae43f7e8812d506a1f219cce17e244ba501c1749f7"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317108001.uexp",
-        "sha256": "3ae2bcaba4d5c5d80c0d432fdeecc192ec87e7ad79e7d555791ee8e73fe5e49a"
+        "sha256": "31cf61d945e8b3acfb0845574169742806d07f10a963a097e800ac0d9fe31662"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317109001.json",
@@ -1404,15 +1404,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317110001.json",
-        "sha256": "fb19f823cab3ed22697805390c362c5bf73c9cce8c6365cd5e3a9572c2f377aa"
+        "sha256": "f44a88e54a668be4f76b98abd2ac64606a7eaf064c25a5e988093666f283ec83"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317110001.uasset",
-        "sha256": "2b34a863a1a1f6c0c7cfef4d0183bad8931492c176fb1d322029422fd45d1016"
+        "sha256": "9b72d97ba298a925da65254ad161e0548170c077f280c3729099a3181ec129ec"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317110001.uexp",
-        "sha256": "e6d8d16d80ea5b580255c25dfbe50943f7f88fbc92882c4b08e46846bc9a6929"
+        "sha256": "9074bda9f46ab4a7d16a5d5cb616d70b5f53d0c8ebd2bef93b5d511e2017aa96"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317111001.json",
@@ -1444,15 +1444,15 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317113001.uasset",
-        "sha256": "bdd033617b1e4c6a679bd2f3dc774138a2135424d4870d0f1f710d145d32204d"
+        "sha256": "59519e418fe896c17a13fb9641050022012cc0719b18093517507d36a6657656"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317113001.uexp",
-        "sha256": "64aa06b663097cfb88fb11e93165c140168ae8933cadc3759f9ceb4d8588f8cf"
+        "sha256": "5ceaa8e5ea9d0cfc76df19900c5ca2e6f3606a975b3250c843ba9e3284f8c08c"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317114001.json",
-        "sha256": "dff0ddc2d380eee91c2f2d168df0b61f3b4ed205b7eae7510647d117afdd938a"
+        "sha256": "3a58f3d0ed91730d557adbf1aae5bfaa2cb01967fa7f34fb95f688db0a3a3523"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317114001.uasset",
@@ -1460,7 +1460,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317114001.uexp",
-        "sha256": "316cbf59fafc5781dd7065bc7a2b705ca060acda93bc61eda37f114c20508b50"
+        "sha256": "37c1754cdf9d0b5cec8eb225dd587c42d1db5a928cdd658ca0c75b40a8db3512"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317115001.json",
@@ -1500,7 +1500,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317118001.json",
-        "sha256": "76e610fb58f1ed807d5d578402b814abe4b92056f1368509ed02a1e176ece7fc"
+        "sha256": "d8b548b6d4440489d44f12e514db03b7b0853d6d1e3fcbf3ab46eab34c606f18"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317118001.uasset",
@@ -1508,7 +1508,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317118001.uexp",
-        "sha256": "bdbd7ba854835b1b3d01ed22770b8cf3cd16b068e7af9d22b560beb75a99db81"
+        "sha256": "8aeffb95a7f780ef50de45022df771a55ab450944c6a593063523b2962404ceb"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317119001.json",
@@ -1520,7 +1520,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317119001.uexp",
-        "sha256": "4dc5524e79cad1e556718c6a6e0dcc3082e245e51b66a6ebee47f0a3f0c0b1d7"
+        "sha256": "756e906ca30d7e9cffd6d2d1a05ae7b503dd16c7b6a4f5c78e6725e6926a3a7c"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317120001.json",
@@ -1560,7 +1560,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317123001.json",
-        "sha256": "702a93c4dd191160a84d0432d77c29a0ffaf693bd00ad71266f00b92e41c7209"
+        "sha256": "67b1cc8094dbe7c59a4649a594366a7331f6678792a82ecf962c60cd32b87f15"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317123001.uasset",
@@ -1568,11 +1568,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317123001.uexp",
-        "sha256": "bc11f6c6c6f046ebdada89f5b7e0cf784a0273ed974559c58008a91244561e9f"
+        "sha256": "961a6a4d9c427529ab81a0276e9b219804ae21558005d46f7272d6fe6f5722fd"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317124001.json",
-        "sha256": "af738cc58799b510220da735505307320f2f1e887052c7bbb1ea23f43328f436"
+        "sha256": "340efe2a518165dba7f4a4c919698ed40804498adb5a2c7d8336891c4a2adaa0"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317124001.uasset",
@@ -1580,11 +1580,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317124001.uexp",
-        "sha256": "a636c0864eee2f385c8f3374cbc0d2ea9b17779fc0b929ba1a4a80731867b6d1"
+        "sha256": "27a3872417569780f4560e882114ab47054ca84454ed851cc1f72bfd3e2dab92"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317125001.json",
-        "sha256": "c74a85b83e269017cb71a0209a4f4f849d90c3a9ace547eb2f70ad09f0f060ca"
+        "sha256": "f7b9434887331bd9bed24c3c13aa8cba35f083fc33d2c0d841f7d5d9dad19601"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317125001.uasset",
@@ -1592,11 +1592,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317125001.uexp",
-        "sha256": "86a368ff0c7a92e6f50918a8a984b7cd6f7d1bb034e259d25e80152c2c959dd7"
+        "sha256": "d4c66cfab4d7b556b3777e9bed510b582de12fd570cb123d541ffc8a512ab52d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317126001.json",
-        "sha256": "a9ac57afcb6a0a801f4786e9047f6976ea8dbdf3da655faf2b3217cf8d509d5c"
+        "sha256": "81c5e2efbbcee4645dbbac6da3afb2f2ed81baedf36b7587fc0b762e0c32fcca"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317126001.uasset",
@@ -1604,7 +1604,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317126001.uexp",
-        "sha256": "0ac4377f430d2bd23ab4b65b2826895eeef204d2c786c11581b48b9d41b10383"
+        "sha256": "bae1b53c44954b41d726e7a6c8284c39857d6db9bd2f6be9eeca6026b397654d"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317127001.json",
@@ -1632,7 +1632,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317129001.json",
-        "sha256": "e04a7e4acaa48ac3937a57c72c92130b9126474642ab8a8c3e66add1bc968ae0"
+        "sha256": "e21a5dce3dd9304430ac22cb549bd4fae86839696ccb947a90d33fbb2e4cafdd"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317129001.uasset",
@@ -1640,11 +1640,11 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317129001.uexp",
-        "sha256": "1d5bf05f9f88549c06517785a1349df48e96a6cdb94b71188977fca1be7993ab"
+        "sha256": "fd359912f79363bd40bcdd47157537a4d2ef85e59a3d4085b941d5c4b8a2d1ca"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317130001.json",
-        "sha256": "97ba793c02536ce354d94e26db5d40a0cb57029fe517326df9a25a07cac4d4be"
+        "sha256": "3b932b6aa7ffece70e7efdb21d0d41fc82083044bfca9b50c648a47761d5ebff"
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317130001.uasset",
@@ -1652,7 +1652,7 @@
       },
       {
         "path": "Abilities/Build/CBT3/Perk04/MGE_1317130001.uexp",
-        "sha256": "3ba0caa3a02036e01b03f49856fdf68ce98463623e83559b21ff1803bd89d78c"
+        "sha256": "d710dc9a6e821b5abf7734b2198dc1ff97fe4c0f7839db576084ae6c3d7b62dc"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/1378030310/BP_1378030310_Weakness.json",
@@ -1688,11 +1688,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030150.uasset",
-        "sha256": "0a9f0ae244578d78656d73b66019404a6ce6377a21b1d425a4b79e16814d4184"
+        "sha256": "740a7994122e93ec1d7973ae4149228e25a661282ae2e628032a254b2b7bb1e0"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030150.uexp",
-        "sha256": "666a8c9cae568f008447aa5c514648e60a5614b413f88f4475f5b259e219cab2"
+        "sha256": "ce305cde1974c37653e9973f1b729f52a0aab3d3010493146350070cf872911d"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030220.json",
@@ -1712,11 +1712,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030230.uasset",
-        "sha256": "d27555d05311ff1068b1f87a60890eb128b3457c936b53d0865b8cac4d7396f8"
+        "sha256": "d50a9aac524493ab16d0cf5c35a3c50dccf657ddcfa2255cacdde228b41b07bb"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030230.uexp",
-        "sha256": "867facce3199340c4c3162e637da300a37338cf5daca9469a0df05178e22d2af"
+        "sha256": "2d6159350bc1f05ae028694593ebfa30851dbe31f9729bc16f1ddd85aead1b21"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030240.json",
@@ -1732,7 +1732,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030250.json",
-        "sha256": "b234a5a25346e5caea4c5602a7edf3b6825bd67e5f65b1f9f13411b712f8e1d4"
+        "sha256": "3ba6997f80b9e949cf0731230b21e446c8bd3f98648f8bfa03c9f3b9769bdb13"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030250.uasset",
@@ -1740,23 +1740,23 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030250.uexp",
-        "sha256": "abdf1342a026c51f45f560ec716e5a0bfc0d1198df04f27e920b9cf32876ed4a"
+        "sha256": "d2efe8810534192881214cd8cb1b6d7030395210b91303b4f94ebdd8369f130e"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030260.json",
-        "sha256": "88fdbcad4c26bee4bdac317e45e2c792ddf118397be22ec2f138498f1cfb23bf"
+        "sha256": "6e8a160465651fc0f14315bf816d0fb646ba2b8b80910064d8b2080366059829"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030260.uasset",
-        "sha256": "88f8046c9f381ee4c0f10f1e618af74c6a040737c63f16c74cb2f1d8823836b2"
+        "sha256": "040decd12af875f486e22d9af5517f5b7943238e389572cde721af11be87dcee"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030260.uexp",
-        "sha256": "19d416f265c446ae2833cfab68ced22d49fe85aae670bd4a875c5b4682ba7e08"
+        "sha256": "5f02c17d94bd3629b36ca0b049ba25dbed3f7ca78b299cb7190ea5aa78e6ad83"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030270.json",
-        "sha256": "f36246d01267dab913fcf246e515dc1e3de772877424a04b45b8f90e33cc5b84"
+        "sha256": "edb9f559366334faec6019051d7d8d4fa81defc896ef2b7bf13eb4c8b23fdefd"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030270.uasset",
@@ -1764,7 +1764,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030270.uexp",
-        "sha256": "5e917b9247742bf3f074b7437ebe90a995b9a9113ef807a1fa3219e742d7b6d2"
+        "sha256": "ff5f8f8d3e801ebaa973660ee28986d375c0f7a38e52e9581a851f981d35a623"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030280.json",
@@ -1780,7 +1780,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030290.json",
-        "sha256": "11cfdf458d5650494a02cf78b6a06c31e48ff6d63eb0d2023016082fe1240349"
+        "sha256": "e59c3c02ce983174720a5fac3cc94db644f184fa0fa2ee614dd47b369e9667a5"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030290.uasset",
@@ -1788,7 +1788,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030290.uexp",
-        "sha256": "8549afb90ee29463026210c613c589334e0a531a47010f65164719504c7175dc"
+        "sha256": "f3127b83f1ef46c6f7f8a2349a9335d834f57fc3c84c63f03fcf87f4129349b5"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030300.json",
@@ -1804,7 +1804,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030310.json",
-        "sha256": "1d567a9065a871a6093171574acc901561c644bbfa861e75ba6cc6d43f3e967a"
+        "sha256": "37c67772388ef841f4d40b7b1e82c11a86e8c268221564588157e918ad2f2576"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030310.uasset",
@@ -1812,11 +1812,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030310.uexp",
-        "sha256": "ad4bdc1cf79fdf755989625a5722c8103c89e0e40f008c719fce819ff7a31307"
+        "sha256": "1db8e47f5e5f18f5df96da3b07abe422975ca412c55abf79faa67af35b5a1907"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320_ForTeammate.json",
-        "sha256": "4226bc3862b6e86b37e3abd191e38ad5212d0917de4bd4b5c74449555b2317f2"
+        "sha256": "7100b65418f7748ac12616d24820af2dfd024445bc80904a73a612243f80d73f"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320_ForTeammate.uasset",
@@ -1824,7 +1824,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320_ForTeammate.uexp",
-        "sha256": "8e87373bdc7a31b80c325e0fe7bfeb442fc97667aef0363bdecc647015341d48"
+        "sha256": "2f73db35ee69c9754a3c6399bc6bc557eb5d1c3524a2cc710d0420a3392e7ffb"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030320.json",
@@ -1860,11 +1860,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030330.uexp",
-        "sha256": "6b0c96391205733755a622218d493573a7c1e4a7f283830ff81e5e6b0a2e0ba1"
+        "sha256": "351d5b4b4512e1de1f27ea21df11112b6ecd45a484f8b8822d002d581356a126"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030340.json",
-        "sha256": "b280c0528b177ff54740749423894028ff9263dcfe87fae25bb515b2254bfb50"
+        "sha256": "4aae803ffc13878f87442eb1e06893021d9a09f77dc11155b77e051a98d24226"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030340.uasset",
@@ -1872,19 +1872,19 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030340.uexp",
-        "sha256": "db5c7fd2d9c98ce0472b9121b3bede4ae0fec2e615032d9a095899960200f642"
+        "sha256": "5ad466c1825ff97160242cb82d9ff1e11e6f182c8b7c5e8da718be564c9f030e"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030350.json",
-        "sha256": "67ed62a83e47b99ff9f767bfb51dbd7f26fd1e4ab12f25d5caaef202b43464b2"
+        "sha256": "c1ec49969d06cb9e32d59ceb5a6f32134a183ce134c2e1a32f2110cbc3c7c7c6"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030350.uasset",
-        "sha256": "f6b17ed8c1954a534e65ae0a3cd733790113645b98b49bda78e0c5e090c269fe"
+        "sha256": "7b4ca1f08608c9f1592d086a9cd784afbdda3d8ff0e18f2d945a7357f4a58dc3"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030350.uexp",
-        "sha256": "79955a9920a79f169af51d179acacd22251197f26118bff323021b4300295d82"
+        "sha256": "bebdc70d19527a090c5202886ae43a16098d9b7ce60a4dffb845450299c3a955"
       },
       {
         "path": "Abilities/Build/RoguePerk/S3/MGE_1378030360.json",
@@ -1900,7 +1900,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030370.json",
-        "sha256": "424272475c498b31412ddaa1fde07144fd5f378d7eee940707f6f387f905b5f2"
+        "sha256": "b98aa86a5e9fadf1d9dedb07a16c5af3c9aaea36f4c5daa6dd06729e9534cb93"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030370.uasset",
@@ -1908,7 +1908,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030370.uexp",
-        "sha256": "a80be12d52bb55840861313a10e3e80e37f163e1deec64ee2756a80fb5421d3c"
+        "sha256": "0126dad33854383fc2757f7f8c918186c446a9dd3e4227aed198d892a7f5b803"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030371.json",
@@ -1952,7 +1952,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030410.json",
-        "sha256": "7f347e88bba45d886ac58adc85b4e123ba235951d292b9d62281fef9a2935a4c"
+        "sha256": "e7ad824ed7a5e3aa7a2a4fbd1dd40b4ce6c3f50cc33a7c2189a203913d6f1842"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030410.uasset",
@@ -1960,7 +1960,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030410.uexp",
-        "sha256": "12fde1cf22eb190153cb21701fcca985aa1446366c0f36404f8b692959990fe7"
+        "sha256": "2d43f1c9e6cc3083867fa652d1e9f9f6b43c4cce033060a83ec9fbf4adfcb226"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030420.json",
@@ -1976,7 +1976,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030430.json",
-        "sha256": "e01151e43ed36d85906d34e63da90e20f6ddb1715035e2de7cdce79e8b120f28"
+        "sha256": "088e44ecd6893b662f441fc60c435488ebe5ecdba9029508708e48ecc173ac4a"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030430.uasset",
@@ -1984,11 +1984,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030430.uexp",
-        "sha256": "f731bd3621a41dedd2a7a5258f576f8e0d78ac4e6c26da8f4b7af3c9038cb931"
+        "sha256": "9b709a403d92b29d57628bdec10732114ab0dbe109491cbd0b9a190e50c5e296"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030440.json",
-        "sha256": "1948ecc39031a9473a2e88eee8642d74b658479c9ec3501c258fb0d920810aef"
+        "sha256": "ed8982a17a6783655669e9c1db53ce6d5db8646b74437c538cb2c17f626baf26"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030440.uasset",
@@ -1996,7 +1996,7 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030440.uexp",
-        "sha256": "ad0684ff478e99fc1b38b4170fa1ea1a0af295eefccec77cbfe10076dc0685dd"
+        "sha256": "d5fecdc9f311ad7748283e7ffbb3b1d454250dca31ad8ba6691798db0191dda0"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030450.json",
@@ -2016,11 +2016,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030460.uasset",
-        "sha256": "923b2724b0f8163e8f50e54748530044debd48069d4062a6a497adc179281efe"
+        "sha256": "a44e1fe2c5bb692ca46d44b43da7dbe836b20f84bd0def06b2b0fe63e0ff0f7b"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030460.uexp",
-        "sha256": "62a62e6522177ba5cb089ddd182ce2da34ddf2976939469245c2b77e98cd51a5"
+        "sha256": "d67ce59edacdceeb8f9f3cfc58ae2e0313173c372f2ea158df598a00ac90f3ea"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030470.json",
@@ -2028,11 +2028,11 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030470.uasset",
-        "sha256": "ef3ceac1f761252dce7380df5cfd956519419c8719ff96fbe9d510c8dd83fae9"
+        "sha256": "658cac67642b41ab2e80d2b9abd5fa236154e1238100a0bba5749c6addf7b8ee"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030470.uexp",
-        "sha256": "2dc2016260a262665670199cd2077a8c7f0a0f04d244b7878ce029b72444c80c"
+        "sha256": "766ad895e001bfbe34cafaa7bebae837ddea79a569a143664cae36db92752c0a"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030480.json",
@@ -2040,47 +2040,47 @@
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030480.uasset",
-        "sha256": "f8b943e20091b9374f5b59cb2910c0d39560a7c0130294c32f8915c97ee3caf7"
+        "sha256": "c06960e87cbee3d9adcd7b041c64faf24d1067a36e4c1b241e4747fb19419715"
       },
       {
         "path": "Abilities/Build/RoguePerk/S4/MGE_1378030480.uexp",
-        "sha256": "68463e0028f9742a040ec85a9b9d9c1209058d691280f5de5d83b9cab65bf5ab"
+        "sha256": "af9797641e59411a76aa50ef2aaa6f2aa13dbfa1d961dc68481a87f3ec1c3967"
       },
       {
         "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
-        "sha256": "5d4ee1f7f051aa6181d8c74d5e34e8bfdeb393a5b301dc05eb12efbf04da0492"
+        "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
       },
       {
         "path": "DataTables/Buff/BuffConfigDatatableNew.json",
-        "sha256": "d1944d1fd18050e34007f8ded30e5bf9e4ea98f36a069e7016b46dd3db3dba65"
+        "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
       },
       {
         "path": "DataTables/HuntingGroundRoguelike/HuntingGroundRoguelikeWeaponModTable.json",
-        "sha256": "5cbb95d5d532db2b8509124125dabdb1e93e6862e1f2919e790934bf2bf0124c"
+        "sha256": "a11d49b85069293a3b410e391d44b6e68740a9a5a4096d415f846b856a617622"
       },
       {
         "path": "DataTables/LuaDataTable/WeaponModItemData.json",
-        "sha256": "b73282904b524ca767a848693e6e783c90c16a6b6126183767e69c0fb7d76b40"
+        "sha256": "802b9ebc3ae8d53ff210c6c15ce3de337d3b3cae9cb5f0fe743d0251b75b2eda"
       },
       {
         "path": "DataTables/LuaDataTable/WeaponModSetTable.json",
-        "sha256": "e4d2106bb6914e7b877a0734cdbdbf1e8154aed25e3d60b22facfc17c6a0f7b5"
+        "sha256": "4700d3ee23648e4cf748ebd8dfcfc15622012fcae30699645d0048a60ec4e2b7"
       },
       {
         "path": "DataTables/MGE/GPModularGameplayEffectTable.json",
-        "sha256": "6ffe985668574ef868c4f4637ff01e3bcdb6357c425f46de961fa46fe22c29c3"
+        "sha256": "14e0c38d1e55eeff81ba64e40d75a41f6b2685dd732be8390023686e08c92854"
       },
       {
         "path": "DataTables/MGE/MGEConfig_Season.json",
-        "sha256": "ce366f3b56ad8e9dddf83890dbf700fdb2ea58d38a4ecce337774c5845b988c0"
+        "sha256": "c4fa16fe74ca75db45d022f3d40756910eb09db0e2ffefc4851178e666883572"
       },
       {
         "path": "DataTables/MGE/MGEPassive_BD.json",
-        "sha256": "5abc9732987c2e1542c12ddd861fe6089a7bc3109b6fb15158d7f2c3f62f4a76"
+        "sha256": "bfb36fb885aa5794fd26e6cd7b3f671cdf5387b64bbc5b9d549360b1342a35cc"
       },
       {
         "path": "DataTables/numerical_config_playerskill.json",
-        "sha256": "456c835132f08c45ab53a68e66da5aa6b31ac227c86d7a8c380af711ef36c0e2"
+        "sha256": "22a58546093fba818042163b78cae7ab18645332fa275111b34c7572b350faa0"
       },
       {
         "path": "DataTables/NumericalSettlementConstantConfig_SuperRogue.json",
@@ -2088,27 +2088,27 @@
       },
       {
         "path": "DataTables/System/Dungeon/NewEntranceInfoTable.json",
-        "sha256": "2965deae657f3f4efc0bd02648e3893f45ff059abf3642ad6e7b3ce18ec07719"
+        "sha256": "640177c451ccb3073e66d4bdc356b63007061b0b5af64209811dd35bc6b7a224"
       },
       {
         "path": "DataTables/System/Dungeon/RogueAffixesTable.json",
-        "sha256": "d6a41b2ed245b394eb338fc72dad0a65003ea0643b1713e17aa48665aebb380c"
+        "sha256": "0a792382182569d64a21463f3659895824d6d94194dce18852c2e865c8246f27"
       },
       {
         "path": "scripts/overlimit/current-card-source-lock.json",
-        "sha256": "bc83ae5218c3ef5375cf6c881dcc36197015af87512171c01267f4eb1bc545a3"
+        "sha256": "3e4b0562cf22d56ed5b2b9bd31a9eb4727e8fb5af8704506210474a79c6d49bd"
       },
       {
         "path": "scripts/overlimit/current-rules-review.json",
-        "sha256": "22ca21a5817bb59b947f9debbf30fb46c531b2482091710a4bd9ecb4cdab3e4f"
+        "sha256": "cfe470deb78f47bc9f38e20b7ff58efb77f0d096871d3cd82228cac12d20e633"
       },
       {
         "path": "scripts/overlimit/current-source-review.json",
-        "sha256": "445bd3ae971618a66ce331900e9259608c8e877aa0ca37a5f0ef496c9249a42f"
+        "sha256": "8392f3e3cd502b3c0a5d8810d83f18b36a12f0e1f9800776ef14e22635733954"
       },
       {
         "path": "scripts/overlimit/preview-native-review.json",
-        "sha256": "bdd47b9f5fa97380fa8b7f6cb4a75ea69a350d98e1a20767fb568c28de768173"
+        "sha256": "ef22e7393c495c970b3aa098b4227dc58308ea835cbc2ae3490d0ea39d1e922c"
       },
       {
         "path": "scripts/overlimit/preview-ordinary-review.json",
@@ -2116,379 +2116,379 @@
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312032003.png",
-        "sha256": "1534b56c303dede9ccc25c22e82ec6c41aadb181ae673e703b8570e695460c76"
+        "sha256": "a49f53d1ee53ad5306242a848dd3b74e6f23c49652cfcdf71216ad942a2db8e3"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312038001.png",
-        "sha256": "01e84df99d25817f2b1cf7dba8342602725e22e2a39dd2ed53894911a84251f9"
+        "sha256": "6cbf0c2c4b6deb9ef8971189f82efcb5df106c8c3d18fd5e2af803ecd2a421e5"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312039001.png",
-        "sha256": "76fe6eb52470ca21471da6231395e77ffac5a1dc6a9e3690bfd35ca0377b7277"
+        "sha256": "a3d5dba8d20fb790758d751d616698be4d339e0a16439315df3b5099ea5d32ce"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312040001.png",
-        "sha256": "c3179f1f2165e45d055b4e799b440433203c8daf75f54dc391253a351a5d8bb7"
+        "sha256": "131919a8bd0c51c13d0cd7f71abd3d72477fa04b12440ff1387b01130f98327b"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312046001.png",
-        "sha256": "ebf46004585e8778661966a58959ca0af11ce964f70214a51cb8888f2250c013"
+        "sha256": "93ea649847dc8dd8675197b749b5a83858fe4ee05022f06db95a475b0e3ff1ee"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056001.png",
-        "sha256": "8247e356261e7ff9dcf4399e9acd68fcb18b48d9430fdfc46c8b908354b5ce55"
+        "sha256": "df5688c856bcb7aa777a0aa5743f6ff39c17962377625b34a6e70106909a2422"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056004.png",
-        "sha256": "a115accef5d94489c701646ef41d5d74751878fb47115f1b2382756019ee5b6c"
+        "sha256": "8e0038bf36004fb7f7d3e84d4c45c6ef5adad3175641489a55b224c419c5cc9d"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312056005.png",
-        "sha256": "3da4dc7d367099377227a503ff2c3a50703e04a6b43694e88b2ee76549a047f2"
+        "sha256": "ba4ed8d3447169ea78077b87ee2c576b3a60995fb0ae97e928e310fc58b47925"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057001.png",
-        "sha256": "0a1a42ed98b1d20bb7db23aec751968059c24f5789e35856b1b36ca9eb6d7123"
+        "sha256": "807a0f32f57be27a40fc8269a582a2d9ba1ba9829775bf157997eb961e37eca6"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057002.png",
-        "sha256": "a9c795ae1c09b900477ad36bd8844ee52cfa30f483907d4a68c63b9871067004"
+        "sha256": "5e0ea32c67cb71f09e96a4dc37d425768b7e1091da6fb08d0d26d78fecae4726"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312057003.png",
-        "sha256": "6283a1fb80cefe95ad70d47809910c3ce549b3a7565f70dcb4a7789061755d66"
+        "sha256": "2f74cb468868293f7d6ab6ce05f9131f3bf998bc4affb80d16f6b589b9228781"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312060001.png",
-        "sha256": "61657ab54c8487d9ba9a7694eac138d048c04ed67dd8ff148012f7e492c26775"
+        "sha256": "b8f0d5e5b03fb8d9ae09ab01bf1f8ed28a4b485a46e3f7691752183132c2c2d2"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312062001.png",
-        "sha256": "38fd489f2cfdf387adcb1f6eaee1d3c9c1d8ae945451b1313d45135a3381d7a6"
+        "sha256": "eb4e329cd7d3d7ae4239f57bec6ba92e4a3de95382336c84c84b025c4135fe58"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312063001.png",
-        "sha256": "b2a1b5a7d8ab651d4c8b40b58f55ab930d78f39cda7a7664454e175e4e72b45a"
+        "sha256": "a5ba5c8cb02163869499b385d510c57dba788a9ba988875e1884af65ff63974f"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312066001.png",
-        "sha256": "40a2c12564f28835ef4d89afbb903a03637b9848d1569531ea18ec924e8fee4a"
+        "sha256": "d171d84bf4e23c00b3dd44e2fe09e316bdc8627391e53a8ba74d1dc0036d3b57"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312068002.png",
-        "sha256": "3ec7f650f6d4347640f6d685033358bb1ee04b89fc8454ce187808d92371b14a"
+        "sha256": "c1ecd95fdbe2c6facd813b2a99d92dafaeaebe3d822916d3551bd857b29bd567"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1312074003.png",
-        "sha256": "cd419c4f8667d99563099e29c5ff3ceb0eeec007015a145b88d3b77fb784dc64"
+        "sha256": "5ffe88f0c22b79ef8323a75c27327dfec5a95beaf7c03360793073d5629e1937"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313031004.png",
-        "sha256": "a8811f53a648b72b82d86b1bc26dac4ee0195cf5d60bd23c2a7c97cb1a2647e6"
+        "sha256": "a6e84322ac8e47a03cf23e581289e42b2b40386b36bd73256c309c747b29628a"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313101001.png",
-        "sha256": "4b53ba23e107630299f79f2e38ffe6e544d2705f6f02d74d2450162899a857b9"
+        "sha256": "61ae5ef699a5ef06e5bf7aa114fa3c88a2d3b5459fe4c250e388ef8ad8fc8661"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313105001.png",
-        "sha256": "071af930007e45e1d318845b5a48cc2c4d0a07d3fd98628f5107abf64fa11ab4"
+        "sha256": "5b37163a42dc04b3327e9907be38b9de095ac8affb3beae5b499780e18d2807d"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313106001.png",
-        "sha256": "cd24146cb884c936d4367375e1b960e6e100113d9cab26f1d4eb90ab35ac5d9a"
+        "sha256": "39628709a00eb4ed2c2983ce5c6a9e8ccac88f415994ed969dd26551790b753c"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313107001.png",
-        "sha256": "d49a0a4f9762d0a34a949ba833cc2697c1b51ca472363cced03ed8238faa53b6"
+        "sha256": "a845531ec5f7ec8fd02daae18298316d2bef8280939f28a7f70b151a865471cb"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313110001.png",
-        "sha256": "03d10151e83fabed25f06720d23791f2edbeab569761d23b92cd1d497ccbbb61"
+        "sha256": "12bb1a676efad2854c873406461ae55bb81c7eaa1d6717808a2feb899c5a0951"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313114001.png",
-        "sha256": "35a92e456ce611470104f1d0911dbd325b1cb38d5f5629eab240ff3d177b9d9c"
+        "sha256": "3a6764eb59bf8153bdac386dcee2e77fa8ec9b0ea9294936801e455a2b125c15"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313126001.png",
-        "sha256": "1a615f745b862786a5a2229418412fcf7b81ea35f9d9f1424cbb40da9ae0c1b4"
+        "sha256": "dca9234d1994a81e781d3f61af3537534bf4fce90922411545eb64111e9fb982"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313140001.png",
-        "sha256": "902b6895012b9f3604e45f015805bcef9209affd7d18f0021418aa9bff746d00"
+        "sha256": "02d8545675038609a164dd917f4020d03919142395247e4903eea03b1905584e"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313144001.png",
-        "sha256": "37437aabf8dee180906cf166713006ec872a53066e13dd51c4d96ac24ffcea4a"
+        "sha256": "c154e0484d84b40cf3b7496f981ad83a843620f87e7b964fd4080301b3b8f566"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313155001.png",
-        "sha256": "12f96ea2ef704804785abd91be69182f16ba10e9f8a34b1219c567428da1ab5c"
+        "sha256": "ac4b01323ff36b41a5ecc50e636ccd565d4de05e211222a5cdd1db084443f25a"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313166001.png",
-        "sha256": "516ad74e1cf81099e184d6bf7f35a9ceea6cb5cd135ab174b8d182e882ffbfaf"
+        "sha256": "05941e3b5e782ba17922a71854819a892b3b86624c9387b21cb57c3a4c23241e"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313194001.png",
-        "sha256": "47b90d9a04b80bd7aacfa20858c6b6c9b532b6296e860f7eb373027e764cc9bc"
+        "sha256": "bb07894b3c941e5a27ea7169eaded8d1adf49836bc0561e32538fcd4998b1f47"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313195001.png",
-        "sha256": "ee502dc9d7a801b6471763bf43dfe77b7a35fbe3e7493d72d16becabd273e10d"
+        "sha256": "3e5b01aa89b9041d1fb199d23da12053657eb84c2728649b7bdfd160c031b409"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313209001.png",
-        "sha256": "14328bd712a5dba1da122a673dd2bb0ed9ee7aafcdf007c9c35682c3f216c3f7"
+        "sha256": "058c71f11a579d7f00c22d7c365b53f18957d55b8fa8428f100d1533d5c8f9f3"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1313210001.png",
-        "sha256": "7819530bd900683951dee619cdb412544ce89b2ad262497b6d0923df6514bf16"
+        "sha256": "670e5d5cf597e7fe9c92e5cdb519b5384f12aeabd668e034ad952dae7e4440c4"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314108001.png",
-        "sha256": "2717ee6ee2be04abcd5c19bf723be406ac0160ec4a1446cefc5d9b77d5a22b44"
+        "sha256": "4daeb4415b9ce2fb443fa6206468c0cbe947f53f3f0b0ff17b0d7d799ae2bfac"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314112001.png",
-        "sha256": "cc99089273c2daa07b43747043b2e41286a637f9ee3e286479f511a614259368"
+        "sha256": "ba5a18b99d234536330fac2c6cc304541758e927f94765efb6e08a78cf2cb31c"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314116001.png",
-        "sha256": "26012278600ec4f2f0c0e7cad334f6eb6260dbd30a9cafe7c2de050ad8a3e338"
+        "sha256": "d8835cfd68f388f9032dd9148714abbee30002774e21e635468b90fc06b9db33"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314118001.png",
-        "sha256": "37f25836af92c4b37734c4834f0bb6823815b5ba3622ab58f02a1aaa02cdf79c"
+        "sha256": "cc9b65d879cf4cb95a36f1f3394f7f95be8f5b9ac382fc4c18abd421c7da62b0"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314124001.png",
-        "sha256": "1910b9e9d6bd59d93b1d59cf5548914f09ab0943b5e4639449a63ce08a0e0c18"
+        "sha256": "f1025bbeea97afe1ce4627c1d38b913aec3f83964ea2bb2952d7cd15aa0369bf"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314126001.png",
-        "sha256": "3cf4e3f220c5ea1745855af5824eb9bd6ccf85d625d77d5bed919a56e2d810f8"
+        "sha256": "4196ad544c3e0d82e1bdb0fedd8f44d702bfe008df57a4918524ecd91e3ceac2"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314127001.png",
-        "sha256": "7ea4dfb97206b5409687c6cfc7c8d6c6ddd24024ad577aa1bb8b59effe8c6cba"
+        "sha256": "37bfff8a58ac32774ffadb5d2827bfc4bb80e1d013f0c827aec3be5b69086cd1"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314130001.png",
-        "sha256": "9cd2c3a26172ec94d5aa0ffe4ee763b582594585a10d2dae64c6a1ca9ac60c65"
+        "sha256": "20d4f95a430d6b4c1ef3041b943f96eaf60c22d0ae6cf06c4bb529ce8aa676ab"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314132001.png",
-        "sha256": "f47cb51bbc5a1147e31610bb1e28903557689436a3d300e0d00469715a01623a"
+        "sha256": "30a096822f731cb95d70f4e18c668a4d348b642e9edfb3cfaee784ffa1898808"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314135001.png",
-        "sha256": "3102dbea36ca8058f7a64441f97f122a91330f74841214b8504a369edef6fc47"
+        "sha256": "b00d9cce0c8d42321b97dd919f30593aaf20f80f51ad916e28d470a6ab56dd80"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314149001.png",
-        "sha256": "8189983aedb19d54e8c2d0f5ac0029da889927f74083ced50f256a8b4f9592ad"
+        "sha256": "829cd74655c7cf1873b6a432aebafaaf367e493917f558736f39b22875d3899c"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314190001.png",
-        "sha256": "bcedfeab8cdd8778feab95d135c4e4342cb0c042bc409cfb4da1e9b0b24db481"
+        "sha256": "ccafedefcf6139ee0a9d8c016862380283854e8afb52b2af14dc665b48e14e89"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314192001.png",
-        "sha256": "df4bd9573185b3e70dabddc3fe4f7ae0010e6622257a5bd24e239b063a3fe40d"
+        "sha256": "549c723fdd7cb4900ee23b1e08b2e06527893496e59a86138cabd3e928f1a57b"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314193001.png",
-        "sha256": "98b7d76c17996a8bbdd39c813161fb35080807a847494bbaacb309a52f3d8580"
+        "sha256": "4cc540eacba8d6e12299c2496da76397a7c7044d09a4abbc6df1ec89c00801b3"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1314206001.png",
-        "sha256": "06b3be8ccd40a5eef4785bf61f88d23fa37fc4ee804ebde3efb745e32eca3b4e"
+        "sha256": "1dabd2bc720fcc693d033553072e3ce198a51e351c59b48afb9ff332495eebeb"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315103001.png",
-        "sha256": "0642e6fd65273854ed8cfa9a15673e297d59df1205775406ad1558c657038386"
+        "sha256": "79b2fc940a398d760ac7213d7579f181c72b2de749bdc73d2ad53d8dcdf3dbc9"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315108001.png",
-        "sha256": "6d55ac4816f49b55eb3f1f5ff1128f3fc92f27d25cbee35b00fb27ca1efb71b5"
+        "sha256": "3ccb30299abc98cb512978ce5bcb8258c1c8d58768a1ac6e51c40d81412c9f91"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315111001.png",
-        "sha256": "a68ffe8ad9464cebd28efd242a9cf18009d74b2f09dcc83082dedf27d95a1abd"
+        "sha256": "517ff3e47ff7d74bb3c81ec0af44d4c1ebdcab92afbcc262434df0882af77647"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315114001.png",
-        "sha256": "b4865de7313b42454cf904bf5e6ad07955d71aee139f143c36abb8b04e29bd08"
+        "sha256": "552d44e1a88bf898154325a8b322732dfe14f711efed0d4352c3600519af62be"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315119001.png",
-        "sha256": "042add2d5e27803c2fddc761e4c26c09713b3ccbf27df797561c94e0e9da1035"
+        "sha256": "41072f246abfb78e16f4e1d38d16a19ae4283c935ad4bf9a2cbc497bcbe754b2"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315120001.png",
-        "sha256": "3595db0c5f0aa3d35edf98f3de12938508cbc66ec3a81c26a61133594bb62fb7"
+        "sha256": "78c5d452354caf9a5bd1794bf8278ce25232adc4d5b604f22c041a84143eff96"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315126001.png",
-        "sha256": "382cfa4c59eff62e796377bb2df0dc96adbd8c369a47a16f32bc53c182e30eff"
+        "sha256": "c65c9cd252c6b6cd473abc42a05ecdb2583a74e99a07edc371a2e421e0cda55c"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315127001.png",
-        "sha256": "9d627b8f43e495e03b0ee092acab6f0751d110e74bad0b75df47adde55582f81"
+        "sha256": "f4e42a468db114442633dc3b64426838a9afe4b5595f029533c4f759f7147d46"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315132001.png",
-        "sha256": "51691c57e51e828cf61e38e52087646fffd1db8a34812030465bf48878d5d88c"
+        "sha256": "44285759b7c6add2182e1b4ed9f9de1af0031f979c628a87635a26c44de5454b"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315135001.png",
-        "sha256": "81f3600e2b22c121d614fad1fee0ae99f0032b65985580fd308575115e9c95bb"
+        "sha256": "6f2d3aef062e4a14d00330691fed2f9537b917345f379689dd54d7b34b8251f4"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315136001.png",
-        "sha256": "80b981fd4a60a6078f4c8e77f6cf33293ce6d95bf57117b432c5be7d5fd8a2b8"
+        "sha256": "a126fdea4301f2603397cb9ae31ccf6ba3f0985f3a621a4b4e2a59f47971501d"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315139001.png",
-        "sha256": "3dec72f03d18789ca261f851dbf8ad6a39f992ad36bbf34ff56914f78a7832e9"
+        "sha256": "aa82ac1b721803ee7262324339c0f86f6a017960f105b9b5520fcd8548a885fb"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315143001.png",
-        "sha256": "8cbea639efa80be569d91c0a1dc4076db489fa206da07144923fffe583423823"
+        "sha256": "5565215b69fe7c0758f1405a1f6ce245efe96b9c8c6f0109d398e7f84aaa7c24"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315144001.png",
-        "sha256": "8f120f0ab7f5b74e66a9b63ffd8410629a868f590ae6bea892e79b134864a93f"
+        "sha256": "23d3920fe4cc3bd827e9c8f1f51b5c1387c74e4d9d2a3da8608d244ba50b088a"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315157001.png",
-        "sha256": "c2e1db65c0cd693194382ed0234bc637112df9e57076130988f3be37a3e689f3"
+        "sha256": "be6309aae4898e74960fe23cb02daa298f168c626163becf286159fbffc38b11"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315170001.png",
-        "sha256": "e65303c0d7e93ab36c16272301c66b54291e5381b6ba31b270414918194624f6"
+        "sha256": "cd1fa43d2217d56f572d7f0ab857050bfd14c1cbec6feb1dbacb354f69088994"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315171001.png",
-        "sha256": "22d9ba707801cffc55ef924c6b3521715eb4d78a156e025c4eabf77ff3eeba22"
+        "sha256": "3611e73b20a57016a15899ff7e0ddb2c4fb5a6f83d790924e20a74f5de8622cf"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315181001.png",
-        "sha256": "7d77d93173f9a9a17ee5a64baf6d45b3ac0b2c96d243ad8f4289abfd2ac3ada1"
+        "sha256": "b928c8393882d7fafb1d1effe4527a3b00c166ec6054e81d9c914f95ab6b6c5d"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315200001.png",
-        "sha256": "6640357ab019b9a6de3121ae59db28dc5dc1308c576dbf9deaa7c9a3a232e3c6"
+        "sha256": "879d3a367ff7cb4dde256d0337d3dd71dcd49b2081197592990144f938020695"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315202001.png",
-        "sha256": "6efbd4619923ae5fb43a7a1282e78e22a036ca13d5f393b5d13d57b44854079e"
+        "sha256": "6aa070fe3b20d730fcc25f2132cdd5eda75a28aa31eb88f7e3203998779b1a23"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315203001.png",
-        "sha256": "5a53fe07425f12e544fa32d4121b5824b78f6755dd1706df0adc6b93bdc04705"
+        "sha256": "2ae0287e275c02cdd30fbc4e6161cb1ac402b9ed4f59fbe1f5b9471645f16985"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315229001.png",
-        "sha256": "5ab800c915d4b67578cf5399c6e58290a7421457a5052a60ef034a608b7d7160"
+        "sha256": "8502000584c63e56388f8310833c6729aa94705d12dfbe302dfb84d6b58aaf76"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315237001.png",
-        "sha256": "805f67bce15f585c579edcc844ff65f46a2a9260b298f7cf470c79bb21ee1631"
+        "sha256": "ce5cfe6cb22e5f8421c7818595820f74b1240e6e481e40b1954156c74ce3571c"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315238001.png",
-        "sha256": "c71032136c5f684d121531453eac3b2a47c952f8990771b76bb237aadd0516ee"
+        "sha256": "b3aa4da21f02476304743341ed08bb9ebad92ddcc10e94ae2ee92d0d5bade8ab"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315239001.png",
-        "sha256": "1e1ed7698744a67d8a334194b14b3b1e972f96ef79d401c47033e77eb50332d4"
+        "sha256": "1fadd34a42968d821258efc36f4520a0161dd5a87022884a9d45fe4b385980d0"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315240001.png",
-        "sha256": "4a26ebde6cadf5d7cb6d08fb232f316ae2571805aafa4bacfb66f12152b9abce"
+        "sha256": "69c2a33397667ea75576582c688e69fac77253b82cd9562d8732e57420e7f9da"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1315241001.png",
-        "sha256": "4cdf44e9a0cfbc53a26f7f1e0ba59540296e05f4cd6c6a0bc364b2b079c9c40e"
+        "sha256": "fdaea7bd2c47f92de5a3fa779e064e6bb1f7b10e9700f07a5bfc13bc6f3d49c2"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316103001.png",
-        "sha256": "9e09c98503a628d9dc84293f774fd8cf8b164653ab53593b9e6d65ae105fe1b7"
+        "sha256": "638cbf1742cdefa3062be512bb7da48bacfa047b28a1af6f628b6f247f57eb5b"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316107001.png",
-        "sha256": "a656a324565130b19d1f25e0e41969f7425292bf2eff4f455f2d81d048ef3325"
+        "sha256": "ecc34c93b42921b12647e942c36fb132638ecb74075134dd2b1a177afc6c0642"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316108001.png",
-        "sha256": "c87e73c0c7f26fa0ae2bc1a6b7a31b835176cf947e4abba977e672672c182c28"
+        "sha256": "9bb0d91d291737a4b183d485270033dacf0c974e4a141faa03a39a2bf537697e"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316115001.png",
-        "sha256": "f1090a0973507cc84aa464d89b5adff94f763a19e28992e045da15050607d585"
+        "sha256": "88f49aa3f8c12ecb21914eb1f640d17e931b3970451e721e4079ac9f09e15c44"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316155001.png",
-        "sha256": "c2eb6e18e906e444f631afc9812b71b199cdd68e0105899d1625e7e34e543334"
+        "sha256": "4383ca30f063e2ebf91dc718ebbddc101a2bdd513c2787354e4b5a1fa45891ca"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316167001.png",
-        "sha256": "87fa4e7416ab6f7eeafa3cf7a4ed2d3c12e1483de7781f9ad7b98e4755ff70b1"
+        "sha256": "a36f38192e453dd20b60a9375eeb4678f6ab9e1ced681099bacb7102a2e00610"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316168001.png",
-        "sha256": "3e670477968f50c7430b6491824d909518bdfb093c7504205b4d4084cdf285d3"
+        "sha256": "aed35928313e35697b4f38d75b0f0fc7adbd98f4b5dfc66919f8340a55d56360"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316174001.png",
-        "sha256": "ea0ebfd4881298516b90da227a1707fea63555426625ff6b723b33261f0f837b"
+        "sha256": "0377778c84e535957bb342b6da31c1def2c7fc0db7ba46cecc8eeaa12f20f805"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316182001.png",
-        "sha256": "00713a64a359ec7c78bf123afef8423ea206ca084142f16f1773bb6881e27ba0"
+        "sha256": "e6a844e957f2bce34534ecd919e2365de5417c5bdd12dd68f02a7fcbee31c4b5"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316183001.png",
-        "sha256": "507a42abbab0224c6b0761afd834ea42a82938e8d3e143f22048cfc68f4475fe"
+        "sha256": "ba41cac89a7d624643df555d0996d243bd0dda259ea12a05b73af9d1d342a6af"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316192001.png",
-        "sha256": "40b0e746c0a5bb20a548cee6f064292a46f782932417dfafbd52928d9952e7f0"
+        "sha256": "249472a2ffdc101980e9bdd0ccc45e6c9fca04137e175bd1256afd05721cecfd"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316193001.png",
-        "sha256": "88ff97596bc79c8a2be506d86ada2dc93a0f5bd26bb0affe63e24e15e821b56a"
+        "sha256": "d7559928286646b0552618b69dbfcd4bbec97cb03154278cfd6f32b0bde752c1"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316195001.png",
-        "sha256": "bbf084ae43e690ee8a53af5a3d06ef0a98d95d65f7a080440bc45031bd5be38a"
+        "sha256": "82f1625c6670cb7be8047fcc679747ec1dc953b71cbece0334b3110b62622885"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316196001.png",
-        "sha256": "690029004b15fa1e4c73082dea942dbe3ac9b9abddbebd7c9023a93f06c5889a"
+        "sha256": "b0625efe1dc11cd50bddeb8eb261e36697cf23451ccf9f4854dad14b76c0e277"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316197001.png",
-        "sha256": "682a1e12e1e0d38f1978e9e164658435f5a2f67ae29ed4aff551f4b491ad1525"
+        "sha256": "d4f43c4a3fcd7425eb2e5ca6ae12bee4f6967d3de4af527b9220dd4314ef1cbe"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316217001.png",
-        "sha256": "c8f6b0f8918645e5d45da5ad6cb3b28b8e1400fbd011772bbb69ab73e54ddcee"
+        "sha256": "ce59b2aea01c6b670011b5cb0fc756de7f5cefebd5edadb3e64af7ea3c1c5b65"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316219001.png",
-        "sha256": "a32bfe95d56a90e2b28ed06a82f0347535e6cbfbb0d9832e8f399ff4ba9a7fde"
+        "sha256": "bfb3bd0ed8da548a0a8c4c24bc47e7ac29b29d1da7325b48e95e847d3647389b"
       },
       {
         "path": "UI/UI_Textures/Icons/Rogue/RoguePlugins/T_Icons_Plugins_MGE_Rogue_1316220001.png",
-        "sha256": "3cf1f7a7949fd07d73a9fc26e98a5b759669e821c15319ee5823dc796ea6f7c0"
+        "sha256": "05d616e6b676cabb24604234564c57d16d09b5b47b918b385e2d918c76deaf54"
       },
       {
         "path": "Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068002_HSQHY_DarkGoldPlugin.json",
-        "sha256": "cc066971e310367e1bc32a850214939cde93ae36acb32b37cd2d76129f9b94f9"
+        "sha256": "7d43b9c8b94394c1e3a822e9e8f2ddf5bff7d4fc8ff9f8dcca08ce536db70544"
       },
       {
         "path": "Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068002_HSQHY_DarkGoldPlugin.uasset",
@@ -2496,7 +2496,7 @@
       },
       {
         "path": "Weapon/Data/AutoGLauncher/AutoGLauncher_20016000011_null_HSQHY/MGE/MGE_1312068002_HSQHY_DarkGoldPlugin.uexp",
-        "sha256": "65be4b69ea9c7fe07aeab8404ff94f3d04a01107965d57c764c5ac1907668073"
+        "sha256": "8b40911d50d54a8eec5ae2891cbc8ef06bd8362b077fdfbf8608af5783980ed9"
       },
       {
         "path": "Weapon/Data/DMR/DMR_20014000005_WBH_SSLS/MGE/MGE_FanBu_SSLS.json",
@@ -2512,31 +2512,31 @@
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057001_KUWU.json",
-        "sha256": "0b3f619c197963cc4a1c7653d7a2373a056eae1d65b327e2c47feaa690d0f17e"
+        "sha256": "3f0e1848d35feac1533820cdf7d8f8abdf732a8da589442030c520c5c88bfbdc"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057001_KUWU.uasset",
-        "sha256": "5cef271e2dcb4aadf0c1a5531063a24560ea1ad8054e9e353297d58c842cc206"
+        "sha256": "a04c8cccacd48994d10724e3c4859ac6b53cc4c1b9f40f680db419657cd2581b"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057001_KUWU.uexp",
-        "sha256": "1952bd725a9d653cf9757418a2842268ca789da61b358efd406015b2468f3e19"
+        "sha256": "aa2d8afe97ddd49ea2e33cd7d055fdc24eb50c3563e50ea340088d58bde444f9"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057002_KUWU.json",
-        "sha256": "c0a5626f205791c9def0b0512df2d831a522e458076367653ecd4c0de80a463f"
+        "sha256": "9588474fa8a449c1d2ea1b138bdf3793455fc4956deeef33aa62b8eb58adc746"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057002_KUWU.uasset",
-        "sha256": "ccee7b2798ee42015e371c8d7eca932971e067bca182637975317c335f4300cb"
+        "sha256": "0211a760675e11f8a08d7f5890ba99451be98965c41bd6f1b712a48af22f9033"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057002_KUWU.uexp",
-        "sha256": "aff19861eb3e62e860e53aeb9996391e7b7b6e00e6c076f9fb60e900b040055d"
+        "sha256": "dd447bc57d02838dc9f91c36ee8eaf31d86897f634f35974ce99ba5ca04b75cc"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057003_KUWU.json",
-        "sha256": "0d16157139c8d1caa4ea43a8fd91968b0d7af642f1e7e7cfb295a0eb689e08d9"
+        "sha256": "543b1f4ea8424e6f80bc0ed427d0d7b7a1d7a2426e54573582eed3fff9408a79"
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057003_KUWU.uasset",
@@ -2544,7 +2544,7 @@
       },
       {
         "path": "Weapon/Data/Hidden/Hidden_20019000001_null_KUWU/MGE/MGE_1312057003_KUWU.uexp",
-        "sha256": "efea1a29604c113f159ac39389c8012d584af8010a828923d1e53e5ff9896dbd"
+        "sha256": "e738b5ec62f43f851dcd725559837e75158991d9552422914a7d0c254cae27e9"
       },
       {
         "path": "Weapon/Data/MG/MG_20006000006_WBH_YMDH/MGE/MGE_1312038001_YMDH.json",
@@ -2608,7 +2608,7 @@
       },
       {
         "path": "Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312063001_JJSS.json",
-        "sha256": "5eeb0df9a25e3639fcd333dbd2c689199a5edf695ba8ff2bd2bc3aceb8505776"
+        "sha256": "7e7be9056e3476e33a8e9ef3676148a4b4827b570232ef17d277ad78f5f5021f"
       },
       {
         "path": "Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312063001_JJSS.uasset",
@@ -2616,7 +2616,7 @@
       },
       {
         "path": "Weapon/Data/Rifle/Rifle_20001000024_WBH_JJSSZS/MGE/MGE_1312063001_JJSS.uexp",
-        "sha256": "deaa65e4c70a6d318feade3a4b3007572bb2048bcf59c0bddda6fa2cf21caac6"
+        "sha256": "b8c437c727ae1280f1ec9d5db303d422a972d3210d1394072b6f419a293ab024"
       },
       {
         "path": "Weapon/Data/SG/SG_20003000011_WBH_JFZL/MGE/MGE_1312032003_JFZL.json",
@@ -2624,11 +2624,11 @@
       },
       {
         "path": "Weapon/Data/SG/SG_20003000011_WBH_JFZL/MGE/MGE_1312032003_JFZL.uasset",
-        "sha256": "b1b447f41f4ac58ab45c32dfafba6edacee1dbda22de93d5edfec1858a4186de"
+        "sha256": "074d058e7ee901a7e88c45702a1189345fec7eafe6bda8d138679b20b7790a41"
       },
       {
         "path": "Weapon/Data/SG/SG_20003000011_WBH_JFZL/MGE/MGE_1312032003_JFZL.uexp",
-        "sha256": "05c47065372c3587553428f1ddcb2a8245a7e5885dbd94250dc50dd8824f121d"
+        "sha256": "976cd644c9353df0238ab9aea7d161ae6c1f5575053e99f164dec96930ebe78f"
       },
       {
         "path": "Weapon/Data/SG/SG_20003000024_null_YYZS/MGE/MGE_1312062001_YYZS.json",
@@ -2656,7 +2656,7 @@
       },
       {
         "path": "Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056001_LYXW.json",
-        "sha256": "26c5372657f358f103e8a3ff36fa4fb71a9a4aecf4626ed530db950c34d36234"
+        "sha256": "20e6aa1226bfc4842617a7c293e70876e2088715bc350f08720ba977dc16de76"
       },
       {
         "path": "Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056001_LYXW.uasset",
@@ -2664,7 +2664,7 @@
       },
       {
         "path": "Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056001_LYXW.uexp",
-        "sha256": "6edf24c6c108d982e8cec97a461e101f2d18d14dab606d057e80c7f05d35d2cb"
+        "sha256": "1707aab889dd8de51508a30efb1b45e816036472886ce5a36f98f426475b4b2e"
       },
       {
         "path": "Weapon/Data/SMG/SMG_20005000034_null_LYXW/MGE/MGE_1312056004_LYXW.json",
@@ -2704,15 +2704,11 @@
       },
       {
         "path": "scripts/overlimit/current-announcement.json",
-        "sha256": "c26067cdb8198db0c2b9405732cd71f0694b3ce1abd1d27584972d62924d0438"
+        "sha256": "dabdbbe5abcbacc70e5160ec0306b21aa90b96d9f5e85bcd9932b847699eea66"
       },
       {
-        "path": "scripts/overlimit/fatal-explosion-evidence.json",
-        "sha256": "0c1b55462225c71f50cb3cb8c6d7dcacb0a4f6de2ad585283b11b5d536fb651d"
-      },
-      {
-        "path": "scripts/trigger-damage/current-evidence.json",
-        "sha256": "17efe77613b849543fe9b1ce4537fc23dd9471926ad77e2504e9aa6c1545b00d"
+        "path": "DataTables/numerical_config_composite.json",
+        "sha256": "7fc9606bc86f95690f371a3787a1ff222f5b4510f571dd05812281296ae5d344"
       }
     ]
   },
@@ -3804,7 +3800,7 @@
     },
     {
       "id": "1317105001",
-      "name": "物法互博",
+      "name": "物法互搏",
       "description": "射击叠加武器技能伤害，每层提升10%，最多60层，持续8秒；武器技能命中叠加射击和爆炸伤害，每层提升20%，最多15层，持续10秒。",
       "icon": "/icons/overlimit/cards/1e1ed7698744a67d8a33.webp",
       "quality": 5,
@@ -10106,39 +10102,13 @@
     "timezone": "Asia/Shanghai",
     "periods": [
       {
-        "startDate": "2026-09-22",
-        "endDate": "2026-09-27",
+        "startDate": "2026-12-17",
+        "endDate": "2026-12-23",
         "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "壁垒",
-              "狂战",
-              "瞬暴",
-              "狩猎",
-              "叠叠乐"
-            ]
-          },
           {
             "name": "樱之城",
             "activeBonds": [
               "壁垒",
-              "狙击",
-              "爆韧",
-              "狂战",
-              "瞬暴"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-09-28",
-        "endDate": "2026-10-04",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "游击",
               "爆韧",
               "共振",
               "狂战",
@@ -10148,157 +10118,21 @@
           {
             "name": "樱之渊",
             "activeBonds": [
-              "游击",
-              "壁垒",
-              "狙击",
-              "狩猎",
-              "叠叠乐"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-10-05",
-        "endDate": "2026-10-11",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "壁垒",
-              "狙击",
-              "狂战",
-              "瞬暴",
-              "狩猎"
-            ]
-          },
-          {
-            "name": "朔望计划",
-            "activeBonds": [
               "狙击",
               "爆韧",
-              "共振",
-              "力场",
-              "狩猎"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-10-12",
-        "endDate": "2026-10-18",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "游击",
-              "爆韧",
-              "狂战",
-              "狩猎",
-              "叠叠乐"
-            ]
-          },
-          {
-            "name": "禁魔岛",
-            "activeBonds": [
-              "游击",
-              "狂战",
               "力场",
               "瞬暴",
-              "狩猎"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-10-19",
-        "endDate": "2026-10-25",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "壁垒",
-              "共振",
-              "狂战",
-              "力场",
-              "叠叠乐"
-            ]
-          },
-          {
-            "name": "樱之城",
-            "activeBonds": [
-              "游击",
-              "狂战",
-              "力场",
-              "狩猎",
-              "叠叠乐"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-10-26",
-        "endDate": "2026-11-01",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "爆韧",
-              "狂战",
-              "力场",
-              "瞬暴",
-              "狩猎"
-            ]
-          },
-          {
-            "name": "樱之渊",
-            "activeBonds": [
-              "游击",
-              "狙击",
-              "爆韧",
-              "力场",
-              "瞬暴"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-11-02",
-        "endDate": "2026-11-08",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "游击",
-              "壁垒",
-              "共振",
-              "狂战",
               "叠叠乐"
             ]
           },
           {
             "name": "朔望计划",
             "activeBonds": [
-              "游击",
               "壁垒",
               "狙击",
-              "共振",
-              "叠叠乐"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-11-09",
-        "endDate": "2026-11-15",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "狙击",
-              "爆韧",
-              "狂战",
               "力场",
-              "瞬暴"
+              "瞬暴",
+              "叠叠乐"
             ]
           },
           {
@@ -10308,109 +10142,15 @@
               "共振",
               "狂战",
               "瞬暴",
-              "叠叠乐"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-11-16",
-        "endDate": "2026-11-22",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "游击",
-              "壁垒",
-              "共振",
-              "狂战",
               "狩猎"
             ]
           },
           {
-            "name": "樱之城",
+            "name": "大都会x灵笼",
             "activeBonds": [
-              "壁垒",
+              "狙击",
               "爆韧",
               "共振",
-              "狂战",
-              "瞬暴"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-11-23",
-        "endDate": "2026-11-29",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "狙击",
-              "爆韧",
-              "狂战",
-              "力场",
-              "叠叠乐"
-            ]
-          },
-          {
-            "name": "樱之渊",
-            "activeBonds": [
-              "壁垒",
-              "狙击",
-              "共振",
-              "狩猎",
-              "叠叠乐"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-11-30",
-        "endDate": "2026-12-06",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "游击",
-              "壁垒",
-              "共振",
-              "狂战",
-              "瞬暴"
-            ]
-          },
-          {
-            "name": "朔望计划",
-            "activeBonds": [
-              "狙击",
-              "爆韧",
-              "力场",
-              "瞬暴",
-              "狩猎"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-12-07",
-        "endDate": "2026-12-13",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "狙击",
-              "爆韧",
-              "狂战",
-              "力场",
-              "狩猎"
-            ]
-          },
-          {
-            "name": "禁魔岛",
-            "activeBonds": [
-              "游击",
-              "壁垒",
-              "狙击",
               "狂战",
               "力场"
             ]
@@ -10418,88 +10158,26 @@
         ]
       },
       {
-        "startDate": "2026-12-14",
-        "endDate": "2026-12-20",
+        "startDate": "2026-12-24",
+        "endDate": "2026-12-30",
         "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "游击",
-              "壁垒",
-              "狂战",
-              "瞬暴",
-              "叠叠乐"
-            ]
-          },
           {
             "name": "樱之城",
             "activeBonds": [
-              "游击",
-              "狙击",
-              "狂战",
-              "力场",
-              "狩猎"
-            ]
-          },
-          {
-            "name": "朔望计划",
-            "activeBonds": [
-              "游击",
               "壁垒",
-              "狙击",
-              "爆韧",
-              "共振"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-12-21",
-        "endDate": "2026-12-27",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
-              "狙击",
               "爆韧",
               "共振",
               "狂战",
-              "力场"
+              "叠叠乐"
             ]
           },
           {
             "name": "樱之渊",
             "activeBonds": [
-              "狙击",
-              "爆韧",
-              "力场",
-              "瞬暴",
-              "叠叠乐"
-            ]
-          },
-          {
-            "name": "禁魔岛",
-            "activeBonds": [
-              "爆韧",
-              "共振",
-              "狂战",
-              "瞬暴",
-              "狩猎"
-            ]
-          }
-        ]
-      },
-      {
-        "startDate": "2026-12-28",
-        "endDate": "2027-01-03",
-        "maps": [
-          {
-            "name": "大都会",
-            "activeBonds": [
               "游击",
               "壁垒",
-              "狂战",
-              "瞬暴",
+              "狙击",
+              "爆韧",
               "狩猎"
             ]
           },
@@ -10522,23 +10200,23 @@
               "狂战",
               "力场"
             ]
-          }
-        ]
-      },
-      {
-        "startDate": "2027-01-04",
-        "endDate": "2027-01-10",
-        "maps": [
+          },
           {
-            "name": "大都会",
+            "name": "大都会x灵笼",
             "activeBonds": [
               "狙击",
               "爆韧",
               "共振",
               "狂战",
-              "叠叠乐"
+              "力场"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "startDate": "2026-12-31",
+        "endDate": "2027-01-06",
+        "maps": [
           {
             "name": "樱之城",
             "activeBonds": [
@@ -10558,24 +10236,43 @@
               "爆韧",
               "狩猎"
             ]
-          }
-        ]
-      },
-      {
-        "startDate": "2027-01-11",
-        "endDate": null,
-        "endLabel": "赛季结束",
-        "maps": [
+          },
           {
-            "name": "大都会",
+            "name": "朔望计划",
+            "activeBonds": [
+              "游击",
+              "狙击",
+              "爆韧",
+              "共振",
+              "狩猎"
+            ]
+          },
+          {
+            "name": "禁魔岛",
+            "activeBonds": [
+              "壁垒",
+              "爆韧",
+              "狂战",
+              "瞬暴",
+              "狩猎"
+            ]
+          },
+          {
+            "name": "大都会x灵笼",
             "activeBonds": [
               "游击",
               "壁垒",
               "狂战",
-              "力场",
-              "瞬暴"
+              "瞬暴",
+              "狩猎"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "startDate": "2027-01-07",
+        "endDate": "2027-01-20",
+        "maps": [
           {
             "name": "樱之城",
             "activeBonds": [
@@ -10614,6 +10311,16 @@
               "狂战",
               "瞬暴",
               "狩猎"
+            ]
+          },
+          {
+            "name": "大都会x灵笼",
+            "activeBonds": [
+              "狙击",
+              "爆韧",
+              "共振",
+              "狂战",
+              "叠叠乐"
             ]
           }
         ]
