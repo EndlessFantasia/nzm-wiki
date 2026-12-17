@@ -158,7 +158,8 @@ export default function ReleasePreviewPage() {
     <section aria-labelledby="balance" className="space-y-4">
       <SectionHeader id="balance" title="平衡调整" />
       <p id="balance-note" className="text-sm leading-6 text-zinc-400">
-        加减值对比 S4.5 与 S4 正式服，↑ ↓ 表示相对上一阶段的升降。— 表示未开放或无对应配置。
+        加减值对比 S4.5 与 S4 正式服配置，↑ ↓ 表示相对上一阶段的升降。— 表示无对应配置或当时未开放。
+        光暗冥河、纯白之光在 S4 已有配置，当时未开放收集。换弹间隔取默认开火模式的基础配置。
       </p>
       <div className="overflow-hidden rounded-xl border border-zinc-800">
         <table aria-describedby="balance-note" className="block w-full text-sm md:table">

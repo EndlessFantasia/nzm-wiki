@@ -22,17 +22,6 @@
     "source": "Attributes/AutoGenerate/numerical_modifier_config.json#120600173_1_0.CoefValue"
   },
   {
-    "target": "致命骨矛",
-    "href": "/perks/slot-4/致命骨矛",
-    "label": "强化状态伤害提升",
-    "before": 0.4,
-    "initial": 0.7,
-    "after": 0.7,
-    "format": "percent",
-    "mode": "猎场 / 塔防",
-    "source": "Attributes/AutoGenerate/numerical_modifier_config.json#120600174_1_0.BaseValue"
-  },
-  {
     "target": "纯白之光",
     "href": "/perks/slot-4/纯白之光",
     "label": "弱点伤害增加",
@@ -97,17 +86,6 @@
     "format": "percent",
     "mode": "塔防",
     "source": "td:120199496_1.HpCalScale"
-  },
-  {
-    "target": "玄凌飞刃",
-    "href": "/weapons/玄凌飞刃",
-    "label": "致命链接·攻击力系数",
-    "before": 0.15,
-    "initial": 1,
-    "after": 1,
-    "format": "percent",
-    "mode": "猎场",
-    "source": "lc:121900102_1.HpCalScale"
   },
   {
     "target": "极寒领域",
@@ -271,7 +249,7 @@
     "initial": 0.09468,
     "after": 0.111,
     "format": "seconds",
-    "mode": "猎场 / 塔防",
+    "mode": "基础配置",
     "source": "WeaponFeelParamTable#200.WeaponChangeClipEndToFireTime"
   },
   {
@@ -282,7 +260,7 @@
     "initial": 0.4,
     "after": 0.3,
     "format": "seconds",
-    "mode": "猎场 / 塔防",
+    "mode": "基础配置",
     "source": "WeaponFeelParamTable#223.WeaponChangeClipEndToFireTime"
   },
   {
@@ -293,7 +271,7 @@
     "initial": 0.17,
     "after": 0.505062,
     "format": "seconds",
-    "mode": "猎场 / 塔防",
+    "mode": "基础配置",
     "source": "WeaponFeelParamTable#239.WeaponChangeClipEndToFireTime"
   },
   {
@@ -304,7 +282,7 @@
     "initial": 0.16,
     "after": 0.5273,
     "format": "seconds",
-    "mode": "猎场 / 塔防",
+    "mode": "基础配置",
     "source": "WeaponFeelParamTable#339.WeaponChangeClipEndToFireTime"
   },
   {
@@ -315,7 +293,7 @@
     "initial": 0.794302,
     "after": 0,
     "format": "seconds",
-    "mode": "猎场 / 塔防",
+    "mode": "基础配置",
     "source": "WeaponFeelParamTable#342.WeaponChangeClipEndToFireTime"
   }
 ]

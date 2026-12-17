@@ -37,8 +37,10 @@ test("S4 coverage follows local reviewed Numerical chains and explicit exclusion
   for (const entry of local.providers) {
     const registered = registry.providers.find(provider => provider.id === entry.id);
     assert.ok(registered, entry.label);
-    if (midseason.changed.includes(entry.id.slice(5))) {
+    // 致命骨矛的来源也在 S4.5 重新审核过，但 70% 已于 S4 生效。
+    if (entry.id === "perk:20703040545" || midseason.changed.includes(entry.id.slice(5))) {
       assert.equal(registered.evidence?.passiveSkillId, `${entry.evidence?.passiveSkillId}:1`);
+      assert.equal(registered.evidence?.descriptionRowKey, entry.evidence?.descriptionRowKey);
       assert.deepEqual(registered.applications?.map(a => a.expression.row), entry.applications?.map(a => a.expression.row));
       assert.deepEqual(registered.source, officialEntry(entry).source);
     } else {

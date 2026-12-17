@@ -67,6 +67,11 @@ test("rift focus includes closed references, level-specific parameters and both 
 
 test("balance history preserves interim changes, missing stages and zero values", () => {
   const { balance } = getReleasePreview()!;
+  // Deadly Link uses Kuwu_DeadlyLink.DamageShareRatio. HpCalScale alone does not establish a buff.
+  assert.ok(!balance.some(row => row.source.includes("121900102") || row.label.includes("致命链接")));
+  // S4 patch 5010687 already used 70%, even though the older Wiki lock still held 40%.
+  assert.ok(!balance.some(row => row.source.includes("120600174")));
+  assert.equal(balance.filter(row => row.source.startsWith("WeaponFeelParamTable#") && row.mode === "基础配置").length, 5);
   const stages = (target: string, label: string, mode?: string) => {
     const row = balance.find(change => change.target === target && change.label === label && (!mode || change.mode === mode));
     assert.ok(row, `${target} · ${label}`);
@@ -114,7 +119,8 @@ test("unfinished preview drafts stay out of the frozen catalog and parallel deta
   assert.equal(getPerkPreviewCatalog(), null);
   const { perks } = getReleasePreview()!;
   assert.equal(perks.filter(entry => entry.change === "new").length, 16);
-  assert.equal(perks.filter(entry => entry.change === "changed").length, 5);
+  assert.equal(perks.filter(entry => entry.change === "changed").length, 4);
+  assert.ok(!perks.some(entry => entry.perk.itemId === "20703040545"));
   assert.ok(perks.every(entry => !entry.perk.slug.startsWith("preview/") && entry.perk.description));
   assert.equal(getPerkByItemId("20703040657"), undefined);
   assert.equal(getPerkByItemId("20703040657", "preview"), undefined);
