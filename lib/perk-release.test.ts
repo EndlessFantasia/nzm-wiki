@@ -5,6 +5,7 @@ import { getShanghaiDateKey, isValidDateKey } from "./date-key";
 import { getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk } from "./perk-release";
 import { getAllPerks } from "./perks";
 import s4NewPerks from "../data/s4-new-perks.json";
+import s45Perks from "../data/release-preview/perks.json";
 
 const ONLINE_PERK = {
   collectModItem: 1 as const,
@@ -48,24 +49,41 @@ test("S4 上新名单对应预览身份，首发名单固定为正式发布时�
     .map(perk => perk.itemId).sort());
   const perks = getAllPerks();
   const grouped = perks.filter(perk => perk.season === "s4" && getS4PerkLaunchGroup(perk) !== undefined);
-  const midseason = perks.filter(perk => perk.season === "s4.5");
-  assert.equal(midseason.length, 16);
-  for (const perk of midseason) {
-    assert.equal(getS4PerkLaunchGroup(perk), perk.collectModItem === 1 ? "midseason-new" : "season-unreleased");
-  }
   for (const perk of grouped) {
     assert.ok(s4NewPerks.itemIds.includes(perk.itemId));
     assert.equal(getS4PerkLaunchGroup(perk), perk.collectModItem !== 1 ? "season-unreleased"
-      : s4NewPerks.seasonLaunchItemIds.includes(perk.itemId) ? "season-new" : "midseason-new");
+      : s4NewPerks.seasonLaunchItemIds.includes(perk.itemId) ? "season-new" : "midseason-first");
   }
   for (const id of s4NewPerks.superItemIds) {
     assert.ok(s4NewPerks.itemIds.includes(id));
     const perk = { itemId: id, season: "s4" };
     assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 0 }), undefined);
-    assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 1 }), "midseason-new");
+    assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 1 }), "midseason-first");
   }
   for (const id of ["20703040160", "20703040164"]) {
     assert.equal(getS4PerkLaunchGroup({ itemId: id, season: "s4", collectModItem: 1 }), undefined);
+  }
+});
+
+test("两次季中上新按各自的新增名单筛选，不混入调整项或未上线项", () => {
+  const perks = getAllPerks();
+  const first = perks.filter(perk => getS4PerkLaunchGroup(perk) === "midseason-first");
+  const second = perks.filter(perk => getS4PerkLaunchGroup(perk) === "midseason-second");
+  assert.ok(first.length > 0);
+  assert.deepEqual(first.map(perk => perk.itemId).sort(), perks
+    .filter(perk => perk.season === "s4" && perk.collectModItem === 1 &&
+      s4NewPerks.itemIds.includes(perk.itemId) && !s4NewPerks.seasonLaunchItemIds.includes(perk.itemId))
+    .map(perk => perk.itemId).sort());
+  const secondBatch = perks.filter(perk => perk.season === "s4.5");
+  assert.deepEqual(secondBatch.map(perk => perk.itemId).sort(), [...s45Perks.new].sort());
+  assert.deepEqual(second.map(perk => perk.itemId).sort(), secondBatch
+    .filter(perk => perk.collectModItem === 1).map(perk => perk.itemId).sort());
+  assert.ok(second.length > 0);
+  assert.ok(second.every(perk => !s45Perks.changed.includes(perk.itemId)));
+  assert.ok(first.every(perk => !s45Perks.new.includes(perk.itemId)));
+  for (const perk of secondBatch) {
+    assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 0 }), "season-unreleased");
+    assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 1 }), "midseason-second");
   }
 });
 
@@ -85,9 +103,9 @@ test("S4 首发与季中上新身份不会随上下线状态互换", () => {
   assert.equal(getS4PerkLaunchGroup(perk), "season-new");
   assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 0 }), "season-unreleased");
   const midseason = { ...perk, itemId: "20703040488" };
-  assert.equal(getS4PerkLaunchGroup(midseason), "midseason-new");
+  assert.equal(getS4PerkLaunchGroup(midseason), "midseason-first");
   assert.equal(getS4PerkLaunchGroup({ ...midseason, collectModItem: 0 }), "season-unreleased");
-  assert.equal(getS4PerkLaunchGroup({ ...midseason, collectModItem: 1 }), "midseason-new");
+  assert.equal(getS4PerkLaunchGroup({ ...midseason, collectModItem: 1 }), "midseason-first");
   assert.equal(getS4PerkLaunchGroup({ ...midseason, collectModItem: undefined }), "season-unreleased");
   assert.equal(getS4PerkLaunchGroup({ ...perk, season: "s3" }), undefined);
   assert.equal(getS4PerkLaunchGroup({ ...perk, season: "s4-preview" }), undefined);

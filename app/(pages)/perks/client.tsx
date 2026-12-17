@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FadeInImage } from "@/components/FadeInImage";
 import { getAssetPath } from "@/lib/path";
 import { getShanghaiDateKey } from "@/lib/date-key";
-import { getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk } from "@/lib/perk-release";
+import { getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk, type S4PerkLaunchGroup } from "@/lib/perk-release";
 import { isPreviewSeason } from "@/lib/content-preview";
 import contentVersion from "@/config/content-version.json";
 import { OverlimitVersionNavigation } from "@/components/OverlimitVersionNavigation";
@@ -29,7 +29,7 @@ import {
   RARITY_OPTIONS,
 } from "@/constants/perks";
 
-type QuickFilter = "online" | "recent" | "offline" | "super" | "season-new" | "midseason-new" | "season-unreleased";
+type QuickFilter = "online" | "recent" | "offline" | "super" | S4PerkLaunchGroup;
 
 const PREVIEW_CHANGE_OPTIONS: { type: PerkPreviewChange; label: string }[] = [
   { type: "new", label: "新插件" },
@@ -38,12 +38,16 @@ const PREVIEW_CHANGE_OPTIONS: { type: PerkPreviewChange; label: string }[] = [
 
 function parseQuickFilter(value: string): QuickFilter {
   switch (value) {
+    // Before S4.5, this saved filter represented the first midseason update.
+    case "midseason-new":
+      return "midseason-first";
     case "online":
     case "recent":
     case "offline":
     case "super":
     case "season-new":
-    case "midseason-new":
+    case "midseason-first":
+    case "midseason-second":
     case "season-unreleased":
       return value;
     default:
@@ -205,7 +209,10 @@ export default function PerksPageClient({
       BASE_QUICK_FILTER_OPTIONS[2],
       ...(contentVersion.season === "s4" || contentVersion.season === "s4.5" ? [
         { type: "season-new" as const, label: "赛季上新" },
-        { type: "midseason-new" as const, label: "季中上新" },
+        { type: "midseason-first" as const, label: "季中上新" },
+        ...(contentVersion.season === "s4.5" ? [
+          { type: "midseason-second" as const, label: "灵笼上新" },
+        ] : []),
         { type: "season-unreleased" as const, label: "赛季未上线" },
       ] : []),
     ],
@@ -213,6 +220,7 @@ export default function PerksPageClient({
   );
   const hasUnavailableSelection =
     (recentPerkCount === 0 && quickFilterSelected.has("recent")) ||
+    (contentVersion.season !== "s4.5" && quickFilterSelected.has("midseason-second")) ||
     (isPreview && [...quickFilterSelected].some(filter => filter !== "super"));
   const effectiveQuickFilter = useMemo(() => {
     if (hasUnavailableSelection) {
@@ -362,7 +370,9 @@ export default function PerksPageClient({
           gridClass={
             isPreview
               ? "grid grid-cols-2 gap-2 lg:grid-cols-4"
-              : quickFilterOptions.length >= 6
+              : quickFilterOptions.length >= 7
+              ? "grid max-w-4xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"
+              : quickFilterOptions.length === 6
               ? "grid max-w-4xl grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"
               : quickFilterOptions.length === 5
               ? "grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-5"

@@ -7,6 +7,9 @@ import s45Perks from "@/data/release-preview/perks.json";
 const s4NewItemIds = new Set(s4NewPerks.itemIds);
 const s4SeasonLaunchItemIds = new Set(s4NewPerks.seasonLaunchItemIds);
 const s4SuperItemIds = new Set(s4NewPerks.superItemIds);
+const s45NewItemIds = new Set(s45Perks.new);
+
+export type S4PerkLaunchGroup = "season-new" | "midseason-first" | "midseason-second" | "season-unreleased";
 
 // 已核对的超级插件图标，仅用于图鉴分类，不用于推断插件身份。
 const SUPER_PERK_ICONS = new Set([
@@ -33,15 +36,15 @@ export function isSuperPerk(perk: Pick<Perk, "icon">): boolean {
 /** First-launch membership is frozen; unreleased status comes from the live catalog. */
 export function getS4PerkLaunchGroup(
   perk: Pick<Perk, "itemId" | "season" | "collectModItem">,
-): "season-new" | "midseason-new" | "season-unreleased" | undefined {
-  if (perk.season === "s4.5" && perk.itemId && s45Perks.new.includes(perk.itemId)) {
-    return getPerkConfiguredAvailability(perk) === "offline" ? "season-unreleased" : "midseason-new";
+): S4PerkLaunchGroup | undefined {
+  if (perk.season === "s4.5" && perk.itemId && s45NewItemIds.has(perk.itemId)) {
+    return getPerkConfiguredAvailability(perk) === "offline" ? "season-unreleased" : "midseason-second";
   }
   if (perk.season !== "s4" || !perk.itemId || !s4NewItemIds.has(perk.itemId)) return undefined;
   if (getPerkConfiguredAvailability(perk) === "offline") {
     return s4SuperItemIds.has(perk.itemId) ? undefined : "season-unreleased";
   }
-  return s4SeasonLaunchItemIds.has(perk.itemId) ? "season-new" : "midseason-new";
+  return s4SeasonLaunchItemIds.has(perk.itemId) ? "season-new" : "midseason-first";
 }
 
 export const RECENT_PERK_WINDOW_DAYS = 7;
