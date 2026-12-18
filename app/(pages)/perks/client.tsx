@@ -5,7 +5,7 @@ import Link from "next/link";
 import { FadeInImage } from "@/components/FadeInImage";
 import { getAssetPath } from "@/lib/path";
 import { getShanghaiDateKey } from "@/lib/date-key";
-import { getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk, type S4PerkLaunchGroup } from "@/lib/perk-release";
+import { getLinglongPerkTag, getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk, type S4PerkLaunchGroup } from "@/lib/perk-release";
 import { isPreviewSeason } from "@/lib/content-preview";
 import contentVersion from "@/config/content-version.json";
 import { OverlimitVersionNavigation } from "@/components/OverlimitVersionNavigation";
@@ -87,7 +87,14 @@ const FILTER_STORAGE_KEYS = {
   previewAvailability: "perk-preview-availability",
 } as const;
 
-function PerkCard({ perk }: { perk: Perk }) {
+const LINGLONG_TAG_STYLES = {
+  新增: "bg-emerald-400/10 text-emerald-300",
+  调整: "bg-sky-400/10 text-sky-300",
+  超级插件: "bg-amber-400/10 text-amber-300",
+};
+
+function PerkCard({ perk, showLinglong }: { perk: Perk; showLinglong: boolean }) {
+  const tag = showLinglong ? getLinglongPerkTag(perk) : undefined;
   // 处理数字或字符串格式的稀有度
   const rarityStr =
     typeof perk.rarity === "number"
@@ -119,6 +126,11 @@ function PerkCard({ perk }: { perk: Perk }) {
           <h3 className="mt-2 text-center text-sm font-medium leading-tight text-white">
             {perk.name}
           </h3>
+          {tag && (
+            <span className={`mt-1.5 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] leading-4 ${LINGLONG_TAG_STYLES[tag]}`}>
+              {tag}
+            </span>
+          )}
         </div>
       </PerkHoverPreview>
       <MultiplierSourceBadges
@@ -235,10 +247,11 @@ export default function PerksPageClient({
     }
   }, [hasUnavailableSelection, selectQuickFilterOnly, isPreview]);
 
+  const showLinglong = !isPreview && effectiveQuickFilter.has("midseason-second");
   const filteredPerks = useMemo(() => {
     return initialPerks.filter((perk) => {
       const availability = getPerkAvailability(perk);
-      const launchGroup = !isPreview ? getS4PerkLaunchGroup(perk) : undefined;
+      const launchGroup = !isPreview && !showLinglong ? getS4PerkLaunchGroup(perk) : undefined;
       const slotMatch =
         slotState.selected.size === 0 || slotState.selected.has(perk.slot);
       // 处理数字或字符串格式的稀有度
@@ -252,6 +265,7 @@ export default function PerksPageClient({
         effectiveQuickFilter.size === 0 ||
         (availability !== "preview" && effectiveQuickFilter.has(availability)) ||
         (effectiveQuickFilter.has("recent") && isPerkRecent(perk, todayKey)) ||
+        (showLinglong && getLinglongPerkTag(perk) !== undefined) ||
         (launchGroup !== undefined && effectiveQuickFilter.has(launchGroup)) ||
         (effectiveQuickFilter.has("super") && isSuperPerk(perk));
       const weaponApplicabilityMatch = matchesWeaponApplicability(
@@ -278,6 +292,7 @@ export default function PerksPageClient({
     previewChangeState.selected,
     previewAvailabilityState.selected,
     rarityState.selected,
+    showLinglong,
     slotState.selected,
     todayKey,
     weaponApplicabilityState.selected,
@@ -406,10 +421,7 @@ export default function PerksPageClient({
               </div>
               <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
                 {slotPerks.map((perk) => (
-                  <PerkCard
-                    key={perk.slug}
-                    perk={perk}
-                  />
+                  <PerkCard key={perk.slug} perk={perk} showLinglong={showLinglong} />
                 ))}
               </div>
             </section>
@@ -419,7 +431,7 @@ export default function PerksPageClient({
         <section>
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
             {filteredPerks.map((perk) => (
-              <PerkCard key={perk.slug} perk={perk} />
+              <PerkCard key={perk.slug} perk={perk} showLinglong={showLinglong} />
             ))}
           </div>
         </section>

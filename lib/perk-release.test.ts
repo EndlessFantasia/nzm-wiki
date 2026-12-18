@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
 import { getShanghaiDateKey, isValidDateKey } from "./date-key";
-import { getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk } from "./perk-release";
+import { getLinglongPerkTag, getPerkAvailability, getPerkConfiguredAvailability, getS4PerkLaunchGroup, isPerkRecent, isSuperPerk } from "./perk-release";
 import { getAllPerks } from "./perks";
 import s4NewPerks from "../data/s4-new-perks.json";
 import s45Perks from "../data/release-preview/perks.json";
@@ -12,10 +12,11 @@ const ONLINE_PERK = {
   releaseDate: "2026-07-24",
 };
 
-test("超级插件保留原有条目并补齐 S4 遗漏项", () => {
+test("超级插件保留原有条目并收录灵笼的两款超级插件", () => {
   const perks = getAllPerks().filter(isSuperPerk);
-  assert.equal(perks.length, 34);
-  assert.deepEqual([1, 2, 3, 4].map(slot => perks.filter(perk => perk.slot === slot).length), [4, 2, 10, 18]);
+  assert.equal(perks.length, 36);
+  assert.deepEqual([1, 2, 3, 4].map(slot => perks.filter(perk => perk.slot === slot).length), [4, 3, 11, 18]);
+  assert.deepEqual(perks.filter(perk => perk.season === "s4.5").map(perk => perk.name).sort(), ["命中蓄能", "锁定倾泻"]);
   assert.deepEqual(perks.filter(perk => s4NewPerks.superItemIds.includes(perk.itemId))
     .map(perk => perk.name).sort(), [
     "弹链供给", "战术速装", "积光成辉", "余烬积势", "换弹引爆", "驰射淬锋", "近战衔接",
@@ -65,10 +66,10 @@ test("S4 上新名单对应预览身份，首发名单固定为正式发布时�
   }
 });
 
-test("两次季中上新按各自的新增名单筛选，不混入调整项或未上线项", () => {
+test("灵笼上新收录调整项和超级插件，保留原首发批次和收集状态", () => {
   const perks = getAllPerks();
   const first = perks.filter(perk => getS4PerkLaunchGroup(perk) === "midseason-first");
-  const second = perks.filter(perk => getS4PerkLaunchGroup(perk) === "midseason-second");
+  const second = perks.filter(perk => getLinglongPerkTag(perk) !== undefined);
   assert.ok(first.length > 0);
   assert.deepEqual(first.map(perk => perk.itemId).sort(), perks
     .filter(perk => perk.season === "s4" && perk.collectModItem === 1 &&
@@ -76,13 +77,17 @@ test("两次季中上新按各自的新增名单筛选，不混入调整项或�
     .map(perk => perk.itemId).sort());
   const secondBatch = perks.filter(perk => perk.season === "s4.5");
   assert.deepEqual(secondBatch.map(perk => perk.itemId).sort(), [...s45Perks.new].sort());
-  assert.deepEqual(second.map(perk => perk.itemId).sort(), secondBatch
-    .filter(perk => perk.collectModItem === 1).map(perk => perk.itemId).sort());
-  assert.ok(second.length > 0);
-  assert.ok(second.every(perk => !s45Perks.changed.includes(perk.itemId)));
+  assert.deepEqual(second.map(perk => perk.itemId).sort(), [...s45Perks.new, ...s45Perks.changed].sort());
+  const adjusted = second.filter(perk => getLinglongPerkTag(perk) === "调整");
+  assert.deepEqual(adjusted.map(perk => perk.itemId).sort(), [...s45Perks.changed].sort());
+  assert.ok(adjusted.every(perk => ["season-new", "midseason-first"].includes(getS4PerkLaunchGroup(perk) ?? "")));
   assert.ok(first.every(perk => !s45Perks.new.includes(perk.itemId)));
   for (const perk of secondBatch) {
-    assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 0 }), "season-unreleased");
+    const offline = { ...perk, collectModItem: 0 as const };
+    assert.equal(getLinglongPerkTag(perk), isSuperPerk(perk) ? "超级插件" : "新增");
+    assert.equal(getLinglongPerkTag(offline), isSuperPerk(perk) ? "超级插件" : undefined);
+    assert.equal(getS4PerkLaunchGroup(offline), isSuperPerk(perk) ? "midseason-second" : "season-unreleased");
+    if (isSuperPerk(perk)) assert.equal(getPerkAvailability(perk), "offline");
     assert.equal(getS4PerkLaunchGroup({ ...perk, collectModItem: 1 }), "midseason-second");
   }
 });
@@ -90,7 +95,7 @@ test("两次季中上新按各自的新增名单筛选，不混入调整项或�
 test("赛季未上线只收纳普通新插件，排除尚未上线的超级插件", () => {
   const unreleased = getAllPerks().filter(perk => getS4PerkLaunchGroup(perk) === "season-unreleased");
   assert.deepEqual(unreleased.map(perk => perk.itemId).sort(), [
-    "20703040083", "20703040084", "20703040592", "20703040593",
+    "20703040083", "20703040084",
   ]);
   for (const perk of unreleased) {
     assert.notEqual(perk.collectModItem, 1);
