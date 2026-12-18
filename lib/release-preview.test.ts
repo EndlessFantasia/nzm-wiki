@@ -45,6 +45,27 @@ test("S4.5 formal perks and weapons use the live numerical values", () => {
   assert.equal(variant.skill.parameters.cooldown, 30);
 });
 
+test("5286277 keeps the four changed perks and their live effects distinct", () => {
+  const { perks, hotfix } = getReleasePreview()!;
+  const changed = perks.filter(entry => entry.change === "changed");
+  for (const item of hotfix.filter(entry => entry.href.startsWith("/perks/"))) {
+    assert.ok(changed.some(entry => item.href === `/perks/${entry.perk.slug}`), item.name);
+  }
+  assert.match(hotfix.find(entry => entry.name === "光暗冷焰")!.detail, /70%.*100%/);
+  assert.match(hotfix.find(entry => entry.name === "光暗死神")!.detail, /25%/);
+  const description = (id: string) => {
+    const perk = changed.find(entry => entry.perk.itemId === id)?.perk;
+    assert.ok(perk?.description, id);
+    return perk.description.replace(/<[^>]+>/g, "");
+  };
+  assert.match(description("20703040546"), /追踪弹伤害增加100%/);
+  assert.match(description("20703040551"), /25%射击伤害/);
+  const shot = getPerkByItemId("20703040551")?.effectValues?.find(effect => effect.label === "射击伤害");
+  assert.deepEqual(shot?.stages.map(stage => stage.value), ["+25%", "+75%"]);
+  assert.match(description("20703040544"), /180秒.*33%、66%、100%.*满射速开火.*5%.*冷却1秒/);
+  assert.match(description("20703040550"), /每4秒.*强化状态，持续8秒.*0.5秒/);
+});
+
 test("rift focus includes closed references, level-specific parameters and both passive sets", () => {
   const { tree, passives } = getReleasePreview()!.talent;
   assert.equal(tree.nodes.filter(node => node.isRoot).length, 1);
@@ -119,7 +140,7 @@ test("unfinished preview drafts stay out of the frozen catalog and parallel deta
   assert.equal(getPerkPreviewCatalog(), null);
   const { perks } = getReleasePreview()!;
   assert.equal(perks.filter(entry => entry.change === "new").length, 16);
-  assert.equal(perks.filter(entry => entry.change === "changed").length, 4);
+  assert.equal(perks.filter(entry => entry.change === "changed").length, 6);
   assert.ok(!perks.some(entry => entry.perk.itemId === "20703040545"));
   assert.ok(perks.every(entry => !entry.perk.slug.startsWith("preview/") && entry.perk.description));
   assert.equal(getPerkByItemId("20703040657"), undefined);

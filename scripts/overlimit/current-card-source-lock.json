@@ -23,11 +23,11 @@
     },
     {
       "path": "DataTables/Buff/BuffConfigDatatableNew.json",
-      "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
+      "sha256": "c3007d28828a4c5b760e3a6dbd470a4b01892c0cf7399412121215482d7d4f20"
     },
     {
       "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
-      "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
+      "sha256": "a4724bce5fffd6c99a980098c061706059aabbc2d5e4dd59f09ab3f16dee43b8"
     }
   ],
   "cards": {

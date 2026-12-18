@@ -105,8 +105,7 @@ export function buildPreviewRules(contentRoot: string, reviewPath = "scripts/ove
   const selected = Object.entries(schedule).map(([row, value]) => ({
     row, value, start: sourceDate(value.Begin_Time), end: sourceDate(value.End_Time),
   })).filter((entry) => entry.end > review.scheduleStart && maps.has(Number(entry.value.RogueAffixes_Id)));
-  // These client rows contain a preseason baseline. The reviewed window starts at the
-  // first S4 change boundary, not the game launch date; original times remain in evidence.
+  // Clip the display to the reviewed window, including rows already active at its start.
   const boundaries = [...new Set([review.scheduleStart, ...selected.flatMap((entry) => [entry.start, entry.end])])]
     .filter((date) => date >= review.scheduleStart).sort();
   const periods: OverlimitMapRotationSchedule["periods"] = [];
@@ -153,6 +152,6 @@ export function buildPreviewRules(contentRoot: string, reviewPath = "scripts/ove
       exclusion: provider.exclusion,
     })), selectedModifierRows,
     evidence: { bondStages: identities, auditedRows, scheduleRows: selected, scheduleStart: review.scheduleStart,
-      scheduleTime: "02:00 Asia/Shanghai; source end times are 01:59:58", notes: review.notes },
+      scheduleTime: "02:00 Asia/Shanghai; see scheduleRows for exact source end times", notes: review.notes },
   };
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-17",
+  "reviewedAt": "2026-12-18",
   "contentRoot": "refs/Exports/NZM/Content",
   "version": "1.0.70.439.0",
-  "patch": 5257983,
+  "patch": 5286277,
   "baseline": "s4-final-20261217",
   "cards": 177,
   "auditedNumericalRows": 187,
@@ -12,6 +12,7 @@
   "notes": [
     "逐项比对卡片身份、显示开关、稀有度、四插标记、图标与羁绊。按正式 PassiveSkillId 复核，None 沿用同 ID 插件的被动技能。",
     "复核关联蓝图默认属性，换弹引爆 CustomCD_Hit 从 3.5 改为 4，折射新增空的 ModifierHandle。已审属性行与 S4 一致。历史执行链是判定依据，未逐条重做运行时实测。",
-    "灯塔独有的 4 组羁绊不进入超限。"
+    "灯塔独有的 4 组羁绊不进入超限。",
+    "相对 5257983，Numerical 仅调整光暗冷焰 121400044 并新增光暗死神 1410210105，Buff 仅调整灯塔疾风连 ComboBuff 的 CanAddToDead。均未命中超限卡片及羁绊的审定行。5279209 只修改 RogueAffixesTable 的起止时间。"
   ]
 }

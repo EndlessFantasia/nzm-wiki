@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getRotationPeriodState, resolveRotationTiming } from "../../lib/overlimit-map-rotation";
+import { getRotationDateKey, getRotationPeriodState, resolveRotationTiming } from "../../lib/overlimit-map-rotation";
 import type { OverlimitMapRotationSchedule } from "../../types";
+
+test("rotation days roll over at 02:00 Shanghai time, including New Year's Day", () => {
+  assert.equal(getRotationDateKey(new Date("2026-12-21T01:59:59+08:00")), "2026-12-20");
+  assert.equal(getRotationDateKey(new Date("2026-12-21T02:00:00+08:00")), "2026-12-21");
+  assert.equal(getRotationDateKey(new Date("2027-01-01T01:59:59+08:00")), "2026-12-31");
+  assert.equal(getRotationDateKey(new Date("2027-01-01T02:00:00+08:00")), "2027-01-01");
+});
 
 test("explicit rotation periods remain active across the year boundary", () => {
   const schedule: OverlimitMapRotationSchedule = { season: 2026, timezone: "Asia/Shanghai", periods: [

@@ -16,23 +16,23 @@
     },
     {
       "path": "refs/Exports/NZM/Content/Attributes/AutoGenerate/numerical_modifier_config.json",
-      "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
+      "sha256": "a4724bce5fffd6c99a980098c061706059aabbc2d5e4dd59f09ab3f16dee43b8"
     },
     {
       "path": "refs/Exports/NZM/Content/DataTables/Buff/BuffConfigDatatableNew.json",
-      "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
+      "sha256": "c3007d28828a4c5b760e3a6dbd470a4b01892c0cf7399412121215482d7d4f20"
     },
     {
       "path": "data/overlimit/current.json",
-      "sha256": "45b5c02863b5f7b33ee42b8cb33690dd141446ed548b26d4bb645e13cc241a11"
+      "sha256": "21973362d458b72efba132245413e449f600a9f65269a9207d206a7504c1f0fa"
     },
     {
       "path": "data/overlimit/current-evidence.json",
-      "sha256": "28ebb153ce3e4a36bd5bf140b25dcff5b1472f199829f213a6e85a0b8e54521f"
+      "sha256": "6f98cbf4dce53bca9643687cba93b6cda1e8b9092b371cc182625467800b4a0b"
     },
     {
       "path": "scripts/overlimit/current-card-source-lock.json",
-      "sha256": "3e4b0562cf22d56ed5b2b9bd31a9eb4727e8fb5af8704506210474a79c6d49bd"
+      "sha256": "b706f23a0bc5625628d46a39b99f3831b2a7c3ec72c27370648be01d13a5b2bb"
     },
     {
       "path": "refs/Exports/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1317100001.json",
@@ -863,12 +863,16 @@
       "sha256": "c7989fa0883b89666042d62a29b6f7eaaeada49e53ba462d7b7a418a7ac4f78e"
     },
     {
+      "path": "refs/Exports/NZM/Content/Abilities/Build/RoguePerk/S4/MGE_1378030570.json",
+      "sha256": "433212a6703ee02dce3025a1ed7c0dedf80d55c00a8a98b67bab6db03fa92eec"
+    },
+    {
       "path": "refs/Exports/NZM/Content/DataTables/HuntingGroundRoguelike/HuntingGroundRoguelikeWeaponModTable.json",
       "sha256": "a11d49b85069293a3b410e391d44b6e68740a9a5a4096d415f846b856a617622"
     },
     {
       "path": "refs/Exports/NZM/Content/DataTables/MGE/DT_GPMGESkillDesConfig_BD.json",
-      "sha256": "f9213df25c0968ee2a50af5dacae8628abf9ada7889ccb856c8b706143aa7de0"
+      "sha256": "8f9b33d5e0b7722dedc82f7de81c8eab05f53cf0f8b872216eff7e66e72046be"
     },
     {
       "path": "public/icons/lighthouse/cards/T_Icons_Plugins_MGE_Rogue_1314124001.png",
@@ -2725,6 +2729,20 @@
         "call": "Multiply_IntFloat",
         "parameter": 1,
         "value": 0.2
+      }
+    ],
+    "1378030570_1": [
+      {
+        "asset": "Abilities/Build/RoguePerk/S4/MGE_1378030570.json",
+        "name": "Default__MGE_1378030570_C",
+        "field": "ComboBuff",
+        "value": "Buff_Rogue_1378030551"
+      },
+      {
+        "table": "DataTables/Buff/BuffConfigDatatableNew.json",
+        "row": "Buff_Rogue_1378030551",
+        "field": "CanAddToDead",
+        "value": true
       }
     ]
   },

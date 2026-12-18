@@ -3,7 +3,12 @@ import type {
   OverlimitMapRotationSchedule,
 } from "@/types";
 
-export { getShanghaiDateKey } from "@/lib/date-key";
+import { getShanghaiDateKey } from "@/lib/date-key";
+
+// RogueAffixesTable starts each rotation day at 02:00 in Shanghai.
+export function getRotationDateKey(now = new Date()): string {
+  return getShanghaiDateKey(new Date(now.getTime() - 2 * 60 * 60 * 1000));
+}
 
 export type RotationPeriodState = "past" | "current" | "upcoming";
 

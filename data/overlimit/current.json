@@ -4,7 +4,7 @@
     "id": "s4.5",
     "label": "S4.5",
     "status": "current",
-    "updatedAt": "2026-12-17"
+    "updatedAt": "2026-12-18"
   },
   "provenance": {
     "contentRoot": "refs/Exports/NZM/Content",
@@ -2048,11 +2048,11 @@
       },
       {
         "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
-        "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
+        "sha256": "a4724bce5fffd6c99a980098c061706059aabbc2d5e4dd59f09ab3f16dee43b8"
       },
       {
         "path": "DataTables/Buff/BuffConfigDatatableNew.json",
-        "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
+        "sha256": "c3007d28828a4c5b760e3a6dbd470a4b01892c0cf7399412121215482d7d4f20"
       },
       {
         "path": "DataTables/HuntingGroundRoguelike/HuntingGroundRoguelikeWeaponModTable.json",
@@ -2092,19 +2092,19 @@
       },
       {
         "path": "DataTables/System/Dungeon/RogueAffixesTable.json",
-        "sha256": "0a792382182569d64a21463f3659895824d6d94194dce18852c2e865c8246f27"
+        "sha256": "87b02a905089262a813e1299b2426411b20a19f68b9aa0b407dca97a6e9d567b"
       },
       {
         "path": "scripts/overlimit/current-card-source-lock.json",
-        "sha256": "3e4b0562cf22d56ed5b2b9bd31a9eb4727e8fb5af8704506210474a79c6d49bd"
+        "sha256": "b706f23a0bc5625628d46a39b99f3831b2a7c3ec72c27370648be01d13a5b2bb"
       },
       {
         "path": "scripts/overlimit/current-rules-review.json",
-        "sha256": "cfe470deb78f47bc9f38e20b7ff58efb77f0d096871d3cd82228cac12d20e633"
+        "sha256": "e6b1196cd58d75829f7820a5a76175e258135ebbe74fb7de09c518e331643232"
       },
       {
         "path": "scripts/overlimit/current-source-review.json",
-        "sha256": "8392f3e3cd502b3c0a5d8810d83f18b36a12f0e1f9800776ef14e22635733954"
+        "sha256": "30a76a5b2b0ce82f40b35d8540fe054658c75165a783974d573be7659d3df328"
       },
       {
         "path": "scripts/overlimit/preview-native-review.json",
@@ -2704,7 +2704,7 @@
       },
       {
         "path": "scripts/overlimit/current-announcement.json",
-        "sha256": "dabdbbe5abcbacc70e5160ec0306b21aa90b96d9f5e85bcd9932b847699eea66"
+        "sha256": "39a283ab12e6b88759a8575eeac44e1570ea557a04e33acf48ebfab987199c57"
       },
       {
         "path": "DataTables/numerical_config_composite.json",
@@ -10103,7 +10103,63 @@
     "periods": [
       {
         "startDate": "2026-12-17",
-        "endDate": "2026-12-23",
+        "endDate": "2026-12-20",
+        "maps": [
+          {
+            "name": "樱之城",
+            "activeBonds": [
+              "游击",
+              "狙击",
+              "狂战",
+              "力场",
+              "狩猎"
+            ]
+          },
+          {
+            "name": "樱之渊",
+            "activeBonds": [
+              "狙击",
+              "爆韧",
+              "力场",
+              "瞬暴",
+              "叠叠乐"
+            ]
+          },
+          {
+            "name": "朔望计划",
+            "activeBonds": [
+              "游击",
+              "壁垒",
+              "狙击",
+              "爆韧",
+              "共振"
+            ]
+          },
+          {
+            "name": "禁魔岛",
+            "activeBonds": [
+              "爆韧",
+              "共振",
+              "狂战",
+              "瞬暴",
+              "狩猎"
+            ]
+          },
+          {
+            "name": "大都会x灵笼",
+            "activeBonds": [
+              "狙击",
+              "爆韧",
+              "共振",
+              "狂战",
+              "力场"
+            ]
+          }
+        ]
+      },
+      {
+        "startDate": "2026-12-21",
+        "endDate": "2026-12-27",
         "maps": [
           {
             "name": "樱之城",
@@ -10158,8 +10214,8 @@
         ]
       },
       {
-        "startDate": "2026-12-24",
-        "endDate": "2026-12-30",
+        "startDate": "2026-12-28",
+        "endDate": "2027-01-03",
         "maps": [
           {
             "name": "樱之城",
@@ -10214,8 +10270,8 @@
         ]
       },
       {
-        "startDate": "2026-12-31",
-        "endDate": "2027-01-06",
+        "startDate": "2027-01-04",
+        "endDate": "2027-01-10",
         "maps": [
           {
             "name": "樱之城",
@@ -10270,8 +10326,8 @@
         ]
       },
       {
-        "startDate": "2027-01-07",
-        "endDate": "2027-01-20",
+        "startDate": "2027-01-11",
+        "endDate": "2027-01-18",
         "maps": [
           {
             "name": "樱之城",

@@ -16,4 +16,11 @@ num_modifier_values:
   modifier-121400044-0-base:
     row: lc:121400044_1_0
     field: base
+effect_values:
+  - label: 追踪弹伤害
+    stages:
+      - condition: 消耗两层冷焰之力后
+        value:
+          ref: modifier-121400044-0-base
+          format: signed-percent
 ---

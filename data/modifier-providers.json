@@ -5590,14 +5590,14 @@
       ],
       "evidence": {
         "kind": "reviewed-chain",
-        "passiveSkillId": "1312080003",
+        "passiveSkillId": "1312080003:1",
         "descriptionRowKey": "1312080003_1",
         "basis": [
           "WeaponModItemData[20703040546].PassiveSkill_ID=1312080003:1 -> MGEPassive_BD[1312080003_1].MGE.Id=1312080003 -> GPModularGameplayEffectTable[1312080003].MGEClass=Weapon/Data/DMR/DMR_20014000001_XF_CLLY/MGE/MGE_1312080003_CLLY.json",
           "Weapon/Data/DMR/DMR_20014000001_XF_CLLY/MGE/MGE_1312080003_CLLY.json#CDO.爆炸增伤=121400043; configured Modifier identity; dynamic parameter semantics require the execution graph when publishing scaled values",
           "Weapon/Data/DMR/DMR_20014000001_XF_CLLY/MGE/MGE_1312080003_CLLY.json#CDO.命中增伤=121400044; configured Modifier identity; dynamic parameter semantics require the execution graph when publishing scaled values",
           "numerical_modifier_config[121400043_1_0]: AttributeName=GPAttributeSetGiveDamageRatio.WeaponExplodeDamageRatio; GPModifierOp=B1; BaseValue=0.6; CoefValue=0.0; Level=1",
-          "numerical_modifier_config[121400044_1_0]: AttributeName=GPAttributeSetGiveDamageRatio.AllDamageRatio; GPModifierOp=B1; BaseValue=0.7; CoefValue=0.0; Level=1",
+          "5286277：MGE_1312080003_CLLY.命中增伤 → 121400044_1_0，AllDamageRatio B1，Level=1，BaseValue 从 0.7 调整为 1，CoefValue=0。爆炸增伤 121400043 未变。",
           "s4正式服转正：沿相同身份复核当前表及已引用Numerical，数值改用正式Lock；预载证据仅作为历史依据。"
         ]
       }
@@ -18985,7 +18985,8 @@
         "descriptionRowKey": "1312054003_1",
         "basis": [
           "ItemID=20703040544 → WeaponModItemData.PassiveSkill_ID=1312054003:1 → MGEPassive_BD:1312054003_1.MGE.Id=1312054003 → Weapon/Data/MG/MG_20006000017_null_MHZM/MGE/MGE_1312054003_MHZM.json",
-          "DT_GPMGESkillDesConfig_BD:1312054003_1，描述只确认机制与条件；属性值绑定Numerical。"
+          "5286277：MGE_1312054003_MHZM@549/620/747 按技能状态和消耗层数选取 CDO 概率 0.33、0.66、1，@778/815 按层应用 120600173。三层取 100%，不按描述的每层 33% 累加。",
+          "BeforeFireServer@2620 → @2922/2961 检查满射速和 0.05 概率，@3020/3091 添加一层光能量并提交 1 秒冷却。@3733/3833 按暗能量添加 Weapon_20106000017_2（骨矛蓄能，上限 3 层），@3942 提交 180 秒冷却。描述末尾的致命骨矛与此 Buff 身份不符。"
         ]
       }
     },
@@ -19076,6 +19077,15 @@
       "applications": [
         {
           "expression": {
+            "row": "lc:1410210105_1_0",
+            "field": "coefficient"
+          },
+          "context": {
+            "recipient": "self"
+          }
+        },
+        {
+          "expression": {
             "row": "lc:130044411_1_0",
             "field": "coefficient"
           },
@@ -19090,6 +19100,7 @@
         "descriptionRowKey": "1312045001_2",
         "basis": [
           "WeaponModItemData:20703040551 → MGEPassive_BD:1312071002_1 → GPModularGameplayEffectTable:1312071002。",
+          "5286277：FireHitServer@4952 → MGE_1312071002_SSLS@5083/5136/5178/5215 将 SSLS_Lightbuff 层数取至多 3 层传给 Modifier1=1410210105。WeaponHitDamageRatio B1，BaseValue=0，CoefValue=0.25。射速按 1410210103 每层 17%，未按描述的 50% 推断满层值。",
           "MGE_1312071002_SSLS → SSLS_Lightbuff，最多3层、持续15秒。@1007/1044 将暗能量层数映射值传入130044411，CoefValue=3；不采用描述上限计算满层增伤。",
           "MGE_1312071002_SSLS@1922 调用 MGEActionChargeForSkill，充能参数45。"
         ]
@@ -30336,6 +30347,7 @@
         "passiveSkillId": "1312074005",
         "descriptionRowKey": "1312074005_1",
         "basis": [
+          "5286277：MGE_1312074005_HSYD 的 OnSkillStartEvent@2364 经 @2601 分支，无暗能量时 @15 将 BuffTime 设为 8，有暗能量时 @2688/2730/2772 设为 8 + 层数 × 0.5。@63/185 用于极速狂热及标记，覆盖 CDO 的 5 秒。@2198 的 4 秒只用于额外光能量冷却。",
           "refs/Exports/NZM/Content/DataTables/LuaDataTable/WeaponModItemData.json#20703040550.PassiveSkill_ID=1312074005:1 -> DataTables/MGE/MGEPassive_BD.json#1312074005_1.MGE.Id=1312074005 -> DataTables/MGE/GPModularGameplayEffectTable.json#1312074005.MGEClass=Weapon/Data/MG/MG_20006000030_WBH_HSYD/MGE/MGE_1312074005_HSYD.json",
           "refs/Exports/NZM/Content/Weapon/Data/MG/MG_20006000030_WBH_HSYD/MGE/MGE_1312074005_HSYD.json#Default__MGE_1312074005_HSYD_C: {\"UberGraphFrame\":{},\"PickUpId\":59902001701,\"DarkBuff\":\"SeasonTalent_S5_Normal_002\",\"PickupProbability\":0.1,\"Bright‌Buff\":\"SeasonTalent_S5_Normal_001\",\"BuffTime\":5,\"MarkBuff\":\"Weapon_20106000030_8\",\"FeverHandle\":{\"Handle\":0},\"BuffHandle\":{\"Handle\":-1,\"bPassedFiltersAndWasExecuted\":false}}",
           "refs/Exports/NZM/Content/DataTables/Buff/BuffConfigDatatableNew.json#SeasonTalent_S5_Normal_002 (DarkBuff): GPModifyIDs=[], Duration=-1, StackLimitCount=5",

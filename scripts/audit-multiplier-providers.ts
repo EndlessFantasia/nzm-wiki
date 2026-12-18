@@ -319,6 +319,7 @@ for (const provider of sourceRegistry.providers) {
   if (
     provider.evidence.passiveSkillId &&
     provider.evidence.passiveSkillId !== passiveSkillId &&
+    provider.evidence.passiveSkillId !== `${passiveSkillId}:${level}` &&
     provider.evidence.passiveSkillId !== `${passiveSkillId}_${level}`
   ) {
     errors.push(`${provider.id} 的 PassiveSkill_ID 已变化`);

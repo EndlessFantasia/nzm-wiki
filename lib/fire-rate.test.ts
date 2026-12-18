@@ -87,8 +87,7 @@ test("S4 fire-rate stages resolve Numerical values with reviewed conditions", ()
     { condition: "位于增幅区域内", value: "+10%" },
   ]);
   assert.deepEqual(byName.get("光暗死神")?.stages, [
-    { condition: "光能量每层（替代满充能加成）", value: "+5%" },
-    { condition: "5层（持续15秒）", value: "+25%" },
+    { condition: "每层光能量，最多3层，持续15秒", value: "+17%" },
   ]);
   assert.deepEqual(byName.get("绝境雷霆")?.stages, [
     { condition: "每消耗1%主弹匣弹药", value: "+0.6%" },

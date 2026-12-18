@@ -5,6 +5,7 @@ import passives from "@/data/season-talents/s4/passives.json";
 import { currentReleasePage } from "@/lib/content-preview";
 import perkIds from "@/data/release-preview/perks.json";
 import { getAllPerks } from "@/lib/perks";
+import { NUM_MODIFIER_RESOLVER } from "@/lib/num-modifier-data";
 import { getResolvedWeaponBySlugSync } from "@/lib/weapons";
 
 const balanceSchema = z.array(z.strictObject({
@@ -24,8 +25,18 @@ export type PreviewBalance = (typeof balance)[number];
 export function getReleasePreview() {
   if (!currentReleasePage) return null;
   const perks = new Map(getAllPerks().map(perk => [perk.itemId, perk]));
+  const tracking = NUM_MODIFIER_RESOLVER.resolveValue({ row: "lc:121400044_1_0", field: "base" }, "percent");
+  const shot = NUM_MODIFIER_RESOLVER.resolveValue({ row: "lc:1410210105_1_0", field: "coefficient" }, "percent");
   return {
     ...currentReleasePage, balance,
+    hotfix: [
+      { name: "光暗冷焰", href: "/perks/slot-4/光暗冷焰", detail: `追踪弹伤害加成从 70% 提高到 ${tracking.text}。` },
+      { name: "光暗死神", href: "/perks/slot-4/光暗死神", detail: `每层光能量额外提高 ${shot.text} 射击伤害，最多 3 层。` },
+      { name: "光暗炎帝", href: "/perks/slot-4/光暗炎帝", detail: "强化基础时长调整为 8 秒，每层暗能量再延长 0.5 秒。" },
+      { name: "光暗冥河", href: "/perks/slot-4/光暗冥河", detail: "消耗 1 至 3 层蓄能，转为弱点伤害的概率分别为 33%、66%、100%。满射速开火有 5% 概率获得光能量。" },
+      { name: "超限轮换", href: "/overlimit?module=map-rotation", detail: "五张地图的羁绊轮换改在 12 月 21 日、28 日和 1 月 4 日、11 日凌晨 2 点切换。" },
+      { name: "纯白至上", href: "/weapons/纯白至上", detail: "新增 NZ 券商店购买途径。蓝图可通过参与玩法获取，1 天体验卡改为武器收藏奖励。" },
+    ],
     perks: (["new", "changed"] as const).flatMap(change => perkIds[change].map(itemId => {
       const perk = perks.get(itemId);
       if (!perk) throw new Error(`Missing S4.5 perk ${itemId}`);

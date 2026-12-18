@@ -18664,9 +18664,22 @@
         "overlimitCard": false
       },
       "facetIds": [
+        "weapon-hit-damage",
         "weapon-skill-damage"
       ],
       "effects": [
+        {
+          "row": "lc:1410210105_1_0",
+          "operation": "B1",
+          "attributeTypeId": "weapon-hit-damage",
+          "attributeLabel": "射击伤害",
+          "direction": "increase",
+          "recipient": "self",
+          "facetIds": [
+            "weapon-hit-damage"
+          ],
+          "reviewed": false
+        },
         {
           "row": "lc:130044411_1_0",
           "operation": "B1",

@@ -397,11 +397,11 @@
     },
     {
       "path": "Attributes/AutoGenerate/numerical_modifier_config.json",
-      "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66"
+      "sha256": "a4724bce5fffd6c99a980098c061706059aabbc2d5e4dd59f09ab3f16dee43b8"
     },
     {
       "path": "DataTables/Buff/BuffConfigDatatableNew.json",
-      "sha256": "e19b46943f90e9d702d60b51f7378449b0a47cfc76e014a85e14b2c12c92a5be"
+      "sha256": "c3007d28828a4c5b760e3a6dbd470a4b01892c0cf7399412121215482d7d4f20"
     },
     {
       "path": "DataTables/LuaDataTable/WeaponModSetTable.json",
@@ -425,7 +425,7 @@
     },
     {
       "path": "DataTables/System/Dungeon/RogueAffixesTable.json",
-      "sha256": "0a792382182569d64a21463f3659895824d6d94194dce18852c2e865c8246f27"
+      "sha256": "87b02a905089262a813e1299b2426411b20a19f68b9aa0b407dca97a6e9d567b"
     },
     {
       "path": "DataTables/numerical_config_playerskill.json",
@@ -967,7 +967,7 @@
     "瞬暴8档：Numerical112041060 BaseValue=.5 对应50%概率；用户确认会心伤害为3倍并要求以游戏内描述为准，发布文案采用3倍。旧导出SuperCriticalDamageRatio=2仅保留为来源记录，不再作为展示倍率；未声称已完成运行时实测。瞬暴5按CriticalDamageRatioMaxAdd展示上限额外+500%。",
     "狙击4: CDO cooldown20s overrides obsolete description10s. Trigger query uses >=5 monsters. 共振2 wound actor lifetime5.2s is not asserted as a rounded 5s effect duration.",
     "力场8 replaces stage2; 叠叠乐5 replaces stage1 and8 replaces stages1+2. Preserve raw OverrideEffectLevels (stage indices, not piece counts).",
-    "2026-12-17 正式客户端 1.0.70.439.0。只投影猎场卡表引用的羁绊，排除灯塔入口 2006201。轮换按 RogueAffixesTable 与正式入口关联，客户端时间不代表实际开放承诺。"
+    "2026-12-18 正式客户端 1.0.70.439.0 补丁 5279209 调整五图的轮换时间，羁绊组未变。保留 12 月 17 日起的展示窗口，按原表补入首轮切换前仍生效的第 43、57 行。排除灯塔入口 2006201，客户端排期不代表实际开放承诺。"
   ],
   "excludedAffixIds": [
     2006201

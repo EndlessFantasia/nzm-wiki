@@ -11,7 +11,7 @@ import {
 import {
   formatRotationPeriod,
   getRotationPeriodState,
-  getShanghaiDateKey,
+  getRotationDateKey,
   resolveRotationTiming,
   type RotationPeriodState,
 } from "@/lib/overlimit-map-rotation";
@@ -84,10 +84,6 @@ function MapBackdrop({
 function subscribeToShanghaiDate(onStoreChange: () => void) {
   const interval = window.setInterval(onStoreChange, 60_000);
   return () => window.clearInterval(interval);
-}
-
-function getShanghaiDateSnapshot() {
-  return getShanghaiDateKey();
 }
 
 function getServerDateSnapshot() {
@@ -343,7 +339,7 @@ export function OverlimitMapRotation({
   const [showDetails, setShowDetails] = useState(false);
   const today = useSyncExternalStore(
     subscribeToShanghaiDate,
-    getShanghaiDateSnapshot,
+    getRotationDateKey,
     getServerDateSnapshot,
   );
   const timing = resolveRotationTiming(schedule, today);
@@ -358,7 +354,7 @@ export function OverlimitMapRotation({
       <section aria-labelledby="featured-rotation-title" className="mb-8">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="mb-1 text-sm text-zinc-500">{schedule.season} 赛季</p>
+            <p className="mb-1 text-sm text-zinc-500">{schedule.season} 赛季 · 按北京时间凌晨 2 点换档</p>
             <h2
               id="featured-rotation-title"
               className="text-xl font-semibold text-zinc-100"

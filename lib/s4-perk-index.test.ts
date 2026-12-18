@@ -37,11 +37,19 @@ test("S4 coverage follows local reviewed Numerical chains and explicit exclusion
   for (const entry of local.providers) {
     const registered = registry.providers.find(provider => provider.id === entry.id);
     assert.ok(registered, entry.label);
+    const expectedApplications = [...entry.applications!];
+    if (entry.id === "perk:20703040551") {
+      // 5286277 在原有暗能量技能增伤之外，新增光能量射击伤害。
+      expectedApplications.unshift({
+        expression: { row: "lc:1410210105_1_0", field: "coefficient" },
+        context: { recipient: "self" },
+      });
+    }
     // 致命骨矛的来源也在 S4.5 重新审核过，但 70% 已于 S4 生效。
     if (entry.id === "perk:20703040545" || midseason.changed.includes(entry.id.slice(5))) {
       assert.equal(registered.evidence?.passiveSkillId, `${entry.evidence?.passiveSkillId}:1`);
       assert.equal(registered.evidence?.descriptionRowKey, entry.evidence?.descriptionRowKey);
-      assert.deepEqual(registered.applications?.map(a => a.expression.row), entry.applications?.map(a => a.expression.row));
+      assert.deepEqual(registered.applications?.map(a => a.expression.row), expectedApplications.map(a => a.expression.row));
       assert.deepEqual(registered.source, officialEntry(entry).source);
     } else {
       assert.ok(entry.evidence?.basis?.every((basis) => registered.evidence?.basis?.includes(basis)), entry.label);
@@ -52,7 +60,7 @@ test("S4 coverage follows local reviewed Numerical chains and explicit exclusion
     assert.equal(provider.source.type, "perk");
     if (provider.source.type !== "perk") continue;
     assert.equal(provider.source.season, undefined);
-    const expectedTypes = [...new Set(entry.applications!.flatMap(application =>
+    const expectedTypes = [...new Set(expectedApplications.flatMap(application =>
       resolver.resolveEffect(application.expression, application.context).facets
         .filter(facet => facet.consumer === "damage").map(facet => facet.id),
     ))].sort();

@@ -73,6 +73,21 @@ export default function ReleasePreviewPage() {
       </nav>
     </header>
 
+    <section aria-labelledby="hotfix" className="space-y-4">
+      <SectionHeader id="hotfix" title="12 月 18 日正式服热更新" />
+      <ul className="grid gap-x-8 md:grid-cols-2">
+        {preview.hotfix.map(({ name, href, detail }) => <li key={name} className="border-t border-zinc-800">
+          <Link href={href} className="group flex min-h-11 items-baseline gap-3 py-3 text-sm leading-6 text-zinc-300 focus-visible:outline-none">
+            <span className="shrink-0 font-medium text-amber-300 underline-offset-4 group-hover:underline group-focus-visible:underline">{name}</span>
+            <span>{detail}</span>
+          </Link>
+        </li>)}
+      </ul>
+      <p className="text-sm leading-6 text-zinc-400">
+        新增活动头像「与“逆”分享美味」和名片「有“逆”的美味的时光」。新年币可在「新年送金枪」中兑换奖励，2027 年 1 月 18 日 23:59:59 失效。
+      </p>
+    </section>
+
     <section aria-labelledby="talents" className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-5 sm:p-7">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">

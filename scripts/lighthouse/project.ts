@@ -235,6 +235,11 @@ async function main() {
   owner = "1317148001";
   if (reader.percent("130048001_1_0") !== reader.percent("130048001_1_1")) throw new Error("Re-review shooting/explosion pair: 1317148001");
   owner = "1378030570_1";
+  const comboBuff = property("Abilities/Build/RoguePerk/S4/MGE_1378030570.json", "Default__MGE_1378030570_C", "ComboBuff");
+  if (comboBuff !== "Buff_Rogue_1378030551" || buffs[comboBuff]?.CanAddToDead !== true) {
+    throw new Error("Re-review 疾风连 ComboBuff and CanAddToDead");
+  }
+  record({ table: "DataTables/Buff/BuffConfigDatatableNew.json", row: comboBuff, field: "CanAddToDead", value: true });
   if (numerical["112041210_1_0"]?.AttributeName !== "Numerical.ExecutionCtx.HpCalScaleAdd" || numerical["112041210_1_1"]) {
     throw new Error("Re-review combo settlement: 1378030570");
   }

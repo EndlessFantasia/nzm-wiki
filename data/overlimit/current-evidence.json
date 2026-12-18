@@ -12747,10 +12747,10 @@
           "RogueAffixes_Id": 2006161,
           "AffixesGroup_Id": "1005,1006,1007,1008,1009",
           "Begin_Time": "2026/10/24\\ 02:00:00",
-          "End_Time": "2026/12/31\\ 01:59:58"
+          "End_Time": "2027/1/4\\ 01:59:59"
         },
         "start": "2026-10-24",
-        "end": "2026-12-31"
+        "end": "2027-01-04"
       },
       {
         "row": "37",
@@ -12758,11 +12758,11 @@
           "RogueAffixes_Key": 37,
           "RogueAffixes_Id": 2006161,
           "AffixesGroup_Id": "1003,1004,1008,1010,1011",
-          "Begin_Time": "2026/12/31\\ 02:00:00",
-          "End_Time": "2027/1/7\\ 01:59:58"
+          "Begin_Time": "2027/1/4\\ 02:00:00",
+          "End_Time": "2027/1/11\\ 01:59:59"
         },
-        "start": "2026-12-31",
-        "end": "2027-01-07"
+        "start": "2027-01-04",
+        "end": "2027-01-11"
       },
       {
         "row": "38",
@@ -12770,11 +12770,23 @@
           "RogueAffixes_Key": 38,
           "RogueAffixes_Id": 2006161,
           "AffixesGroup_Id": "1005,1006,1007,1008,1012",
-          "Begin_Time": "2027/1/7\\ 02:00:00",
-          "End_Time": "2027/1/21\\ 01:59:58"
+          "Begin_Time": "2027/1/11\\ 02:00:00",
+          "End_Time": "2027/1/19\\ 01:59:59"
         },
-        "start": "2027-01-07",
-        "end": "2027-01-21"
+        "start": "2027-01-11",
+        "end": "2027-01-19"
+      },
+      {
+        "row": "43",
+        "value": {
+          "RogueAffixes_Key": 43,
+          "RogueAffixes_Id": 2006041,
+          "AffixesGroup_Id": "1003,1005,1008,1009,1011",
+          "Begin_Time": "2026/11/23\\ 02:00:00",
+          "End_Time": "2026/12/21\\ 01:59:59"
+        },
+        "start": "2026-11-23",
+        "end": "2026-12-21"
       },
       {
         "row": "44",
@@ -12782,11 +12794,11 @@
           "RogueAffixes_Key": 44,
           "RogueAffixes_Id": 2006041,
           "AffixesGroup_Id": "1004,1006,1007,1008,1012",
-          "Begin_Time": "2026/12/17\\ 02:00:00",
-          "End_Time": "2027/1/7\\ 01:59:58"
+          "Begin_Time": "2026/12/21\\ 02:00:00",
+          "End_Time": "2027/1/11\\ 01:59:59"
         },
-        "start": "2026-12-17",
-        "end": "2027-01-07"
+        "start": "2026-12-21",
+        "end": "2027-01-11"
       },
       {
         "row": "45",
@@ -12794,11 +12806,11 @@
           "RogueAffixes_Key": 45,
           "RogueAffixes_Id": 2006041,
           "AffixesGroup_Id": "1003,1005,1008,1009,1010",
-          "Begin_Time": "2027/1/7\\ 02:00:00",
-          "End_Time": "2027/1/21\\ 01:59:58"
+          "Begin_Time": "2027/1/11\\ 02:00:00",
+          "End_Time": "2027/1/19\\ 01:59:59"
         },
-        "start": "2027-01-07",
-        "end": "2027-01-21"
+        "start": "2027-01-11",
+        "end": "2027-01-19"
       },
       {
         "row": "50",
@@ -12807,10 +12819,10 @@
           "RogueAffixes_Id": 2006101,
           "AffixesGroup_Id": "1005,1006,1009,1010,1012",
           "Begin_Time": "2026/11/30\\ 02:00:00",
-          "End_Time": "2026/12/24\\ 01:59:58"
+          "End_Time": "2026/12/28\\ 01:59:59"
         },
         "start": "2026-11-30",
-        "end": "2026-12-24"
+        "end": "2026-12-28"
       },
       {
         "row": "51",
@@ -12818,11 +12830,11 @@
           "RogueAffixes_Key": 51,
           "RogueAffixes_Id": 2006101,
           "AffixesGroup_Id": "1003,1004,1005,1006,1011",
-          "Begin_Time": "2026/12/24\\ 02:00:00",
-          "End_Time": "2027/1/7\\ 01:59:58"
+          "Begin_Time": "2026/12/28\\ 02:00:00",
+          "End_Time": "2027/1/11\\ 01:59:59"
         },
-        "start": "2026-12-24",
-        "end": "2027-01-07"
+        "start": "2026-12-28",
+        "end": "2027-01-11"
       },
       {
         "row": "52",
@@ -12830,11 +12842,23 @@
           "RogueAffixes_Key": 52,
           "RogueAffixes_Id": 2006101,
           "AffixesGroup_Id": "1004,1005,1009,1011,1012",
-          "Begin_Time": "2027/1/7\\ 02:00:00",
-          "End_Time": "2027/1/21\\ 01:59:58"
+          "Begin_Time": "2027/1/11\\ 02:00:00",
+          "End_Time": "2027/1/19\\ 01:59:59"
         },
-        "start": "2027-01-07",
-        "end": "2027-01-21"
+        "start": "2027-01-11",
+        "end": "2027-01-19"
+      },
+      {
+        "row": "57",
+        "value": {
+          "RogueAffixes_Key": 57,
+          "RogueAffixes_Id": 2006121,
+          "AffixesGroup_Id": "1003,1004,1005,1006,1007",
+          "Begin_Time": "2026/12/7\\ 02:00:00",
+          "End_Time": "2026/12/21\\ 01:59:59"
+        },
+        "start": "2026-12-07",
+        "end": "2026-12-21"
       },
       {
         "row": "58",
@@ -12842,11 +12866,11 @@
           "RogueAffixes_Key": 58,
           "RogueAffixes_Id": 2006121,
           "AffixesGroup_Id": "1004,1005,1009,1010,1012",
-          "Begin_Time": "2026/12/17\\ 02:00:00",
-          "End_Time": "2026/12/31\\ 01:59:58"
+          "Begin_Time": "2026/12/21\\ 02:00:00",
+          "End_Time": "2027/1/4\\ 01:59:59"
         },
-        "start": "2026-12-17",
-        "end": "2026-12-31"
+        "start": "2026-12-21",
+        "end": "2027-01-04"
       },
       {
         "row": "59",
@@ -12854,11 +12878,11 @@
           "RogueAffixes_Key": 59,
           "RogueAffixes_Id": 2006121,
           "AffixesGroup_Id": "1003,1005,1006,1007,1011",
-          "Begin_Time": "2026/12/31\\ 02:00:00",
-          "End_Time": "2027/1/21\\ 01:59:58"
+          "Begin_Time": "2027/1/4\\ 02:00:00",
+          "End_Time": "2027/1/19\\ 01:59:59"
         },
-        "start": "2026-12-31",
-        "end": "2027-01-21"
+        "start": "2027-01-04",
+        "end": "2027-01-19"
       },
       {
         "row": "64",
@@ -12867,10 +12891,10 @@
           "RogueAffixes_Id": 2006111,
           "AffixesGroup_Id": "1006,1007,1008,1010,1011",
           "Begin_Time": "2026/12/14\\ 02:00:00",
-          "End_Time": "2026/12/24\\ 01:59:58"
+          "End_Time": "2026/12/28\\ 01:59:59"
         },
         "start": "2026-12-14",
-        "end": "2026-12-24"
+        "end": "2026-12-28"
       },
       {
         "row": "65",
@@ -12878,11 +12902,11 @@
           "RogueAffixes_Key": 65,
           "RogueAffixes_Id": 2006111,
           "AffixesGroup_Id": "1003,1005,1007,1008,1009",
-          "Begin_Time": "2026/12/24\\ 02:00:00",
-          "End_Time": "2026/12/31\\ 01:59:58"
+          "Begin_Time": "2026/12/28\\ 02:00:00",
+          "End_Time": "2027/1/4\\ 01:59:59"
         },
-        "start": "2026-12-24",
-        "end": "2026-12-31"
+        "start": "2026-12-28",
+        "end": "2027-01-04"
       },
       {
         "row": "66",
@@ -12890,21 +12914,21 @@
           "RogueAffixes_Key": 66,
           "RogueAffixes_Id": 2006111,
           "AffixesGroup_Id": "1004,1006,1008,1010,1011",
-          "Begin_Time": "2026/12/31\\ 02:00:00",
-          "End_Time": "2027/1/21\\ 01:59:58"
+          "Begin_Time": "2027/1/4\\ 02:00:00",
+          "End_Time": "2027/1/19\\ 01:59:59"
         },
-        "start": "2026-12-31",
-        "end": "2027-01-21"
+        "start": "2027-01-04",
+        "end": "2027-01-19"
       }
     ],
     "scheduleStart": "2026-12-17",
-    "scheduleTime": "02:00 Asia/Shanghai; source end times are 01:59:58",
+    "scheduleTime": "02:00 Asia/Shanghai; see scheduleRows for exact source end times",
     "notes": [
       "NewEntranceInfoTable.RogueAffixesId is the relation key, not dungeon_id: 禁魔岛 dungeon2006131 uses RogueAffixesId2006111.",
       "瞬暴8档：Numerical112041060 BaseValue=.5 对应50%概率；用户确认会心伤害为3倍并要求以游戏内描述为准，发布文案采用3倍。旧导出SuperCriticalDamageRatio=2仅保留为来源记录，不再作为展示倍率；未声称已完成运行时实测。瞬暴5按CriticalDamageRatioMaxAdd展示上限额外+500%。",
       "狙击4: CDO cooldown20s overrides obsolete description10s. Trigger query uses >=5 monsters. 共振2 wound actor lifetime5.2s is not asserted as a rounded 5s effect duration.",
       "力场8 replaces stage2; 叠叠乐5 replaces stage1 and8 replaces stages1+2. Preserve raw OverrideEffectLevels (stage indices, not piece counts).",
-      "2026-12-17 正式客户端 1.0.70.439.0。只投影猎场卡表引用的羁绊，排除灯塔入口 2006201。轮换按 RogueAffixesTable 与正式入口关联，客户端时间不代表实际开放承诺。"
+      "2026-12-18 正式客户端 1.0.70.439.0 补丁 5279209 调整五图的轮换时间，羁绊组未变。保留 12 月 17 日起的展示窗口，按原表补入首轮切换前仍生效的第 43、57 行。排除灯塔入口 2006201，客户端排期不代表实际开放承诺。"
     ]
   }
 }

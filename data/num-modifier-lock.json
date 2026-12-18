@@ -29221,7 +29221,7 @@
       "121400044_1_0": {
         "raw": {
           "AttributeName": "GPAttributeSetGiveDamageRatio.AllDamageRatio",
-          "BaseValue": 0.7,
+          "BaseValue": 1,
           "CoefValue": 0,
           "Description": "武器技能_层流冷焰_光暗冷焰伤害提升",
           "GPModifierOp": "B1",
@@ -36133,6 +36133,20 @@
           "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
         },
         "row_name": "1410210104_1_0"
+      },
+      "1410210105_1_0": {
+        "raw": {
+          "AttributeName": "GPAttributeSetGiveDamageRatio.WeaponHitDamageRatio",
+          "BaseValue": 0,
+          "CoefValue": 0.25,
+          "Description": "武器专插技能_死神猎手光暗死神_射击伤害提升",
+          "GPModifierOp": "B1",
+          "ID": 1410210105,
+          "IFBeAttackOnceModifier": false,
+          "Level": 1,
+          "TableRowPlatformCookRule": "EUEDataTableRowCookRule::Default"
+        },
+        "row_name": "1410210105_1_0"
       },
       "149900001_1_0": {
         "raw": {
@@ -59903,8 +59917,8 @@
         "source_path": "DataTables/AttributeDescMapTable.json"
       },
       "modifiers": {
-        "row_count": 3997,
-        "sha256": "0e19ced36d8f44eacf028f42ecf7ca11bd2f0a7fb42e43d8c2ba46a18e7afd66",
+        "row_count": 3998,
+        "sha256": "a4724bce5fffd6c99a980098c061706059aabbc2d5e4dd59f09ab3f16dee43b8",
         "source_path": "Attributes/AutoGenerate/numerical_modifier_config.json"
       }
     }
