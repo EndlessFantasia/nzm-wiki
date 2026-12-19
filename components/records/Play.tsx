@@ -1,18 +1,21 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Check, CheckCheck, Circle, ExternalLink, Layers3, MapPinned, Plus, RotateCcw,
+  Check, CheckCheck, Circle, ExternalLink, Gem, Layers3, MapPinned, Plus, RotateCcw,
   Search, Swords, Trash2,
 } from "lucide-react";
 import {
   amount, buildSeasonMapDistribution, candidates, dateTime, difficulty, duration,
   mapArt, matchOutcomeLabel, modes, percent, seasonDefsForMode, summarize,
-  type MapEntryStat, type Mode,
+  type MapEntryStat,
 } from "@/lib/records/model";
+import { filterUncompletedSections, isMapCompleted } from "@/lib/records/extras";
 import type { Plan as WeaponPlan } from "@/lib/records/local";
+import type { QueryMode } from "@/lib/records/query";
 import { Empty, Gear, Heading, Metrics, Picture, Segments, usePanel } from "./shared";
+import { MapDropsGrid } from "./ExtrasViews";
 
-const MAP_MODES: readonly { key: Mode; label: string }[] = [
+const MAP_MODES: readonly { key: QueryMode; label: string }[] = [
   { key: "HUNT", label: "僵尸猎场" },
   { key: "TOWER", label: "塔防" },
   { key: "TIME_HUNT", label: "时空追猎" },
@@ -27,7 +30,7 @@ function MapMasteryCard({
   difficultyColumns: readonly string[];
   showHuntScore: boolean;
 }) {
-  const { openMatch, library } = usePanel();
+  const { account, openMatch, library, online, extrasState, refreshCollections } = usePanel();
   const [flipped, setFlipped] = useState(false);
   const [backTab, setBackTab] = useState("难度统计");
 
@@ -38,11 +41,23 @@ function MapMasteryCard({
   }, [entry.byDifficulty]);
 
   const art = mapArt(entry.mapId);
-  const hasMatches = entry.total > 0;
+  const server = entry.official;
+  const hasMatches = entry.total > 0 || !!server?.clears;
+  const countLabel = server ? "官方通关" : "本地场次";
   const highRate = entry.winRateNum >= 80 && hasMatches;
+  const drops = account.extras?.collections?.[String(entry.mapId)];
+  const totalDrops = drops?.length ?? 0;
+  const ownedDrops = drops ? drops.filter((d) => d.owned).length : 0;
+  const graduated = totalDrops > 0 && ownedDrops === totalDrops;
+  const canFlip = hasMatches || totalDrops > 0 || online;
+
+  function openBack() {
+    setBackTab(totalDrops > 0 ? "收集品" : "难度统计");
+    setFlipped(true);
+  }
 
   return (
-    <article className="r-map-card" data-empty={!hasMatches || undefined}>
+    <article className="r-map-card" data-empty={(!hasMatches && totalDrops === 0) || undefined}>
       {!flipped ? (
         <div className="r-map-front">
           {art && <Picture path={art} sizes="(max-width: 760px) 100vw, 540px" />}
@@ -56,18 +71,18 @@ function MapMasteryCard({
               {showHuntScore ? (
                 <>
                   <div className="r-mono">
-                    <strong>{entry.total}</strong>
+                    <strong>{server?.clears ?? entry.total}</strong>
                     <span style={{ color: "rgba(255,255,255,0.45)", margin: "0 3px" }}>/</span>
                     <em>{entry.huntScore}</em>
                   </div>
-                  <small style={{ color: "#cfd4df" }}>总场次 / 猎场积分</small>
+                  <small style={{ color: "#cfd4df" }}>{countLabel} / {server && !Object.keys(server.counts).length ? "本地积分" : "猎场积分"}</small>
                 </>
               ) : (
                 <>
                   <div className="r-mono">
-                    <strong>{entry.total}</strong>
+                    <strong>{server?.clears ?? entry.total}</strong>
                   </div>
-                  <small style={{ color: "#cfd4df" }}>总场次</small>
+                  <small style={{ color: "#cfd4df" }}>{countLabel}</small>
                 </>
               )}
             </div>
@@ -75,7 +90,7 @@ function MapMasteryCard({
 
           <div className="r-diff-cols" aria-label="各难度场次">
             {difficultyColumns.map((col) => {
-              const count = countByDiff.get(col) ?? 0;
+              const count = server ? server.counts[col] ?? "—" : countByDiff.get(col) ?? 0;
               return (
                 <div className="r-diff-cell" key={col} data-zero={count === 0 || undefined}>
                   <span>{col}</span>
@@ -86,34 +101,63 @@ function MapMasteryCard({
           </div>
 
           <div className="r-stack-sm" style={{ gap: 6 }}>
-            <div className="r-between" style={{ fontSize: 12 }}>
-              <span style={{ color: "#d5d9e2" }}>
-                通关率 <b className="r-mono" style={{ color: highRate ? "var(--r-win)" : "var(--r-accent)" }}>{entry.winRateText}</b>
-                {hasMatches && <span style={{ color: "#a7acb8" }}> · 最快 {entry.fastest}</span>}
-              </span>
-              {hasMatches ? (
-                <button
-                  type="button"
-                  className="r-more"
-                  onClick={() => setFlipped(true)}
-                >
-                  明细与对局
-                </button>
-              ) : (
-                <small style={{ color: "#8f95a3" }}>尚未出战</small>
-              )}
-            </div>
-            <div className="r-meter" data-tone={highRate ? "win" : undefined}>
-              <i style={{ width: `${hasMatches ? entry.winRateNum : 0}%` }} />
-            </div>
+            {totalDrops > 0 ? (
+              <>
+                <div className="r-between" style={{ fontSize: 12 }}>
+                  <span className="r-row" style={{ gap: 6, color: "#d5d9e2" }}>
+                    <span>
+                      核心收集{" "}
+                      <b className="r-mono" style={{ color: graduated ? "var(--r-win)" : "var(--r-accent)" }}>
+                        {ownedDrops} / {totalDrops}
+                      </b>
+                    </span>
+                    {graduated ? (
+                      <span className="r-badge" data-tone="win">已毕业</span>
+                    ) : (
+                      hasMatches && <span style={{ color: "#a7acb8" }}>· 通关率 {entry.winRateText}</span>
+                    )}
+                  </span>
+                  <button type="button" className="r-more" onClick={openBack}>
+                    收集品与明细
+                  </button>
+                </div>
+                <div className="r-meter" data-tone={graduated ? "win" : undefined}>
+                  <i style={{ width: `${Math.round((ownedDrops / totalDrops) * 100)}%` }} />
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="r-between" style={{ fontSize: 12 }}>
+                  <span style={{ color: "#d5d9e2" }}>
+                    本地通关率 <b className="r-mono" style={{ color: highRate ? "var(--r-win)" : "var(--r-accent)" }}>{entry.winRateText}</b>
+                    {hasMatches && <span style={{ color: "#a7acb8" }}> · 最快 {entry.fastest}</span>}
+                  </span>
+                  {canFlip ? (
+                    <button type="button" className="r-more" onClick={openBack}>
+                      明细与对局
+                    </button>
+                  ) : (
+                    <small style={{ color: "#8f95a3" }}>尚未出战</small>
+                  )}
+                </div>
+                <div className="r-meter" data-tone={highRate ? "win" : undefined}>
+                  <i style={{ width: `${hasMatches ? entry.winRateNum : 0}%` }} />
+                </div>
+              </>
+            )}
           </div>
         </div>
       ) : (
         <div className="r-map-back">
           <div className="r-between">
-            <div className="r-row">
+            <div className="r-wrap">
               <strong style={{ fontSize: 15 }}>{entry.name}</strong>
-              <span className="r-badge" data-tone="accent">
+              {totalDrops > 0 && (
+                <span className="r-badge r-mono" data-tone={graduated ? "win" : "accent"}>
+                  收集 {ownedDrops} / {totalDrops}
+                </span>
+              )}
+              <span className="r-badge">
                 {entry.total} 场 · {entry.winRateText}
               </span>
             </div>
@@ -123,10 +167,21 @@ function MapMasteryCard({
             </button>
           </div>
 
-          <Segments label="地图明细视角" items={["难度统计", "近期对局"]} value={backTab} set={setBackTab} />
+          <Segments label="地图明细视角" items={["收集品", "难度统计", "近期对局"]} value={backTab} set={setBackTab} />
 
-          {backTab === "难度统计" ? (
+          {backTab === "收集品" ? (
+            <MapDropsGrid
+              drops={drops}
+              loaded={Boolean(account.extras?.collectionsLoaded)}
+              loading={extrasState.collectionsLoading}
+              error={extrasState.collectionsError}
+              online={online}
+              onRefresh={refreshCollections}
+            />
+          ) : backTab === "难度统计" ? (
             <div>
+              {server && <p className="r-note">官方通关 {server.clears} 次 · {Object.entries(server.counts).map(([k, n]) => `${k} ${n}`).join(" / ") || "暂无难度明细"}</p>}
+              <small>{entry.total ? "本地胜负与用时" : "本地暂无对局明细"}</small>
               {entry.byDifficulty.map((item) => (
                 <div className="r-item" key={item.name} style={{ padding: "8px 2px" }}>
                   <span style={{ minWidth: 56, fontWeight: 600 }}>{item.name}</span>
@@ -141,6 +196,7 @@ function MapMasteryCard({
             </div>
           ) : (
             <div className="r-stack-sm" style={{ gap: 6 }}>
+              {!entry.matches.length && <small>暂无本地记录</small>}
               {entry.matches.slice(0, 3).map((m) => (
                 <button
                   type="button"
@@ -185,17 +241,35 @@ function MapMasteryCard({
 }
 
 export function MapCatalog() {
-  const { account, library } = usePanel();
+  const { account, library, setPrefs, officialError } = usePanel();
   const [modeLabel, setModeLabel] = useState("僵尸猎场");
-  const [selectedSeasons, setSelectedSeasons] = useState<string[] | null>(null);
   const [hideZero, setHideZero] = useState(false);
 
-  const modeKey: Mode = MAP_MODES.find((item) => item.label === modeLabel)?.key ?? "HUNT";
+  const modeKey = MAP_MODES.find((item) => item.label === modeLabel)?.key ?? "HUNT";
+  const selectedSeasons = library.prefs.mapSeasons[modeKey] ?? null;
+  const hideCompleted = library.prefs.hideCompletedMaps;
+  const collections = account.extras?.collections;
+  const goldenCount = account.extras?.goldenDropsTotal ?? account.extras?.goldenDrops?.length ?? 0;
+  function setSelectedSeasons(value: string[] | null) {
+    void setPrefs({ mapSeasons: { ...library.prefs.mapSeasons, [modeKey]: value ?? undefined } });
+  }
   const seasonDefs = seasonDefsForMode(modeKey);
 
-  const { sections, difficultyColumns, totalHuntScore } = useMemo(
-    () => buildSeasonMapDistribution(modeKey, account.matches, seasonDefs.length ? selectedSeasons : null, hideZero),
-    [modeKey, account.matches, seasonDefs.length, selectedSeasons, hideZero],
+  const baseDistribution = useMemo(
+    () => buildSeasonMapDistribution(modeKey, account.matches, seasonDefs.length ? selectedSeasons : null, hideZero, account.official?.maps),
+    [modeKey, account.matches, account.official, seasonDefs.length, selectedSeasons, hideZero],
+  );
+  const { difficultyColumns } = baseDistribution;
+  const sections = useMemo(
+    () => (hideCompleted ? filterUncompletedSections(baseDistribution.sections, collections) : baseDistribution.sections),
+    [baseDistribution.sections, hideCompleted, collections],
+  );
+  const graduatedCount = useMemo(
+    () => baseDistribution.sections.reduce(
+      (sum, sec) => sum + sec.entries.filter((e) => isMapCompleted(collections, e.mapId) === true).length,
+      0,
+    ),
+    [baseDistribution.sections, collections],
   );
 
   const visibleMatches = useMemo(
@@ -204,13 +278,17 @@ export function MapCatalog() {
   );
   const stats = useMemo(() => summarize(visibleMatches), [visibleMatches]);
   const playedMaps = useMemo(
-    () => sections.reduce((sum, sec) => sum + sec.entries.filter((e) => e.total > 0).length, 0),
+    () => sections.reduce((sum, sec) => sum + sec.entries.filter((e) => e.total > 0 || e.official?.clears).length, 0),
     [sections],
   );
   const totalMaps = useMemo(
     () => sections.reduce((sum, sec) => sum + sec.entries.length, 0),
     [sections],
   );
+  const maps = sections.flatMap(section => section.entries);
+  const totalHuntScore = maps.reduce((sum, entry) => sum + entry.huntScore, 0);
+  const officialCount = maps.filter(e => e.official).length;
+  const clears = maps.reduce((sum, e) => sum + (e.official?.clears ?? e.wins), 0);
 
   function toggleSeason(key: string) {
     if (selectedSeasons === null) {
@@ -230,15 +308,19 @@ export function MapCatalog() {
     <div className="r-stack">
       <section className="r-card r-stack">
         <Heading icon={MapPinned} title="地图分布">
-          <Segments
-            label="选择模式"
-            items={MAP_MODES.map((m) => m.label)}
-            value={modeLabel}
-            set={(v) => {
-              setModeLabel(v);
-              setSelectedSeasons(null);
-            }}
-          />
+          <div className="r-wrap">
+            <a href="#drops" className="r-btn">
+              <Gem size={14} />
+              掉落记录
+              {goldenCount > 0 && <span className="r-mono">({goldenCount})</span>}
+            </a>
+            <Segments
+              label="选择模式"
+              items={MAP_MODES.map((m) => m.label)}
+              value={modeLabel}
+              set={setModeLabel}
+            />
+          </div>
         </Heading>
 
         <div className="r-between">
@@ -268,21 +350,32 @@ export function MapCatalog() {
             <span className="r-note">时空追猎地图按官方顺序排列</span>
           )}
 
-          <button
-            type="button"
-            className="r-chip"
-            aria-pressed={hideZero}
-            onClick={() => setHideZero((v) => !v)}
-          >
-            {hideZero ? "已隐藏 0 场地图" : "隐藏 0 场地图"}
-          </button>
+          <div className="r-chips" role="group" aria-label="地图显示开关">
+            <button
+              type="button"
+              className="r-chip"
+              aria-pressed={hideCompleted}
+              onClick={() => void setPrefs({ hideCompletedMaps: !hideCompleted })}
+            >
+              仅看未毕业
+              {graduatedCount > 0 && <span className="r-mono">({graduatedCount})</span>}
+            </button>
+            <button
+              type="button"
+              className="r-chip"
+              aria-pressed={hideZero}
+              onClick={() => setHideZero((v) => !v)}
+            >
+              {hideZero ? "已隐藏 0 场地图" : "隐藏 0 场地图"}
+            </button>
+          </div>
         </div>
 
         <Metrics
           columns={4}
           items={[
-            { label: "总场次", value: `${stats.total} 场`, sub: `覆盖 ${playedMaps} / ${totalMaps} 张图` },
-            { label: "总通关", value: `${stats.wins} 次`, sub: `通关率 ${stats.rate}`, tone: "win" },
+            { label: "本地场次", value: `${stats.total} 场`, sub: `覆盖 ${playedMaps} / ${totalMaps} 张图` },
+            { label: "总通关", value: `${clears} 次`, sub: `本地通关率 ${stats.rate}`, tone: "win" },
             modeKey === "HUNT"
               ? {
                   label: "猎场总积分",
@@ -296,9 +389,10 @@ export function MapCatalog() {
                   sub: `最快通关 ${stats.fastest}`,
                   tone: "accent",
                 },
-            { label: "累计时长", value: duration(stats.seconds), sub: `MVP ${stats.mvp} 次` },
+            { label: "本地时长", value: duration(stats.seconds), sub: `MVP ${stats.mvp} 次` },
           ]}
         />
+        <p className="r-note">{officialCount ? `${officialCount} 张图使用官方累计通关次数，未返回的地图按本地记录计算。${account.official ? dateTime(account.official.at) : ""}` : "当前按本地战绩统计。"} {officialError}</p>
       </section>
 
       {sections.length > 0 ? (
@@ -326,7 +420,11 @@ export function MapCatalog() {
         <section className="r-card">
           <Empty
             action={
-              hideZero ? (
+              hideCompleted && baseDistribution.sections.length > 0 ? (
+                <button type="button" className="r-btn" onClick={() => void setPrefs({ hideCompletedMaps: false })}>
+                  显示已毕业地图
+                </button>
+              ) : hideZero ? (
                 <button type="button" className="r-btn" onClick={() => setHideZero(false)}>
                   显示全部官方地图
                 </button>
@@ -337,7 +435,9 @@ export function MapCatalog() {
               )
             }
           >
-            当前筛选条件下暂无地图记录
+            {hideCompleted && baseDistribution.sections.length > 0
+              ? "当前筛选下的地图已全部毕业"
+              : "当前筛选条件下暂无地图记录"}
           </Empty>
         </section>
       )}

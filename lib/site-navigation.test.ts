@@ -64,6 +64,16 @@ test("首页和普通图鉴路由解析到正确入口", () => {
     sectionLabel: "战绩面板",
     itemLabel: "每日简报",
   });
+  assert.deepEqual(resolveSiteNavigation({ pathname: "/records", hash: "#drops" }), {
+    activeItemId: "records",
+    sectionLabel: "战绩面板",
+    itemLabel: "掉落记录",
+  });
+  assert.deepEqual(resolveSiteNavigation({ pathname: "/records", hash: "#activities" }), {
+    activeItemId: "records",
+    sectionLabel: "战绩面板",
+    itemLabel: "活动日历",
+  });
   assert.equal(active("/credits/"), "credits");
 });
 

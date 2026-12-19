@@ -1,16 +1,20 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import {
   Check, ChevronDown, Database, FileChartColumn, History as HistoryIcon,
   Import, Layers3, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
 } from "lucide-react";
 import { dayNumber, type Catalog, type Match } from "@/lib/records/model";
 import { defaults, isLegacyVault, makeDemo, openLibrary, readLibrary, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
-import { canQuery, queryAccount } from "@/lib/records/sync";
+import { canQuery, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial } from "@/lib/records/sync";
+import { retainMatches } from "@/lib/records/archive";
+import { mergeOfficialStats } from "@/lib/records/official";
+import type { AccountExtras } from "@/lib/records/extras";
 import { QueryError } from "@/lib/records/query";
-import { PanelContext, sections, Subpage, tabs, type Section, type TabKey } from "./shared";
+import { PanelContext, sections, Subpage, tabs, type ExtrasLoadState, type Section, type TabKey } from "./shared";
 import { Daily, Overview, Weekly } from "./Reports";
+import { ActivityList, DropLog, OfficialAvatar } from "./ExtrasViews";
 import { History, MatchDialog } from "./Matches";
 import { useDetailQueue } from "./useDetailQueue";
 import { MapCatalog, Plan } from "./Play";
@@ -25,6 +29,8 @@ const pages: Record<Section, () => React.JSX.Element> = {
   plan: Plan,
   settings: Settings,
   week: Weekly,
+  drops: DropLog,
+  activities: ActivityList,
   accounts: Accounts,
   data: Data,
   theme: Theme,
@@ -43,6 +49,8 @@ const tabIcons: Record<TabKey, typeof LayoutDashboard> = {
 
 const parents: Partial<Record<Section, TabKey>> = {
   week: "overview",
+  activities: "overview",
+  drops: "maps",
   accounts: "settings",
   data: "settings",
   theme: "settings",
@@ -80,8 +88,20 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState("");
+  const [paused, setPaused] = useState(false);
+  const [officialError, setOfficialError] = useState("");
+  const [extrasState, setExtrasState] = useState<ExtrasLoadState>({
+    collectionsLoading: false,
+    collectionsError: "",
+    dropsLoading: false,
+    dropsError: "",
+  });
+  const [collectionsReq, setCollectionsReq] = useState(0);
+  const [dropsReq, setDropsReq] = useState(0);
   const [refreshId, setRefreshId] = useState(0);
   const refresh = () => setRefreshId((value) => value + 1);
+  const refreshCollections = useCallback(() => setCollectionsReq((value) => value + 1), []);
+  const refreshDrops = useCallback(() => setDropsReq((value) => value + 1), []);
 
   const db = useRef<IDBDatabase | null>(null);
   const writes = useRef(Promise.resolve());
@@ -146,7 +166,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     if (!ready) return;
     const activeTab = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
     activeTab?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "instant" });
-  }, [page, parent, ready]);
+  }, [page, parent, ready, library?.prefs.scale, library?.prefs.theme]);
 
   useEffect(() => {
     if (!message) return;
@@ -184,19 +204,41 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const account = library?.accounts.find((a) => a.id === library.active) ?? library?.accounts[0];
   const queryEnabled = canQuery();
   const legacy = isLegacyVault(account?.vault);
-  const autoSync = queryEnabled && account?.id !== "demo" && !!account?.vault && !legacy;
+  const autoSync = !paused && queryEnabled && account?.id !== "demo" && !!account?.vault && !legacy;
+  const online = autoSync && !!account?.sync && !syncing && !syncError;
+  const togglePause = () => setPaused(v => !v);
+  const setPrefs = (prefs: Partial<Library["prefs"]>) =>
+    save(current => ({ ...current, prefs: { ...current.prefs, ...prefs } }));
 
   function update(change: Partial<Account>, notice?: string, source?: Account) {
     return save(current => {
       const active = current.accounts.find(a => a.id === current.active);
       if (!active || active.id !== account?.id) return;
       if (source && (active.id !== source.id || active.vault !== source.vault ||
-        active.region !== source.region || active.matches !== source.matches || active.sync !== source.sync)) return;
+        active.region !== source.region || (change.matches && active.matches !== source.matches) ||
+        active.sync !== source.sync)) return;
+      const matches = change.sync && change.matches
+        ? retainMatches({ ...active, matches: change.matches }, current.prefs.retentionMonths, change.sync.at)
+        : change.matches ?? active.matches;
       return {
         ...current,
-        accounts: current.accounts.map(a => a === active ? { ...a, ...change } : a),
+        accounts: current.accounts.map(a => a === active ? { ...a, ...change, matches } : a),
       };
     }, notice);
+  }
+
+  function mergeExtras(patch: Partial<AccountExtras>, source: Account) {
+    return save(current => {
+      const active = current.accounts.find(a => a.id === current.active);
+      if (!active || active.id !== source.id || active.vault !== source.vault ||
+        active.region !== source.region || active.sync !== source.sync) return;
+      return {
+        ...current,
+        accounts: current.accounts.map(a =>
+          a === active ? { ...a, extras: { ...a.extras, ...patch } } : a,
+        ),
+      };
+    });
   }
 
   const currentMatch = match && account?.matches.find(m => m.roomId === match.roomId);
@@ -215,6 +257,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
 
   const startSync = useEffectEvent(async (signal: AbortSignal) => {
     setSyncError("");
+    setOfficialError("");
     setSyncing(autoSync);
     if (!account || !autoSync) return;
     try {
@@ -236,12 +279,118 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [account?.id, account?.vault, refreshId]);
+  }, [account?.id, account?.vault, refreshId, paused]);
+
+  const minutes = library?.prefs.refreshMinutes;
+  useEffect(() => {
+    if (!minutes || !autoSync || syncing || syncError) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setRefreshId(n => n + 1);
+    }, minutes * 60000);
+    return () => window.clearInterval(timer);
+  }, [minutes, autoSync, syncing, syncError, account?.id]);
+
+  // 地图与今日机甲独立请求，单独失败时保留上次缓存，不阻塞历史列表。
+  const loadStats = useEffectEvent(async (signal: AbortSignal) => {
+    if (!account || !online) return;
+    try {
+      const result = await queryOfficial(account, signal);
+      if (signal.aborted || result.action !== "stats") return;
+      await update({ official: mergeOfficialStats(account.official, result.stats) }, "", account);
+      if (!signal.aborted) setOfficialError(result.stats.missing.length ? "部分官方统计暂不可用，已保留缓存和本地记录。" : "");
+    } catch (err) {
+      if (!signal.aborted) setOfficialError(err instanceof QueryError ? err.message : "官方统计暂不可用");
+    }
+  });
+  useEffect(() => {
+    if (!online) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => void loadStats(controller.signal), 150);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [online, account?.sync, account?.vault, today]);
+
+  // 官方名片、首胜宝箱、活动日历与地图收集品独立并发拉取，互不阻塞且各自保留缓存。
+  const runCollections = useEffectEvent(async (signal: AbortSignal) => {
+    if (!account || !online) return;
+    const target = account;
+    setExtrasState((prev) => ({ ...prev, collectionsLoading: true, collectionsError: "" }));
+    try {
+      const patch = await queryCollections(target, signal);
+      if (signal.aborted) return;
+      await mergeExtras(patch, target);
+    } catch (err) {
+      if (!signal.aborted) {
+        setExtrasState((prev) => ({
+          ...prev,
+          collectionsError: err instanceof QueryError ? err.message : "收集品暂不可用",
+        }));
+      }
+    } finally {
+      if (!signal.aborted) setExtrasState((prev) => ({ ...prev, collectionsLoading: false }));
+    }
+  });
+
+  const loadExtras = useEffectEvent(async (signal: AbortSignal) => {
+    if (!account || !online) return;
+    const target = account;
+    const dashTask = queryDashboard(target, signal)
+      .then((patch) => (signal.aborted ? false : mergeExtras(patch, target)))
+      .catch(() => false);
+    const colTask = runCollections(signal);
+    await Promise.all([dashTask, colTask]);
+  });
+
+  useEffect(() => {
+    if (!online) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => void loadExtras(controller.signal), 180);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [online, account?.sync, account?.vault, today]);
+
+  useEffect(() => {
+    if (!collectionsReq) return;
+    const controller = new AbortController();
+    void runCollections(controller.signal);
+    return () => controller.abort();
+  }, [collectionsReq]);
+
+  const runDrops = useEffectEvent(async (signal: AbortSignal) => {
+    if (!account || !online) return;
+    const target = account;
+    setExtrasState((prev) => ({ ...prev, dropsLoading: true, dropsError: "" }));
+    try {
+      const patch = await queryGoldenDrops(target, signal);
+      if (signal.aborted) return;
+      await mergeExtras(patch, target);
+    } catch (err) {
+      if (!signal.aborted) {
+        setExtrasState((prev) => ({
+          ...prev,
+          dropsError: err instanceof QueryError ? err.message : "掉落记录暂不可用",
+        }));
+      }
+    } finally {
+      if (!signal.aborted) setExtrasState((prev) => ({ ...prev, dropsLoading: false }));
+    }
+  });
+
+  useEffect(() => {
+    if (!dropsReq) return;
+    const controller = new AbortController();
+    void runDrops(controller.signal);
+    return () => controller.abort();
+  }, [dropsReq]);
 
   if (!library || !account) return <div className="r-loading" role="status">正在读取本地战绩档案…</div>;
 
   const demo = account.id === "demo";
-  const displayName = library.prefs.hideAccount ? "我的账号" : account.name;
+  const hideAccount = library.prefs.hideAccount;
+  const officialProfile = hideAccount ? undefined : account.extras?.profile;
+  const displayName = hideAccount ? "我的账号" : officialProfile?.nickname || account.name;
+  const seasonLevel = officialProfile?.seasonLevel ?? 0;
   const regionTag = demo ? "演示" : account.region;
 
   return (
@@ -253,6 +402,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
         catalog,
         today,
         syncing,
+        paused, togglePause, officialError, extrasState, refreshCollections, refreshDrops, online, setPrefs,
         details,
         refresh,
         openMatch: setMatch,
@@ -260,7 +410,8 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
         update,
       }}
     >
-      <div className="records" data-accent={library.prefs.accent} data-dense={library.prefs.dense}>
+      <div className="records" data-accent={library.prefs.accent} data-dense={library.prefs.dense}
+        data-theme={library.prefs.theme} style={{ zoom: library.prefs.scale / 100, "--r-scale": library.prefs.scale / 100 } as React.CSSProperties}>
         <header className="r-topbar">
           <div className="r-brand">
             <h1>战绩面板</h1>
@@ -268,7 +419,9 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           </div>
 
           <div className="r-wrap">
-            {autoSync ? (
+            {paused ? (
+              <button type="button" className="r-btn" onClick={togglePause}>继续同步</button>
+            ) : autoSync ? (
               <button type="button" className="r-btn" onClick={refresh} disabled={syncing}>
                 <RefreshCw size={15} />
                 {syncing ? "同步中…" : "刷新战绩"}
@@ -293,10 +446,11 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
                 aria-label="切换或管理账号"
                 onClick={() => setMenuOpen((v) => !v)}
               >
-                <span className="r-account-avatar" aria-hidden="true">
-                  {displayName.slice(0, 1)}
-                </span>
+                <OfficialAvatar url={officialProfile?.avatarUrl} label={displayName} size={24} radius={7} />
                 <span className="r-account-name">{displayName}</span>
+                {seasonLevel > 0 && (
+                  <span className="r-account-level r-mono">LV.{seasonLevel}</span>
+                )}
                 {regionTag && regionTag !== displayName && (
                   <span className="r-account-region">{regionTag}</span>
                 )}
@@ -311,6 +465,12 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
                   </div>
                   {library.accounts.map((item) => {
                     const active = item.id === account.id;
+                    const itemProfile = hideAccount ? undefined : item.extras?.profile;
+                    const itemTitle = hideAccount
+                      ? item.id === "demo" ? "演示账号" : "本地账号"
+                      : itemProfile?.nickname || item.name;
+                    const itemLevel = itemProfile?.seasonLevel ?? 0;
+                    const showAlias = !hideAccount && itemProfile?.nickname && itemProfile.nickname !== item.name;
                     return (
                       <button
                         key={item.id}
@@ -320,16 +480,21 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
                         aria-current={active ? "true" : undefined}
                         onClick={async () => {
                           setMenuOpen(false);
-                          if (!active) await save(current => ({ ...current, active: item.id }), `已切换至 ${item.name}`);
+                          if (!active) await save(current => ({ ...current, active: item.id }), `已切换至 ${itemTitle}`);
                         }}
                       >
-                        <span className="r-account-avatar" aria-hidden="true">
-                          {item.name.slice(0, 1)}
-                        </span>
+                        <OfficialAvatar url={itemProfile?.avatarUrl} label={itemTitle} size={26} radius={7} />
                         <span style={{ flex: 1, minWidth: 0 }}>
-                          <b style={{ display: "block", fontSize: 13 }}>{item.name}</b>
+                          <b style={{ display: "block", fontSize: 13 }}>
+                            {itemTitle}
+                            {itemLevel > 0 && (
+                              <span className="r-mono" style={{ marginLeft: 6, fontSize: 11, color: "var(--r-accent)" }}>
+                                LV.{itemLevel}
+                              </span>
+                            )}
+                          </b>
                           <small>
-                            {item.region} · {item.matches.length} 场
+                            {showAlias ? `${item.name} · ` : ""}{item.region} · {item.matches.length} 场
                           </small>
                         </span>
                         {active && <Check size={15} style={{ color: "var(--r-accent)" }} />}
@@ -388,7 +553,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           </div>
         )}
         {parent && <Subpage page={page} from={parent} />}
-        {demo && ["history", "maps", "day", "week", "plan"].includes(page) && (
+        {demo && ["history", "maps", "drops", "activities", "day", "week", "plan"].includes(page) && (
           <div className="r-banner">
             <span>当前为示例数据</span>
             <a href="#data" className="r-more">
@@ -408,6 +573,8 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           </span>
           <div className="r-row">
             <a href="#week">战绩周报</a>
+            <span aria-hidden="true">·</span>
+            <a href="#activities">活动日历</a>
             <span aria-hidden="true">·</span>
             <a href="#welcome">使用指南</a>
             <span aria-hidden="true">·</span>

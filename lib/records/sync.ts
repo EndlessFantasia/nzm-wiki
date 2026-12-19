@@ -1,5 +1,6 @@
 import { isLegacyVault, readCredential, type Account } from "./local";
-import { mergeMatches, normalizeMatchMode, type Match, type MatchDetail } from "./model";
+import { mergeMatches, normalizeMatchMode, roomId, type Match, type MatchDetail } from "./model";
+import { mergeLocalDrops, upcomingActivities, type AccountExtras } from "./extras";
 import {
   failures, localSite, parseCredential, queryModes, queryPath, queryResult, workerOrigin,
   QueryError, type QueryRequest,
@@ -62,16 +63,123 @@ export async function queryAccount(account: Account, cancel: AbortSignal) {
     if (latest) stop[mode] = latest.roomId;
   }
   const sync = {
-    owner, stop, season: result.season, stats: result.stats, at: Math.floor(Date.now() / 1000),
+    owner, stop, season: result.season, stats: result.stats ?? (account.sync?.season === result.season ? account.sync.stats : null),
+    at: Math.floor(Date.now() / 1000),
   };
   return { matches, sync, region, prefetch: result.prefetch };
 }
 
 export function needsTeamDetail(m: Match) {
-  return m.finished && m.mode === "HUNT" && !m.detail?.players;
+  return m.finished && m.mode === "HUNT" && (!m.detail?.players || !m.detail.partitions ||
+    m.detail.players.some(p => !p.battle));
+}
+
+export async function queryOfficial(account: Account, cancel: AbortSignal, date?: string) {
+  if (!account.sync) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, cancel);
+  const result = await requestWorker(date
+    ? { action: "weekly", cookie, date }
+    : { action: "stats", cookie, season: account.sync.season }, cancel);
+  cancel.throwIfAborted();
+  if (result.action === "weekly" && result.report.date === date) return result;
+  if (result.action === "stats" && !date) return result;
+  throw new QueryError("format");
+}
+
+function pickSampleRoomId(account: Account): string | undefined {
+  const stopHunt = account.sync?.stop.HUNT;
+  if (stopHunt && roomId.safeParse(stopHunt).success) return stopHunt;
+  const recent = account.matches.find(m => m.mode === "HUNT" && m.finished && roomId.safeParse(m.roomId).success);
+  return recent?.roomId;
+}
+
+export async function queryDashboard(account: Account, cancel: AbortSignal): Promise<Partial<AccountExtras>> {
+  if (!account.sync) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, cancel);
+  const sampleRoomId = pickSampleRoomId(account);
+  const result = await requestWorker(
+    { action: "dashboard", cookie, season: account.sync.season, ...(sampleRoomId ? { sampleRoomId } : {}) },
+    cancel,
+  );
+  cancel.throwIfAborted();
+  if (result.action !== "dashboard") throw new QueryError("format");
+  const now = Math.floor(Date.now() / 1000);
+  const prev = account.extras;
+  const activePrev = prev?.activities ? upcomingActivities(prev.activities, now) : [];
+  return {
+    syncedAt: now,
+    profile: result.profile
+      ? {
+          nickname: result.profile.nickname || prev?.profile?.nickname || "",
+          avatarUrl: result.profile.avatarUrl || prev?.profile?.avatarUrl || "",
+          seasonLevel: result.profile.seasonLevel || prev?.profile?.seasonLevel || 0,
+        }
+      : prev?.profile,
+    firstWinCount: result.firstWinCount !== null ? result.firstWinCount : prev?.firstWinCount ?? null,
+    firstWinAt: result.firstWinCount !== null ? now : prev?.firstWinAt,
+    activities: result.activities.length ? result.activities : activePrev,
+  };
+}
+
+export async function queryCollections(account: Account, cancel: AbortSignal): Promise<Partial<AccountExtras>> {
+  if (!account.sync) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, cancel);
+  const result = await requestWorker({ action: "collections", cookie, season: account.sync.season }, cancel);
+  cancel.throwIfAborted();
+  if (result.action !== "collections") throw new QueryError("format");
+  const prev = account.extras?.collections ?? {};
+  const collections = result.pendantsLoaded
+    ? result.drops
+    : mergeLocalDrops(result.drops, [], prev, false);
+  return {
+    collections,
+    collectionsLoaded: true,
+    collectionsAt: Math.floor(Date.now() / 1000),
+  };
+}
+
+export async function queryGoldenDrops(account: Account, cancel: AbortSignal): Promise<Partial<AccountExtras>> {
+  if (!account.sync) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, cancel);
+  const result = await requestWorker({ action: "drops", cookie, season: account.sync.season }, cancel);
+  cancel.throwIfAborted();
+  if (result.action !== "drops") throw new QueryError("format");
+  return {
+    goldenDrops: result.items,
+    goldenDropsTotal: result.total,
+    goldenDropsLoaded: true,
+    goldenDropsAt: Math.floor(Date.now() / 1000),
+  };
 }
 
 export const BACKFILL_BATCH = 6;
+
+// 仅用户点开时读取，名单不进入 Match、IndexedDB 和导出文件。
+export async function queryPartner(account: Account, date: string, signal: AbortSignal) {
+  if (!account.sync) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, signal);
+  const result = await requestWorker({ action: "partner", cookie, date }, signal);
+  signal.throwIfAborted();
+  if (result.action !== "partner" || result.date !== date) throw new QueryError("format");
+  return result.roster;
+}
+
+export async function queryRoster(account: Account, match: Match, signal: AbortSignal) {
+  if (!account.sync || !match.detail?.players) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, signal);
+  const result = await requestWorker({
+    action: "detail", cookie, roomId: match.roomId, showRoster: true,
+    season: Number(match.seasonId) || account.sync.season,
+  }, signal);
+  signal.throwIfAborted();
+  const players = match.detail.players;
+  if (result.action !== "detail" || result.roomId !== match.roomId || result.roster?.length !== players.length ||
+      !players.every((p, i) => {
+        const current = result.detail.players?.[i];
+        return p.rank === current?.rank && p.isSelf === current.isSelf && p.bossDamage === current.bossDamage;
+      })) throw new QueryError("unavailable");
+  return result.roster;
+}
 
 // 一轮只解密一次，逐局请求。单局没有详情时继续，登录失效、限流等错误则保留本轮已取得的结果。
 export async function queryDetails(account: Account, rows: Match[], cancel: AbortSignal) {

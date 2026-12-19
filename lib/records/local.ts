@@ -1,5 +1,7 @@
 import { candidates, DAY, modeOfMapId, normalizeMatchMode, type Catalog, type Match } from "./model";
 import type { QueryMode, SeasonStats } from "./query";
+import type { OfficialStats, WeeklyReport } from "./official";
+import { makeDemoExtras, type AccountExtras } from "./extras";
 
 export type Plan = { weapon: string; slots: string[]; obtained: boolean[] };
 export type Account = {
@@ -11,11 +13,22 @@ export type Account = {
   pinned: string[];
   plans: Plan[];
   importedAt?: number;
+  official?: OfficialStats;
+  weeks?: WeeklyReport[];
+  extras?: AccountExtras;
+  summary?: { season: number; at: number; stats: SeasonStats | null };
   sync?: { at: number; season: number; owner: string; stop: Partial<Record<QueryMode, string>>; stats: SeasonStats | null };
   vault?: Vault;
 };
 export type Preferences = {
-  accent: "amber" | "mint" | "blue" | "pink";
+  accent: "amber" | "mint" | "blue" | "pink" | "violet" | "coral";
+  theme: "dark" | "black" | "light" | "system";
+  scale: number;
+  scoreUnits: Partial<Record<"overview" | "history" | "detail", boolean>>;
+  refreshMinutes: number;
+  retentionMonths: number;
+  mapSeasons: Partial<Record<QueryMode, string[]>>;
+  hideCompletedMaps: boolean;
   compactScores: boolean;
   hideMecha: boolean;
   hideAccount: boolean;
@@ -24,6 +37,8 @@ export type Preferences = {
 
 export const defaults: Preferences = {
   accent: "amber", compactScores: true, hideMecha: false, hideAccount: false, dense: false,
+  theme: "dark", scale: 100, scoreUnits: { detail: false }, refreshMinutes: 0, retentionMonths: 0, mapSeasons: {},
+  hideCompletedMaps: false,
 };
 
 export function account(id: string, name: string, region: string): Account {
@@ -54,6 +69,11 @@ export function makeDemo(catalog: Catalog, now: number) {
     const rest = Math.floor(rivalBossDamage * 1.17);
     const coin = 128400 + i * 1301;
     const rank = i % 4 === 2 ? 2 : 1;
+    const equipment = gun ? [{
+      id: Number(gun.id), quality: 5, name: gun.name,
+      plugins: slots.filter(Boolean).map(id => ({ id: Number(id), name: "", quality: 5 })),
+    }] : [];
+    const areaSec = durationSec - 93;
     demo.matches.push({
       roomId: "example-" + i, eventTimeUnix, eventTime: time(eventTimeUnix), startTime: time(eventTimeUnix - durationSec),
       durationSec, finished: result !== "UNFINISHED", result, mapId, mode, gameMode: 0, modeType: 0,
@@ -69,7 +89,17 @@ export function makeDemo(catalog: Catalog, now: number) {
           { isSelf: false, rank: 3 - rank, bossDamage: rivalBossDamage, coin: Math.round(coin * 0.96) },
           { isSelf: false, rank: 3, bossDamage: Math.round(rest * 0.62), coin: Math.round(coin * 0.88) },
           { isSelf: false, rank: 4, bossDamage: rest - Math.round(rest * 0.62), coin: Math.round(coin * 0.82) },
-        ].sort((a, b) => a.rank - b.rank),
+        ].sort((a, b) => a.rank - b.rank).map(p => ({ ...p, battle: {
+          score: 3127460 + (i * 314113) % 1900000 + (rank - p.rank) * 200000,
+          kills: p.isSelf ? 326 + (i * 47) % 529 : 420 - 55 * p.rank, deaths: i % 6,
+          assists: 31 + i % 27, mobDamage: p.isSelf ? 79572132 + i * 910237 : p.bossDamage, loadout: equipment,
+        } })),
+        loadout: equipment,
+        partitions: [
+          { id: "1", seconds: Math.floor(areaSec * 0.3) },
+          { id: "2", seconds: Math.floor(areaSec * 0.4) },
+          { id: "3", seconds: areaSec - Math.floor(areaSec * 0.3) - Math.floor(areaSec * 0.4) },
+        ],
         partitionCount: 3, partitionTotalSec: durationSec - 93,
         weaponIds: gun?.id, weaponQualities: gun ? "5" : null,
         pluginIds: slots.filter(Boolean).join("|") || null,
@@ -77,6 +107,7 @@ export function makeDemo(catalog: Catalog, now: number) {
       },
     });
   }
+  demo.extras = makeDemoExtras(now);
   return demo;
 }
 
@@ -180,7 +211,7 @@ export function writeLibrary(db: IDBDatabase, library: Library): Promise<Library
       }
       store.put(next.revision, "revision");
       store.put({
-        ...next, accounts: next.accounts.map(a => a.id === "demo" ? { ...a, matches: [] } : a),
+        ...next, accounts: next.accounts.map(a => a.id === "demo" ? { ...a, matches: [], extras: undefined } : a),
       }, "library");
     };
   });

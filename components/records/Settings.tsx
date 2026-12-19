@@ -13,6 +13,7 @@ import {
 } from "@/lib/records/model";
 import { Choice, Heading, Metrics, More, Picture, Toggle, usePanel } from "./shared";
 import { QueryForm } from "./QueryForm";
+import { ArchiveSettings, DisplaySettings, SyncSettings } from "./ArchiveSettings";
 
 function Confirm({ label, text, run }: { label: string; text: string; run: () => Promise<boolean> }) {
   const [ask, setAsk] = useState(false);
@@ -557,7 +558,7 @@ export function Data() {
           ]}
         />
         <p style={{ fontSize: 13 }}>
-          JSON 可用于跨浏览器备份，包含已缓存的匿名队员名次、伤害与金币，不含 Cookie、账号备注或个人计划。
+          JSON 可用于跨浏览器备份，包含已缓存的对局、官方补充数据、活动收集品和匿名队员名次、伤害与金币，不含 Cookie、密钥或临时队员身份。
         </p>
         <div className="r-wrap">
           <button type="button" className="r-btn" disabled={!rows.length} onClick={() => downloadMatches(rows, false)}>
@@ -575,13 +576,14 @@ export function Data() {
             text="将清空当前账号的全部对局、收藏和置顶记录。保留配装和凭证，下次同步会重新拉取近期对局。"
             run={() =>
               update(
-                { matches: [], favorites: [], pinned: [], importedAt: undefined, sync: undefined },
+                { matches: [], favorites: [], pinned: [], importedAt: undefined, sync: undefined, summary: undefined, weeks: undefined, official: undefined },
                 "已清空当前账号战绩",
               )
             }
           />
         )}
       </section>
+      <ArchiveSettings />
     </div>
   );
 }
@@ -600,14 +602,16 @@ const ACCENT_LABELS = {
   mint: "青绿",
   blue: "天蓝",
   pink: "樱粉",
+  violet: "紫藤",
+  coral: "珊瑚",
 } as const;
 
 export function Settings() {
-  const { library, save, account, demo } = usePanel();
+  const { library, setPrefs, account, demo } = usePanel();
   const prefs = library.prefs;
 
   function toggle(key: "hideAccount" | "compactScores" | "hideMecha" | "dense") {
-    void save({ ...library, prefs: { ...prefs, [key]: !prefs[key] } });
+    void setPrefs({ [key]: !prefs[key] });
   }
 
   return (
@@ -624,7 +628,7 @@ export function Settings() {
                 data-accent={accent}
                 className="r-swatch"
                 aria-pressed={prefs.accent === accent}
-                onClick={() => save({ ...library, prefs: { ...prefs, accent } })}
+                onClick={() => setPrefs({ accent })}
               >
                 <i />
                 {ACCENT_LABELS[accent]}
@@ -632,6 +636,7 @@ export function Settings() {
             ))}
           </div>
         </div>
+        <DisplaySettings />
         <div>
           <Toggle
             label="紧凑对局列表"
@@ -660,6 +665,7 @@ export function Settings() {
         </div>
       </section>
 
+      <SyncSettings />
       <section className="r-card">
         <Heading icon={Settings2} title="账号、数据与说明" />
         <Option href="#accounts">
@@ -698,7 +704,7 @@ export function Settings() {
 }
 
 export function Theme() {
-  const { library, save } = usePanel();
+  const { library, setPrefs } = usePanel();
   const { prefs } = library;
   return (
     <section className="r-card r-stack-sm">
@@ -711,17 +717,18 @@ export function Theme() {
             data-accent={accent}
             className="r-swatch"
             aria-pressed={prefs.accent === accent}
-            onClick={() => save({ ...library, prefs: { ...prefs, accent } })}
+            onClick={() => setPrefs({ accent })}
           >
             <i />
             {ACCENT_LABELS[accent]}
           </button>
         ))}
       </div>
+      <DisplaySettings />
       <Toggle
         label="紧凑显示对局列表"
         checked={prefs.dense}
-        toggle={() => save({ ...library, prefs: { ...prefs, dense: !prefs.dense } })}
+        toggle={() => setPrefs({ dense: !prefs.dense })}
       />
     </section>
   );

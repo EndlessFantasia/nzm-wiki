@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
+import { OfficialWeek } from "./OfficialWeek";
 import {
   ArrowDownUp, ArrowUpRight, CalendarDays, CalendarRange, ChartColumn, ChevronLeft,
   ChevronRight, Clock3, Import, Layers3, MapPinned,
   RefreshCw, Swords, Trophy,
 } from "lucide-react";
 import {
-  amount, buildDailyBriefing, clockTime, countable, dateTime, dayLabel, dayNumber,
+  amount, buildDailyBriefing, clockTime, countable, dateTime, dayLabel, dayNumber, recentHuntStats,
   difficulty, duration, formatBriefingPlaytime, formatHourRange, groupMaps, mapArt,
   mapName, matchOutcomeLabel, matchTag, MECHA_TODAY_GOAL, mechaCountOnDay, modes,
   monday, percent, summarize, type Match, type Mode,
@@ -15,6 +16,7 @@ import { isLegacyVault } from "@/lib/records/local";
 import { Empty, Gear, Heading, Metrics, More, Picture, Segments, usePanel } from "./shared";
 import { MatchRows } from "./Matches";
 import { PlanPreview } from "./Play";
+import { ActivitiesCard, FirstWinChestTile, OfficialAvatar } from "./ExtrasViews";
 
 const MODE_COLORS: Record<Mode, string> = {
   HUNT: "var(--r-accent)",
@@ -97,6 +99,11 @@ function OverviewHero() {
   );
   const maxDay = Math.max(1, ...counts);
   const totalWeek = counts.reduce((a, b) => a + b, 0);
+  const hideAccount = library.prefs.hideAccount;
+  const profile = hideAccount ? undefined : account.extras?.profile;
+  const heroName = hideAccount ? "我的战绩档案" : profile?.nickname || account.name;
+  const seasonLevel = profile?.seasonLevel ?? 0;
+  const showAlias = !demo && !hideAccount && Boolean(profile?.nickname && profile.nickname !== account.name);
 
   return (
     <section className="r-scene r-hero">
@@ -104,26 +111,32 @@ function OverviewHero() {
 
       <div className="r-between">
         <div className="r-row" style={{ gap: 12 }}>
-          <span
-            className="r-account-avatar"
-            style={{ width: 42, height: 42, fontSize: 16, borderRadius: 11 }}
-            aria-hidden="true"
-          >
-            {(library.prefs.hideAccount ? "战" : account.name).slice(0, 1)}
-          </span>
+          <OfficialAvatar
+            url={profile?.avatarUrl}
+            label={hideAccount ? "战" : heroName}
+            size={42}
+            radius={11}
+          />
           <div>
             <div className="r-wrap">
               <strong style={{ fontSize: 20, fontWeight: 750, color: "#fff" }}>
-                {library.prefs.hideAccount ? "我的战绩档案" : account.name}
+                {heroName}
               </strong>
               {season && (
                 <span className="r-badge" data-tone="accent">
                   S{season} 赛季
                 </span>
               )}
+              {seasonLevel > 0 && (
+                <span className="r-badge r-mono">
+                  LV.{seasonLevel}
+                </span>
+              )}
             </div>
             <small style={{ color: "#cfd4df" }}>
-              {demo ? "演示数据 · 可随时导入你的战绩" : `${account.region} · 已记录 ${account.matches.length} 场对局`}
+              {demo
+                ? "演示数据 · 可随时导入你的战绩"
+                : `${showAlias ? `${account.name} · ` : ""}${account.region} · 已记录 ${account.matches.length} 场对局`}
             </small>
           </div>
         </div>
@@ -179,11 +192,12 @@ function OverviewHero() {
 }
 
 function StatusDeck() {
-  const { account, demo, today, syncing, refresh } = usePanel();
+  const { account, demo, library, today, syncing, refresh, paused, togglePause } = usePanel();
   const queryEnabled = canQuery();
   const legacy = isLegacyVault(account.vault);
   const detailCount = useMemo(() => account.matches.filter((m) => m.detail).length, [account.matches]);
-  const mechaToday = useMemo(() => mechaCountOnDay(account.matches, today), [account.matches, today]);
+  const officialToday = account.official?.mecha?.day === today ? account.official.mecha.count : null;
+  const mechaToday = officialToday ?? mechaCountOnDay(account.matches, today);
   const mechaMet = mechaToday >= MECHA_TODAY_GOAL;
   const lastWeekStart = monday(today) - 7;
   const lastWeekCount = useMemo(
@@ -194,10 +208,13 @@ function StatusDeck() {
       }).length,
     [account.matches, lastWeekStart],
   );
+  const goldenCount = account.extras?.goldenDropsTotal ?? account.extras?.goldenDrops?.length ?? 0;
+  const goldenLoaded = Boolean(account.extras?.goldenDropsLoaded);
 
   const state = demo ? "demo" : account.vault ? "ready" : "local";
   const headline = demo ? "示例数据" : legacy ? "旧凭证待迁移" : syncing ? "正在同步战绩" :
-    queryEnabled && account.vault ? "已开启自动同步" : account.name;
+    paused ? "已暂停联网" : queryEnabled && account.vault ? "已开启自动同步" :
+      library.prefs.hideAccount ? "本地档案" : account.name;
 
   return (
     <div className="r-status-deck">
@@ -221,9 +238,9 @@ function StatusDeck() {
 
         <div className="r-wrap">
           {queryEnabled && account.vault && !legacy ? (
-            <button type="button" className="r-primary" onClick={refresh} disabled={syncing}>
+            <button type="button" className="r-primary" onClick={paused ? togglePause : refresh} disabled={syncing}>
               <RefreshCw size={14} />
-              {syncing ? "同步中…" : "立即同步"}
+              {paused ? "继续同步" : syncing ? "同步中…" : "立即同步"}
             </button>
           ) : queryEnabled && (
             <a href="#accounts" className="r-primary">
@@ -244,7 +261,7 @@ function StatusDeck() {
       <div className="r-mini-tiles">
         <a href="#history" className="r-mini-tile">
           <div className="r-between">
-            <small>今日机甲战</small>
+            <small>今日机甲战 · {officialToday === null ? "本地" : "官方"}</small>
             <span className="r-badge" data-tone={mechaMet ? "win" : "unfinished"}>
               {mechaMet ? "已达标" : `目标 ${MECHA_TODAY_GOAL} 场`}
             </span>
@@ -257,12 +274,24 @@ function StatusDeck() {
           </strong>
         </a>
 
+        <FirstWinChestTile />
+
         <a href="#week" className="r-mini-tile">
           <div className="r-between">
             <small>战绩周报</small>
             <ArrowUpRight size={15} style={{ color: "var(--r-accent)" }} />
           </div>
           <strong className="r-mono">上周 {lastWeekCount} 场</strong>
+        </a>
+
+        <a href="#drops" className="r-mini-tile">
+          <div className="r-between">
+            <small>金品掉落</small>
+            <ArrowUpRight size={15} style={{ color: "var(--r-accent)" }} />
+          </div>
+          <strong className="r-mono">
+            {goldenLoaded || goldenCount > 0 ? `本季 ${goldenCount} 件` : "查看记录"}
+          </strong>
         </a>
       </div>
     </div>
@@ -271,13 +300,11 @@ function StatusDeck() {
 
 export function Overview() {
   const { account, library, openMatch } = usePanel();
-  const sync = account.sync;
+  const sync = account.sync ?? account.summary;
 
-  const recentHunt = useMemo(
-    () => account.matches.filter((m) => m.mode === "HUNT").slice(0, 5),
-    [account.matches],
-  );
-  const recentStats = useMemo(() => summarize(recentHunt), [recentHunt]);
+  const recentStats = useMemo(() => recentHuntStats(account.matches), [account.matches]);
+  const recentHunt = recentStats.recent;
+  const compact = library.prefs.scoreUnits.overview ?? library.prefs.compactScores;
   const maxRecentMetric = useMemo(() => {
     const values = recentHunt.map((m) => m.detail?.bossDamage ?? m.score);
     return Math.max(1, ...values);
@@ -299,9 +326,9 @@ export function Overview() {
     if (recentStats.avgBoss !== undefined) {
       list.push({ label: "场均 Boss 伤害", value: amount(recentStats.avgBoss), tone: "accent" });
     }
-    list.push({ label: "场均通关时长", value: recentStats.avgWinTime });
+    list.push({ label: "场均用时", value: recentStats.avgTime });
     list.push({ label: "MVP 次数", value: `${recentStats.mvp} 次` });
-    list.push({ label: "场均积分", value: amount(recentStats.avgScore, library.prefs.compactScores) });
+    list.push({ label: "场均积分", value: amount(recentStats.avgScore, compact) });
     if (recentStats.avgCoins !== undefined) {
       list.push({ label: "场均金币", value: amount(recentStats.avgCoins) });
     }
@@ -319,7 +346,7 @@ export function Overview() {
       list.push({ label: "胜场", value: `${recentStats.wins} / ${recentStats.total}`, tone: "win" });
     }
     return list;
-  }, [recentStats, library.prefs.compactScores]);
+  }, [recentStats, compact]);
 
   return (
     <div className="r-stack">
@@ -382,7 +409,7 @@ export function Overview() {
                           <i style={{ width: `${pct}%` }} />
                         </div>
                         <small className="r-mono" style={{ fontSize: 10.5 }}>
-                          {m.detail ? amount(m.detail.bossDamage) : amount(m.score)}
+                          {m.detail ? amount(m.detail.bossDamage) : amount(m.score, compact)}
                           {tag ? ` · ${tag.slice(0, 2)}` : ""}
                         </small>
                       </button>
@@ -421,6 +448,8 @@ export function Overview() {
               </p>
             </section>
           )}
+
+          <ActivitiesCard />
 
           <section className="r-card">
             <Heading icon={ChartColumn} title="模式分布">
@@ -824,7 +853,11 @@ export function Weekly() {
             <DateControls day={weekStart} week set={setWeekStart} />
           </div>
         </Heading>
+      </section>
 
+      {weekStart < thisMonday && <OfficialWeek key={weekStart} date={dayLabel(weekStart + 6).replaceAll("-", "")} />}
+      <section className="r-card r-stack">
+        <Heading icon={CalendarDays} title="本地战绩周报" />
         {!rows.length ? (
           <Empty action={<More to="history">浏览全部战绩</More>}>该周暂无猎场、塔防或时空追猎对局</Empty>
         ) : (

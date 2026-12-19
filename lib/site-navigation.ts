@@ -111,6 +111,8 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
 const RECORDS_SUBVIEW_LABELS: Record<string, string> = {
   history: "历史战绩",
   maps: "地图分布",
+  drops: "掉落记录",
+  activities: "活动日历",
   day: "每日简报",
   plan: "配装计划",
   week: "战绩周报",

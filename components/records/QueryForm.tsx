@@ -3,7 +3,8 @@ import { dateTime, type Match } from "@/lib/records/model";
 import { Heading, usePanel } from "./shared";
 
 export function QueryForm({ match }: { match?: Match }) {
-  const { account, syncing, refresh, details } = usePanel();
+  const { account, syncing, refresh, details, paused, togglePause } = usePanel();
+  if (paused) return <button type="button" className="r-btn" onClick={togglePause}>已暂停联网，点击继续同步</button>;
   const waiting = match && details.waiting;
   return (
     <section className="r-card r-card-accent r-stack-sm">

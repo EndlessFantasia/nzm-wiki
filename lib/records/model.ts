@@ -1,11 +1,19 @@
 import { z } from "zod";
 import { LC_MAPS } from "@/lib/lc-maps";
+import type { OfficialMap } from "./official";
 
 // 反重力 Android 的 MatchExportEntry。只接收战绩字段，整包备份中的账号凭证不属于此协议。
 const number = z.number().int().nonnegative();
 const ids = z.string().max(500).regex(/^\d+(\|\d+)*$/).nullish();
+const item = z.object({ id: number, quality: number, name: z.string().max(128) });
+const loadout = z.array(item.extend({ plugins: z.array(item).max(32) })).max(32);
+export type Loadout = z.infer<typeof loadout>;
 const teamPlayer = z.object({
   isSelf: z.boolean(), rank: number, bossDamage: number, coin: number,
+  battle: z.object({
+    score: number.optional(), kills: number, deaths: number, assists: number, mobDamage: number, loadout,
+    durationSec: number.optional(),
+  }).optional(),
 });
 export const matchDetail = z.object({
   playerCount: number, isRogueMatch: z.boolean(), coin: number, bossDamage: number,
@@ -14,6 +22,8 @@ export const matchDetail = z.object({
   weaponIds: ids, weaponQualities: ids, pluginIds: ids, pluginQualities: ids,
   // 旧缓存和 Android 导出只有汇总。不能用部分队员推算全队最高效率。
   players: z.array(teamPlayer).min(1).max(64).optional(),
+  loadout: loadout.optional(),
+  partitions: z.array(z.object({ id: z.string().max(32), seconds: number })).max(256).optional(),
 }).refine(d => {
   if (!d.players) return true;
   const self = d.players.filter(p => p.isSelf);
@@ -47,7 +57,7 @@ export const modes: Record<Mode, string> = {
 };
 export const COUNTABLE_MODES: readonly Mode[] = ["HUNT", "TOWER", "TIME_HUNT"];
 export const outcomes = { WIN: "胜利", LOSS: "失败", UNFINISHED: "中途退出" } as const;
-export const MECHA_TODAY_GOAL = 2;
+export const MECHA_TODAY_GOAL = 20;
 
 const HUNT_MAP_IDS = new Set([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 30, 112, 114, 115]);
 const TOWER_MAP_IDS = new Set([300, 304, 306, 308, 309, 310, 311]);
@@ -299,7 +309,8 @@ export function mergeMatches(old: Match[], rows: Match[]) {
   for (const raw of rows) {
     const m = normalizeMatchMode(raw);
     const cached = byId.get(m.roomId)?.detail;
-    const detail = cached?.players && !m.detail?.players ? cached : m.detail ?? cached ?? null;
+    const detail = cached?.players && (!m.detail?.players || (cached.partitions && !m.detail.partitions))
+      ? cached : m.detail ?? cached ?? null;
     byId.set(m.roomId, { ...m, detail });
   }
   return [...byId.values()].sort((a, b) => b.eventTimeUnix - a.eventTimeUnix || b.roomId.localeCompare(a.roomId));
@@ -516,7 +527,37 @@ export function summarize(rows: Match[]) {
 }
 
 export function mechaCountOnDay(matches: readonly Match[], day: number): number {
-  return matches.filter(m => m.mode === "MECHA" && dayNumber(m.eventTimeUnix) === day).length;
+  return matches.filter(m => m.finished && m.mode === "MECHA" && dayNumber(m.eventTimeUnix) === day).length;
+}
+
+export function recentHuntStats(matches: Match[]) {
+  const recent = matches.filter(m => m.mode === "HUNT" && m.finished).slice(0, 5);
+  const summary = summarize(recent);
+  let mvp = 0, score = 0, seconds = 0, timed = 0, boss = 0, coins = 0;
+  for (const m of recent) {
+    const team = m.detail?.players;
+    const self = team?.find(p => p.isSelf)?.battle;
+    const selfScore = self?.score;
+    const best = team && selfScore !== undefined && team.every(p => p.battle?.score !== undefined)
+      ? selfScore > 0 && team.every(p => (p.battle?.score ?? 0) <= selfScore)
+      : m.rank === 1;
+    if (best) mvp++;
+    score += selfScore ?? m.score;
+    const elapsed = self?.durationSec ?? m.durationSec;
+    if (elapsed > 0) {
+      seconds += elapsed;
+      timed++;
+    }
+    boss += m.detail?.bossDamage ?? 0;
+    coins += m.detail?.coin ?? 0;
+  }
+  return { ...summary, recent, mvp, score, seconds,
+    avgScore: recent.length ? Math.floor(score / recent.length) : undefined,
+    avgBoss: summary.details ? Math.floor(boss / summary.details) : undefined,
+    avgCoins: summary.details ? Math.floor(coins / summary.details) : undefined,
+    avgDuration: timed ? Math.floor(seconds / timed) : undefined,
+    avgTime: timed ? duration(Math.floor(seconds / timed)) : "—",
+  };
 }
 
 export function findPreviousSameRun(matches: readonly Match[], target: Match): Match | null {
@@ -590,6 +631,7 @@ export interface MapDifficultyStat {
 }
 
 export interface MapEntryStat {
+  official?: OfficialMap;
   mapId: number;
   name: string;
   mode: Mode;
@@ -659,6 +701,7 @@ export function buildSeasonMapDistribution(
   allMatches: readonly Match[],
   selectedSeasons: readonly string[] | null = null,
   hideZero = false,
+  official: readonly OfficialMap[] = [],
 ): { sections: MapSeasonSection[]; difficultyColumns: string[]; totalHuntScore: number } {
   const modeMatches = allMatches.filter(m => m.mode === mode);
   const byMapId = new Map<number, Match[]>();
@@ -668,6 +711,20 @@ export function buildSeasonMapDistribution(
     else byMapId.set(m.mapId, [m]);
   }
 
+  const byOfficialId = new Map(official.filter(row => row.mode === mode).map(row => [row.mapId, row]));
+  const build = (id: number) => {
+    const entry = buildMapEntry(id, mode, byMapId.get(id) ?? []);
+    const server = byOfficialId.get(id);
+    if (!server) return entry;
+    entry.official = server;
+    entry.name = server.name;
+    if (mode === "HUNT" && Object.keys(server.counts).length) {
+      entry.huntScore = Object.entries(server.counts).reduce((sum, [name, n]) =>
+        sum + (HUNT_SCORE_WEIGHTS[name] ?? 0) * n, 0);
+    }
+    return entry;
+  };
+  const show = (e: MapEntryStat) => !hideZero || (e.official?.clears ?? e.total) > 0;
   const seasonDefs = seasonDefsForMode(mode);
   const covered = new Set<number>();
   const sections: MapSeasonSection[] = [];
@@ -679,23 +736,20 @@ export function buildSeasonMapDistribution(
     for (const def of seasonDefs) {
       if (selectedSeasons !== null && !selectedSeasons.includes(def.key)) continue;
       const entries = def.mapIds
-        .map(id => buildMapEntry(id, mode, byMapId.get(id) ?? []))
-        .filter(e => !hideZero || e.total > 0);
+        .map(build).filter(show);
       if (entries.length > 0) sections.push({ key: def.key, title: def.title, entries });
     }
   } else {
     const ids = mode === "TIME_HUNT" ? TIME_HUNT_DISPLAY_IDS : [...byMapId.keys()];
     for (const id of ids) covered.add(id);
     const entries = ids
-      .map(id => buildMapEntry(id, mode, byMapId.get(id) ?? []))
-      .filter(e => !hideZero || e.total > 0);
+      .map(build).filter(show);
     if (entries.length > 0) sections.push({ key: mode, title: "", entries });
   }
 
-  const leftovers = [...byMapId.keys()]
+  const leftovers = [...new Set([...byMapId.keys(), ...byOfficialId.keys()])]
     .filter(id => !covered.has(id) && !(mode === "TOWER" && (TOWER_HIDDEN_IDS.has(id) || mapName(id).includes("新手关"))))
-    .map(id => buildMapEntry(id, mode, byMapId.get(id) ?? []))
-    .filter(e => !hideZero || e.total > 0);
+    .map(build).filter(show);
   if (leftovers.length > 0) {
     sections.push({ key: "other", title: "其他地图", entries: leftovers });
   }
@@ -703,6 +757,7 @@ export function buildSeasonMapDistribution(
   const allEntries = sections.flatMap(sec => sec.entries);
   const colSet = new Set<string>();
   for (const entryItem of allEntries) {
+    for (const name of Object.keys(entryItem.official?.counts ?? {})) colSet.add(name);
     for (const diff of entryItem.byDifficulty) colSet.add(diff.name);
   }
   const fallbackCols = mode === "HUNT"

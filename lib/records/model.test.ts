@@ -1,18 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  account, isLegacyVault, makeDemo, normalizeAccountMatches, readCredential,
+  account, defaults, isLegacyVault, makeDemo, normalizeAccountMatches, readCredential,
   readLegacyCredential, sealCredential,
 } from "./local";
 import {
   attackTierPercentOf, buildDailyBriefing, buildSeasonMapDistribution, candidates,
   computeCompositeScores, dayLabel, dayNumber, difficulty, difficultyMatches,
   findPreviousSameRun, mapArt, mapName, matchOutcomeLabel, matchTag, mergeMatches,
+  mechaCountOnDay, recentHuntStats, MECHA_TODAY_GOAL,
   monday, normalizeMatchMode, parseMatches, parseMatchesWithInfo, resolveMatchMode,
   serializeMatchesCsv, summarize, tierMultiplierText, type Catalog, type Match,
 } from "./model";
 import { scanMiniProgramCookieFromHar } from "./query";
 import { needsTeamDetail } from "./sync";
+import { createArchive, parseArchive, restoreArchive, retainMatches } from "./archive";
 
 const catalog: Catalog = {
   weapons: [{ id: "42", name: "幽冥毒皇", href: "/weapons/test", type: 6, skins: [], ranged: true }],
@@ -22,6 +24,65 @@ const catalog: Catalog = {
 };
 const demo = makeDemo(catalog, 1797655400);
 const [first] = demo.matches;
+
+test("近五场先过滤未完成，在线 MVP 按正积分并列最高，今日机甲只计完赛", () => {
+  const failed: Match = { ...first, durationSec: 60, result: "LOSS", detail: null, rank: 2 };
+  const quit: Match = { ...first, finished: false, result: "UNFINISHED" };
+  const tied: Match = { ...first, durationSec: 120, rank: 2, detail: { ...first.detail!,
+    players: first.detail!.players!.map(p => ({ ...p, battle: { ...p.battle!, score: 100 } })),
+  } };
+  const result = recentHuntStats([quit, tied, failed, failed, failed, failed, first]);
+  assert.equal(result.mvp, 1);
+  assert.equal(result.avgTime, "1 分 12 秒");
+  assert.deepEqual(result.recent, [tied, failed, failed, failed, failed]);
+  assert.equal(MECHA_TODAY_GOAL, 20);
+  assert.equal(mechaCountOnDay([{ ...failed, mode: "MECHA" }, { ...quit, mode: "MECHA" }, first],
+    dayNumber(first.eventTimeUnix)), 1);
+});
+
+test("官方地图按图回退，通关量和积分用官方值，通关率保留本地口径", () => {
+  const result = buildSeasonMapDistribution("HUNT", [first, { ...first, mapId: 13 }], null, true, [
+    { mapId: 24, name: "大都会×灵笼", mode: "HUNT", clears: 120, counts: { 炼狱: 20, 折磨: 100 } },
+  ]);
+  const maps = result.sections.flatMap(s => s.entries);
+  assert.equal(maps.find(m => m.mapId === 24)?.huntScore, 440);
+  assert.equal(maps.find(m => m.mapId === 24)?.winRateText, "100%");
+  assert.equal(maps.find(m => m.mapId === 13)?.wins, 1);
+  assert.equal(maps.length, 2);
+});
+
+test("完整档案白名单隔离凭证与绑定，恢复到新账号，清理按日历月保留标记", async () => {
+  const a = account("fixture", "测试", "QQ 区");
+  const now = Date.parse("2026-05-31T12:00:00+08:00") / 1000;
+  const cutoff = Date.parse("2026-02-28T12:00:00+08:00") / 1000;
+  a.vault = await sealCredential("not-for-export", a.id);
+  a.sync = { season: 4, stats: null, owner: "not-for-export", stop: { HUNT: "not-for-export" }, at: now };
+  a.matches = ["saved", "pinned", "expired", "edge"].map((roomId, i) => ({
+    ...first, roomId, eventTimeUnix: i === 3 ? cutoff : cutoff - 1,
+  }));
+  a.pinned = ["pinned"];
+  a.favorites = ["saved"];
+  a.plans = demo.plans;
+  a.extras = { firstWinCount: 2, collectionsLoaded: true, collections: {
+    "13": [{ id: 1, mapId: 13, itemId: "drop", name: "收集品", quality: 3, icon: "", sort: 1, owned: true }],
+  } };
+  assert.deepEqual(retainMatches(a, 3, now).map(m => m.roomId), ["saved", "pinned", "edge"]);
+  assert.equal(retainMatches(a, 0, now).length, 4);
+  const library = { accounts: [demo, a], active: a.id, prefs: { ...defaults, scale: 115 } };
+  const json = JSON.stringify(createArchive(library));
+  assert.doesNotMatch(json, /not-for-export|ciphertext|vault|owner|example-/);
+  const restored = restoreArchive(library, parseArchive(json), true);
+  const restoredAccount = restored.accounts.at(-1)!;
+  assert.equal(restored.accounts.length, 3);
+  assert.notEqual(restored.active, a.id);
+  assert.equal(restoredAccount.vault, undefined);
+  assert.deepEqual(restoredAccount.plans, a.plans);
+  assert.deepEqual(restoredAccount.favorites, a.favorites);
+  assert.deepEqual(restoredAccount.pinned, a.pinned);
+  assert.equal(restoredAccount.extras?.collections?.["13"]?.[0].name, "收集品");
+  assert.equal(restoredAccount.matches.length, 4);
+  assert.throws(() => parseArchive('{"accounts":[]}'));
+});
 
 test("Android JSON 仅保留战绩字段，拒绝整包备份和矛盾的胜负标记", () => {
   assert.throws(() => parseMatches('{"accounts":[]}'));

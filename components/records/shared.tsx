@@ -19,6 +19,8 @@ export const tabs = {
 export const sections = {
   ...tabs,
   week: "战绩周报",
+  drops: "掉落记录",
+  activities: "活动日历",
   accounts: "账号与凭证",
   data: "导入与导出",
   theme: "外观设置",
@@ -29,6 +31,13 @@ export const sections = {
 export type TabKey = keyof typeof tabs;
 export type Section = keyof typeof sections;
 
+export type ExtrasLoadState = {
+  collectionsLoading: boolean;
+  collectionsError: string;
+  dropsLoading: boolean;
+  dropsError: string;
+};
+
 type PanelState = {
   account: Account;
   demo: boolean;
@@ -36,11 +45,19 @@ type PanelState = {
   catalog: Catalog;
   today: number;
   syncing: boolean;
+  paused: boolean;
+  togglePause: () => void;
+  officialError: string;
+  extrasState: ExtrasLoadState;
+  refreshCollections: () => void;
+  refreshDrops: () => void;
+  online: boolean;
+  setPrefs: (prefs: Partial<Library["prefs"]>) => Promise<boolean>;
   details: DetailQueue;
   refresh: () => void;
   openMatch: (m: Match) => void;
-  save: (next: Library, notice?: string) => Promise<boolean>;
-  update: (change: Partial<Account>, notice?: string) => Promise<boolean>;
+  save: (next: Library | ((current: Library) => Library | undefined), notice?: string) => Promise<boolean>;
+  update: (change: Partial<Account>, notice?: string, source?: Account) => Promise<boolean>;
 };
 
 export const PanelContext = createContext<PanelState | null>(null);

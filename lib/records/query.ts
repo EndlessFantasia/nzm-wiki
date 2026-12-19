@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { entry, matchDetail, roomId } from "./model";
+import { officialStats, weekEnd, weeklyReport } from "./official";
+import {
+  activityEventSchema, FIRST_WIN_CHEST_LIMIT, goldenDropSchema, mapDropItemSchema,
+  officialProfileSchema,
+} from "./extras";
 
 export const workerOrigin = "http://127.0.0.1:8787";
 export const queryPath = "/records/query";
@@ -11,17 +16,41 @@ export const modeNames = { HUNT: "猎场", TOWER: "塔防", TIME_HUNT: "时空�
 export type QueryMode = keyof typeof modeNames;
 export const queryModes = Object.keys(modeNames) as QueryMode[];
 const count = z.number().int().nonnegative();
-const seasonStats = z.object({
+export function avatarUrl(raw: string) {
+  try {
+    const url = new URL(raw.replace(/^http:/i, "https:"));
+    if (url.protocol !== "https:" || url.username || url.password || url.port ||
+      !/(^|\.)(qlogo\.cn|gtimg\.cn|qpic\.cn|qq\.com)$/i.test(url.hostname)) return "";
+    url.search = "";
+    url.hash = "";
+    return url.href;
+  } catch { return ""; }
+}
+const roster = z.array(z.object({
+  name: z.string().max(96), avatar: z.string().max(1024).transform(avatarUrl),
+})).max(64);
+export type Roster = z.infer<typeof roster>;
+export const seasonStats = z.object({
   hunt: count, tower: count, timeHunt: count, mecha: count, seconds: count,
 });
 export type SeasonStats = z.infer<typeof seasonStats>;
 export const queryRequest = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("stats"), cookie: z.string().max(16384), season: count.min(1).max(999) }),
+  z.strictObject({ action: z.literal("weekly"), cookie: z.string().max(16384), date: weekEnd }),
+  z.strictObject({ action: z.literal("partner"), cookie: z.string().max(16384), date: weekEnd }),
+  z.strictObject({
+    action: z.literal("dashboard"), cookie: z.string().max(16384), season: count.min(1).max(999),
+    sampleRoomId: roomId.optional(),
+  }),
+  z.strictObject({ action: z.literal("collections"), cookie: z.string().max(16384), season: count.min(1).max(999) }),
+  z.strictObject({ action: z.literal("drops"), cookie: z.string().max(16384), season: count.min(1).max(999) }),
   z.strictObject({
     action: z.literal("sync"), cookie: z.string().max(16384),
     stop: z.partialRecord(z.enum(queryModes), roomId),
   }),
   z.strictObject({
     action: z.literal("detail"), cookie: z.string().max(16384), roomId, season: count.min(1).max(999),
+    showRoster: z.literal(true).optional(),
   }),
 ]);
 export type QueryRequest = z.infer<typeof queryRequest>;
@@ -50,11 +79,30 @@ const prefetch = z.object({
 });
 export type Prefetch = z.infer<typeof prefetch>;
 export const queryResult = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("stats"), stats: officialStats }),
+  z.object({ action: z.literal("weekly"), report: weeklyReport }),
+  z.object({ action: z.literal("partner"), date: weekEnd, roster: roster.length(1) }),
+  z.object({
+    action: z.literal("dashboard"),
+    profile: officialProfileSchema.nullable(),
+    firstWinCount: count.max(FIRST_WIN_CHEST_LIMIT).nullable(),
+    activities: z.array(activityEventSchema).max(100),
+  }),
+  z.object({
+    action: z.literal("collections"),
+    drops: z.record(z.string(), z.array(mapDropItemSchema).max(64)),
+    pendantsLoaded: z.boolean(),
+  }),
+  z.object({
+    action: z.literal("drops"),
+    total: count,
+    items: z.array(goldenDropSchema).max(500),
+  }),
   z.object({
     action: z.literal("sync"), season: count, stats: seasonStats.nullable(),
     matches: z.array(entry).max(300), prefetch: prefetch.optional(),
   }),
-  z.object({ action: z.literal("detail"), roomId, detail: matchDetail }),
+  z.object({ action: z.literal("detail"), roomId, detail: matchDetail, roster: roster.optional() }),
 ]);
 
 // 只接受单行小程序 Cookie。保留实际 appid 和会话字段，不补造或替换身份信息。

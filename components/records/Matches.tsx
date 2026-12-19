@@ -13,6 +13,7 @@ import { canQuery, needsTeamDetail } from "@/lib/records/sync";
 import { isLegacyVault } from "@/lib/records/local";
 import { Choice, Empty, Gear, Heading, Metrics, Picture, Segments, usePanel } from "./shared";
 import { QueryForm } from "./QueryForm";
+import { PlayerBattle, PlayerName, useRoster, WeaponGroups } from "./MatchExtras";
 
 function Mark({ match, pin = false }: { match: Match; pin?: boolean }) {
   const { account, update } = usePanel();
@@ -107,7 +108,7 @@ export function MatchRows({ rows, marks = false }: { rows: Match[]; marks?: bool
               </span>
 
               <span className="r-game-boss">
-                {m.detail && m.detail.bossDamage > 0 ? (
+                {m.detail && m.mode === "HUNT" ? (
                   <>
                     <b className="r-mono">{amount(m.detail.bossDamage)}</b>
                     <small>Boss 伤害</small>
@@ -123,7 +124,7 @@ export function MatchRows({ rows, marks = false }: { rows: Match[]; marks?: bool
               </span>
 
               <span className="r-game-score">
-                <b className="r-mono">{amount(m.score, library.prefs.compactScores)}</b>
+                <b className="r-mono">{amount(m.score, library.prefs.scoreUnits.history ?? library.prefs.compactScores)}</b>
                 <small>积分</small>
               </span>
 
@@ -473,7 +474,22 @@ export function History() {
   );
 }
 
-function TeamBossSection({ detail: d, scores }: { detail: MatchDetail; scores: CompositeScoreBreakdown[] }) {
+function TeamSection({ match, detail: d, scores, showExtra }: {
+  match: Match; detail: MatchDetail; scores: CompositeScoreBreakdown[]; showExtra: boolean;
+}) {
+  const { button, roster } = useRoster(match);
+  if (!showExtra) return d.players ? (
+    <div className="r-stack-sm">
+      <Heading icon={Shield} title="全队战斗数据">{button}</Heading>
+      {d.players.map((p, i) => <details key={i} className="r-formula-box">
+        <summary>
+          {p.rank ? `#${p.rank} · ` : ""}
+          <PlayerName person={roster?.[i]} fallback={p.isSelf ? "本人" : `队友 ${i + 1}`} />
+        </summary>
+        <PlayerBattle player={p} seconds={match.durationSec} />
+      </details>)}
+    </div>
+  ) : null;
   const rest = Math.max(0, d.teamBossDamage - d.bossDamage - d.rivalBossDamage);
   const summary = [
     { name: "本人", damage: d.bossDamage },
@@ -483,6 +499,7 @@ function TeamBossSection({ detail: d, scores }: { detail: MatchDetail; scores: C
   return (
     <div className="r-stack-sm">
       <Heading icon={Shield} title={d.players ? "全队综合评分" : "队伍 Boss 伤害分布"}>
+        {button}
         <span className="r-note">{d.playerCount} 人小队 · 合计 {amount(d.teamBossDamage)}</span>
       </Heading>
       {d.players ? (
@@ -502,7 +519,7 @@ function TeamBossSection({ detail: d, scores }: { detail: MatchDetail; scores: C
                 <summary className="r-team-row">
                   <span>
                     <small>{player.rank > 0 ? `#${player.rank}` : "—"}</small>
-                    {player.isSelf ? "本人" : `队友 ${i + 1}`}
+                    <PlayerName person={roster?.[i]} fallback={player.isSelf ? "本人" : `队友 ${i + 1}`} />
                   </span>
                   <span className="r-team-damage">
                     <span>{amount(s.bossDamage)}</span>
@@ -513,6 +530,7 @@ function TeamBossSection({ detail: d, scores }: { detail: MatchDetail; scores: C
                   <b>{score}<ChevronRight size={13} /></b>
                 </summary>
                 <div className="r-formula-box">
+                  <PlayerBattle player={player} seconds={match.durationSec} />
                   <span>金币 {amount(s.coin, false)} · 攻击力档位 {s.tierPercent}% · 经济转化 {economicConversion(s.bossDamage, s.coin)}</span>
                   <span>伤害占比 P = {amount(s.bossDamage, false)} ÷ {amount(s.teamBossDamage, false)} = {share}</span>
                   <span>档位修正效率 E = {amount(s.bossDamage, false)} ÷ {tierMultiplierText(s.tierPercent)} ≈ {amount(Math.round(s.efficiency), false)}</span>
@@ -522,7 +540,7 @@ function TeamBossSection({ detail: d, scores }: { detail: MatchDetail; scores: C
               </details>
             );
           })}
-          <small>按官方名次排列，点击队员查看算式。</small>
+          <small>按官方名次排列，点击队员查看战斗数据、配装和算式。名单仅供本次查看。</small>
         </div>
       ) : (
         <>
@@ -658,7 +676,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
         <Metrics
           columns={4}
           items={[
-            { label: "积分", value: amount(m.score, library.prefs.compactScores), tone: "accent" },
+            { label: "积分", value: amount(m.score, library.prefs.scoreUnits.detail ?? library.prefs.compactScores), tone: "accent" },
             { label: "击杀", value: m.kills.toLocaleString("zh-CN") },
             { label: "死亡 / 助攻", value: `${m.deaths} / ${m.assists}` },
             { label: "本局排名", value: m.rank > 0 ? `#${m.rank}` : "—" },
@@ -759,8 +777,8 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
               </div>
             )}
 
-            {showExtra && (d.players || d.teamBossDamage > 0) && <TeamBossSection detail={d} scores={scores} />}
-            {canLoad && needsTeamDetail(m) && <QueryForm match={m} />}
+            {(d.players || d.teamBossDamage > 0) && <TeamSection match={m} detail={d} scores={scores} showExtra={showExtra} />}
+            {canLoad && (needsTeamDetail(m) || !d.loadout) && <QueryForm match={m} />}
 
             {d.partitionCount > 0 && (
               <div className="r-stack-sm">
@@ -769,30 +787,25 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
                     {d.partitionCount} 个区域 · 合计 {duration(d.partitionTotalSec)}
                   </span>
                 </Heading>
-                {demo ? (
-                  <Metrics
-                    columns={3}
-                    items={[
-                      ["区域一", duration(Math.floor(d.partitionTotalSec * 0.3))],
-                      ["区域二", duration(Math.floor(d.partitionTotalSec * 0.4))],
-                      [
-                        "最终首领",
-                        duration(
-                          d.partitionTotalSec -
-                            Math.floor(d.partitionTotalSec * 0.3) -
-                            Math.floor(d.partitionTotalSec * 0.4),
-                        ),
-                      ],
-                    ]}
-                  />
-                ) : (
-                  <p className="r-note">当前战绩仅包含区域数量与总耗时汇总。</p>
-                )}
+                {d.partitions?.length ? (
+                  <div className="r-area-list">
+                    {d.partitions.map((area, i) => (
+                      <div className="r-stack-sm" key={i}>
+                        <small>{account.official?.areas[area.id] || `区域 ${area.id || i + 1}`}</small>
+                        <b>{duration(area.seconds)}</b>
+                        <div className="r-meter">
+                          <i style={{ width: percent(area.seconds, d.partitionTotalSec) }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : <p className="r-note">当前战绩仅包含区域数量与总耗时汇总。</p>}
               </div>
             )}
 
             <div className="r-stack-sm">
               <Heading icon={Swords} title="本局配装" />
+              {d.loadout ? <WeaponGroups loadout={d.loadout} /> : <>
               {weapons.length > 0 && (
                 <div className="r-wrap">
                   {weapons.map((id, i) => (
@@ -815,6 +828,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
                 <p className="r-note">插件按导出顺序排列，协议未区分各自挂载的武器。</p>
               )}
               {!weapons.length && !plugins.length && <p className="r-note">本局未记录武器与插件配装。</p>}
+              </>}
             </div>
           </>
         )}
