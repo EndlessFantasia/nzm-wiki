@@ -2,6 +2,7 @@ export interface LcMapMeta {
   id: string;
   name: string;
   image: string;
+  aliases?: readonly string[];
 }
 
 export const LC_MAPS: readonly LcMapMeta[] = [
@@ -59,6 +60,12 @@ export const LC_MAPS: readonly LcMapMeta[] = [
     id: "syzygy-project",
     name: "朔望计划",
     image: "/webp/images/overlimit/maps/T_Bg_Loading_72.webp",
+  },
+  {
+    id: "metropolis-lingc",
+    name: "大都会x灵笼",
+    aliases: ["大都会×灵笼", "灵笼大都会"],
+    image: "/webp/images/overlimit/maps/T_Bg_Loading_78.webp",
   },
 ] as const;
 

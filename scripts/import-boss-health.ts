@@ -97,7 +97,7 @@ const ROOT = process.cwd();
 const TABLE_DIR = path.join(ROOT, "refs", "Exports", "NZM", "Content", "DataTables");
 const BOSS_DIR = path.join(ROOT, "data", "enemies", "lc", "boss");
 const HEALTH_SOURCES = healthSourcesData as Record<string, HealthSource>;
-const RETIRED_MAPS = new Set(["销金之城"]);
+const RETIRED_MAPS = new Set(["销金之城", "大都会"]);
 const DIFFICULTY_LABELS: Record<ImportDifficulty, string> = {
   heroic: "英雄",
   inferno: "炼狱",

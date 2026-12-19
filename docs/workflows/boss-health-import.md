@@ -37,7 +37,7 @@ Agent Command 为 `/import-boss-health [地图名|all]`，定义同步保存在 
 
 本链路只读取 `refs/Exports/NZM/Content/DataTables/` 下的 JSON 数据表，不读取或依赖本地 XLSX。
 
-销金之城已从当前入口表移除。图鉴和既有血量保留，但全量或单图导入均跳过该地图，不将缺失入口解释为血量不适用；来源清单与页面阶段数仍参与校验。
+销金之城、原版大都会已从当前 `HunterModeinfoTable` 移除。保留图鉴和既有血量，全量或单图导入均跳过这两张旧地图。来源清单与页面阶段数仍参与校验，共用的金牌打手由联动地图核验。
 
 ## 入口发现
 
@@ -117,6 +117,14 @@ Boss 的 `MonsterType` 不全是 `7`，例如大都会金牌打手为 `6`。因�
 杰斯两形态由 `AIBehavior/DungeonAI/EnemyData/Common-RM/RMBossJessDPP1.json`、`RMBossJessDPP2.json` 的 `AISpawnProperty.AICharacterClass` 分别指向 `18422171`、`18422172` 角色；保留两项血量。骇影沿用特殊首领排除规则，不因出现在计划中而自动加入图鉴。衣之枢 `14503072` 只出现在普通难度计划，不加入英雄及以上难度的阶段清单。
 
 新 Boss 图标取身份表 `MonsterIcon` 的真实引用。缺 PNG 但已有原始纹理时，使用 `scripts/export-boss-icons.ps1 -Slug <slug列表> -OutputRoot MD/_local/boss-icons/<批次>` 原地读取选定资产，再用 `python scripts/overlimit/decode-preview-icons.py <OutputRoot>` 解码。将审核后的 PNG 和 WebP 分别放入既有 `public/icons/enemies/lc/boss/`、`public/webp/icons/enemies/lc/boss/` 目录，不修改参考库。
+
+### 大都会x灵笼
+
+正式服 5286277 的英雄、炼狱、折磨、超限入口分别使用任务 4163、4164、4164、4167。按入口的 `monster_tips_id` 查询 `DungeonMonsterTipsTable`，四档的 `boss_ids` 均为 `18301061|14508071`。任务顺序为工厂的金牌打手、最终关的花萼兽。
+
+- 金牌打手与原版大都会共用 18301061，四档血量相同，沿用同一 slug 和详情页。`order.json` 只登记一次，各地图按 MDX 的 `map` 分组。丛林魅影的同名首领为 18410071，继续独立收录。
+- 花萼兽的 `BP_AIChar_14508071_BossFlowerMonsterLLP1` 与 `BP_AIChar_14508072_BossFlowerMonsterLLP2` 的 `NPCAttributeID` 分别为 14508071 和 14508072。两阶段分别计算，头像取第一阶段的 `MonsterIcon`。挑战「花萼源质」取自 `SubChallengeTaskTable` 80252。
+- 地螈兽 14503051 位于 `elite_ids`。变异 Z 博士与骇影没有列入联动地图的首领提示，不能仅按任务计划行追加。
 
 ## 写入规则
 
