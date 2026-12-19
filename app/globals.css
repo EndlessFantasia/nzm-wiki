@@ -12,29 +12,29 @@
 
 /* 全站语义配色单一数据源（规范见 docs/standards/color-tokens.md） */
 :root {
-  /* 表面阶梯 */
-  --canvas: #191919;
-  --surface-1: #141516;
-  --surface-2: #1e1f20;
-  --surface-3: #27272a;
-  --surface-hover: #323236;
-  --surface-active: #3f3f46;
-  --surface-inset: #080a0c;
+  /* 表面阶梯（纯中性石墨等距步进：inset < 外壳 < 画布 < 卡片 < 控件 < 悬停 < 选中） */
+  --surface-inset: #101011;
+  --surface-1: #111112;
+  --canvas: #141415;
+  --surface-2: #1c1c1d;
+  --surface-3: #242426;
+  --surface-hover: #2c2c2e;
+  --surface-active: #363638;
 
-  /* 边框阶梯 */
-  --line: #3f3f46;
-  --line-subtle: rgb(63 63 70 / 55%);
-  --line-strong: #52525b;
-  --line-active: #71717a;
+  /* 边框阶梯（中性半透明细线，按所在表面自动适配明度） */
+  --line-subtle: rgb(255 255 255 / 7%);
+  --line: rgb(255 255 255 / 11%);
+  --line-strong: rgb(255 255 255 / 18%);
+  --line-active: rgb(255 255 255 / 28%);
 
-  /* 文字阶梯 */
+  /* 文字阶梯（与中性表面统一色温，拉高弱标签对比度） */
   --background: var(--canvas);
   --foreground-strong: #ffffff;
-  --foreground: #f0efed;
-  --foreground-secondary: #d4d4d8;
-  --foreground-muted: #a1a1aa;
-  --foreground-subtle: #71717a;
-  --foreground-faint: #52525b;
+  --foreground: #ececef;
+  --foreground-secondary: #c9c9cf;
+  --foreground-muted: #9a9aa2;
+  --foreground-subtle: #7b7b84;
+  --foreground-faint: #5c5c64;
 
   /* 强调与文档排版 */
   --accent: #fbbf24;
@@ -55,8 +55,8 @@
   --element-kinetic: #becacc;
 
   /* 滚动条 */
-  --scrollbar-thumb: #4b5563;
-  --scrollbar-thumb-hover: #6b7280;
+  --scrollbar-thumb: #3a3a3e;
+  --scrollbar-thumb-hover: #525258;
 
   --card-effect-display: block;
 }
@@ -287,7 +287,7 @@ dialog[open] {
 /* 武器详情辅助面板沿用技能介绍卡的中性配色。 */
 .weapon-detail {
   --weapon-panel-background: var(--surface-2);
-  --weapon-panel-border: rgb(255 255 255 / 5%);
+  --weapon-panel-border: var(--line-subtle);
 }
 
 .weapon-detail .detail-panel {
@@ -296,18 +296,18 @@ dialog[open] {
 }
 
 .weapon-detail .detail-inset {
-  background: rgb(0 0 0 / 10%);
-  border-color: rgb(255 255 255 / 6%);
+  background: var(--surface-inset);
+  border-color: var(--line-subtle);
 }
 
 .weapon-detail .detail-heading {
-  color: #f9fafb;
+  color: var(--foreground-strong);
   font-size: 14px;
   font-weight: 600;
 }
 
 .weapon-detail .detail-muted {
-  color: #94a3b8;
+  color: var(--foreground-muted);
 }
 
 .weapon-detail .detail-table thead {
@@ -320,7 +320,7 @@ dialog[open] {
 
 .weapon-detail .detail-table tbody tr {
   background: transparent;
-  border-color: rgb(255 255 255 / 6%);
+  border-color: var(--line-subtle);
 }
 
 .weapon-detail .detail-table tbody tr:hover {
@@ -328,8 +328,8 @@ dialog[open] {
 }
 
 .weapon-detail .detail-perk:hover {
-  background: #252729;
-  border-color: rgb(255 255 255 / 12%);
+  background: var(--surface-3);
+  border-color: var(--line-strong);
 }
 
 /* Callout / Blockquote 样式 */
@@ -879,7 +879,7 @@ body:has(.home-page) {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 70% 65% at 50% 45%, transparent 30%, rgba(12, 12, 13, 0.88) 100%),
+    radial-gradient(ellipse 70% 65% at 50% 45%, transparent 30%, rgba(16, 16, 17, 0.88) 100%),
     linear-gradient(to bottom, transparent 60%, var(--canvas));
 }
 

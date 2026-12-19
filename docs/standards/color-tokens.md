@@ -13,35 +13,39 @@
 
 ### 1. 表面阶梯（Surface）
 
+全站暗色表面采用纯中性石墨色相（无蓝紫偏色），按 `inset < 外壳 < 画布 < 卡片 < 控件 < 悬停 < 选中` 单调递增，避免面板倒挂与发雾灰感：
+
 | CSS 变量 | Tailwind 类 | 当前暗色值 | 适用场景 |
 | :--- | :--- | :---: | :--- |
-| `--canvas` / `--background` | `bg-canvas` / `bg-background` | `#191919` | 页面主画布底色 |
-| `--surface-1` | `bg-surface-1` | `#141516` | 站点外壳（侧栏、顶栏、移动端导航抽屉） |
-| `--surface-2` | `bg-surface-2` | `#1e1f20` | 一级容器（筛选区外框、卡片、武器详情/技能面板、搜索与命令弹窗） |
-| `--surface-3` | `bg-surface-3` | `#27272a` | 控件表面（筛选按钮、常规按钮、导航当前项、表头底色） |
-| `--surface-hover` | `bg-surface-hover` | `#323236` | 控件悬停面 |
-| `--surface-active` | `bg-surface-active` | `#3f3f46` | 控件选中态（筛选已选、分页/模块当前项） |
-| `--surface-inset` | `bg-surface-inset` | `#080a0c` | 凹槽面（搜索输入框、立绘底槽、分段控件底轨） |
+| `--surface-inset` | `bg-surface-inset` | `#101011` | 凹槽面（搜索输入框、立绘底槽、分段控件底轨） |
+| `--surface-1` | `bg-surface-1` | `#111112` | 站点外壳（侧栏、顶栏、移动端导航抽屉） |
+| `--canvas` / `--background` | `bg-canvas` / `bg-background` | `#141415` | 页面主画布底色 |
+| `--surface-2` | `bg-surface-2` | `#1c1c1d` | 一级容器（筛选区外框、卡片、武器详情/技能面板、搜索与命令弹窗） |
+| `--surface-3` | `bg-surface-3` | `#242426` | 控件表面（筛选按钮、常规按钮、导航当前项、表头底色） |
+| `--surface-hover` | `bg-surface-hover` | `#2c2c2e` | 控件悬停面 |
+| `--surface-active` | `bg-surface-active` | `#363638` | 控件选中态（筛选已选、分页/模块当前项） |
 
 ### 2. 边框阶梯（Line）
 
+使用中性半透明细线替代实色硬灰（原 `#3f3f46`），在不同明度表面上自动保持克制清晰的边界：
+
 | CSS 变量 | Tailwind 类 | 当前暗色值 | 适用场景 |
 | :--- | :--- | :---: | :--- |
-| `--line` | `border-line` | `#3f3f46` | 标准结构边框（侧栏/顶栏边、卡片、筛选框、表格外框、输入框） |
-| `--line-subtle` | `border-line-subtle` | `rgb(63 63 70 / 55%)` | 弱分割线（表格行线、面板内部分区线、弹层分隔线） |
-| `--line-strong` | `border-line-strong` | `#52525b` | 交互悬停边、强调容器边 |
-| `--line-active` | `border-line-active` | `#71717a` | 按钮/筛选项/模块标签的选中边框 |
+| `--line-subtle` | `border-line-subtle` | `rgb(255 255 255 / 7%)` | 弱分割线（表格行线、面板内部分区线、弹层分隔线） |
+| `--line` | `border-line` | `rgb(255 255 255 / 11%)` | 标准结构边框（侧栏/顶栏边、卡片、筛选框、表格外框、输入框） |
+| `--line-strong` | `border-line-strong` | `rgb(255 255 255 / 18%)` | 交互悬停边、强调容器边 |
+| `--line-active` | `border-line-active` | `rgb(255 255 255 / 28%)` | 按钮/筛选项/模块标签的选中边框 |
 
 ### 3. 文字阶梯（Foreground）
 
 | CSS 变量 | Tailwind 类 | 当前暗色值 | 适用场景 |
 | :--- | :--- | :---: | :--- |
 | `--foreground-strong` | `text-foreground-strong` | `#ffffff` | 页面主标题、卡片标题、核心数值、选中态高对比文字 |
-| `--foreground` | `text-foreground` | `#f0efed` | 默认正文、表格主内容 |
-| `--foreground-secondary` | `text-foreground-secondary` | `#d4d4d8` | 次级正文、未选控件文案 |
-| `--foreground-muted` | `text-foreground-muted` | `#a1a1aa` | 次要说明、卡片副标题、图标默认色 |
-| `--foreground-subtle` | `text-foreground-subtle` | `#71717a` | 字段标签、数量统计、占位提示 |
-| `--foreground-faint` | `text-foreground-faint` | `#52525b` | 禁用态文字、斜杠分隔符、极弱提示 |
+| `--foreground` | `text-foreground` | `#ececef` | 默认正文、表格主内容 |
+| `--foreground-secondary` | `text-foreground-secondary` | `#c9c9cf` | 次级正文、未选控件文案 |
+| `--foreground-muted` | `text-foreground-muted` | `#9a9aa2` | 次要说明、卡片副标题、图标默认色 |
+| `--foreground-subtle` | `text-foreground-subtle` | `#7b7b84` | 字段标签、数量统计、占位提示（卡片底上满足 AA 可读性） |
+| `--foreground-faint` | `text-foreground-faint` | `#5c5c64` | 禁用态文字、斜杠分隔符、极弱提示 |
 
 ### 4. 强调色与游戏语义色
 
