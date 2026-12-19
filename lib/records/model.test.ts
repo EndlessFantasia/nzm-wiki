@@ -198,6 +198,30 @@ test("攻击力档位、综合分与赛季地图猎场积分按反重力口径�
   assert.equal(dist.totalHuntScore, 10);
 });
 
+test("通关用时跳过失败和中途退出，只与最近一次同图同难度的有效通关比较", () => {
+  const current: Match = { ...first, roomId: "current", mapId: 24, subModeType: 5, durationSec: 450, result: "WIN" };
+  const previous = (roomId: string, secondsAgo: number, changes: Partial<Match>): Match => ({
+    ...current, roomId, eventTimeUnix: current.eventTimeUnix - secondsAgo, ...changes,
+  });
+  const loss = previous("loss", 600, { result: "LOSS", durationSec: 169 });
+  const quit = previous("quit", 900, { finished: false, result: "UNFINISHED", durationSec: 90 });
+  const ignored = [
+    current, loss, quit,
+    previous("zero", 1200, { durationSec: 0 }),
+    previous("different-map", 1800, { mapId: 14 }),
+    previous("different-difficulty", 2400, { subModeType: 4 }),
+    previous("later", -600, {}),
+  ];
+  assert.equal(findPreviousSameRun(ignored, current), null);
+  const win = previous("win", 3000, { durationSec: 480 });
+  const history = [previous("older", 4200, { durationSec: 400 }), ...ignored, win];
+  assert.equal(findPreviousSameRun(history, current), win);
+  assert.equal(findPreviousSameRun(history, loss), null);
+  assert.equal(findPreviousSameRun(history, quit), null);
+  assert.equal(findPreviousSameRun(history, { ...current, durationSec: 0 }), null);
+  assert.equal(findPreviousSameRun([{ ...win, subModeType: 6 }], { ...current, subModeType: 7 }), null);
+});
+
 test("每日简报升序时间线、机甲名次文案、同图对比、CSV 与 HAR 扫描工作正常", () => {
   assert.equal(matchOutcomeLabel({ mode: "MECHA", result: "LOSS", finished: true, rank: 2 }), "第 2 名");
   assert.equal(matchOutcomeLabel({ mode: "MECHA", result: "UNFINISHED", finished: false, rank: 0 }), "中途退出");

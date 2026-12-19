@@ -520,12 +520,14 @@ export function mechaCountOnDay(matches: readonly Match[], day: number): number 
 }
 
 export function findPreviousSameRun(matches: readonly Match[], target: Match): Match | null {
-  const bucket = difficulty(target);
+  if (!countable(target) || target.result !== "WIN" || target.durationSec <= 0) return null;
+  // 列表筛选会合并折磨 I 至 VI，通关用时按实际难度比较。
+  const level = difficultyRaw(target.subModeType);
   let best: Match | null = null;
   for (const m of matches) {
-    if (m.roomId === target.roomId || !m.finished || m.durationSec <= 0) continue;
-    if (m.mapId !== target.mapId || difficulty(m) !== bucket) continue;
-    if (m.eventTimeUnix >= target.eventTimeUnix) continue;
+    if (m.roomId === target.roomId || m.result !== "WIN" || m.durationSec <= 0) continue;
+    if (m.mode !== target.mode || m.mapId !== target.mapId || difficultyRaw(m.subModeType) !== level) continue;
+    if (m.eventTimeUnix <= 0 || m.eventTimeUnix >= target.eventTimeUnix) continue;
     if (!best || m.eventTimeUnix > best.eventTimeUnix) best = m;
   }
   return best;

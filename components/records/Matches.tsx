@@ -558,7 +558,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
   const tag = matchTag(m);
   const isMvp = m.finished && m.rank === 1;
   const previous = useMemo(() => findPreviousSameRun(account.matches, m), [account.matches, m]);
-  const deltaSec = previous && m.finished && m.durationSec > 0 ? m.durationSec - previous.durationSec : null;
+  const deltaSec = previous ? m.durationSec - previous.durationSec : 0;
   const perf = useMemo(() => (d ? selfPerformanceOf(d, m.durationSec) : null), [d, m.durationSec]);
   const rawDiff = difficultyRaw(m.subModeType);
   const bucketDiff = difficulty(m);
@@ -643,13 +643,13 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
             <span className="r-mono">{dateTime(m.eventTimeUnix)}</span>
             <span>·</span>
             <span className="r-mono">用时 {duration(m.durationSec)}</span>
-            {deltaSec !== null && deltaSec !== 0 && (
+            {previous && deltaSec !== 0 && (
               <span
                 className="r-badge"
                 data-tone={deltaSec < 0 ? "win" : "loss"}
-                title={`对比上一局同图同难度（${duration(previous!.durationSec)}）`}
+                title={`同图同难度上次通关用时 ${duration(previous.durationSec)}`}
               >
-                {deltaSec < 0 ? `比上局快 ${duration(-deltaSec)}` : `比上局慢 ${duration(deltaSec)}`}
+                比上次通关{deltaSec < 0 ? "快" : "慢"} {duration(Math.abs(deltaSec))}
               </span>
             )}
           </div>
