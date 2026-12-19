@@ -18,6 +18,7 @@ import type { Boss } from "@/types";
 interface BossGroup {
   id: string;
   name: string;
+  aliases?: readonly string[];
   image: string | null;
   bosses: Boss[];
 }
@@ -153,9 +154,7 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
     }
     const knownMaps = new Set(LC_MAPS.map((map) => map.name));
     const groups: BossGroup[] = LC_MAPS.map((map) => ({
-      id: map.id,
-      name: map.name,
-      image: map.image,
+      ...map,
       bosses: bosses.filter((boss) => getBossMaps(boss).includes(map.name) &&
         (mode !== "overlimit" || Array.isArray(boss.health?.overlimit))),
     }));
@@ -188,7 +187,8 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
             boss.nickname,
             boss.description,
             group.name,
-            ...getBossMaps(boss),
+            ...(group.aliases ?? []),
+            ...(mode === "origin" || group.id === "other" ? getBossMaps(boss) : []),
           ]
             .filter(Boolean)
             .join(" ")
@@ -197,7 +197,7 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
         }),
       }))
       .filter((group) => group.bosses.length > 0);
-  }, [allGroups, deferredQuery]);
+  }, [allGroups, deferredQuery, mode]);
 
   const mapOptions = mode === "origin" ? allGroups : allGroups.filter((group) => group.bosses.length > 0);
   const activeMapId = mapOptions.some((group) => group.id === selectedMapId) ? selectedMapId : null;
@@ -208,10 +208,7 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
     [searchedGroups, activeMapId],
   );
 
-  const resultCount = visibleGroups.reduce(
-    (total, group) => total + group.bosses.length,
-    0,
-  );
+  const resultCount = new Set(visibleGroups.flatMap(group => group.bosses.map(boss => boss.slug))).size;
 
   const resetFilters = () => {
     setQuery("");
