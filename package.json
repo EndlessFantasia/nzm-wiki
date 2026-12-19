@@ -7,7 +7,6 @@
   "scripts": {
     "dev": "pnpm index && next dev",
     "records:dev": "next dev --hostname 127.0.0.1 --port 3100",
-    "records:worker": "npx --yes wrangler@4.176.0 dev --config wrangler.records.jsonc --local --inspector-ip 127.0.0.1 --log-level error --show-interactive-dev-session=false",
     "sync": "tsx scripts/sync-content.ts",
     "build": "tsx scripts/build-static.ts",
     "start": "next start",
