@@ -51,6 +51,16 @@ export function modeOfMapId(mapId: number): Mode {
   return "UNKNOWN";
 }
 
+export function resolveMatchMode(mapId: number, fallback: Mode = "UNKNOWN"): Mode {
+  const known = modeOfMapId(mapId);
+  return known !== "UNKNOWN" ? known : fallback;
+}
+
+export function normalizeMatchMode(m: Match): Match {
+  const mode = resolveMatchMode(m.mapId, m.mode);
+  return mode === m.mode ? m : { ...m, mode };
+}
+
 const maps: Record<number, string> = {
   12: "黑暗复活节", 13: "樱之城", 14: "大都会", 15: "丛林魅影", 16: "昆仑神宫",
   17: "精绝古城", 18: "销金之城", 19: "樱之渊", 20: "朔望计划", 21: "冰点源起",
@@ -264,7 +274,7 @@ export function parseMatchesWithInfo(text: string): ParsedMatchesResult {
     if (!result.success) {
       throw new Error(`第 ${i + 1} 条战绩格式不符，请选择反重力导出的战绩 JSON。`);
     }
-    return result.data;
+    return normalizeMatchMode(result.data);
   });
   return { matches: parsed, format: "android", parsedCount: rows.length };
 }
@@ -274,8 +284,9 @@ export function parseMatches(text: string): Match[] {
 }
 
 export function mergeMatches(old: Match[], rows: Match[]) {
-  const byId = new Map(old.map(m => [m.roomId, m]));
-  for (const m of rows) {
+  const byId = new Map(old.map(m => [m.roomId, normalizeMatchMode(m)]));
+  for (const raw of rows) {
+    const m = normalizeMatchMode(raw);
     byId.set(m.roomId, { ...m, detail: m.detail ?? byId.get(m.roomId)?.detail ?? null });
   }
   return [...byId.values()].sort((a, b) => b.eventTimeUnix - a.eventTimeUnix || b.roomId.localeCompare(a.roomId));

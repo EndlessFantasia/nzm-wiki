@@ -4,7 +4,7 @@ import {
   FileJson, FolderOpen, KeyRound, Palette, Plus, Settings2, ShieldCheck, Trash2,
   Upload, UsersRound,
 } from "lucide-react";
-import { account as newAccount, checkPassword, sealCredential } from "@/lib/records/local";
+import { account as newAccount, isLegacyVault, readLegacyCredential, sealCredential } from "@/lib/records/local";
 import { QueryError, scanMiniProgramCookieFromHar } from "@/lib/records/query";
 import { canQuery, sessionFor } from "@/lib/records/sync";
 import {
@@ -101,26 +101,65 @@ function LocalCredential() {
       return;
     }
     if (secretRef.current) secretRef.current.value = scan.cookie;
-    setStatus(`已从 ${scan.entryCount} 条抓包记录中自动填入 Cookie（仅存本地内存），请设置解锁密码后保存。`);
+    setStatus(`已从 ${scan.entryCount} 条记录中填入 Cookie，请确认后保存。`);
   }
 
+  async function storeCookie(value: string) {
+    const raw = canQuery() ? (await sessionFor(account, value)).cookie : value;
+    const next = await sealCredential(raw, account.id);
+    if (await update({ vault: next }, "凭证已在本机加密保存")) {
+      setStatus("");
+      if (canQuery()) window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  const legacy = isLegacyVault(vault);
   return (
     <section className="r-card r-stack-sm">
       <Heading icon={KeyRound} title="本地加密凭证">
-        <span className="r-badge" data-tone={vault ? "win" : "unfinished"}>
-          {vault ? "AES-256-GCM 已加密" : "未保存"}
+        <span className="r-badge" data-tone={vault && !legacy ? "win" : "unfinished"}>
+          {legacy ? "待迁移" : vault ? "已加密保存" : "未保存"}
         </span>
       </Heading>
       <p style={{ fontSize: 13 }}>
-        Cookie 经 PBKDF2-SHA256 派生密钥加密后仅保存在当前浏览器 IndexedDB，绝不进入导出文件。
+        Cookie 由当前浏览器生成的密钥加密保存在本机，不随战绩导出。
         {canQuery()
-          ? "支持直接粘贴小程序 Cookie，或从 Reqable / Charles / Chrome 导出的 .har 文件本地自动提取。"
-          : "生产站仅用于离线查看本地档案，无需填写 Cookie。"}
+          ? "保存后立即同步，之后打开面板会自动刷新。查询时由本机 Worker 临时转发 Cookie 至腾讯。"
+          : "线上站点仅供离线查看本地档案，无需填写 Cookie。"}
       </p>
+      <p className="r-note">能使用此浏览器个人资料的人也能查询战绩。请只在自己的设备上保存。</p>
 
-      <details key={vault ? "saved" : "new"} open={canQuery() && !vault}>
+      {legacy && (
+        <form
+          className="r-stack-sm"
+          autoComplete="off"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const oldPassword = (form.elements.namedItem("previous") as HTMLInputElement).value;
+            form.reset();
+            setBusy(true);
+            setStatus("");
+            try {
+              const raw = await readLegacyCredential(vault, oldPassword).catch(() => null);
+              if (raw === null) return setStatus("旧密码不正确或原凭证已损坏。也可以直接保存新的 Cookie。");
+              await storeCookie(raw);
+            } catch (err) {
+              setStatus(err instanceof QueryError ? err.message : "迁移失败，已保留旧凭证。");
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          <p>此账号使用旧版加密。输入一次旧密码即可迁移，也可以直接用下方的新 Cookie 替换。</p>
+          <input type="password" name="previous" required autoComplete="off" aria-label="旧版凭证密码" placeholder="原本地密码（仅本次迁移使用）" />
+          <button type="submit" className="r-primary" disabled={busy}>迁移旧凭证</button>
+        </form>
+      )}
+
+      <details key={vault && !legacy ? "saved" : "new"} open={canQuery() && (!vault || legacy)}>
         <summary className="r-more">
-          {vault ? "验证本地解锁密码" : "保存小程序 Cookie"}
+          {vault ? "更新小程序 Cookie" : "保存小程序 Cookie"}
           <ChevronRight size={15} />
         </summary>
         <form
@@ -130,104 +169,58 @@ function LocalCredential() {
           onSubmit={async (event) => {
             event.preventDefault();
             const form = event.currentTarget;
-            const value = (form.elements.namedItem("secret") as HTMLInputElement | null)?.value.trim();
-            const pass = (form.elements.namedItem("pass") as HTMLInputElement).value;
-            if (!vault && !value) return setStatus("凭证内容为空。");
-            if (!vault && pass !== (form.elements.namedItem("confirm") as HTMLInputElement).value) {
-              return setStatus("两次输入的解锁密码不一致。");
-            }
+            const value = secretRef.current?.value.trim();
+            if (!value) return setStatus("凭证内容为空。");
             setBusy(true);
             setStatus("");
             try {
-              if (vault) {
-                await checkPassword(vault, pass);
-                setStatus("解锁密码正确，凭证仍处于加密状态。");
-              } else if (value) {
-                const raw = canQuery() ? (await sessionFor(account, value)).cookie : value;
-                if (await update({ vault: await sealCredential(raw, pass) }, "凭证已在本地加密保存")) {
-                  setStatus("已加密保存在当前浏览器中。");
-                  if (canQuery()) window.scrollTo({ top: 0, behavior: "instant" });
-                }
-              }
-            } catch (error) {
-              setStatus(
-                error instanceof QueryError
-                  ? error.message
-                  : vault
-                    ? "解锁失败，请检查本地密码。"
-                    : "加密失败，请使用支持 Web Crypto 的安全上下文。",
-              );
+              await storeCookie(value);
+            } catch (err) {
+              setStatus(err instanceof QueryError ? err.message : "本地加密失败，请检查浏览器安全上下文和存储权限。");
             } finally {
               form.reset();
               setBusy(false);
             }
           }}
         >
-          {!vault && (
-            <>
-              <div className="r-wrap">
-                <input
-                  ref={secretRef}
-                  aria-label="Cookie"
-                  type="password"
-                  name="secret"
-                  required
-                  maxLength={16384}
-                  autoComplete="off"
-                  placeholder="粘贴完整小程序 Cookie（仅存本地）"
-                  style={{ flex: "1 1 220px" }}
-                />
-                <label className="r-btn" style={{ position: "relative", overflow: "hidden" }}>
-                  <Upload size={14} />
-                  从 HAR 提取
-                  <input
-                    type="file"
-                    accept=".har,.json,application/json"
-                    style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }}
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) void handleHarFile(f);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
-              </div>
-            </>
-          )}
-          <input
-            type="password"
-            aria-label="本地解锁密码"
-            name="pass"
-            required
-            minLength={10}
-            autoComplete="new-password"
-            placeholder="独立的本地解锁密码（至少 10 位）"
-          />
-          {!vault && (
+          <div className="r-wrap">
             <input
+              ref={secretRef}
+              aria-label="Cookie"
               type="password"
-              aria-label="确认解锁密码"
-              name="confirm"
-              autoComplete="new-password"
               required
-              placeholder="再次输入解锁密码"
+              maxLength={16384}
+              autoComplete="off"
+              placeholder="粘贴完整小程序 Cookie"
+              style={{ flex: "1 1 220px" }}
             />
-          )}
+            <label className="r-btn" style={{ position: "relative", overflow: "hidden" }}>
+              <Upload size={14} />
+              从 HAR 提取
+              <input
+                type="file"
+                accept=".har,.json,application/json"
+                style={{ position: "absolute", inset: 0, opacity: 0, cursor: "pointer" }}
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void handleHarFile(f);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+          </div>
           <button disabled={busy} className="r-primary" type="submit">
-            {busy ? "处理中…" : vault ? "验证密码" : "本地加密保存"}
+            {busy ? "处理中…" : canQuery() ? "加密保存并同步" : "本地加密保存"}
           </button>
         </form>
       </details>
-
       {status && (
-        <p role="status" className="r-note" style={{ color: "var(--r-accent)" }}>
-          {status}
-        </p>
+        <p role="status" className="r-note" style={{ color: "var(--r-accent)" }}>{status}</p>
       )}
       {vault && (
         <Confirm
           label="移除凭证"
-          text="仅删除当前账号的本地加密凭证，战绩与配装计划保持不变。"
+          text="删除本地密钥和凭证，停止自动同步。保留当前账号的战绩与配装计划。"
           run={() => {
             setStatus("");
             return update({ vault: undefined }, "本地凭证已移除");
@@ -249,7 +242,7 @@ export function Accounts() {
   return (
     <div className="r-columns">
       <div className="r-stack">
-        {canQuery() && !demo && account.vault && <QueryForm />}
+        {canQuery() && !demo && account.vault && !isLegacyVault(account.vault) && <QueryForm />}
 
         <section className="r-card">
           <Heading icon={UsersRound} title="本地账号档案">
@@ -579,7 +572,7 @@ export function Data() {
         {!demo && rows.length > 0 && (
           <Confirm
             label="清空战绩"
-            text="将清空当前账号的全部对局、收藏和置顶记录。配装计划和本地凭证会保留。"
+            text="将清空当前账号的全部对局、收藏和置顶记录。保留配装和凭证，下次同步会重新拉取近期对局。"
             run={() =>
               update(
                 { matches: [], favorites: [], pinned: [], importedAt: undefined, sync: undefined },
@@ -751,7 +744,7 @@ export function Welcome() {
       </p>
       {canQuery() ? (
         <p>
-          本地开发模式支持同步本人战绩。在「账号与凭证」新建账号，粘贴小程序 Cookie 或选择 <code>.har</code> 抓包文件提取，设置本地密码加密保存后即可通过本机 Worker 拉取战绩与单局详情。
+          在「账号与凭证」添加本人账号并加密保存 Cookie。保存、打开面板或切换到该账号时自动同步，单局详情可按需补查。移除凭证后仍能查看本地战绩。
         </p>
       ) : (
         <p>

@@ -1,5 +1,5 @@
-import { unlockCredential, type Account } from "./local";
-import { mergeMatches, type Match } from "./model";
+import { isLegacyVault, readCredential, type Account } from "./local";
+import { mergeMatches, normalizeMatchMode, type Match } from "./model";
 import {
   failures, localSite, parseCredential, queryModes, queryPath, queryResult, workerOrigin,
   QueryError, type QueryRequest,
@@ -38,12 +38,12 @@ async function requestWorker(payload: QueryRequest, cancel: AbortSignal) {
   return result.data;
 }
 
-export async function queryAccount(account: Account, password: string, cancel: AbortSignal, match?: Match) {
+export async function queryAccount(account: Account, cancel: AbortSignal, match?: Match) {
   if (!canQuery() || account.id === "demo" || !account.vault) throw new QueryError("invalid");
+  if (isLegacyVault(account.vault)) throw new QueryError("vault");
   if (match && !account.sync) throw new QueryError("invalid");
-  const bytes = await unlockCredential(account.vault, password).catch(() => { throw new QueryError("password"); });
-  const raw = new TextDecoder().decode(bytes);
-  bytes.fill(0);
+  cancel.throwIfAborted();
+  const raw = await readCredential(account.vault, account.id).catch(() => { throw new QueryError("vault"); });
   const { cookie, owner, region } = await sessionFor(account, raw);
   cancel.throwIfAborted();
   // 只使用上次在线查询得到的截止房间，避免手工导入的一局阻断补全。
@@ -56,9 +56,10 @@ export async function queryAccount(account: Account, password: string, cancel: A
     if (!match || match.roomId !== result.roomId || !account.sync) throw new QueryError("format");
     return { matches: mergeMatches(account.matches, [{ ...match, detail: result.detail }]) };
   }
-  const matches = mergeMatches(account.matches, result.matches);
+  const incoming = result.matches.map(normalizeMatchMode);
+  const matches = mergeMatches(account.matches, incoming);
   for (const mode of queryModes) {
-    const latest = result.matches.find(m => m.mode === mode && m.finished);
+    const latest = incoming.find(m => m.mode === mode && m.finished);
     if (latest) stop[mode] = latest.roomId;
   }
   const sync = {

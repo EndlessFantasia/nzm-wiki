@@ -10,6 +10,7 @@ import {
   summarize, type Match, type Mode,
 } from "@/lib/records/model";
 import { canQuery } from "@/lib/records/sync";
+import { isLegacyVault } from "@/lib/records/local";
 import { Choice, Empty, Gear, Heading, Metrics, Picture, Segments, usePanel } from "./shared";
 import { QueryForm } from "./QueryForm";
 
@@ -655,7 +656,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
         />
 
         {!d ? (
-          canQuery() && !demo && account.vault && account.sync ? (
+          canQuery() && !demo && account.vault && !isLegacyVault(account.vault) && account.sync ? (
             <QueryForm match={m} />
           ) : (
             <Empty action={canQuery() && !demo && <a href="#accounts" className="r-btn">前往账号管理</a>}>

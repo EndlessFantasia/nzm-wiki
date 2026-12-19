@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { account, checkPassword, makeDemo, sealCredential } from "./local";
+import {
+  account, isLegacyVault, makeDemo, normalizeAccountMatches, readCredential,
+  readLegacyCredential, sealCredential,
+} from "./local";
 import {
   attackTierPercentOf, buildDailyBriefing, buildSeasonMapDistribution, candidates,
   computeCompositeScores, dayLabel, dayNumber, difficulty, difficultyMatches,
   findPreviousSameRun, mapArt, mapName, matchOutcomeLabel, matchTag, mergeMatches,
-  monday, parseMatches, parseMatchesWithInfo, serializeMatchesCsv, summarize,
-  tierMultiplierText, type Catalog, type Match,
+  monday, normalizeMatchMode, parseMatches, parseMatchesWithInfo, resolveMatchMode,
+  serializeMatchesCsv, summarize, tierMultiplierText, type Catalog, type Match,
 } from "./model";
 import { scanMiniProgramCookieFromHar } from "./query";
 
@@ -75,14 +78,34 @@ test("配装插件匹配槽位、上线状态和适用武器，专属名称优�
   assert.deepEqual(candidates({ ...catalog, plugins }, catalog.weapons[0], 1).map(item => item.id), ["1", "8"]);
 });
 
-test("本地密文采用独立随机盐和 IV，密码错误时不能解锁", async () => {
-  const a = await sealCredential("fictional-fixture", "local-example-password");
-  const b = await sealCredential("fictional-fixture", "local-example-password");
+test("浏览器密钥不可导出，凭证经结构化克隆后只可由对应本地账号读取", async () => {
+  const a = structuredClone(await sealCredential("fictional-fixture", "a"));
+  const b = await sealCredential("fictional-fixture", "a");
+  assert.equal(isLegacyVault(a), false);
+  assert.equal(a.key.extractable, false);
+  await assert.rejects(crypto.subtle.exportKey("raw", a.key));
   assert.notDeepEqual(a.iv, b.iv);
-  assert.notDeepEqual(a.salt, b.salt);
   assert.notDeepEqual(a.ciphertext, b.ciphertext);
-  await checkPassword(a, "local-example-password");
-  await assert.rejects(checkPassword(a, "wrong-example-password"));
+  assert.equal(await readCredential(a, "a"), "fictional-fixture");
+  await assert.rejects(readCredential(a, "b"));
+  await assert.rejects(readCredential({ ...a, key: b.key }, "a"));
+});
+
+test("旧凭证只能用原密码迁移，迁移后无需密码即可读取", async () => {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encoder = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", encoder.encode("old-fixture"), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["encrypt"],
+  );
+  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoder.encode("fictional-fixture"));
+  const old = { salt, iv, ciphertext };
+  assert(isLegacyVault(old));
+  await assert.rejects(readLegacyCredential(old, "wrong-fixture"));
+  const current = await sealCredential(await readLegacyCredential(old, "old-fixture"), "a");
+  assert.equal(await readCredential(current, "a"), "fictional-fixture");
 });
 
 test("支持 PC 端 nzm_matches.json 嵌套结构与三态胜负解析，并继续拒绝含凭证整包", () => {
@@ -186,4 +209,26 @@ test("每日简报升序时间线、机甲名次文案、同图对比、CSV 与 
   assert.equal(scan.looksLikeHar, true);
   assert.equal(scan.entryCount, 2);
   assert.match(scan.cookie ?? "", /openid=abc123/);
+});
+
+test("已知地图按 mapId 归一化模式，导入、合并和本地读取均自动纠正大都会×灵笼误归类", () => {
+  const wrongLingLong: Match = { ...first, roomId: "ll-wrong", mapId: 24, mode: "TIME_HUNT" };
+  const unknownMap: Match = { ...first, roomId: "unknown-map", mapId: 999, mode: "TIME_HUNT" };
+
+  assert.equal(resolveMatchMode(24, "TIME_HUNT"), "HUNT");
+  assert.equal(resolveMatchMode(999, "TIME_HUNT"), "TIME_HUNT");
+  assert.equal(normalizeMatchMode(wrongLingLong).mode, "HUNT");
+  assert.equal(normalizeMatchMode(unknownMap).mode, "TIME_HUNT");
+
+  const [imported] = parseMatches(JSON.stringify([wrongLingLong]));
+  assert.equal(imported.mode, "HUNT");
+
+  const merged = mergeMatches([wrongLingLong], [{ ...wrongLingLong, roomId: "ll-incoming", detail: null }]);
+  assert.equal(merged.every(m => m.mode === "HUNT"), true);
+
+  const saved = { ...account("p1", "测试", "QQ 区"), matches: [wrongLingLong, unknownMap] };
+  const healed = normalizeAccountMatches(saved);
+  assert.equal(healed.matches[0].mode, "HUNT");
+  assert.equal(healed.matches[1].mode, "TIME_HUNT");
+  assert.equal(normalizeAccountMatches(healed), healed);
 });

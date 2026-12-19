@@ -1,4 +1,4 @@
-import { candidates, DAY, type Catalog, type Match } from "./model";
+import { candidates, DAY, modeOfMapId, normalizeMatchMode, type Catalog, type Match } from "./model";
 import type { QueryMode, SeasonStats } from "./query";
 
 export type Plan = { weapon: string; slots: string[]; obtained: boolean[] };
@@ -40,7 +40,7 @@ export function makeDemo(catalog: Catalog, now: number) {
   let day = 0, index = 0;
   for (let i = 0; i < 84; i++) {
     const mapId = rotation[i % rotation.length];
-    const mode = mapId >= 1000 ? "MECHA" : mapId === 424 ? "TIME_HUNT" : mapId >= 300 ? "TOWER" : "HUNT";
+    const mode = modeOfMapId(mapId);
     const result = i % 17 === 6 ? "UNFINISHED" : i % 5 === 2 ? "LOSS" : "WIN";
     const eventTimeUnix = now - day * DAY - index * 2310 - (i % 4) * 87 - 120;
     if (++index >= (distribution[day] ?? 5)) {
@@ -71,33 +71,53 @@ export function makeDemo(catalog: Catalog, now: number) {
   return demo;
 }
 
-// 解锁密码不落盘。凭证只在用户主动查询时短暂解密，不进入地址、站点 Cookie 或导出文件。
-type Vault = { salt: Uint8Array<ArrayBuffer>; iv: Uint8Array<ArrayBuffer>; ciphertext: ArrayBuffer };
+type Sealed = { iv: Uint8Array<ArrayBuffer>; ciphertext: ArrayBuffer };
+type LegacyVault = Sealed & { salt: Uint8Array<ArrayBuffer> };
+type BrowserVault = Sealed & { key: CryptoKey };
+type Vault = BrowserVault | LegacyVault;
 
-async function vaultKey(password: string, salt: Vault["salt"]) {
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt, iterations: 600000, hash: "SHA-256" },
-    base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"],
-  );
+export function isLegacyVault(vault?: Vault): vault is LegacyVault {
+  return !!vault && "salt" in vault;
 }
 
-export async function sealCredential(value: string, password: string): Promise<Vault> {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
+// IndexedDB 可以直接保存不可导出的 CryptoKey。每次保存都生成新密钥，并将密文绑定到本地账号。
+export async function sealCredential(value: string, accountId: string): Promise<BrowserVault> {
+  const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await vaultKey(password, salt);
-  const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(value));
-  return { salt, iv, ciphertext };
+  const bytes = new TextEncoder().encode(value);
+  try {
+    const additionalData = new TextEncoder().encode(accountId);
+    const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData }, key, bytes);
+    return { key, iv, ciphertext };
+  } finally {
+    bytes.fill(0);
+  }
 }
 
-export async function unlockCredential(vault: Vault, password: string) {
-  const key = await vaultKey(password, vault.salt);
-  const data = await crypto.subtle.decrypt({ name: "AES-GCM", iv: vault.iv }, key, vault.ciphertext);
-  return new Uint8Array(data);
+async function decrypt(vault: Sealed, key: CryptoKey, accountId?: string) {
+  const algorithm: AesGcmParams = { name: "AES-GCM", iv: vault.iv };
+  if (accountId !== undefined) algorithm.additionalData = new TextEncoder().encode(accountId);
+  const data = await crypto.subtle.decrypt(algorithm, key, vault.ciphertext);
+  const bytes = new Uint8Array(data);
+  try {
+    return new TextDecoder().decode(bytes);
+  } finally {
+    bytes.fill(0);
+  }
 }
 
-export async function checkPassword(vault: Vault, password: string) {
-  (await unlockCredential(vault, password)).fill(0);
+export function readCredential(vault: BrowserVault, accountId: string) {
+  return decrypt(vault, vault.key, accountId);
+}
+
+// 仅为旧版用户提供一次性迁移。成功写入新凭证之前保留原密文。
+export async function readLegacyCredential(vault: LegacyVault, password: string) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: vault.salt, iterations: 600000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"],
+  );
+  return decrypt(vault, key);
 }
 
 // 每个浏览器来源一份库。演示账号只持久化标记和计划，示例战绩永不写入用户档案。
@@ -111,6 +131,16 @@ export function openLibrary(): Promise<IDBDatabase> {
   });
 }
 
+export function normalizeAccountMatches(account: Account): Account {
+  let changed = false;
+  const matches = account.matches.map(m => {
+    const fixed = normalizeMatchMode(m);
+    if (fixed !== m) changed = true;
+    return fixed;
+  });
+  return changed ? { ...account, matches } : account;
+}
+
 export async function readLibrary(db: IDBDatabase, demo: Account): Promise<Library> {
   const saved = await new Promise<Library | undefined>((resolve, reject) => {
     const request = db.transaction("profiles").objectStore("profiles").get("library");
@@ -119,7 +149,7 @@ export async function readLibrary(db: IDBDatabase, demo: Account): Promise<Libra
   });
   if (!saved) return { accounts: [demo], active: demo.id, prefs: defaults };
   return { ...saved, prefs: { ...defaults, ...saved.prefs }, accounts: saved.accounts.map(a =>
-    a.id === demo.id ? { ...demo, favorites: a.favorites, pinned: a.pinned, plans: a.plans } : a) };
+    a.id === demo.id ? { ...demo, favorites: a.favorites, pinned: a.pinned, plans: a.plans } : normalizeAccountMatches(a)) };
 }
 
 export class StaleLibraryError extends Error {}

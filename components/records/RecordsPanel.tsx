@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import {
   Check, ChevronDown, Database, FileChartColumn, History as HistoryIcon,
   Import, Layers3, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
 } from "lucide-react";
 import { dayNumber, type Catalog, type Match } from "@/lib/records/model";
-import { defaults, makeDemo, openLibrary, readLibrary, StaleLibraryError, writeLibrary, type Library } from "@/lib/records/local";
-import { canQuery } from "@/lib/records/sync";
+import { defaults, isLegacyVault, makeDemo, openLibrary, readLibrary, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
+import { canQuery, queryAccount } from "@/lib/records/sync";
+import { QueryError } from "@/lib/records/query";
 import { PanelContext, sections, Subpage, tabs, type Section, type TabKey } from "./shared";
 import { Daily, Overview, Weekly } from "./Reports";
 import { History, MatchDialog } from "./Matches";
@@ -76,6 +77,10 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [syncError, setSyncError] = useState("");
+  const [refreshId, setRefreshId] = useState(0);
+  const refresh = () => setRefreshId((value) => value + 1);
 
   const db = useRef<IDBDatabase | null>(null);
   const busy = useRef(false);
@@ -167,11 +172,50 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     }
   }
 
-  if (!library) return <div className="r-loading" role="status">正在读取本地战绩档案…</div>;
-
-  const account = library.accounts.find((a) => a.id === library.active) ?? library.accounts[0];
-  const demo = account.id === "demo";
+  const account = library?.accounts.find((a) => a.id === library.active) ?? library?.accounts[0];
   const queryEnabled = canQuery();
+  const legacy = isLegacyVault(account?.vault);
+  const autoSync = queryEnabled && account?.id !== "demo" && !!account?.vault && !legacy;
+
+  // 网络请求期间可能发生收藏、导入、清空或账号切换。只把结果写到仍匹配的最新档案。
+  const finishSync = useEffectEvent(async (source: Account, change: Partial<Account>) => {
+    if (!library || !account || account.id !== source.id || account.vault !== source.vault ||
+      account.region !== source.region || account.matches !== source.matches) return;
+    const added = (change.matches?.length ?? 0) - source.matches.length;
+    await save({
+      ...library,
+      accounts: library.accounts.map(a => a.id === source.id ? { ...a, ...change } : a),
+    }, added > 0 ? `已同步，新增 ${added} 场` : "战绩已更新");
+  });
+
+  const startSync = useEffectEvent(async (signal: AbortSignal) => {
+    setSyncError("");
+    setSyncing(autoSync);
+    if (!account || !autoSync) return;
+    try {
+      const change = await queryAccount(account, signal);
+      if (!signal.aborted) await finishSync(account, change);
+    } catch (err) {
+      if (!signal.aborted) setSyncError(err instanceof QueryError ? err.message : "同步失败，已保留本地战绩。");
+    } finally {
+      if (!signal.aborted) setSyncing(false);
+    }
+  });
+
+  // 账号和密文在普通本地编辑时保持不变。切换面板内分页或写回战绩不会再次发起同步。
+  useEffect(() => {
+    const controller = new AbortController();
+    // 先展示本地缓存，快速切换账号或开发模式重复挂载时撤销尚未开始的请求。
+    const timer = window.setTimeout(() => void startSync(controller.signal), 0);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [account?.id, account?.vault, refreshId]);
+
+  if (!library || !account) return <div className="r-loading" role="status">正在读取本地战绩档案…</div>;
+
+  const demo = account.id === "demo";
   const displayName = library.prefs.hideAccount ? "我的账号" : account.name;
   const regionTag = demo ? "演示" : account.region;
 
@@ -183,6 +227,8 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
         library,
         catalog,
         today,
+        syncing,
+        refresh,
         openMatch: setMatch,
         save,
         update: (change, notice) =>
@@ -203,10 +249,15 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           </div>
 
           <div className="r-wrap">
-            {queryEnabled && (
+            {autoSync ? (
+              <button type="button" className="r-btn" onClick={refresh} disabled={syncing}>
+                <RefreshCw size={15} />
+                {syncing ? "同步中…" : "刷新战绩"}
+              </button>
+            ) : queryEnabled && (
               <a href="#accounts" className="r-btn">
                 <RefreshCw size={15} />
-                在线同步
+                {legacy ? "迁移凭证" : "在线同步"}
               </a>
             )}
             <a href="#data" className="r-btn">
@@ -295,6 +346,17 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           })}
         </nav>
 
+        {queryEnabled && legacy && page !== "accounts" && (
+          <div className="r-banner">
+            <span>旧凭证需要迁移一次，之后打开面板会自动同步。</span>
+            <a href="#accounts" className="r-more">迁移或更新凭证</a>
+          </div>
+        )}
+        {autoSync && syncError && <div className="r-alert r-wrap" role="alert">
+          <span>{syncError}</span>
+          <button type="button" className="r-more" disabled={syncing} onClick={refresh}>重试</button>
+          {page !== "accounts" && <a className="r-more" href="#accounts">账号管理</a>}
+        </div>}
         {error && (
           <p className="r-alert" role="alert">
             {error}

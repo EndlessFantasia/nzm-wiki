@@ -35,7 +35,7 @@ export const queryResult = z.discriminatedUnion("action", [
 
 export const failures = {
   credential: "Cookie 格式不完整。请使用本人的 QQ 区或微信区小程序登录凭证。",
-  expired: "腾讯未接受此登录状态。请在账号管理中移除旧凭证，重新保存有效 Cookie。",
+  expired: "登录状态已失效，请在账号管理中更新 Cookie。",
   rejected: "腾讯接口拒绝了请求，请检查凭证来源和有效期，或稍后重试。",
   limited: "请求过于频繁，请稍后重试。",
   unavailable: "腾讯暂未提供这局的个人详情。",
@@ -44,7 +44,7 @@ export const failures = {
   timeout: "查询超时，已保留本地战绩。请稍后重试。",
   invalid: "本地请求无效，请刷新页面后重试。",
   offline: "无法连接本机 Worker，请确认 wrangler dev 正在 127.0.0.1:8787 运行。",
-  password: "解锁失败，请检查本地密码。",
+  vault: "无法读取本地加密凭证，请在账号管理中重新保存 Cookie。",
   region: "凭证和账号区服不一致，请检查当前账号的区服。",
   owner: "凭证与此前同步的账号不一致，请切换或新建本地账号。",
 };

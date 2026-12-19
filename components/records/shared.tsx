@@ -34,6 +34,8 @@ type PanelState = {
   library: Library;
   catalog: Catalog;
   today: number;
+  syncing: boolean;
+  refresh: () => void;
   openMatch: (m: Match) => void;
   save: (next: Library, notice?: string) => Promise<boolean>;
   update: (change: Partial<Account>, notice?: string) => Promise<boolean>;

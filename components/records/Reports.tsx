@@ -11,6 +11,7 @@ import {
   monday, percent, summarize, type Match, type Mode,
 } from "@/lib/records/model";
 import { canQuery } from "@/lib/records/sync";
+import { isLegacyVault } from "@/lib/records/local";
 import { Empty, Gear, Heading, Metrics, More, Picture, Segments, usePanel } from "./shared";
 import { MatchRows } from "./Matches";
 import { PlanPreview } from "./Play";
@@ -178,8 +179,9 @@ function OverviewHero() {
 }
 
 function StatusDeck() {
-  const { account, demo, today } = usePanel();
+  const { account, demo, today, syncing, refresh } = usePanel();
   const queryEnabled = canQuery();
+  const legacy = isLegacyVault(account.vault);
   const detailCount = useMemo(() => account.matches.filter((m) => m.detail).length, [account.matches]);
   const mechaToday = useMemo(() => mechaCountOnDay(account.matches, today), [account.matches, today]);
   const mechaMet = mechaToday >= MECHA_TODAY_GOAL;
@@ -194,7 +196,8 @@ function StatusDeck() {
   );
 
   const state = demo ? "demo" : account.vault ? "ready" : "local";
-  const headline = demo ? "示例数据" : account.vault ? "已保存凭证" : account.name;
+  const headline = demo ? "示例数据" : legacy ? "旧凭证待迁移" : syncing ? "正在同步战绩" :
+    queryEnabled && account.vault ? "已开启自动同步" : account.name;
 
   return (
     <div className="r-status-deck">
@@ -204,7 +207,7 @@ function StatusDeck() {
           <p style={{ fontSize: 13, marginTop: 6 }}>
             {demo
               ? queryEnabled
-                ? "导入反重力 JSON，或创建本地账号并保存 Cookie 后查询本人战绩。"
+                ? "导入反重力 JSON，或创建本地账号并保存 Cookie，之后打开面板即可自动同步。"
                 : "支持导入反重力 Android 导出 JSON 或 PC 端 nzm_matches.json。"
               : `已保存 ${account.matches.length} 场对局（${detailCount} 场有详情）。${
                   account.sync
@@ -217,10 +220,15 @@ function StatusDeck() {
         </div>
 
         <div className="r-wrap">
-          {queryEnabled && (
+          {queryEnabled && account.vault && !legacy ? (
+            <button type="button" className="r-primary" onClick={refresh} disabled={syncing}>
+              <RefreshCw size={14} />
+              {syncing ? "同步中…" : "立即同步"}
+            </button>
+          ) : queryEnabled && (
             <a href="#accounts" className="r-primary">
               <RefreshCw size={14} />
-              {demo ? "创建并查询" : "解锁同步"}
+              {demo ? "创建并查询" : legacy ? "迁移凭证" : "添加凭证"}
             </a>
           )}
           <a href="#data" className={queryEnabled ? "r-btn" : "r-primary"}>
