@@ -2,12 +2,16 @@ import { isLegacyVault, readCredential, type Account } from "./local";
 import { mergeMatches, normalizeMatchMode, roomId, type Match, type MatchDetail } from "./model";
 import { mergeLocalDrops, upcomingActivities, type AccountExtras } from "./extras";
 import {
-  failures, localSite, parseCredential, queryModes, queryPath, queryResult, workerOrigin,
+  cloudPullResponse, cloudPushResponse, cloudSnapshotOf, mergeCloudAccount,
+  type CloudMeta,
+} from "./cloud-sync";
+import {
+  failures, localSite, parseCredential, productionSite, queryModes, queryPath, queryResult, workerOrigin,
   QueryError, type QueryRequest,
 } from "./query";
 
 export function canQuery() {
-  return process.env.NODE_ENV === "development" && typeof window !== "undefined" && localSite(window.location.origin);
+  return typeof window !== "undefined" && (localSite(window.location.origin) || productionSite(window.location.origin));
 }
 
 // 绑定只在浏览器内使用，既不存储 openid 原文，也不把它放进战绩导出。
@@ -39,6 +43,37 @@ async function requestWorker(payload: QueryRequest, cancel: AbortSignal) {
   return result.data;
 }
 
+const cloudPullPath = "/records/sync/pull";
+const cloudPushPath = "/records/sync/push";
+
+async function requestCloud<T>(
+  path: string,
+  payload: unknown,
+  schema: { safeParse(value: unknown): { success: boolean; data?: T } },
+  cancel: AbortSignal,
+) {
+  const timeout = AbortSignal.timeout(60000);
+  const response = await fetch(workerOrigin + path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    credentials: "omit", cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
+    signal: AbortSignal.any([cancel, timeout]),
+  }).catch(() => {
+    cancel.throwIfAborted();
+    throw new QueryError(timeout.aborted ? "timeout" : "cloud");
+  });
+  cancel.throwIfAborted();
+  const data: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    const code = (data as { error?: unknown } | null)?.error;
+    if (code === "conflict") throw new QueryError("cloudConflict");
+    if (code === "invalid") throw new QueryError("format");
+    throw new QueryError("cloud");
+  }
+  const result = schema.safeParse(data);
+  if (!result.success || result.data === undefined) throw new QueryError("format");
+  return result.data;
+}
+
 async function openSession(account: Account, cancel: AbortSignal) {
   if (!canQuery() || account.id === "demo" || !account.vault) throw new QueryError("invalid");
   if (isLegacyVault(account.vault)) throw new QueryError("vault");
@@ -47,6 +82,64 @@ async function openSession(account: Account, cancel: AbortSignal) {
   const session = await sessionFor(account, raw);
   cancel.throwIfAborted();
   return session;
+}
+
+export async function pullCloudAccount(account: Account, cancel: AbortSignal) {
+  const { cookie } = await openSession(account, cancel);
+  try {
+    const remote = await requestCloud(cloudPullPath, { cookie }, cloudPullResponse, cancel);
+    const localRevision = account.cloud?.revision ?? 0;
+    const meta: CloudMeta = { revision: remote.revision, updatedAt: remote.updatedAt };
+    if (remote.payload && (!account.cloud || remote.revision > localRevision)) {
+      return { account: mergeCloudAccount(account, remote.payload, meta), changed: true, error: null };
+    }
+    if (remote.revision > localRevision) return { account: { ...account, cloud: meta }, changed: true, error: null };
+    return { account, changed: false, error: null };
+  } catch (error) {
+    cancel.throwIfAborted();
+    return {
+      account,
+      changed: false,
+      error: error instanceof QueryError ? error : new QueryError("cloud"),
+    };
+  }
+}
+
+export async function pushCloudAccount(account: Account, cancel: AbortSignal) {
+  const { cookie } = await openSession(account, cancel);
+  let payload;
+  try {
+    payload = cloudSnapshotOf(account);
+  } catch {
+    throw new QueryError("cloud");
+  }
+  const baseRevision = account.cloud?.revision ?? 0;
+  const push = async (base: Account, snapshot: typeof payload, revision: number) => {
+    const remote = await requestCloud(
+      cloudPushPath, { cookie, baseRevision: revision, payload: snapshot }, cloudPushResponse, cancel,
+    );
+    return { ...base, cloud: { revision: remote.revision, updatedAt: remote.updatedAt } };
+  };
+  try {
+    return { account: await push(account, payload, baseRevision), recovered: false };
+  } catch (error) {
+    if (!(error instanceof QueryError) || error.code !== "cloudConflict") throw error;
+    const latest = await requestCloud(cloudPullPath, { cookie }, cloudPullResponse, cancel);
+    if (!latest.payload) throw error;
+    const merged = mergeCloudAccount(account, latest.payload, {
+      revision: latest.revision, updatedAt: latest.updatedAt,
+    });
+    let mergedPayload;
+    try {
+      mergedPayload = cloudSnapshotOf(merged);
+    } catch {
+      throw new QueryError("cloud");
+    }
+    return {
+      account: await push(merged, mergedPayload, latest.revision),
+      recovered: true,
+    };
+  }
 }
 
 export async function queryAccount(account: Account, cancel: AbortSignal) {

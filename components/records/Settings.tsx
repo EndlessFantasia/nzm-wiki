@@ -126,8 +126,8 @@ function LocalCredential() {
       <p style={{ fontSize: 13 }}>
         Cookie 由当前浏览器生成的密钥加密保存在本机，不随战绩导出。
         {canQuery()
-          ? "保存后立即同步，之后打开面板会自动刷新。查询时由本机 Worker 临时转发 Cookie 至腾讯。"
-          : "线上站点仅供离线查看本地档案，无需填写 Cookie。"}
+          ? "保存后立即同步，之后打开面板会自动刷新。查询时由 Worker 临时转发 Cookie 至腾讯，Cookie 不会写入云端。"
+          : "未保存 Cookie 时仅查看本地档案，不会发起在线查询。"}
       </p>
       <p className="r-note">能使用此浏览器个人资料的人也能查询战绩。请只在自己的设备上保存。</p>
 
@@ -346,7 +346,7 @@ export function Accounts() {
         <section className="r-card r-stack-sm">
           <Heading icon={Plus} title="新建本地账号" />
           {demo && canQuery() && (
-            <p style={{ fontSize: 13 }}>创建独立本地账号并加密保存本人小程序 Cookie 后，即可开启本机同步。</p>
+            <p style={{ fontSize: 13 }}>创建独立账号并加密保存本人小程序 Cookie 后，即可开启在线查询与云端战绩同步。</p>
           )}
           <NameFields name={name} region={region} setName={setName} setRegion={setRegion} />
           <button
@@ -751,7 +751,7 @@ export function Welcome() {
         打开「导入与导出」，选择反重力 Android 版导出的 JSON 或 PC 端 <code>nzm_matches.json</code> 即可导入。重复导入时按房间号合并，已有的单局详情不会被空值覆盖。
       </p>
       <p>
-        每个本地账号独立保存战绩、置顶、收藏和配装计划。所有数据都存在当前浏览器的 IndexedDB 里，清除站点数据或换浏览器前记得先导出 JSON 备份。
+        每个账号独立保存战绩、置顶、收藏和配装计划。Cookie 和密钥只存在当前浏览器，战绩会在登录后从云端合并，并在刷新后自动上传。清除站点数据或换浏览器前仍可导出 JSON 作为额外备份。
       </p>
       {canQuery() ? (
         <p>

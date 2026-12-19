@@ -10,11 +10,17 @@ export const localWorkerOrigin = "http://127.0.0.1:8787";
 const configuredWorkerOrigin = typeof process !== "undefined"
   ? process.env.NEXT_PUBLIC_RECORDS_WORKER_ORIGIN?.trim()
   : undefined;
-export const workerOrigin = configuredWorkerOrigin || localWorkerOrigin;
+const cloudWorkerOrigin = "https://nzm-wiki-api.2923891440.workers.dev";
 export const queryPath = "/records/query";
 export function localSite(origin: string) {
   return /^http:\/\/(127\.0\.0\.1|localhost):(3000|310[01])$/.test(origin);
 }
+export function productionSite(origin: string) {
+  return origin === "https://nzm-wiki.com" || origin === "https://endlessfantasia.github.io";
+}
+export const workerOrigin = configuredWorkerOrigin || (
+  typeof window !== "undefined" && localSite(window.location.origin) ? localWorkerOrigin : cloudWorkerOrigin
+);
 
 export const modeNames = { HUNT: "猎场", TOWER: "塔防", TIME_HUNT: "时空追猎" };
 export type QueryMode = keyof typeof modeNames;
@@ -72,6 +78,8 @@ export const failures = {
   vault: "无法读取本地加密凭证，请在账号管理中重新保存 Cookie。",
   region: "凭证和账号区服不一致，请检查当前账号的区服。",
   owner: "凭证与此前同步的账号不一致，请切换或新建本地账号。",
+  cloud: "云端战绩暂时不可用，已保留本地数据。",
+  cloudConflict: "云端存在较新版本，已自动合并后重试。",
 };
 export class QueryError extends Error {
   constructor(readonly code: keyof typeof failures) { super(failures[code]); }

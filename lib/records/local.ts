@@ -18,6 +18,7 @@ export type Account = {
   extras?: AccountExtras;
   summary?: { season: number; at: number; stats: SeasonStats | null };
   sync?: { at: number; season: number; owner: string; stop: Partial<Record<QueryMode, string>>; stats: SeasonStats | null };
+  cloud?: { revision: number; updatedAt: number | null };
   vault?: Vault;
 };
 export type Preferences = {

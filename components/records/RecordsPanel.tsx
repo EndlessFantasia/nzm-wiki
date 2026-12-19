@@ -7,7 +7,8 @@ import {
 } from "lucide-react";
 import { dateTime, dayNumber, type Catalog, type Match } from "@/lib/records/model";
 import { account as createAccount, isLegacyVault, openLibrary, readLibrary, sealCredential, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
-import { canQuery, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial, sessionFor } from "@/lib/records/sync";
+import { cloudAccountPatch } from "@/lib/records/cloud-sync";
+import { canQuery, pullCloudAccount, pushCloudAccount, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial, sessionFor } from "@/lib/records/sync";
 import { retainMatches } from "@/lib/records/archive";
 import { mergeOfficialStats } from "@/lib/records/official";
 import type { AccountExtras } from "@/lib/records/extras";
@@ -162,6 +163,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState("");
+  const [cloudError, setCloudError] = useState("");
   const [paused, setPaused] = useState(false);
   const [officialError, setOfficialError] = useState("");
   const [extrasState, setExtrasState] = useState<ExtrasLoadState>({
@@ -278,6 +280,10 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     return task;
   }
 
+  function savedAccount(id: string) {
+    return (lastSaved.current ?? library)?.accounts.find((item) => item.id === id);
+  }
+
   const account = library?.accounts.find((a) => a.id === library.active) ?? library?.accounts[0];
   const queryEnabled = canQuery();
   const legacy = isLegacyVault(account?.vault);
@@ -325,21 +331,44 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   );
 
   // 网络请求期间可能发生收藏、导入、清空或账号切换。只把结果写到仍匹配的最新档案。
-  const finishSync = useEffectEvent(async (source: Account, result: Awaited<ReturnType<typeof queryAccount>>) => {
+  const finishSync = useEffectEvent(async (source: Account, result: Awaited<ReturnType<typeof queryAccount>>, signal: AbortSignal) => {
     const { prefetch, ...change } = result;
     const added = change.matches.length - source.matches.length;
     const saved = await update(change, added > 0 ? `已同步，新增 ${added} 场` : "战绩已更新", source);
-    if (saved) details.start(change.sync, prefetch);
+    if (!saved || signal.aborted) return;
+    const latest = savedAccount(source.id);
+    if (latest) {
+      try {
+        const pushed = await pushCloudAccount(latest, AbortSignal.any([signal, AbortSignal.timeout(60000)]));
+        if (signal.aborted) return;
+        const cloudSaved = await update(cloudAccountPatch(pushed.account), "", latest);
+        if (cloudSaved) setCloudError("");
+      } catch (error) {
+        if (!signal.aborted) {
+          if (error instanceof QueryError) setCloudError(error.message);
+          else setCloudError("云端战绩暂时不可用，已保留本地数据。");
+        }
+      }
+    }
+    details.start(change.sync, prefetch);
   });
 
   const startSync = useEffectEvent(async (signal: AbortSignal) => {
     setSyncError("");
+    setCloudError("");
     setOfficialError("");
     setSyncing(autoSync);
     if (!account || !autoSync) return;
     try {
-      const change = await queryAccount(account, signal);
-      if (!signal.aborted) await finishSync(account, change);
+      const pulled = await pullCloudAccount(account, signal);
+      if (pulled.error) setCloudError(pulled.error.message);
+      if (pulled.changed) {
+        const saved = await update(cloudAccountPatch(pulled.account), "", account);
+        if (!saved) return;
+      }
+      const target = savedAccount(account.id) ?? pulled.account;
+      const change = await queryAccount(target, signal);
+      if (!signal.aborted) await finishSync(target, change, signal);
     } catch (err) {
       if (!signal.aborted) setSyncError(err instanceof QueryError ? err.message : "同步失败，已保留本地战绩。");
     } finally {
@@ -648,6 +677,10 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           <button type="button" className="r-more" disabled={syncing} onClick={refresh}>重试</button>
           {page !== "accounts" && <a className="r-more" href="#accounts">账号管理</a>}
         </div>}
+        {autoSync && cloudError && !syncError && <div className="r-alert r-wrap" role="status">
+          <span>{cloudError}</span>
+          <button type="button" className="r-more" disabled={syncing} onClick={refresh}>重试云端同步</button>
+        </div>}
         {error && (
           <p className="r-alert" role="alert">
             {error}
@@ -676,7 +709,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
         <footer className="r-foot">
           <span className="r-row">
             <ShieldCheck size={14} />
-            仅保存在当前浏览器 · 北京时间
+            Cookie 仅保存在当前浏览器 · 战绩可云端同步 · 北京时间
           </span>
           <div className="r-row">
             <a href="#week">战绩周报</a>
