@@ -242,6 +242,7 @@ export function Choice({
       setActiveIndex(items.length - 1);
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
+      e.stopPropagation();
       if (!open) openMenu(selectedIndex);
       else if (items[activeIndex]) commit(items[activeIndex].value, true);
     } else if (e.key === "Tab" && open) {
@@ -268,6 +269,9 @@ export function Choice({
         className="r-select-trigger"
         onClick={() => (open ? setOpen(false) : openMenu(selectedIndex))}
         onKeyDown={onTriggerKeyDown}
+        onKeyUp={(e) => {
+          if (e.key === " ") e.preventDefault();
+        }}
       >
         <span className="r-select-label">{current?.label ?? value}</span>
         <ChevronDown size={15} className="r-select-caret" aria-hidden="true" />

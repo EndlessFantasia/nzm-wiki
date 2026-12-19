@@ -658,7 +658,7 @@
     left: 0;
     z-index: 48;
     min-width: max(100%, 152px);
-    max-width: min(320px, calc(100vw - 28px));
+    max-width: min(max(100%, 320px), calc(100vw - 28px));
     max-height: 276px;
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -6,10 +6,14 @@ import {
   officialProfileSchema,
 } from "./extras";
 
-export const workerOrigin = "http://127.0.0.1:8787";
+export const localWorkerOrigin = "http://127.0.0.1:8787";
+const configuredWorkerOrigin = typeof process !== "undefined"
+  ? process.env.NEXT_PUBLIC_RECORDS_WORKER_ORIGIN?.trim()
+  : undefined;
+export const workerOrigin = configuredWorkerOrigin || localWorkerOrigin;
 export const queryPath = "/records/query";
 export function localSite(origin: string) {
-  return /^http:\/\/(127\.0\.0\.1|localhost):310[01]$/.test(origin);
+  return /^http:\/\/(127\.0\.0\.1|localhost):(3000|310[01])$/.test(origin);
 }
 
 export const modeNames = { HUNT: "猎场", TOWER: "塔防", TIME_HUNT: "时空追猎" };
