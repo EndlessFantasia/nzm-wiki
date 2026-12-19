@@ -12,7 +12,7 @@ import {
 import { filterUncompletedSections, isMapCompleted } from "@/lib/records/extras";
 import type { Plan as WeaponPlan } from "@/lib/records/local";
 import type { QueryMode } from "@/lib/records/query";
-import { Empty, Gear, Heading, Metrics, Picture, Segments, usePanel } from "./shared";
+import { Choice, Empty, Gear, Heading, Metrics, Picture, Segments, usePanel } from "./shared";
 import { MapDropsGrid } from "./ExtrasViews";
 
 const MAP_MODES: readonly { key: QueryMode; label: string }[] = [
@@ -596,19 +596,16 @@ export function Plan() {
               onChange={(e) => setWeaponSearch(e.target.value)}
             />
           </div>
-          <select
+          <Choice
+            label="选择武器"
             value={selected}
-            aria-label="选择武器"
             style={{ flex: "1.4 1 200px" }}
-            onChange={(e) => setSelected(e.target.value)}
-          >
-            <option value="">选择武器（{options.length}）</option>
-            {options.map((w) => (
-              <option key={w.id} value={w.id}>
-                {w.name}
-              </option>
-            ))}
-          </select>
+            options={[
+              { value: "", label: `选择武器（${options.length}）` },
+              ...options.map((w) => ({ value: w.id, label: w.name })),
+            ]}
+            onChange={setSelected}
+          />
           <button
             type="button"
             className="r-primary"
@@ -729,21 +726,18 @@ export function Plan() {
                         ) : (
                           <span className="r-socket">{i + 1}</span>
                         )}
-                        <select
-                          aria-label={`${weapon.name} ${i + 1} 号位`}
+                        <Choice
+                          label={`${weapon.name} ${i + 1} 号位`}
                           value={id}
-                          onChange={(e) => change(p, i, e.target.value)}
-                        >
-                          <option value="">{i + 1} 号位 · 未选择</option>
-                          {id && !list.some((c) => c.id === id) && (
-                            <option value={id}>{plugin?.name ?? id}（历史）</option>
-                          )}
-                          {list.map((c) => (
-                            <option value={c.id} key={c.id}>
-                              {c.name}
-                            </option>
-                          ))}
-                        </select>
+                          options={[
+                            { value: "", label: `${i + 1} 号位 · 未选择` },
+                            ...(id && !list.some((c) => c.id === id)
+                              ? [{ value: id, label: `${plugin?.name ?? id}（历史）` }]
+                              : []),
+                            ...list.map((c) => ({ value: c.id, label: c.name })),
+                          ]}
+                          onChange={(nextId) => change(p, i, nextId)}
+                        />
                         <button
                           type="button"
                           className="r-mark"

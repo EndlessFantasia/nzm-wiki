@@ -81,7 +81,7 @@
     border-radius: 16px;
     padding: clamp(6px, 1.3vw, 18px);
   }
-  &:not([data-theme="dark"]) :is(.r-dialog, .r-dialog-head, .r-popover, .r-map-back) {
+  &:not([data-theme="dark"]) :is(.r-dialog, .r-dialog-head, .r-popover, .r-map-back, .r-select-menu) {
     background: var(--r-surface);
   }
   & :is(.r-map-front, .r-scene) {
@@ -117,7 +117,7 @@
   & .r-player-name img { border-radius: 50%; }
   & .r-formula-box > summary { font-weight: 600; }
   & .r-formula-box[open] > summary { margin-bottom: 10px; }
-  & .r-between select { width: auto; max-width: 58%; }
+  & .r-between :is(select, .r-select) { width: auto; max-width: 58%; flex: none; }
   & .r-formula-box > .r-between { padding-block: 4px; }
 
   & :where(button, a, summary, select) {
@@ -589,7 +589,7 @@
     border-color: var(--r-accent-border);
   }
 
-  /* 表单控件 */
+  /* 表单控件与自定义下拉选择器 */
   & select, & input:not([type="file"]) {
     min-width: 0;
     max-width: 100%;
@@ -603,6 +603,126 @@
     color-scheme: dark;
   }
   & input::placeholder { color: #646975; }
+
+  & .r-select {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+  & .r-select[data-open="true"] {
+    z-index: 48;
+  }
+  & .r-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 10px 6px 12px;
+    border-radius: 9px;
+    background: var(--r-inset);
+    border: 1px solid var(--r-line-strong);
+    color: var(--r-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+  }
+  & .r-select-trigger:hover {
+    background: var(--r-surface-2);
+    border-color: color-mix(in srgb, var(--r-text) 24%, transparent);
+  }
+  & .r-select-trigger[aria-expanded="true"] {
+    background: var(--r-surface-2);
+    border-color: var(--r-accent-border);
+  }
+  & .r-select-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .r-select-caret {
+    color: var(--r-muted);
+    transition: transform 150ms ease, color 150ms ease;
+  }
+  & .r-select-trigger[aria-expanded="true"] .r-select-caret {
+    transform: rotate(180deg);
+    color: var(--r-accent);
+  }
+  & .r-select-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 48;
+    min-width: max(100%, 152px);
+    max-width: min(320px, calc(100vw - 28px));
+    max-height: 276px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 5px;
+    border-radius: 12px;
+    background: #1a1c20;
+    border: 1px solid var(--r-line-strong);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
+    scrollbar-width: thin;
+    scrollbar-color: var(--r-line-strong) transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  & .r-select-menu[data-placement="top"] {
+    top: auto;
+    bottom: calc(100% + 6px);
+  }
+  & .r-select-menu[data-align="right"] {
+    left: auto;
+    right: 0;
+  }
+  & .r-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--r-text-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+  }
+  & .r-select-option > span {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .r-select-option:hover,
+  & .r-select-option[data-active="true"] {
+    background: color-mix(in srgb, var(--r-text) 6%, transparent);
+    color: var(--r-text);
+  }
+  & .r-select-option[aria-selected="true"] {
+    background: var(--r-accent-soft);
+    border-color: var(--r-accent-border);
+    color: var(--r-accent);
+    font-weight: 600;
+  }
+  & .r-select-check {
+    color: var(--r-accent);
+    flex: none;
+  }
+  &[data-theme="light"] .r-select-menu {
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  }
 
   /* 提示与 Toast */
   & .r-banner {
@@ -1727,7 +1847,8 @@
     border-color: var(--r-win-border);
     background: linear-gradient(90deg, rgba(52, 211, 153, 0.08), transparent 65%), var(--r-inset);
   }
-  & .r-slot-card select { flex: 1; min-height: 34px; }
+  & .r-slot-card :is(select, .r-select) { flex: 1; }
+  & .r-slot-card :is(select, .r-select-trigger) { min-height: 34px; }
   & .r-socket {
     width: 38px;
     height: 38px;
