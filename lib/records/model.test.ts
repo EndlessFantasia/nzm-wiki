@@ -2,9 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { account, checkPassword, makeDemo, sealCredential } from "./local";
 import {
-  candidates, dayLabel, dayNumber, matchTag, mergeMatches, monday, parseMatches,
-  summarize, type Catalog, type Match,
+  attackTierPercentOf, buildDailyBriefing, buildSeasonMapDistribution, candidates,
+  computeCompositeScores, dayLabel, dayNumber, difficulty, difficultyMatches,
+  findPreviousSameRun, mapArt, mapName, matchOutcomeLabel, matchTag, mergeMatches,
+  monday, parseMatches, parseMatchesWithInfo, serializeMatchesCsv, summarize,
+  tierMultiplierText, type Catalog, type Match,
 } from "./model";
+import { scanMiniProgramCookieFromHar } from "./query";
 
 const catalog: Catalog = {
   weapons: [{ id: "42", name: "幽冥毒皇", href: "/weapons/test", type: 6, skins: [], ranged: true }],
@@ -79,4 +83,107 @@ test("本地密文采用独立随机盐和 IV，密码错误时不能解锁", as
   assert.notDeepEqual(a.ciphertext, b.ciphertext);
   await checkPassword(a, "local-example-password");
   await assert.rejects(checkPassword(a, "wrong-example-password"));
+});
+
+test("支持 PC 端 nzm_matches.json 嵌套结构与三态胜负解析，并继续拒绝含凭证整包", () => {
+  const pcPayload = JSON.stringify({
+    result: {
+      list: [
+        {
+          DsRoomId: 9001, dtEventTime: "2026-12-18 20:30:00", dtGameStartTime: "2026-12-18 20:15:00",
+          iMapId: 24, iIsWin: 1, iFinTime: 900, iDuration: 900, iScore: 5200000, iSubModeType: 8,
+          iKills: 420, iDeaths: 1, iAssists: 25, Rank: 1, AreaID: 1, SeasonId: "4",
+        },
+        {
+          DsRoomId: 9002, dtEventTime: "2026-12-18 20:45:00", dtGameStartTime: "2026-12-18 20:40:00",
+          iMapId: 311, iIsWin: 0, iFinTime: 0, iDuration: 300, iScore: 10000, iSubModeType: 0,
+        },
+      ],
+    },
+  });
+  const parsed = parseMatchesWithInfo(pcPayload);
+  assert.equal(parsed.format, "pc");
+  assert.equal(parsed.matches.length, 2);
+  assert.equal(parsed.matches[0].result, "WIN");
+  assert.equal(parsed.matches[0].mode, "HUNT");
+  assert.equal(mapName(24), "大都会×灵笼");
+  assert.equal(mapArt(24), "/webp/images/overlimit/maps/T_Bg_Loading_78.webp");
+  assert.equal(difficulty(parsed.matches[0]), "折磨");
+  assert.equal(difficultyMatches(parsed.matches[0], "折磨"), true);
+  assert.equal(difficultyMatches(parsed.matches[0], "折磨III"), true);
+  assert.equal(difficultyMatches(parsed.matches[0], "折磨I"), false);
+  assert.equal(parsed.matches[1].result, "UNFINISHED");
+  assert.equal(difficulty(parsed.matches[1]), "挑战");
+  assert.throws(() => parseMatches('{"accounts":[],"data":[]}'));
+});
+
+test("攻击力档位、综合分与赛季地图猎场积分按反重力口径计算", () => {
+  assert.equal(attackTierPercentOf(100), 25);
+  assert.equal(attackTierPercentOf(7800), 200);
+  assert.equal(attackTierPercentOf(123500), 750);
+  assert.equal(attackTierPercentOf(500000), 1500);
+  assert.equal(tierMultiplierText(750), "7.5");
+  assert.equal(tierMultiplierText(200), "2");
+
+  const scores = computeCompositeScores([
+    { bossDamage: 100_000_000, coin: 123500 },
+    { bossDamage: 100_000_000, coin: 322700 },
+  ]);
+  assert.equal(scores[0].tierPercent, 750);
+  assert.equal(scores[1].tierPercent, 1500);
+  assert.ok((scores[0].score ?? 0) > (scores[1].score ?? 0));
+
+  const huntWin = (room: string, mapId: number, subModeType: number): Match => ({
+    ...first, roomId: room, mapId, mode: "HUNT", result: "WIN", finished: true, subModeType,
+  });
+  const dist = buildSeasonMapDistribution("HUNT", [
+    huntWin("a", 24, 6),  // 折磨 = 4
+    huntWin("b", 24, 33), // 超限 = 3
+    huntWin("c", 20, 5),  // 炼狱 = 2
+    huntWin("d", 20, 4),  // 英雄 = 1
+  ], ["S4"]);
+  assert.equal(dist.sections.length, 1);
+  assert.equal(dist.sections[0].title, "S4 赛季");
+  assert.equal(dist.sections[0].entries.map(e => e.mapId).join(","), "20,22,24");
+  assert.equal(dist.totalHuntScore, 10);
+});
+
+test("每日简报升序时间线、机甲名次文案、同图对比、CSV 与 HAR 扫描工作正常", () => {
+  assert.equal(matchOutcomeLabel({ mode: "MECHA", result: "LOSS", finished: true, rank: 2 }), "第 2 名");
+  assert.equal(matchOutcomeLabel({ mode: "MECHA", result: "UNFINISHED", finished: false, rank: 0 }), "中途退出");
+
+  const earlier: Match = { ...first, roomId: "old", eventTimeUnix: first.eventTimeUnix - 3600, durationSec: 800, finished: true };
+  const newer: Match = { ...first, roomId: "new", durationSec: 720, finished: true };
+  assert.equal(findPreviousSameRun([newer, earlier], newer)?.roomId, "old");
+
+  const briefing = buildDailyBriefing([newer, earlier], dayNumber(newer.eventTimeUnix));
+  assert.equal(briefing.matchesAsc[0].roomId, "old");
+  assert.equal(briefing.matchesAsc[1].roomId, "new");
+
+  const csv = serializeMatchesCsv([{ ...first, areaId: "=SUM(A1)" }]);
+  assert.match(csv, /^room_id,event_time,/);
+  assert.match(csv, /'=SUM\(A1\)/);
+
+  const har = JSON.stringify({
+    log: {
+      entries: [
+        { request: { url: "https://example.com", headers: [{ name: "Cookie", value: "foo=bar" }] } },
+        {
+          request: {
+            url: "https://comm.ams.game.qq.com/ide/",
+            cookies: [
+              { name: "acctype", value: "qc" },
+              { name: "appid", value: "1014" },
+              { name: "openid", value: "abc123" },
+              { name: "access_token", value: "tok456" },
+            ],
+          },
+        },
+      ],
+    },
+  });
+  const scan = scanMiniProgramCookieFromHar(har);
+  assert.equal(scan.looksLikeHar, true);
+  assert.equal(scan.entryCount, 2);
+  assert.match(scan.cookie ?? "", /openid=abc123/);
 });

@@ -530,9 +530,9 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
   console.log("Generating search index...");
 
   const items = scanDirectory(baseDir);
-  const recordKeywords = ["战绩面板", "反重力", "历史战绩", "对局详情", "地图分布", "每日简报", "周报", "配装计划", "掉落记录"];
+  const recordKeywords = ["战绩面板", "反重力", "历史战绩", "对局详情", "地图分布", "每日简报", "战绩周报", "配装计划", "综合分", "猎场积分", "导入战绩"];
   items.push({
-    title: "战绩面板", slug: "records", path: "/records", category: "导航",
+    title: "战绩面板", slug: "records", path: "/records", category: "工具",
     keywords: recordKeywords, pinyin: buildPinyin(recordKeywords),
   });
   const release = getReleasePreview();

@@ -1,212 +1,961 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
-  ArrowUpRight, CalendarDays, CalendarRange, ChartColumn, ChevronLeft, ChevronRight, Clock3, Crosshair,
-  Gift, Medal, PackageOpen, ScanLine, Swords, Trophy, UsersRound,
+  ArrowDownUp, ArrowUpRight, CalendarDays, CalendarRange, ChartColumn, ChevronLeft,
+  ChevronRight, Clock3, Import, Layers3, MapPinned,
+  RefreshCw, Swords, Trophy,
 } from "lucide-react";
 import {
-  amount, clockTime, countable, dateTime, dayLabel, dayNumber, duration, groupMaps, mapArt, mapName,
-  modes, monday, percent, summarize, type Match,
+  amount, buildDailyBriefing, clockTime, countable, dateTime, dayLabel, dayNumber,
+  difficulty, duration, formatBriefingPlaytime, formatHourRange, groupMaps, mapArt,
+  mapName, matchOutcomeLabel, matchTag, MECHA_TODAY_GOAL, mechaCountOnDay, modes,
+  monday, percent, summarize, type Match, type Mode,
 } from "@/lib/records/model";
 import { canQuery } from "@/lib/records/sync";
-import { Empty, Heading, Metrics, More, Picture, Segments, usePanel } from "./shared";
+import { Empty, Gear, Heading, Metrics, More, Picture, Segments, usePanel } from "./shared";
 import { MatchRows } from "./Matches";
-import { ActivityList, PlanPreview } from "./Play";
+import { PlanPreview } from "./Play";
+
+const MODE_COLORS: Record<Mode, string> = {
+  HUNT: "var(--r-accent)",
+  TOWER: "#56d8c0",
+  TIME_HUNT: "#72b4ff",
+  MECHA: "#a78bfa",
+  UNKNOWN: "#64748b",
+};
 
 function ModeBreakdown({ rows }: { rows: Match[] }) {
-  return <div className="r-bars">{Object.entries(modes).map(([key, label]) => {
-    const total = rows.filter(m => m.mode === key).length;
-    return total > 0 && <div key={key} className="r-damage">
-      <span>{label}</span><div className="r-meter"><i style={{ width: percent(total, rows.length) }} /></div>
-      <b>{total} 场</b><small>{percent(total, rows.length)}</small>
-    </div>;
-  })}</div>;
-}
+  const entries = (Object.keys(modes) as Mode[])
+    .map((key) => {
+      const subset = rows.filter((m) => m.mode === key);
+      const s = summarize(subset);
+      return { key, label: modes[key], count: subset.length, rate: s.rate };
+    })
+    .filter((item) => item.count > 0);
 
-function Profile() {
-  const { demo, account, library, today } = usePanel();
-  const [mode, setMode] = useState("全部");
-  const available = ["全部", ...new Set(account.matches.map(m => modes[m.mode]))];
-  const rows = mode === "全部" ? account.matches : account.matches.filter(m => modes[m.mode] === mode);
-  const stats = summarize(rows);
-  const scene = rows.find(m => mapArt(m.mapId))?.mapId ?? 13;
-  const season = rows[0]?.seasonId;
-  const days = Array.from({ length: 7 }, (_, i) => today - 6 + i);
-  const counts = days.map(day => rows.filter(m => dayNumber(m.eventTimeUnix) === day).length);
-  const max = Math.max(1, ...counts);
-  return <div className="r-scene r-hero">
-    <Picture path={mapArt(scene)} priority />
-    <div className="r-stack">
-      <div className="r-between">
-        <div className="r-identity">
-          <span className="r-avatar"><ScanLine size={36} /><Crosshair size={21} /></span>
-          <div>
-            <a href="#accounts" className="r-nickname">{library.prefs.hideAccount ? "我的战绩" : account.name}<ChevronRight size={17} /></a>
-            <small>{demo ? "演示数据" : account.region}{season && "  ·  赛季 " + season}</small>
-          </div>
-        </div>
-        <a href="#week" className="r-week-link"><CalendarRange size={16} />战绩周报<ArrowUpRight size={14} /></a>
+  if (!entries.length) return <p className="r-note">暂无对局分布数据</p>;
+
+  return (
+    <div className="r-stack-sm">
+      <div className="r-stacked-bar" aria-hidden="true">
+        {entries.map((item) => (
+          <i
+            key={item.key}
+            style={{
+              width: percent(item.count, rows.length),
+              background: MODE_COLORS[item.key],
+            }}
+          />
+        ))}
       </div>
-      <Segments label="统计模式" value={mode} set={setMode} items={available} />
-      <Metrics items={[["总场次", stats.total], ["通关率", stats.rate], ["MVP 次数", stats.mvp], ["游戏时长", duration(stats.seconds)]]} />
-      <div className="r-week-strip"><span>近 7 天</span>
-        {days.map((day, i) => <a key={day} href={"#day/" + dayLabel(day)} title={dayLabel(day) + " · " + counts[i] + " 场"}>
-          <i style={{ height: Math.max(4, counts[i] * 100 / max) + "%" }} /><small>{day === today ? "今" : "日一二三四五六"[(day + 4) % 7]}</small>
-        </a>)}
-        <strong>{counts.reduce((a, b) => a + b, 0)} 场</strong>
+      <div>
+        {entries.map((item) => (
+          <div className="r-damage" key={item.key}>
+            <span className="r-row">
+              <span
+                className="r-dot"
+                style={{ background: MODE_COLORS[item.key], flex: "none" }}
+                aria-hidden="true"
+              />
+              {item.label}
+            </span>
+            <div className="r-meter">
+              <i
+                style={{
+                  width: percent(item.count, rows.length),
+                  background: MODE_COLORS[item.key],
+                }}
+              />
+            </div>
+            <b className="r-mono">{item.count} 场</b>
+            <small className="r-mono">{percent(item.count, rows.length)}</small>
+          </div>
+        ))}
       </div>
     </div>
-  </div>;
+  );
+}
+
+function OverviewHero() {
+  const { demo, account, library, today } = usePanel();
+  const [modeLabel, setModeLabel] = useState("全部");
+  const available = useMemo(
+    () => ["全部", ...new Set(account.matches.map((m) => modes[m.mode]))],
+    [account.matches],
+  );
+  const rows = useMemo(
+    () => (modeLabel === "全部" ? account.matches : account.matches.filter((m) => modes[m.mode] === modeLabel)),
+    [account.matches, modeLabel],
+  );
+  const stats = useMemo(() => summarize(rows), [rows]);
+  const sceneMapId = rows.find((m) => mapArt(m.mapId))?.mapId ?? 24;
+  const season = rows[0]?.seasonId;
+  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => today - 6 + i), [today]);
+  const counts = useMemo(
+    () => days.map((d) => rows.filter((m) => dayNumber(m.eventTimeUnix) === d).length),
+    [days, rows],
+  );
+  const maxDay = Math.max(1, ...counts);
+  const totalWeek = counts.reduce((a, b) => a + b, 0);
+
+  return (
+    <section className="r-scene r-hero">
+      <Picture path={mapArt(sceneMapId)} priority sizes="(max-width: 960px) 100vw, 860px" />
+
+      <div className="r-between">
+        <div className="r-row" style={{ gap: 12 }}>
+          <span
+            className="r-account-avatar"
+            style={{ width: 42, height: 42, fontSize: 16, borderRadius: 11 }}
+            aria-hidden="true"
+          >
+            {(library.prefs.hideAccount ? "战" : account.name).slice(0, 1)}
+          </span>
+          <div>
+            <div className="r-wrap">
+              <strong style={{ fontSize: 20, fontWeight: 750, color: "#fff" }}>
+                {library.prefs.hideAccount ? "我的战绩档案" : account.name}
+              </strong>
+              {season && (
+                <span className="r-badge" data-tone="accent">
+                  S{season} 赛季
+                </span>
+              )}
+            </div>
+            <small style={{ color: "#cfd4df" }}>
+              {demo ? "演示数据 · 可随时导入你的战绩" : `${account.region} · 已记录 ${account.matches.length} 场对局`}
+            </small>
+          </div>
+        </div>
+
+        <Segments label="统计模式" value={modeLabel} set={setModeLabel} items={available} />
+      </div>
+
+      <dl className="r-hero-kpis">
+        <div className="r-hero-kpi">
+          <dt>总场次</dt>
+          <dd className="r-mono">{stats.total}</dd>
+        </div>
+        <div className="r-hero-kpi" data-accent="true">
+          <dt>通关率</dt>
+          <dd className="r-mono">{stats.rate}</dd>
+        </div>
+        <div className="r-hero-kpi">
+          <dt>MVP 次数</dt>
+          <dd className="r-mono">{stats.mvp}</dd>
+        </div>
+        <div className="r-hero-kpi">
+          <dt>累计游戏时长</dt>
+          <dd className="r-mono">{duration(stats.seconds)}</dd>
+        </div>
+      </dl>
+
+      <div className="r-spark-strip">
+        <span className="r-spark-label">近 7 天</span>
+        {days.map((d, i) => (
+          <a
+            key={d}
+            href={`#day/${dayLabel(d)}`}
+            className="r-spark-day"
+            data-today={d === today || undefined}
+            data-empty={counts[i] === 0 || undefined}
+            title={`${dayLabel(d)} · ${counts[i]} 场（点击查看每日简报）`}
+          >
+            <span className="r-spark-track">
+              <span
+                className="r-spark-bar"
+                style={{ height: counts[i] ? `${Math.max(18, Math.round((counts[i] / maxDay) * 100))}%` : "3px" }}
+              />
+            </span>
+            <small>{d === today ? "今" : "日一二三四五六"[(d + 4) % 7]}</small>
+          </a>
+        ))}
+        <span className="r-spark-label r-mono" style={{ color: "#fff", fontWeight: 650 }}>
+          {totalWeek} 场
+        </span>
+      </div>
+    </section>
+  );
+}
+
+function StatusDeck() {
+  const { account, demo, today } = usePanel();
+  const queryEnabled = canQuery();
+  const detailCount = useMemo(() => account.matches.filter((m) => m.detail).length, [account.matches]);
+  const mechaToday = useMemo(() => mechaCountOnDay(account.matches, today), [account.matches, today]);
+  const mechaMet = mechaToday >= MECHA_TODAY_GOAL;
+  const lastWeekStart = monday(today) - 7;
+  const lastWeekCount = useMemo(
+    () =>
+      account.matches.filter((m) => {
+        const d = dayNumber(m.eventTimeUnix);
+        return d >= lastWeekStart && d < lastWeekStart + 7 && countable(m);
+      }).length,
+    [account.matches, lastWeekStart],
+  );
+
+  const state = demo ? "demo" : account.vault ? "ready" : "local";
+  const headline = demo ? "示例数据" : account.vault ? "已保存凭证" : account.name;
+
+  return (
+    <div className="r-status-deck">
+      <div className="r-status-card" data-state={state}>
+        <div>
+          <div className="r-status-title">{headline}</div>
+          <p style={{ fontSize: 13, marginTop: 6 }}>
+            {demo
+              ? queryEnabled
+                ? "导入反重力 JSON，或创建本地账号并保存 Cookie 后查询本人战绩。"
+                : "支持导入反重力 Android 导出 JSON 或 PC 端 nzm_matches.json。"
+              : `已保存 ${account.matches.length} 场对局（${detailCount} 场有详情）。${
+                  account.sync
+                    ? `上次同步 ${dateTime(account.sync.at)}`
+                    : account.importedAt
+                      ? `上次导入 ${dateTime(account.importedAt)}`
+                      : "暂未导入或同步"
+                }`}
+          </p>
+        </div>
+
+        <div className="r-wrap">
+          {queryEnabled && (
+            <a href="#accounts" className="r-primary">
+              <RefreshCw size={14} />
+              {demo ? "创建并查询" : "解锁同步"}
+            </a>
+          )}
+          <a href="#data" className={queryEnabled ? "r-btn" : "r-primary"}>
+            <Import size={14} />
+            导入 JSON
+          </a>
+          <a href="#accounts" className="r-btn">
+            账号管理
+          </a>
+        </div>
+      </div>
+
+      <div className="r-mini-tiles">
+        <a href="#history" className="r-mini-tile">
+          <div className="r-between">
+            <small>今日机甲战</small>
+            <span className="r-badge" data-tone={mechaMet ? "win" : "unfinished"}>
+              {mechaMet ? "已达标" : `目标 ${MECHA_TODAY_GOAL} 场`}
+            </span>
+          </div>
+          <strong
+            className="r-mono"
+            style={{ color: mechaMet ? "var(--r-win)" : mechaToday > 0 ? "var(--r-accent)" : "var(--r-text-2)" }}
+          >
+            {mechaToday} / {MECHA_TODAY_GOAL} 场
+          </strong>
+        </a>
+
+        <a href="#week" className="r-mini-tile">
+          <div className="r-between">
+            <small>战绩周报</small>
+            <ArrowUpRight size={15} style={{ color: "var(--r-accent)" }} />
+          </div>
+          <strong className="r-mono">上周 {lastWeekCount} 场</strong>
+        </a>
+      </div>
+    </div>
+  );
 }
 
 export function Overview() {
-  const { account, demo, library } = usePanel();
+  const { account, library, openMatch } = usePanel();
   const sync = account.sync;
-  const recent = account.matches.filter(m => m.mode === "HUNT").slice(0, 5);
-  const stats = summarize(recent);
-  return <div className="r-columns">
+
+  const recentHunt = useMemo(
+    () => account.matches.filter((m) => m.mode === "HUNT").slice(0, 5),
+    [account.matches],
+  );
+  const recentStats = useMemo(() => summarize(recentHunt), [recentHunt]);
+  const maxRecentMetric = useMemo(() => {
+    const values = recentHunt.map((m) => m.detail?.bossDamage ?? m.score);
+    return Math.max(1, ...values);
+  }, [recentHunt]);
+
+  const recentFeed = useMemo(
+    () => account.matches.filter((m) => !library.prefs.hideMecha || m.mode !== "MECHA").slice(0, 6),
+    [account.matches, library.prefs.hideMecha],
+  );
+
+  const topMaps = useMemo(
+    () => groupMaps(account.matches.filter(countable)).slice(0, 3),
+    [account.matches],
+  );
+
+  // 贴合反重力 OverviewScreen：有详情时展示 Boss 伤害/金币/实力带飞，无详情时不摆空洞的 0
+  const recentMetricItems = useMemo(() => {
+    const list: { label: string; value: string | number; sub?: string; tone?: "accent" | "win" }[] = [];
+    if (recentStats.avgBoss !== undefined) {
+      list.push({ label: "场均 Boss 伤害", value: amount(recentStats.avgBoss), tone: "accent" });
+    }
+    list.push({ label: "场均通关时长", value: recentStats.avgWinTime });
+    list.push({ label: "MVP 次数", value: `${recentStats.mvp} 次` });
+    list.push({ label: "场均积分", value: amount(recentStats.avgScore, library.prefs.compactScores) });
+    if (recentStats.avgCoins !== undefined) {
+      list.push({ label: "场均金币", value: amount(recentStats.avgCoins) });
+    }
+    if (recentStats.details > 0) {
+      list.push({
+        label: "实力 / 带飞局",
+        value: `${recentStats.strong} / ${recentStats.carry}`,
+        sub: `基于 ${recentStats.details} 场详情`,
+      });
+    } else {
+      list.push({
+        label: "场均击杀",
+        value: recentStats.total ? Math.round(recentStats.kills / recentStats.total) : "—",
+      });
+      list.push({ label: "胜场", value: `${recentStats.wins} / ${recentStats.total}`, tone: "win" });
+    }
+    return list;
+  }, [recentStats, library.prefs.compactScores]);
+
+  return (
     <div className="r-stack">
-      <Profile />
-      <section className="r-card">
-        <Heading icon={Crosshair} title="近五场猎场表现">
-          <span className="r-note">{stats.details} / {stats.total} 场有详情</span>
-        </Heading>
-        {recent.length ? <Metrics items={[
-          ["场均 Boss 伤害", amount(stats.avgBoss)], ["场均通关时长", stats.avgWinTime],
-          ["场均积分", amount(stats.avgScore, library.prefs.compactScores)], ["场均金币", amount(stats.avgCoins)],
-          ["场均击杀", Math.round(stats.kills / stats.total)], ["胜场", stats.wins], ["MVP 次数", stats.mvp],
-          ["实力局 / 带飞局", stats.details ? stats.strong + " / " + stats.carry : "—"],
-        ]} /> : <Empty action={<More to="data">导入战绩</More>}>暂无猎场记录</Empty>}
-      </section>
-      <section className="r-card">
-        <Heading icon={Swords} title="最近对局"><More to="history">全部战绩</More></Heading>
-        <MatchRows rows={account.matches.filter(m => !library.prefs.hideMecha || m.mode !== "MECHA").slice(0, 5)} />
-      </section>
+      <div className="r-bento-top">
+        <OverviewHero />
+        <StatusDeck />
+      </div>
+
+      <div className="r-columns">
+        <div className="r-stack">
+          <section className="r-card">
+            <Heading icon={Swords} title="近五场猎场">
+              <span className="r-note">
+                {recentStats.details} / {recentStats.total} 场有详情
+              </span>
+            </Heading>
+
+            {recentHunt.length ? (
+              <>
+                <Metrics columns={3} items={recentMetricItems} />
+                <div className="r-form-strip">
+                  {recentHunt.map((m) => {
+                    const metric = m.detail?.bossDamage ?? m.score;
+                    const pct = Math.max(14, Math.round((metric / maxRecentMetric) * 100));
+                    const tag = matchTag(m);
+                    return (
+                      <button
+                        type="button"
+                        key={m.roomId}
+                        className="r-form-chip"
+                        onClick={() => openMatch(m)}
+                        title={`${mapName(m.mapId)} · ${matchOutcomeLabel(m)} · 点击查看详情`}
+                      >
+                        <div className="r-between" style={{ gap: 4 }}>
+                          <span
+                            style={{
+                              fontSize: 11.5,
+                              fontWeight: 600,
+                              color: "var(--r-text)",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            {mapName(m.mapId)}
+                          </span>
+                          <span
+                            className="r-dot"
+                            style={{
+                              background:
+                                m.result === "WIN"
+                                  ? "var(--r-win)"
+                                  : m.result === "LOSS"
+                                    ? "var(--r-loss)"
+                                    : "var(--r-neutral)",
+                            }}
+                          />
+                        </div>
+                        <div className="r-form-bar">
+                          <i style={{ width: `${pct}%` }} />
+                        </div>
+                        <small className="r-mono" style={{ fontSize: 10.5 }}>
+                          {m.detail ? amount(m.detail.bossDamage) : amount(m.score)}
+                          {tag ? ` · ${tag.slice(0, 2)}` : ""}
+                        </small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <Empty action={<More to="data">导入战绩</More>}>暂无僵尸猎场记录</Empty>
+            )}
+          </section>
+
+          <section className="r-card">
+            <Heading icon={Swords} title="最近对局">
+              <More to="history">全部战绩</More>
+            </Heading>
+            <MatchRows rows={recentFeed} />
+          </section>
+        </div>
+
+        <aside className="r-stack">
+          {sync?.stats && (
+            <section className="r-card">
+              <Heading icon={ChartColumn} title={`S${sync.season} 腾讯赛季汇总`} />
+              <Metrics
+                columns={2}
+                items={[
+                  ["猎场", `${sync.stats.hunt} 场`],
+                  ["塔防", `${sync.stats.tower} 场`],
+                  ["时空追猎", `${sync.stats.timeHunt} 场`],
+                  ["机甲战", `${sync.stats.mecha} 场`],
+                ]}
+              />
+              <p className="r-note" style={{ marginTop: 10 }}>
+                官方累计在线时长 {duration(sync.stats.seconds)}；其余统计基于本地档案计算。
+              </p>
+            </section>
+          )}
+
+          <section className="r-card">
+            <Heading icon={ChartColumn} title="模式分布">
+              <More to="maps">地图分布</More>
+            </Heading>
+            <ModeBreakdown rows={account.matches} />
+          </section>
+
+          <section className="r-card">
+            <Heading icon={MapPinned} title="常玩地图">
+              <More to="maps">查看全部</More>
+            </Heading>
+            {topMaps.length ? (
+              <div className="r-stack-sm">
+                {topMaps.map(([mapId, games]) => {
+                  const s = summarize(games);
+                  return (
+                    <a
+                      key={mapId}
+                      href="#maps"
+                      className="r-row"
+                      style={{
+                        padding: "8px 10px",
+                        borderRadius: 10,
+                        background: "var(--r-inset)",
+                        border: "1px solid var(--r-line)",
+                        color: "var(--r-text)",
+                      }}
+                    >
+                      <span className="r-thumb" style={{ width: 56, height: 34 }}>
+                        <Picture path={mapArt(mapId)} sizes="64px" />
+                      </span>
+                      <span style={{ flex: 1, minWidth: 0 }}>
+                        <b style={{ display: "block", fontSize: 13 }}>{mapName(mapId)}</b>
+                        <small>
+                          通关率 {s.rate} · 最快 {s.fastest}
+                        </small>
+                      </span>
+                      <span className="r-mono" style={{ fontSize: 13, fontWeight: 650, color: "var(--r-accent)" }}>
+                        {games.length} 场
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="r-note">暂无地图记录</p>
+            )}
+          </section>
+
+          <section className="r-card">
+            <Heading icon={Layers3} title="配装计划">
+              <More to="plan">管理</More>
+            </Heading>
+            <PlanPreview />
+          </section>
+        </aside>
+      </div>
     </div>
-    <aside className="r-stack">
-      <section className="r-card r-source">
-        <Heading icon={UsersRound} title={demo ? "查看我的战绩" : "本地账号"}><More to="accounts">账号管理</More></Heading>
-        <p>{demo ? canQuery() ? "当前展示示例对局。创建本地账号并保存本人的小程序 Cookie 后，可查询真实战绩。" :
-          "当前展示示例对局。导入反重力安卓版的战绩 JSON 即可查看自己的数据。" :
-          `已保存 ${account.matches.length} 场对局。${account.vault ? "凭证已在本地加密。" : ""}${sync ? "上次同步 " + dateTime(sync.at) : ""}`}</p>
-        <div className="r-wrap">{canQuery() && <a className="r-primary" href="#accounts">查询战绩</a>}
-          <a className={canQuery() ? "r-btn" : "r-primary"} href="#data">导入战绩</a><a className="r-btn" href="#welcome">使用指南</a></div>
-      </section>
-      {sync?.stats && <section className="r-card">
-        <Heading icon={ChartColumn} title={`S${sync.season} 赛季统计`} />
-        <Metrics items={[["猎场", sync.stats.hunt], ["塔防", sync.stats.tower], ["时空追猎", sync.stats.timeHunt], ["机甲战", sync.stats.mecha]]} />
-        <p className="r-note">腾讯赛季汇总 · {duration(sync.stats.seconds)}。概览与简报按本地对局计算。</p>
-      </section>}
-      <section className="r-card">
-        <Heading icon={Medal} title="配装计划"><More to="plan">管理</More></Heading>
-        <PlanPreview />
-      </section>
-      <section className="r-card">
-        <Heading icon={Gift} title="签到与福利"><More to="benefits">查看</More></Heading>
-        <div className="r-between"><span>每日签到</span><span className="r-note">{demo ? "演示 · 已签到" : "未连接"}</span></div>
-        <a href="#drops" className="r-item"><PackageOpen size={16} />金品掉落记录<ChevronRight size={16} /></a>
-      </section>
-      <section className="r-card">
-        <Heading icon={CalendarDays} title="活动日历"><More to="activity">全部</More></Heading>
-        <ActivityList brief />
-      </section>
-    </aside>
-  </div>;
+  );
 }
 
 function DateControls({ day, week, set }: { day: number; week?: boolean; set: (d: number) => void }) {
   const { today } = usePanel();
   const max = week ? monday(today) : today;
   const step = week ? 7 : 1;
-  return <div className="r-row r-date">
-    <button className="r-mark" aria-label={week ? "上一周" : "前一天"} onClick={() => set(day - step)}><ChevronLeft size={18} /></button>
-    <input aria-label="选择日期" type="date" value={dayLabel(day)} max={dayLabel(today)}
-      onChange={e => {
-        const d = e.currentTarget.valueAsNumber / 86400000;
-        if (d > 0 && d <= today) set(week ? monday(d) : d);
-      }} />
-    <button className="r-mark" aria-label={week ? "下一周" : "后一天"} disabled={day >= max} onClick={() => set(day + step)}><ChevronRight size={18} /></button>
-  </div>;
+  return (
+    <div className="r-row">
+      <button
+        type="button"
+        className="r-mark"
+        aria-label={week ? "上一周" : "前一天"}
+        onClick={() => set(day - step)}
+      >
+        <ChevronLeft size={17} />
+      </button>
+      <input
+        aria-label="选择日期"
+        type="date"
+        value={dayLabel(day)}
+        max={dayLabel(today)}
+        onChange={(e) => {
+          const d = e.currentTarget.valueAsNumber / 86400000;
+          if (d > 0 && d <= today) set(week ? monday(d) : d);
+        }}
+      />
+      <button
+        type="button"
+        className="r-mark"
+        aria-label={week ? "下一周" : "后一天"}
+        disabled={day >= max}
+        onClick={() => set(day + step)}
+      >
+        <ChevronRight size={17} />
+      </button>
+    </div>
+  );
 }
 
 export function Daily() {
-  const { today, account } = usePanel();
+  const { today, account, library, openMatch } = usePanel();
   const initial = typeof window === "undefined" ? NaN : Date.parse(window.location.hash.slice(5)) / 86400000;
   const [day, setDay] = useState(initial > 0 && initial <= today ? initial : today);
-  const rows = account.matches.filter(m => dayNumber(m.eventTimeUnix) === day && countable(m));
-  const stats = summarize(rows);
-  const hours = Array<number>(24).fill(0);
-  rows.forEach(m => hours[Number(clockTime(m.eventTimeUnix).slice(0, 2))]++);
-  const peak = Math.max(...hours);
-  return <div className="r-stack">
-    <section className="r-card">
-      <Heading icon={CalendarDays} title="每日简报"><DateControls day={day} set={setDay} /></Heading>
-      <div className="r-days">{Array.from({ length: 7 }, (_, i) => today - 6 + i).map(d => (
-        <button key={d} onClick={() => setDay(d)} aria-pressed={day === d}>
-          <small>{d === today ? "今天" : "周" + "日一二三四五六"[(d + 4) % 7]}</small>
-          {dayLabel(d).slice(5).replace("-", "/")}
-        </button>))}</div>
-      <Metrics items={[["对局场次", stats.total], ["游戏时长", duration(stats.seconds)], ["通关率", stats.rate],
-        ["最长连胜", stats.longest + " 场"], ["胜 / 负", stats.wins + " / " + stats.losses],
-        ["MVP 次数", stats.mvp], ["实力局", stats.details ? stats.strong : "—"], ["带飞局", stats.details ? stats.carry : "—"]]} />
-      <p className="r-note">仅统计猎场、塔防和时空追猎。中途退出 {rows.length - stats.wins - stats.losses} 场，不计入胜负。</p>
-    </section>
-    {rows.length ? <>
-      <div className="r-halves">
+  const [ascending, setAscending] = useState(true);
+
+  const briefing = useMemo(() => buildDailyBriefing(account.matches, day), [account.matches, day]);
+  const recentDays = useMemo(() => Array.from({ length: 7 }, (_, i) => today - 6 + i), [today]);
+  const dayCounts = useMemo(() => {
+    const map = new Map<number, number>();
+    for (const m of account.matches) {
+      if (!countable(m)) continue;
+      const d = dayNumber(m.eventTimeUnix);
+      map.set(d, (map.get(d) ?? 0) + 1);
+    }
+    return map;
+  }, [account.matches]);
+
+  const timelineRows = useMemo(
+    () => (ascending ? briefing.matchesAsc : briefing.matchesAsc.slice().reverse()),
+    [briefing.matchesAsc, ascending],
+  );
+  const finishedCount = briefing.winCount + briefing.lossCount;
+  const avgSec = briefing.matchesAsc.length ? Math.round(briefing.playtimeSec / briefing.matchesAsc.length) : 0;
+
+  return (
+    <div className="r-stack">
+      <section className="r-card r-stack">
+        <Heading icon={CalendarDays} title={`每日简报 · ${dayLabel(day)}`}>
+          <DateControls day={day} set={setDay} />
+        </Heading>
+
+        <div className="r-days-strip" role="group" aria-label="近七天快捷切换">
+          {recentDays.map((d) => {
+            const c = dayCounts.get(d) ?? 0;
+            const label = d === today ? "今天" : d === today - 1 ? "昨天" : `周${"日一二三四五六"[(d + 4) % 7]}`;
+            return (
+              <button
+                key={d}
+                type="button"
+                className="r-day-pill"
+                aria-pressed={day === d}
+                onClick={() => setDay(d)}
+              >
+                <small>{label}</small>
+                <span className="r-mono">{dayLabel(d).slice(5).replace("-", "/")}</span>
+                <span className="r-day-count r-mono">{c > 0 ? `${c} 场` : "—"}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Metrics
+          columns={4}
+          items={[
+            {
+              label: "当日场次",
+              value: `${briefing.matchesAsc.length} 场`,
+              sub: `${briefing.winCount} 胜 ${briefing.lossCount} 负 · 通关率 ${percent(briefing.winCount, finishedCount)}`,
+              tone: "accent",
+            },
+            {
+              label: "游戏时长",
+              value: formatBriefingPlaytime(briefing.playtimeSec),
+              sub: avgSec > 0 ? `场均 ${duration(avgSec)}` : "暂无记录",
+            },
+            {
+              label: "高峰活跃时段",
+              value: formatHourRange(briefing.activeHour),
+              sub: briefing.peakHourCount > 0 ? `高峰 ${briefing.peakHourCount} 场` : "—",
+            },
+            {
+              label: "主力模式",
+              value: briefing.topMode ? briefing.topMode.label : "—",
+              sub: briefing.topMode
+                ? `${briefing.topMode.count} 场 · 占 ${percent(briefing.topMode.count, briefing.matchesAsc.length)}`
+                : "—",
+            },
+          ]}
+        />
+      </section>
+
+      {briefing.matchesAsc.length > 0 ? (
+        <>
+          <div className="r-halves">
+            <section className="r-card">
+              <Heading icon={Clock3} title="24 小时活跃分布">
+                <span className="r-note">
+                  {briefing.activeHour !== null
+                    ? `高峰 ${formatHourRange(briefing.activeHour)} · ${briefing.peakHourCount} 场`
+                    : "—"}
+                </span>
+              </Heading>
+              <div className="r-hours">
+                {briefing.hourCounts.map((count, hour) => (
+                  <div
+                    key={hour}
+                    className="r-hour-col"
+                    title={`${String(hour).padStart(2, "0")}:00 - ${String((hour + 1) % 24).padStart(2, "0")}:00 · ${count} 场`}
+                  >
+                    <span
+                      className="r-hour-bar"
+                      data-empty={count === 0 || undefined}
+                      data-peak={count > 0 && hour === briefing.activeHour ? "true" : undefined}
+                      style={{
+                        height:
+                          count > 0 && briefing.peakHourCount > 0
+                            ? `${Math.max(10, Math.round((count / briefing.peakHourCount) * 100))}%`
+                            : "2px",
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <div className="r-hours-axis r-mono">
+                <span>00:00</span>
+                <span>06:00</span>
+                <span>12:00</span>
+                <span>18:00</span>
+                <span>24:00</span>
+              </div>
+            </section>
+
+            <section className="r-card r-stack-sm">
+              <Heading icon={ChartColumn} title="当日战绩细分" />
+              <Metrics
+                columns={4}
+                items={[
+                  ["MVP 次数", `${briefing.mvpCount} 次`],
+                  ["最长连胜", `${briefing.longestWinStreak} 场`],
+                  ["最多游玩", briefing.topMapId !== null ? mapName(briefing.topMapId) : "—"],
+                  ["实力 / 带飞", briefing.detailCount ? `${briefing.strongCount} / ${briefing.carryCount}` : "—"],
+                ]}
+              />
+              <ModeBreakdown rows={briefing.matchesAsc} />
+              <p className="r-note">
+                仅统计猎场、塔防与时空追猎。中途退出 {briefing.unfinishedCount} 场，不计入胜负与通关率。
+              </p>
+            </section>
+          </div>
+
+          <section className="r-card">
+            <Heading icon={Swords} title="对局时间线">
+              <div className="r-row">
+                <button
+                  type="button"
+                  className="r-ghost"
+                  onClick={() => setAscending((v) => !v)}
+                >
+                  <ArrowDownUp size={14} />
+                  {ascending ? "按开局顺序（早→晚）" : "按最新优先（晚→早）"}
+                </button>
+                <More to="week">战绩周报</More>
+              </div>
+            </Heading>
+
+            <div className="r-timeline">
+              {timelineRows.map((m, idx) => {
+                // 同图连打只在连续首局展示缩略图（反重力 DailyBriefingScreen 经典交互）
+                const showArt = idx === 0 || timelineRows[idx - 1].mapId !== m.mapId;
+                const tag = matchTag(m);
+                return (
+                  <button
+                    key={m.roomId}
+                    type="button"
+                    className="r-tl-row"
+                    data-result={m.result}
+                    onClick={() => openMatch(m)}
+                  >
+                    <span className="r-tl-time r-mono">{clockTime(m.eventTimeUnix)}</span>
+                    <span className="r-tl-rail" aria-hidden="true">
+                      <span className="r-tl-dot" />
+                    </span>
+                    <span className="r-tl-art" data-shown={showArt || undefined}>
+                      {showArt && <Picture path={mapArt(m.mapId)} sizes="72px" />}
+                    </span>
+                    <span style={{ minWidth: 0 }}>
+                      <span className="r-game-title" style={{ fontSize: 13.5 }}>
+                        <b>{mapName(m.mapId)}</b>
+                        <span className="r-badge">{difficulty(m)}</span>
+                        {m.finished && m.rank === 1 && (
+                          <span className="r-badge" data-tone="mvp">
+                            MVP
+                          </span>
+                        )}
+                        {tag === "带飞局" && (
+                          <span className="r-badge" data-tone="carry">
+                            带飞局
+                          </span>
+                        )}
+                        {tag === "实力局" && (
+                          <span className="r-badge" data-tone="strong">
+                            实力局
+                          </span>
+                        )}
+                      </span>
+                      <small className="r-mono">
+                        {modes[m.mode]} · 用时 {duration(m.durationSec)}
+                        {m.detail ? ` · Boss ${amount(m.detail.bossDamage)}` : ""}
+                      </small>
+                    </span>
+                    <span className="r-game-result">
+                      <span
+                        className="r-badge"
+                        data-tone={m.result === "WIN" ? "win" : m.result === "LOSS" ? "loss" : "unfinished"}
+                      >
+                        {matchOutcomeLabel(m)}
+                      </span>
+                      <small className="r-mono" style={{ color: "var(--r-text-2)" }}>
+                        {amount(m.score, library.prefs.compactScores)}
+                      </small>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </>
+      ) : (
         <section className="r-card">
-          <Heading icon={Clock3} title="活跃时段"><span className="r-note">高峰 {hours.indexOf(peak)} 时 · {peak} 场</span></Heading>
-          <div className="r-hours">{hours.map((v, i) =>
-            <div title={i + " 时 · " + v + " 场"} key={i}>
-              <i style={{ height: Math.max(3, v / peak * 100) + "%" }} data-peak={v === peak} />
-              {i % 4 === 0 && <small>{String(i).padStart(2, "0")}</small>}
-            </div>)}</div>
+          <Empty action={<More to="history">浏览历史战绩</More>}>
+            {dayLabel(day)} 没有可统计的对局（本地共 {account.matches.length} 场）
+          </Empty>
         </section>
-        <section className="r-card"><Heading icon={ChartColumn} title="模式分布" /><ModeBreakdown rows={rows} /></section>
-      </div>
-      <section className="r-card"><Heading icon={Swords} title="对局时间线"><More to="week">战绩周报</More></Heading>
-        <MatchRows rows={rows} /></section>
-    </> : <Empty action={<More to="history">选择其他战绩</More>}>这一天没有可统计的对局</Empty>}
-  </div>;
+      )}
+    </div>
+  );
 }
 
 export function Weekly() {
-  const { account, today, demo, catalog } = usePanel();
-  const [day, setDay] = useState(monday(today) - 7);
-  const [view, setView] = useState("数据概览");
-  const rows = account.matches.filter(m => {
-    const d = dayNumber(m.eventTimeUnix);
-    return d >= day && d < day + 7 && countable(m);
-  });
-  const stats = summarize(rows);
-  const mode = view === "猎场" ? "HUNT" : "TOWER";
-  const grouped = groupMaps(rows.filter(m => m.mode === mode));
-  const frequent = groupMaps(rows)[0];
-  const weapons = new Map<string, number>();
-  rows.forEach(m => m.detail?.weaponIds?.split("|").forEach(id => weapons.set(id, (weapons.get(id) ?? 0) + 1)));
-  const top = [...weapons].sort((a, b) => b[1] - a[1])[0];
-  const gun = top && catalog.weapons.find(w => w.id === top[0] || w.skins.includes(top[0]));
-  return <section className="r-card r-stack">
-    <Heading icon={CalendarRange} title={dayLabel(day).slice(5) + " 至 " + dayLabel(day + 6).slice(5)}>
-      <DateControls day={day} week set={setDay} />
-    </Heading>
-    <Segments label="周报内容" items={["数据概览", "本周收获", "猎场", "塔防", "最佳搭档"]} value={view} set={setView} />
-    {!rows.length ? <Empty>本周暂无对局记录</Empty> : view === "数据概览" ? <>
-      <div className="r-scene r-detail"><Picture path={mapArt(frequent[0])} />
-        <div><small>最常游玩的地图</small><h2>{mapName(frequent[0])}</h2>
-          <p>共挑战 {frequent[1].length} 次　最快通关 {summarize(frequent[1]).fastest}</p></div>
-      </div>
-      <Metrics items={[["总场次", stats.total], ["游戏时长", duration(stats.seconds)], ["胜场", stats.wins], ["MVP 次数", stats.mvp]]} />
-      <ModeBreakdown rows={rows} />
-    </> : view === "本周收获" ? <>
-      <Metrics items={[["本周积分", amount(stats.score)], ["总击杀", amount(stats.kills)], ["场均金币", amount(stats.avgCoins)], ["常用武器", gun?.name ?? "—"]]} />
-      <p className="r-note">金币与武器仅统计有详情的 {stats.details} 场。战绩文件不包含奖励清单。</p>
-      <More to="drops">查看掉落记录</More>
-    </> : view === "最佳搭档" ? demo ?
-      <div className="r-item"><Trophy size={20} />夜航 <small>共同作战 {Math.ceil(rows.length / 2)} 场</small></div> :
-      <Empty>战绩文件不含搭档信息，暂时无法统计。</Empty> :
-      grouped.length ? grouped.map(([map, games]) => {
-        const s = summarize(games);
-        return <div key={map}><h3>{mapName(map)}</h3>
-          <Metrics items={[["挑战", games.length], ["通关", s.wins], ["游戏时长", duration(s.seconds)], ["最快通关", s.fastest]]} /></div>;
-      }) : <Empty>本周没有{view}记录</Empty>}
-  </section>;
+  const { account, today, catalog, library } = usePanel();
+  const thisMonday = monday(today);
+  const [weekStart, setWeekStart] = useState(thisMonday - 7);
+  const [modeTab, setModeTab] = useState("僵尸猎场");
+
+  const rows = useMemo(
+    () =>
+      account.matches.filter((m) => {
+        const d = dayNumber(m.eventTimeUnix);
+        return d >= weekStart && d < weekStart + 7 && countable(m);
+      }),
+    [account.matches, weekStart],
+  );
+  const stats = useMemo(() => summarize(rows), [rows]);
+  const frequent = useMemo(() => groupMaps(rows)[0], [rows]);
+
+  const dailyCounts = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, i) => {
+        const d = weekStart + i;
+        return { day: d, label: "一二三四五六日"[i], count: rows.filter((m) => dayNumber(m.eventTimeUnix) === d).length };
+      }),
+    [rows, weekStart],
+  );
+  const maxDaily = Math.max(1, ...dailyCounts.map((d) => d.count));
+
+  const topWeapons = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const m of rows) {
+      for (const id of m.detail?.weaponIds?.split("|") ?? []) {
+        if (id) counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([id, count]) => ({
+        id,
+        count,
+        item: catalog.weapons.find((w) => w.id === id || w.skins.includes(id)),
+      }));
+  }, [rows, catalog]);
+
+  const selectedModeKey: Mode = modeTab === "僵尸猎场" ? "HUNT" : modeTab === "塔防" ? "TOWER" : "TIME_HUNT";
+  const modeMaps = useMemo(
+    () => groupMaps(rows.filter((m) => m.mode === selectedModeKey)),
+    [rows, selectedModeKey],
+  );
+
+  return (
+    <div className="r-stack">
+      <section className="r-card r-stack">
+        <Heading icon={CalendarRange} title={`${dayLabel(weekStart).slice(5)} 至 ${dayLabel(weekStart + 6).slice(5)}`}>
+          <div className="r-wrap">
+            <div className="r-chips">
+              {[
+                { label: "本周", val: thisMonday },
+                { label: "上周", val: thisMonday - 7 },
+                { label: "前两周", val: thisMonday - 14 },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  className="r-chip"
+                  aria-pressed={weekStart === preset.val}
+                  onClick={() => setWeekStart(preset.val)}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+            <DateControls day={weekStart} week set={setWeekStart} />
+          </div>
+        </Heading>
+
+        {!rows.length ? (
+          <Empty action={<More to="history">浏览全部战绩</More>}>该周暂无猎场、塔防或时空追猎对局</Empty>
+        ) : (
+          <>
+            <div className="r-scene r-detail-banner">
+              <Picture path={mapArt(frequent[0])} sizes="1200px" />
+              <div>
+                <small style={{ color: "#cfd4df" }}>本周最常游玩</small>
+                <h3>{mapName(frequent[0])}</h3>
+                <p style={{ fontSize: 13, color: "#dce0ea" }}>
+                  共游玩 {frequent[1].length} 场 · 最快通关 {summarize(frequent[1]).fastest}
+                </p>
+              </div>
+            </div>
+
+            <Metrics
+              columns={4}
+              items={[
+                { label: "本周总场次", value: `${stats.total} 场`, tone: "accent" },
+                { label: "游戏时长", value: formatBriefingPlaytime(stats.seconds) },
+                { label: "通关率", value: stats.rate, sub: `${stats.wins} 胜 ${stats.losses} 负` },
+                { label: "MVP / 带飞 / 实力", value: `${stats.mvp} / ${stats.carry} / ${stats.strong}` },
+              ]}
+            />
+          </>
+        )}
+      </section>
+
+      {rows.length > 0 && (
+        <>
+          <div className="r-halves">
+            <section className="r-card r-stack-sm">
+              <Heading icon={CalendarDays} title="每日场次" />
+              <div className="r-days-strip">
+                {dailyCounts.map((item) => (
+                  <a
+                    key={item.day}
+                    href={`#day/${dayLabel(item.day)}`}
+                    className="r-day-pill"
+                    style={{ justifyContent: "flex-end", minHeight: 96 }}
+                    title={`${dayLabel(item.day)} · ${item.count} 场`}
+                  >
+                    <span className="r-spark-track" style={{ height: 42 }}>
+                      <span
+                        className="r-spark-bar"
+                        style={{
+                          height: item.count ? `${Math.max(18, Math.round((item.count / maxDaily) * 100))}%` : "3px",
+                          background: item.count ? "var(--r-accent)" : "rgba(255,255,255,0.1)",
+                        }}
+                      />
+                    </span>
+                    <small>周{item.label}</small>
+                    <span className="r-day-count r-mono">{item.count} 场</span>
+                  </a>
+                ))}
+              </div>
+              <ModeBreakdown rows={rows} />
+            </section>
+
+            <section className="r-card r-stack-sm">
+              <Heading icon={Trophy} title="本周数据与常用武器">
+                <span className="r-note">{stats.details} 场含详情</span>
+              </Heading>
+              <Metrics
+                columns={2}
+                items={[
+                  ["本周总积分", amount(stats.score, library.prefs.compactScores)],
+                  ["总击杀", amount(stats.kills)],
+                  ["场均 Boss 伤害", amount(stats.avgBoss)],
+                  ["场均金币", amount(stats.avgCoins)],
+                ]}
+              />
+              {topWeapons.length > 0 ? (
+                <div className="r-stack-sm">
+                  <small>本周常用武器</small>
+                  <div className="r-wrap">
+                    {topWeapons.map((w) => (
+                      <span key={w.id} className="r-row">
+                        <Gear id={w.id} item={w.item} />
+                        <span className="r-note r-mono">×{w.count}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="r-note">暂无含配装详情的对局，导入带详情的战绩后可统计常用武器。</p>
+              )}
+            </section>
+          </div>
+
+          <section className="r-card r-stack">
+            <Heading icon={MapPinned} title="分模式地图周总结">
+              <Segments
+                label="周报地图模式"
+                items={["僵尸猎场", "塔防", "时空追猎"]}
+                value={modeTab}
+                set={setModeTab}
+              />
+            </Heading>
+
+            {modeMaps.length > 0 ? (
+              <div className="r-halves">
+                {modeMaps.map(([mapId, games]) => {
+                  const s = summarize(games);
+                  return (
+                    <div
+                      key={mapId}
+                      className="r-stack-sm"
+                      style={{
+                        padding: 14,
+                        borderRadius: 12,
+                        background: "var(--r-inset)",
+                        border: "1px solid var(--r-line)",
+                      }}
+                    >
+                      <div className="r-between">
+                        <strong style={{ fontSize: 15 }}>{mapName(mapId)}</strong>
+                        <span className="r-badge" data-tone="accent">
+                          {games.length} 场 · {s.rate}
+                        </span>
+                      </div>
+                      <Metrics
+                        columns={3}
+                        items={[
+                          ["通关", `${s.wins} 次`],
+                          ["耗时", formatBriefingPlaytime(s.seconds)],
+                          ["最快通关", s.fastest],
+                        ]}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <Empty>本周暂无{modeTab}对局</Empty>
+            )}
+          </section>
+        </>
+      )}
+    </div>
+  );
 }

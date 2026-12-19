@@ -35,34 +35,36 @@ export function makeDemo(catalog: Catalog, now: number) {
   const gun = catalog.weapons.find(w => w.name === "幽冥毒皇");
   const slots = gun ? [1, 2, 3, 4].map(i => candidates(catalog, gun, i)[0]?.id ?? "") : [];
   if (gun) demo.plans = [{ weapon: gun.id, slots, obtained: [true, false, true, false] }];
-  const rotation = [13, 19, 14, 310, 17, 21, 13, 424, 15, 14, 311, 22, 1002, 12, 20, 13];
-  const distribution = [5, 3, 7, 2, 5, 8, 4, 6, 3, 7, 4, 5, 3, 4, 7, 6, 5];
+  const rotation = [24, 24, 19, 14, 311, 17, 21, 1002, 20, 424, 15, 14, 310, 22, 1002, 12];
+  const distribution = [6, 4, 7, 2, 5, 8, 4, 6, 3, 7, 4, 5, 3, 4, 7, 6, 3];
   let day = 0, index = 0;
   for (let i = 0; i < 84; i++) {
     const mapId = rotation[i % rotation.length];
     const mode = mapId >= 1000 ? "MECHA" : mapId === 424 ? "TIME_HUNT" : mapId >= 300 ? "TOWER" : "HUNT";
     const result = i % 17 === 6 ? "UNFINISHED" : i % 5 === 2 ? "LOSS" : "WIN";
     const eventTimeUnix = now - day * DAY - index * 2310 - (i % 4) * 87 - 120;
-    if (++index >= distribution[day]) {
+    if (++index >= (distribution[day] ?? 5)) {
       day++;
       index = 0;
     }
-    const durationSec = 771 + i * 113 % 930;
+    const durationSec = 771 + (i * 113) % 930;
     const time = (sec: number) => new Date((sec + 28800) * 1000).toISOString().slice(0, 19).replace("T", " ");
     const bossDamage = 48369241 + (i * 7000017) % 35000000;
     const rivalBossDamage = Math.floor(bossDamage * [0.48, 0.66, 1.35, 0.86][i % 4]);
     demo.matches.push({
       roomId: "example-" + i, eventTimeUnix, eventTime: time(eventTimeUnix), startTime: time(eventTimeUnix - durationSec),
       durationSec, finished: result !== "UNFINISHED", result, mapId, mode, gameMode: 0, modeType: 0,
-      subModeType: mode === "HUNT" ? [5, 6, 4, 33][i % 4] : 3,
-      areaId: "", seasonId: i < 65 ? "4" : "3", score: 3127460 + i * 314113 % 1900000,
-      kills: 326 + i * 47 % 529, deaths: i % 6, assists: 31 + i % 27, rank: i % 4 === 2 ? 2 : 1,
+      subModeType: mode === "HUNT" ? [5, 6, 4, 33][i % 4] : mode === "TOWER" ? [68, 69, 95, 67][i % 4] : 132,
+      areaId: "", seasonId: i < 65 ? "4" : "3", score: 3127460 + (i * 314113) % 1900000,
+      kills: 326 + (i * 47) % 529, deaths: i % 6, assists: 31 + i % 27, rank: i % 4 === 2 ? 2 : 1,
       detail: mode !== "HUNT" || result === "UNFINISHED" ? null : {
         playerCount: 4, isRogueMatch: i % 4 === 3, coin: 128400 + i * 1301,
         bossDamage, mobDamage: 79572132 + i * 910237, rivalBossDamage,
         teamBossDamage: bossDamage + rivalBossDamage + Math.floor(rivalBossDamage * 1.17),
         partitionCount: 3, partitionTotalSec: durationSec - 93,
-        weaponIds: gun?.id, pluginIds: slots.filter(Boolean).join("|") || null,
+        weaponIds: gun?.id, weaponQualities: gun ? "5" : null,
+        pluginIds: slots.filter(Boolean).join("|") || null,
+        pluginQualities: slots.filter(Boolean).map(() => "5").join("|") || null,
       },
     });
   }

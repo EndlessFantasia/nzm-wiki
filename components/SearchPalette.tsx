@@ -31,11 +31,11 @@ const DEFAULT_ENTRIES = [
   { title: "灯塔保卫战图鉴", path: "/lighthouse", category: "导航" },
   { title: "原点图鉴", path: "/origin", category: "导航" },
   { title: "生存战图鉴", path: "/survival", category: "导航" },
-  { title: "战绩面板", path: "/records", category: "导航" },
   { title: "赛季天赋", path: "/season-talents", category: "导航" },
   { title: "游戏乘区", path: "/multiplier", category: "导航" },
   { title: "搭配攻略", path: "/builds", category: "导航" },
   { title: "攻略文章", path: "/posts", category: "导航" },
+  { title: "战绩面板", path: "/records", category: "工具" },
 ].map((item) => ({ ...item, keywords: [], pinyin: [] }));
 
 // 分类图标颜色
@@ -50,6 +50,7 @@ const categoryColors: Record<string, string> = {
   召唤物: "text-emerald-400",
   文章: "text-zinc-400",
   搭配攻略: "text-amber-300",
+  工具: "text-amber-400",
 };
 
 function highlightTitle(title: string, terms: string[]) {

@@ -2,30 +2,53 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  ChartNoAxesCombined, ChevronDown, CircleUserRound, FileChartColumn, History as HistoryIcon,
-  Import, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck,
+  Check, ChevronDown, Database, FileChartColumn, History as HistoryIcon,
+  Import, Layers3, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
 } from "lucide-react";
 import { dayNumber, type Catalog, type Match } from "@/lib/records/model";
 import { defaults, makeDemo, openLibrary, readLibrary, StaleLibraryError, writeLibrary, type Library } from "@/lib/records/local";
 import { canQuery } from "@/lib/records/sync";
-import { PanelContext, sections, tabs, Subpage, type Section } from "./shared";
-import { Overview, Daily, Weekly } from "./Reports";
+import { PanelContext, sections, Subpage, tabs, type Section, type TabKey } from "./shared";
+import { Daily, Overview, Weekly } from "./Reports";
 import { History, MatchDialog } from "./Matches";
-import { MapCatalog, Drops, Activities, Benefits, Plan } from "./Play";
-import { Accounts, Data, Settings, Theme, About, Welcome } from "./Settings";
+import { MapCatalog, Plan } from "./Play";
+import { About, Accounts, Data, Settings, Theme, Welcome } from "./Settings";
 import "./records.css";
 
-const pages = {
-  overview: Overview, history: History, day: Daily, maps: MapCatalog, settings: Settings,
-  week: Weekly, drops: Drops, activity: Activities, benefits: Benefits, plan: Plan,
-  accounts: Accounts, data: Data, theme: Theme, about: About, welcome: Welcome,
+const pages: Record<Section, () => React.JSX.Element> = {
+  overview: Overview,
+  history: History,
+  maps: MapCatalog,
+  day: Daily,
+  plan: Plan,
+  settings: Settings,
+  week: Weekly,
+  accounts: Accounts,
+  data: Data,
+  theme: Theme,
+  welcome: Welcome,
+  about: About,
 };
-const icons = { overview: LayoutDashboard, history: HistoryIcon, maps: MapIcon, day: FileChartColumn, settings: Settings2 };
-const parents = {
-  accounts: "settings", data: "settings", plan: "overview", week: "overview", drops: "maps",
-  activity: "overview", benefits: "overview", theme: "settings", about: "settings", welcome: "overview",
-} as const;
-const tabKeys = Object.keys(tabs) as (keyof typeof tabs)[];
+
+const tabIcons: Record<TabKey, typeof LayoutDashboard> = {
+  overview: LayoutDashboard,
+  history: HistoryIcon,
+  maps: MapIcon,
+  day: FileChartColumn,
+  plan: Layers3,
+  settings: Settings2,
+};
+
+const parents: Partial<Record<Section, TabKey>> = {
+  week: "overview",
+  accounts: "settings",
+  data: "settings",
+  theme: "settings",
+  welcome: "settings",
+  about: "settings",
+};
+
+const tabKeys = Object.keys(tabs) as TabKey[];
 
 function watchHash(change: () => void) {
   function navigate() {
@@ -35,23 +58,29 @@ function watchHash(change: () => void) {
   window.addEventListener("hashchange", navigate);
   return () => window.removeEventListener("hashchange", navigate);
 }
+
 function currentPage(): Section {
   const hash = window.location.hash.slice(1);
   if (/^day\/\d{4}-\d{2}-\d{2}$/.test(hash)) return "day";
-  return Object.hasOwn(sections, hash) ? hash as Section : "overview";
+  return Object.hasOwn(sections, hash) ? (hash as Section) : "overview";
 }
 
 export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const page = useSyncExternalStore(watchHash, currentPage, () => "overview" as const);
-  const parent = Object.hasOwn(parents, page) ? parents[page as keyof typeof parents] : null;
+  const parent = parents[page] ?? null;
   const Page = pages[page];
+
   const [library, setLibrary] = useState<Library>();
   const [today, setToday] = useState(0);
   const [match, setMatch] = useState<Match>();
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const db = useRef<IDBDatabase | null>(null);
   const busy = useRef(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let disposed = false;
@@ -75,16 +104,42 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     }
     void load();
     const timer = setInterval(() => setToday(dayNumber(Date.now() / 1000)), 60000);
-    const close = () => setMatch(undefined);
-    window.addEventListener("hashchange", close);
+    const onHash = () => {
+      setMatch(undefined);
+      setMenuOpen(false);
+    };
+    window.addEventListener("hashchange", onHash);
     return () => {
       disposed = true;
       clearInterval(timer);
-      window.removeEventListener("hashchange", close);
+      window.removeEventListener("hashchange", onHash);
       db.current?.close();
       db.current = null;
     };
   }, [catalog]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onPointerDown(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMenuOpen(false);
+    }
+    window.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const ready = Boolean(library);
+  useEffect(() => {
+    if (!ready) return;
+    const activeTab = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    activeTab?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "instant" });
+  }, [page, parent, ready]);
 
   useEffect(() => {
     if (!message) return;
@@ -101,51 +156,191 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
       setMessage(notice);
       return true;
     } catch (reason) {
-      setError(reason instanceof StaleLibraryError
-        ? "其他标签页已修改战绩面板，本次修改未写入。请刷新后重试。"
-        : "写入本地数据库失败，修改未保存。请检查站点存储权限和剩余空间。");
+      setError(
+        reason instanceof StaleLibraryError
+          ? "其他标签页已修改战绩面板，本次修改未写入。请刷新后重试。"
+          : "写入本地数据库失败，修改未保存。请检查站点存储权限和剩余空间。",
+      );
       return false;
     } finally {
       busy.current = false;
     }
   }
 
-  if (!library) return <div className="r-loading" role="status">正在读取本地战绩…</div>;
-  const account = library.accounts.find(a => a.id === library.active) ?? library.accounts[0];
+  if (!library) return <div className="r-loading" role="status">正在读取本地战绩档案…</div>;
+
+  const account = library.accounts.find((a) => a.id === library.active) ?? library.accounts[0];
   const demo = account.id === "demo";
-  return <PanelContext.Provider value={{
-    account, demo, library, catalog, today, openMatch: setMatch, save,
-    update: (change, notice) => save({
-      ...library, accounts: library.accounts.map(a => a.id === account.id ? { ...a, ...change } : a),
-    }, notice),
-  }}>
-    <div className="records" data-accent={library.prefs.accent} data-dense={library.prefs.dense}>
-      <header className="r-header">
-        <h1><ChartNoAxesCombined size={25} />战绩面板</h1>
-        <div className="r-row">
-          {canQuery() ? <a href="#accounts" className="r-btn"><RefreshCw size={16} />查询战绩</a> :
-            <a href="#data" className="r-btn"><Import size={16} />导入战绩</a>}
-          <a className="r-user" href="#accounts" aria-label="账号管理">
-            <CircleUserRound size={21} /><span>{library.prefs.hideAccount ? "账号" : demo ? "演示账号" : account.name}</span><ChevronDown size={15} />
-          </a>
+  const queryEnabled = canQuery();
+  const displayName = library.prefs.hideAccount ? "我的账号" : account.name;
+  const regionTag = demo ? "演示" : account.region;
+
+  return (
+    <PanelContext.Provider
+      value={{
+        account,
+        demo,
+        library,
+        catalog,
+        today,
+        openMatch: setMatch,
+        save,
+        update: (change, notice) =>
+          save(
+            {
+              ...library,
+              accounts: library.accounts.map((a) => (a.id === account.id ? { ...a, ...change } : a)),
+            },
+            notice,
+          ),
+      }}
+    >
+      <div className="records" data-accent={library.prefs.accent} data-dense={library.prefs.dense}>
+        <header className="r-topbar">
+          <div className="r-brand">
+            <h1>战绩面板</h1>
+            {demo && <span className="r-badge" data-tone="accent">演示数据</span>}
+          </div>
+
+          <div className="r-wrap">
+            {queryEnabled && (
+              <a href="#accounts" className="r-btn">
+                <RefreshCw size={15} />
+                在线同步
+              </a>
+            )}
+            <a href="#data" className="r-btn">
+              <Import size={15} />
+              导入战绩
+            </a>
+
+            <div className="r-account-wrap" ref={menuRef}>
+              <button
+                type="button"
+                className="r-account-pill"
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                aria-label="切换或管理账号"
+                onClick={() => setMenuOpen((v) => !v)}
+              >
+                <span className="r-account-avatar" aria-hidden="true">
+                  {displayName.slice(0, 1)}
+                </span>
+                <span className="r-account-name">{displayName}</span>
+                {regionTag && regionTag !== displayName && (
+                  <span className="r-account-region">{regionTag}</span>
+                )}
+                <ChevronDown size={14} />
+              </button>
+
+              {menuOpen && (
+                <div className="r-popover" role="menu">
+                  <div className="r-popover-head">
+                    <span>切换本地账号</span>
+                    <span>{library.accounts.length} 个</span>
+                  </div>
+                  {library.accounts.map((item) => {
+                    const active = item.id === account.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="menuitem"
+                        className="r-popover-item"
+                        aria-current={active ? "true" : undefined}
+                        onClick={async () => {
+                          setMenuOpen(false);
+                          if (!active) await save({ ...library, active: item.id }, `已切换至 ${item.name}`);
+                        }}
+                      >
+                        <span className="r-account-avatar" aria-hidden="true">
+                          {item.name.slice(0, 1)}
+                        </span>
+                        <span style={{ flex: 1, minWidth: 0 }}>
+                          <b style={{ display: "block", fontSize: 13 }}>{item.name}</b>
+                          <small>
+                            {item.region} · {item.matches.length} 场
+                          </small>
+                        </span>
+                        {active && <Check size={15} style={{ color: "var(--r-accent)" }} />}
+                      </button>
+                    );
+                  })}
+                  <div className="r-popover-foot">
+                    <a href="#accounts" className="r-btn" onClick={() => setMenuOpen(false)}>
+                      <UsersRound size={14} />
+                      账号管理
+                    </a>
+                    <a href="#data" className="r-btn" onClick={() => setMenuOpen(false)}>
+                      <Database size={14} />
+                      导入导出
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <nav ref={navRef} aria-label="战绩模块导航" className="r-nav">
+          {tabKeys.map((id) => {
+            const Icon = tabIcons[id];
+            const active = (parent ?? page) === id;
+            return (
+              <a key={id} href={`#${id}`} aria-current={active ? "page" : undefined}>
+                <Icon size={16} />
+                {tabs[id]}
+              </a>
+            );
+          })}
+        </nav>
+
+        {error && (
+          <p className="r-alert" role="alert">
+            {error}
+          </p>
+        )}
+        {message && (
+          <div className="r-toast" role="status">
+            <ShieldCheck size={17} />
+            {message}
+          </div>
+        )}
+        {parent && <Subpage page={page} from={parent} />}
+        {demo && ["history", "maps", "day", "week", "plan"].includes(page) && (
+          <div className="r-banner">
+            <span>当前为示例数据</span>
+            <a href="#data" className="r-more">
+              导入我的战绩
+            </a>
+          </div>
+        )}
+
+        <div key={account.id}>
+          <Page />
         </div>
-      </header>
-      <nav aria-label="战绩导航" className="r-tabs">
-        {tabKeys.map(id => {
-          const Icon = icons[id];
-          return <a href={"#" + id} key={id} aria-current={(parent ?? page) === id ? "page" : undefined}>
-            <Icon size={17} />{tabs[id]}
-          </a>;
-        })}
-      </nav>
-      {error && <p className="r-alert" role="alert">{error}</p>}
-      {message && <div className="r-toast" role="status"><ShieldCheck size={17} />{message}</div>}
-      {parent && <Subpage page={page} from={parent} />}
-      {demo && !["overview", "settings", "theme", "data", "welcome", "about", "accounts"].includes(page) &&
-        <div className="r-preview">演示数据<a href="#data">导入我的战绩</a></div>}
-      <div key={account.id} className="r-content"><Page /></div>
-      <footer className="r-foot"><span><ShieldCheck size={15} />仅保存在本浏览器 · 北京时间</span><a href="#welcome">使用指南</a></footer>
-      {match && <MatchDialog match={account.matches.find(m => m.roomId === match.roomId) ?? match} close={() => setMatch(undefined)} />}
-    </div>
-  </PanelContext.Provider>;
+
+        <footer className="r-foot">
+          <span className="r-row">
+            <ShieldCheck size={14} />
+            仅保存在当前浏览器 · 北京时间
+          </span>
+          <div className="r-row">
+            <a href="#week">战绩周报</a>
+            <span aria-hidden="true">·</span>
+            <a href="#welcome">使用指南</a>
+            <span aria-hidden="true">·</span>
+            <a href="#about">关于与致谢</a>
+          </div>
+        </footer>
+
+        {match && (
+          <MatchDialog
+            match={account.matches.find((m) => m.roomId === match.roomId) ?? match}
+            close={() => setMatch(undefined)}
+          />
+        )}
+      </div>
+    </PanelContext.Provider>
+  );
 }

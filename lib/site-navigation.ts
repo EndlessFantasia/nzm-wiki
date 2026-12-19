@@ -25,7 +25,7 @@ export interface SiteNavItem {
 }
 
 export interface SiteNavSection {
-  id: "catalogs" | "gameplay" | "guides";
+  id: "catalogs" | "gameplay" | "guides" | "tools";
   label: string;
   items: readonly SiteNavItem[];
 }
@@ -69,7 +69,6 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
       { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse" },
       { id: "origin", label: "原点图鉴", href: "/origin" },
       { id: "survival", label: "生存战图鉴", href: "/survival" },
-      { id: "records", label: "战绩面板", href: "/records" },
     ],
   },
   {
@@ -102,7 +101,26 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
       },
     ],
   },
+  {
+    id: "tools",
+    label: "玩家工具",
+    items: [{ id: "records", label: "战绩面板", href: "/records" }],
+  },
 ];
+
+const RECORDS_SUBVIEW_LABELS: Record<string, string> = {
+  history: "历史战绩",
+  maps: "地图分布",
+  day: "每日简报",
+  plan: "配装计划",
+  week: "战绩周报",
+  accounts: "账号与凭证",
+  data: "导入与导出",
+  settings: "设置",
+  theme: "外观设置",
+  welcome: "使用指南",
+  about: "关于",
+};
 
 export const SITE_NAV_FOOTER_ITEM: SiteNavItem = {
   id: "credits",
@@ -211,7 +229,18 @@ export function resolveSiteNavigation({
   if (isPath(normalizedPathname, "/survival")) {
     return resolveItem("survival");
   }
-  if (normalizedPathname === "/records") return resolveItem("records");
+  if (isPath(normalizedPathname, "/records")) {
+    const subviewKey = normalizedHash.startsWith("day/") ? "day" : normalizedHash;
+    const subviewLabel = RECORDS_SUBVIEW_LABELS[subviewKey];
+    if (subviewLabel) {
+      return {
+        activeItemId: "records",
+        sectionLabel: "战绩面板",
+        itemLabel: subviewLabel,
+      };
+    }
+    return resolveItem("records");
+  }
 
   if (isPath(normalizedPathname, "/lighthouse")) {
     return resolveItem("lighthouse");

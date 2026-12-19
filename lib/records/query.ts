@@ -74,3 +74,63 @@ export function parseCredential(raw: string) {
   }
   return { cookie, openid, region: wx ? "微信区" : "QQ 区" };
 }
+
+export interface HarCookieScanResult {
+  looksLikeHar: boolean;
+  entryCount: number;
+  cookie: string | null;
+}
+
+// 本地浏览器内从抓包 HAR 提取小程序 Cookie（对照 antigravitypanel-android HarCredentialScanner.kt）
+export function scanMiniProgramCookieFromHar(text: string): HarCookieScanResult {
+  if (!text.trim()) return { looksLikeHar: false, entryCount: 0, cookie: null };
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { looksLikeHar: false, entryCount: 0, cookie: null };
+  }
+  const entries = (parsed as { log?: { entries?: unknown } })?.log?.entries;
+  if (!Array.isArray(entries)) return { looksLikeHar: false, entryCount: 0, cookie: null };
+
+  for (const item of entries) {
+    const req = (item as {
+      request?: {
+        url?: unknown;
+        headers?: Array<{ name?: unknown; value?: unknown }>;
+        cookies?: Array<{ name?: unknown; value?: unknown }>;
+      };
+    })?.request;
+    if (!req) continue;
+
+    const candidates: string[] = [];
+    if (Array.isArray(req.headers)) {
+      for (const h of req.headers) {
+        if (typeof h?.name === "string" && h.name.trim().toLowerCase() === "cookie" && typeof h.value === "string" && h.value.trim()) {
+          candidates.push(h.value.trim());
+        }
+      }
+    }
+    if (Array.isArray(req.cookies)) {
+      const pairs = req.cookies
+        .filter(c => typeof c?.name === "string" && c.name.trim() && typeof c.value === "string")
+        .map(c => `${(c.name as string).trim()}=${c.value as string}`);
+      if (pairs.length) candidates.push(pairs.join("; "));
+    }
+    if (typeof req.url === "string" && req.url.includes("?")) {
+      const query = req.url.slice(req.url.indexOf("?") + 1).split("#")[0];
+      if (query) candidates.push(query.split("&").filter(Boolean).join("; "));
+    }
+
+    for (const candidate of candidates) {
+      try {
+        const result = parseCredential(candidate);
+        return { looksLikeHar: true, entryCount: entries.length, cookie: result.cookie };
+      } catch {
+        // 非目标请求继续扫描下一候选
+      }
+    }
+  }
+
+  return { looksLikeHar: true, entryCount: entries.length, cookie: null };
+}

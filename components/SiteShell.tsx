@@ -194,7 +194,16 @@ function SiteNavigation({
     <nav aria-label="全站导航" className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
         {SITE_NAV_SECTIONS.map((section, index) => (
-          <section key={section.id} className={index === 0 ? "" : "mt-4"}>
+          <section
+            key={section.id}
+            className={
+              section.id === "tools"
+                ? "mt-4 border-t border-zinc-800/80 pt-4"
+                : index === 0
+                  ? ""
+                  : "mt-4"
+            }
+          >
             <h2 className="mb-1 px-3 text-xs font-semibold text-zinc-500">
               {section.label}
             </h2>
