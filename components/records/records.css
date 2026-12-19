@@ -173,15 +173,9 @@
     flex-wrap: wrap;
     min-width: 0;
   }
-  & .r-bento-top {
-    display: grid;
-    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
-    gap: var(--r-gap);
-    align-items: stretch;
-  }
   & .r-columns {
     display: grid;
-    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+    grid-template-columns: minmax(0, 1.72fr) minmax(320px, 1fr);
     gap: var(--r-gap);
     align-items: start;
   }
@@ -208,10 +202,28 @@
   }
   & .r-brand {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     min-width: 0;
   }
+  & .r-sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--r-muted);
+    white-space: nowrap;
+  }
+  & .r-sync-pill i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--r-muted);
+  }
+  & .r-sync-pill[data-state="ready"] i { background: var(--r-win); }
+  & .r-sync-pill[data-state="syncing"] i { background: var(--r-accent); }
+  & .r-sync-pill[data-state="paused"] i { background: var(--r-neutral); }
   & .r-brand h1 {
     margin: 0;
     font-size: 26px;
@@ -655,55 +667,87 @@
       linear-gradient(0deg, rgba(12, 13, 17, 0.95) 0%, transparent 72%);
   }
 
-  /* ---------------- 概览 Hero 与状态卡 ---------------- */
+  /* ---------------- 概览 Hero 与今日状态 ---------------- */
   & .r-hero {
-    padding: 22px 24px;
+    padding: 18px 20px;
     border: 1px solid var(--r-line-strong);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
+    gap: 14px;
   }
   & .r-hero-kpis {
     display: grid;
     grid-template-columns: 0.85fr 0.9fr 0.85fr 1.45fr;
-    gap: 12px;
+    gap: 10px;
+    margin: 0;
   }
   & .r-hero-kpi {
-    padding: 12px 14px;
+    padding: 11px 13px;
     border-radius: 11px;
-    background: rgba(14, 15, 19, 0.62);
+    background: rgba(14, 15, 19, 0.58);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(8px);
     min-width: 0;
   }
+  & .r-hero-kpi[data-primary="true"] {
+    background: rgba(18, 20, 27, 0.78);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
   & .r-hero-kpi dt { font-size: 11.5px; color: #a7acb8; margin-bottom: 4px; }
   & .r-hero-kpi dd {
     margin: 0;
-    font-size: clamp(17px, 1.7cqw, 24px);
+    font-size: clamp(16px, 1.55cqw, 20px);
     font-weight: 700;
     letter-spacing: -0.025em;
     line-height: 1.25;
     color: #fff;
     white-space: nowrap;
   }
+  & .r-hero-kpi[data-primary="true"] dd {
+    font-size: clamp(19px, 1.9cqw, 25px);
+  }
   & .r-hero-kpi[data-accent="true"] dd { color: var(--r-accent); }
 
   /* 近 7 天活跃条 */
   & .r-spark-strip {
     display: grid;
-    grid-template-columns: auto repeat(7, minmax(0, 1fr)) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: end;
-    gap: 8px;
-    padding-top: 14px;
+    gap: 10px;
+    padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  & .r-spark-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 4px;
+  }
+  & .r-spark-meta-end {
+    align-items: flex-end;
+    text-align: right;
+  }
+  & .r-spark-bars {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
   }
   & .r-spark-label {
     font-size: 11.5px;
     color: #b4b9c5;
-    align-self: center;
     white-space: nowrap;
   }
+  & .r-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--r-accent);
+    white-space: nowrap;
+  }
+  & .r-hero-link:hover { filter: brightness(1.15); }
   & .r-spark-day {
     display: flex;
     flex-direction: column;
@@ -721,7 +765,7 @@
   & .r-spark-track {
     width: 100%;
     max-width: 28px;
-    height: 30px;
+    height: 28px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -737,59 +781,121 @@
   & .r-spark-day[data-empty="true"] .r-spark-bar { background: rgba(255, 255, 255, 0.1); }
   & .r-spark-day small { font-size: 11px; color: inherit; }
 
-  /* 状态卡（灵感源自反重力 Android StatusCard） */
-  & .r-status-deck {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-  }
-  & .r-status-card {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 18px 20px;
-    border-radius: var(--r-radius);
-    border: 1px solid var(--r-line);
-    background: var(--r-surface);
-  }
-  & .r-status-title {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--r-text);
-  }
-  & .r-status-card[data-state="demo"] .r-status-title { color: var(--r-accent); }
-  & .r-status-card[data-state="ready"] .r-status-title { color: var(--r-win); }
-
-  & .r-mini-tiles {
+  /* 右栏顶部今日状态双卡（首胜宝箱 + 今日机甲战） */
+  & .r-daily-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-  & .r-mini-tile {
+  & .r-daily-tile {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 5px;
-    padding: 11px 13px;
-    border-radius: 12px;
+    gap: 8px;
+    padding: 13px 14px;
+    border-radius: var(--r-radius);
     background: var(--r-surface);
     border: 1px solid var(--r-line);
     color: var(--r-text);
-  }
-  & button.r-mini-tile {
     text-align: left;
     width: 100%;
+    min-width: 0;
   }
-  & :is(a, button).r-mini-tile:hover {
+  & :is(a, button).r-daily-tile:hover {
     background: var(--r-surface-2);
     border-color: var(--r-line-strong);
   }
-  & .r-mini-tile dt, & .r-mini-tile small { color: var(--r-muted); font-size: 11.5px; }
-  & .r-mini-tile strong { font-size: 17px; font-weight: 700; line-height: 1.2; }
+  & .r-daily-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  & .r-daily-value strong {
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  & .r-daily-value strong span {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--r-muted);
+  }
+  & .r-daily-value small {
+    font-size: 11px;
+    color: var(--r-muted);
+    white-space: nowrap;
+  }
+
+  /* 概览近期金品掉落 3 连预览 */
+  & .r-recent-drops-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  & .r-recent-drop {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--r-inset);
+    border: 1px solid var(--r-line);
+    color: var(--r-text);
+    min-width: 0;
+  }
+  & .r-recent-drop:hover {
+    background: var(--r-surface-2);
+    border-color: var(--r-line-strong);
+  }
+  & .r-recent-drop[data-quality="5"] {
+    border-color: color-mix(in srgb, #f59e0b 48%, transparent);
+  }
+  & .r-recent-drop[data-quality="4"] {
+    border-color: var(--r-accent-border);
+  }
+  & .r-recent-drop-art {
+    position: relative;
+    height: 52px;
+    border-radius: 7px;
+    background: var(--r-surface-2);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    margin-bottom: 3px;
+  }
+  & .r-recent-drop-art img {
+    max-width: 82%;
+    max-height: 78%;
+    object-fit: contain;
+  }
+  & .r-recent-drop-first {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    font-size: 10px;
+    padding: 0 4px;
+  }
+  & .r-recent-drop strong {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .r-recent-drop > span {
+    font-size: 11px;
+    color: var(--r-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & .r-recent-drop > small {
+    font-size: 10px;
+  }
 
   /* 首胜宝箱弹窗、活动日历、地图收集品与金品掉落 */
   & .r-dialog-sm {
@@ -1387,6 +1493,7 @@
     background: var(--r-accent);
   }
   & .r-meter[data-tone="win"] i { background: var(--r-win); }
+  & .r-meter[data-tone="loss"] i { background: var(--r-loss); }
 
   & .r-stacked-bar {
     display: flex;
@@ -1837,7 +1944,6 @@ body:has(.r-dialog[open]) { overflow: hidden; }
   .records .r-game-main { gap: 9px; padding-left: 11px; }
 }
 @container records (width < 960px) {
-  .records .r-bento-top,
   .records .r-columns { grid-template-columns: minmax(0, 1fr); }
   .records .r-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .records .r-search-box { grid-column: 1 / -1; }
@@ -1849,6 +1955,7 @@ body:has(.r-dialog[open]) { overflow: hidden; }
   .records .r-halves { grid-template-columns: minmax(0, 1fr); }
   .records .r-hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .records .r-hero-kpi dd { font-size: clamp(15px, 4.2cqw, 20px); }
+  .records .r-hero-kpi[data-primary="true"] dd { font-size: clamp(18px, 5cqw, 23px); }
   .records .r-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .records .r-thirds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .records .r-form-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
@@ -1866,8 +1973,11 @@ body:has(.r-dialog[open]) { overflow: hidden; }
   .records .r-account-name { max-width: 7em; }
   .records .r-nav a { padding: 0 11px; font-size: 13px; min-height: 36px; }
   .records .r-nav a svg { width: 15px; height: 15px; }
-  .records .r-spark-strip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-  .records .r-spark-label { display: none; }
+  .records .r-spark-strip { grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .records .r-spark-bars { grid-column: 1 / -1; order: 3; gap: 4px; }
+  .records .r-spark-meta { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 0; }
+  .records .r-daily-tile { padding: 11px 12px; }
+  .records .r-daily-value strong { font-size: 18px; }
   .records .r-days-strip { gap: 4px; }
   .records .r-day-pill { padding: 6px 2px; font-size: 11px; }
   .records .r-tl-row { grid-template-columns: 38px 14px 46px minmax(0, 1fr) auto; gap: 6px; padding: 0 4px; }

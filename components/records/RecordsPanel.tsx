@@ -5,7 +5,7 @@ import {
   Check, ChevronDown, Database, FileChartColumn, History as HistoryIcon,
   Import, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
 } from "lucide-react";
-import { dayNumber, type Catalog, type Match } from "@/lib/records/model";
+import { dateTime, dayNumber, type Catalog, type Match } from "@/lib/records/model";
 import { account as createAccount, isLegacyVault, openLibrary, readLibrary, sealCredential, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
 import { canQuery, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial, sessionFor } from "@/lib/records/sync";
 import { retainMatches } from "@/lib/records/archive";
@@ -407,33 +407,6 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     }
   });
 
-  const loadExtras = useEffectEvent(async (signal: AbortSignal) => {
-    if (!account || !online) return;
-    const target = account;
-    const dashTask = queryDashboard(target, signal)
-      .then((patch) => (signal.aborted ? false : mergeExtras(patch, target)))
-      .catch(() => false);
-    const colTask = runCollections(signal);
-    await Promise.all([dashTask, colTask]);
-  });
-
-  useEffect(() => {
-    if (!online) return;
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => void loadExtras(controller.signal), 180);
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [online, account?.sync, account?.vault, today]);
-
-  useEffect(() => {
-    if (!collectionsReq) return;
-    const controller = new AbortController();
-    void runCollections(controller.signal);
-    return () => controller.abort();
-  }, [collectionsReq]);
-
   const runDrops = useEffectEvent(async (signal: AbortSignal) => {
     if (!account || !online) return;
     const target = account;
@@ -453,6 +426,34 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
       if (!signal.aborted) setExtrasState((prev) => ({ ...prev, dropsLoading: false }));
     }
   });
+
+  const loadExtras = useEffectEvent(async (signal: AbortSignal) => {
+    if (!account || !online) return;
+    const target = account;
+    const dashTask = queryDashboard(target, signal)
+      .then((patch) => (signal.aborted ? false : mergeExtras(patch, target)))
+      .catch(() => false);
+    const colTask = runCollections(signal);
+    const dropTask = runDrops(signal);
+    await Promise.all([dashTask, colTask, dropTask]);
+  });
+
+  useEffect(() => {
+    if (!online) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => void loadExtras(controller.signal), 180);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [online, account?.sync, account?.vault, today]);
+
+  useEffect(() => {
+    if (!collectionsReq) return;
+    const controller = new AbortController();
+    void runCollections(controller.signal);
+    return () => controller.abort();
+  }, [collectionsReq]);
 
   useEffect(() => {
     if (!dropsReq) return;
@@ -487,8 +488,6 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const hideAccount = library.prefs.hideAccount;
   const officialProfile = hideAccount ? undefined : account.extras?.profile;
   const displayName = hideAccount ? "我的账号" : officialProfile?.nickname || account.name;
-  const seasonLevel = officialProfile?.seasonLevel ?? 0;
-  const regionTag = demo ? "演示" : account.region;
 
   return (
     <PanelContext.Provider
@@ -512,7 +511,24 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
         <header className="r-topbar">
           <div className="r-brand">
             <h1>战绩面板</h1>
-            {demo && <span className="r-badge" data-tone="accent">演示数据</span>}
+            {demo ? (
+              <span className="r-badge" data-tone="accent">演示数据</span>
+            ) : paused ? (
+              <span className="r-sync-pill" data-state="paused">
+                <i aria-hidden="true" />
+                已暂停联网
+              </span>
+            ) : syncing ? (
+              <span className="r-sync-pill" data-state="syncing">
+                <i aria-hidden="true" />
+                正在同步…
+              </span>
+            ) : autoSync && account.sync ? (
+              <span className="r-sync-pill r-mono" data-state="ready">
+                <i aria-hidden="true" />
+                已同步 · {dateTime(account.sync.at)}
+              </span>
+            ) : null}
           </div>
 
           <div className="r-wrap">
@@ -545,12 +561,6 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
               >
                 <OfficialAvatar url={officialProfile?.avatarUrl} label={displayName} size={24} radius={7} />
                 <span className="r-account-name">{displayName}</span>
-                {seasonLevel > 0 && (
-                  <span className="r-account-level r-mono">LV.{seasonLevel}</span>
-                )}
-                {regionTag && regionTag !== displayName && (
-                  <span className="r-account-region">{regionTag}</span>
-                )}
                 <ChevronDown size={14} />
               </button>
 

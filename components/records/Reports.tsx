@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { OfficialWeek } from "./OfficialWeek";
 import {
-  ArrowDownUp, ArrowUpRight, CalendarDays, CalendarRange, ChartColumn, ChevronLeft,
+  ArrowDownUp, CalendarDays, CalendarRange, ChartColumn, ChevronLeft,
   ChevronRight, Clock3, Import, Layers3, MapPinned,
   RefreshCw, Swords, Trophy,
 } from "lucide-react";
 import {
-  amount, buildDailyBriefing, clockTime, countable, dateTime, dayLabel, dayNumber, recentHuntStats,
+  amount, buildDailyBriefing, clockTime, countable, dayLabel, dayNumber, recentHuntStats,
   difficulty, duration, formatBriefingPlaytime, formatHourRange, groupMaps, mapArt,
   mapName, matchOutcomeLabel, matchTag, MECHA_TODAY_GOAL, mechaCountOnDay, modes,
   monday, percent, summarize, type Match, type Mode,
@@ -16,7 +16,7 @@ import { isLegacyVault } from "@/lib/records/local";
 import { Empty, Gear, Heading, Metrics, More, Picture, Segments, usePanel } from "./shared";
 import { MatchRows } from "./Matches";
 import { PlanPreview } from "./Play";
-import { ActivitiesCard, FirstWinChestTile, OfficialAvatar } from "./ExtrasViews";
+import { ActivitiesCard, FirstWinChestTile, OfficialAvatar, RecentDropsCard } from "./ExtrasViews";
 
 const MODE_COLORS: Record<Mode, string> = {
   HUNT: "var(--r-accent)",
@@ -99,6 +99,8 @@ function OverviewHero() {
   );
   const maxDay = Math.max(1, ...counts);
   const totalWeek = counts.reduce((a, b) => a + b, 0);
+  const todayCount = counts[6] ?? 0;
+  const detailCount = useMemo(() => account.matches.filter((m) => m.detail).length, [account.matches]);
   const hideAccount = library.prefs.hideAccount;
   const profile = hideAccount ? undefined : account.extras?.profile;
   const heroName = hideAccount ? "我的战绩档案" : profile?.nickname || account.name;
@@ -136,7 +138,7 @@ function OverviewHero() {
             <small style={{ color: "#cfd4df" }}>
               {demo
                 ? "演示数据 · 可随时导入你的战绩"
-                : `${showAlias ? `${account.name} · ` : ""}${account.region} · 已记录 ${account.matches.length} 场对局`}
+                : `${showAlias ? `${account.name} · ` : ""}${account.region} · 已存 ${account.matches.length} 场${detailCount > 0 ? `（${detailCount} 场详情）` : ""}`}
             </small>
           </div>
         </div>
@@ -145,11 +147,11 @@ function OverviewHero() {
       </div>
 
       <dl className="r-hero-kpis">
-        <div className="r-hero-kpi">
+        <div className="r-hero-kpi" data-primary="true">
           <dt>总场次</dt>
           <dd className="r-mono">{stats.total}</dd>
         </div>
-        <div className="r-hero-kpi" data-accent="true">
+        <div className="r-hero-kpi" data-primary="true" data-accent="true">
           <dt>通关率</dt>
           <dd className="r-mono">{stats.rate}</dd>
         </div>
@@ -164,143 +166,176 @@ function OverviewHero() {
       </dl>
 
       <div className="r-spark-strip">
-        <span className="r-spark-label">近 7 天</span>
-        {days.map((d, i) => (
-          <a
-            key={d}
-            href={`#day/${dayLabel(d)}`}
-            className="r-spark-day"
-            data-today={d === today || undefined}
-            data-empty={counts[i] === 0 || undefined}
-            title={`${dayLabel(d)} · ${counts[i]} 场（点击查看每日简报）`}
-          >
-            <span className="r-spark-track">
-              <span
-                className="r-spark-bar"
-                style={{ height: counts[i] ? `${Math.max(18, Math.round((counts[i] / maxDay) * 100))}%` : "3px" }}
-              />
-            </span>
-            <small>{d === today ? "今" : "日一二三四五六"[(d + 4) % 7]}</small>
+        <div className="r-spark-meta">
+          <span className="r-spark-label">近 7 天</span>
+          <small className="r-mono" style={{ color: todayCount > 0 ? "var(--r-accent)" : "#b4b9c5", fontWeight: 600 }}>
+            今日 {todayCount} 场
+          </small>
+        </div>
+        <div className="r-spark-bars">
+          {days.map((d, i) => (
+            <a
+              key={d}
+              href={`#day/${dayLabel(d)}`}
+              className="r-spark-day"
+              data-today={d === today || undefined}
+              data-empty={counts[i] === 0 || undefined}
+              title={`${dayLabel(d)} · ${counts[i]} 场（点击查看每日简报）`}
+            >
+              <span className="r-spark-track">
+                <span
+                  className="r-spark-bar"
+                  style={{ height: counts[i] ? `${Math.max(18, Math.round((counts[i] / maxDay) * 100))}%` : "3px" }}
+                />
+              </span>
+              <small>{d === today ? "今" : "日一二三四五六"[(d + 4) % 7]}</small>
+            </a>
+          ))}
+        </div>
+        <div className="r-spark-meta r-spark-meta-end">
+          <span className="r-spark-label r-mono" style={{ color: "#fff", fontWeight: 650 }}>
+            {totalWeek} 场
+          </span>
+          <a href="#week" className="r-hero-link">
+            战绩周报
+            <ChevronRight size={12} />
           </a>
-        ))}
-        <span className="r-spark-label r-mono" style={{ color: "#fff", fontWeight: 650 }}>
-          {totalWeek} 场
-        </span>
+        </div>
       </div>
     </section>
   );
 }
 
-function StatusDeck() {
-  const { account, demo, library, today, syncing, refresh, paused, togglePause } = usePanel();
+function OverviewNotice() {
+  const { account, demo, paused, togglePause } = usePanel();
   const queryEnabled = canQuery();
   const legacy = isLegacyVault(account.vault);
-  const detailCount = useMemo(() => account.matches.filter((m) => m.detail).length, [account.matches]);
-  const officialToday = account.official?.mecha?.day === today ? account.official.mecha.count : null;
-  const mechaToday = officialToday ?? mechaCountOnDay(account.matches, today);
-  const mechaMet = mechaToday >= MECHA_TODAY_GOAL;
-  const lastWeekStart = monday(today) - 7;
-  const lastWeekCount = useMemo(
-    () =>
-      account.matches.filter((m) => {
-        const d = dayNumber(m.eventTimeUnix);
-        return d >= lastWeekStart && d < lastWeekStart + 7 && countable(m);
-      }).length,
-    [account.matches, lastWeekStart],
-  );
-  const goldenCount = account.extras?.goldenDropsTotal ?? account.extras?.goldenDrops?.length ?? 0;
-  const goldenLoaded = Boolean(account.extras?.goldenDropsLoaded);
+  const autoSync = !paused && queryEnabled && !demo && !!account.vault && !legacy;
 
-  const state = demo ? "demo" : account.vault ? "ready" : "local";
-  const headline = demo ? "示例数据" : legacy ? "旧凭证待迁移" : syncing ? "正在同步战绩" :
-    paused ? "已暂停联网" : queryEnabled && account.vault ? "已开启自动同步" :
-      library.prefs.hideAccount ? "本地档案" : account.name;
+  if (paused) {
+    return (
+      <div className="r-banner" style={{ marginBottom: 0 }}>
+        <span>当前已暂停联网同步，仅展示本地缓存记录。</span>
+        <button type="button" className="r-more" onClick={togglePause}>
+          继续同步
+        </button>
+      </div>
+    );
+  }
+  if (autoSync) return null;
 
   return (
-    <div className="r-status-deck">
-      <div className="r-status-card" data-state={state}>
-        <div>
-          <div className="r-status-title">{headline}</div>
-          <p style={{ fontSize: 13, marginTop: 6 }}>
-            {demo
-              ? queryEnabled
-                ? "导入反重力 JSON，或创建本地账号并保存 Cookie，之后打开面板即可自动同步。"
-                : "支持导入反重力 Android 导出 JSON 或 PC 端 nzm_matches.json。"
-              : `已保存 ${account.matches.length} 场对局（${detailCount} 场有详情）。${
-                  account.sync
-                    ? `上次同步 ${dateTime(account.sync.at)}`
-                    : account.importedAt
-                      ? `上次导入 ${dateTime(account.importedAt)}`
-                      : "暂未导入或同步"
-                }`}
-          </p>
-        </div>
-
-        <div className="r-wrap">
-          {queryEnabled && account.vault && !legacy ? (
-            <button type="button" className="r-primary" onClick={paused ? togglePause : refresh} disabled={syncing}>
-              <RefreshCw size={14} />
-              {paused ? "继续同步" : syncing ? "同步中…" : "立即同步"}
-            </button>
-          ) : queryEnabled && (
-            <a href="#accounts" className="r-primary">
-              <RefreshCw size={14} />
-              {demo ? "创建并查询" : legacy ? "迁移凭证" : "添加凭证"}
-            </a>
-          )}
-          <a href="#data" className={queryEnabled ? "r-btn" : "r-primary"}>
-            <Import size={14} />
-            导入 JSON
+    <div className="r-banner" style={{ marginBottom: 0 }}>
+      <span>
+        {demo
+          ? queryEnabled
+            ? "当前为演示数据。导入反重力 JSON，或绑定本地账号开启自动同步。"
+            : "当前为演示数据，支持导入反重力 Android 导出 JSON 或 PC 端 nzm_matches.json。"
+          : legacy
+            ? "旧版凭证需要迁移一次，之后打开面板会自动同步。"
+            : account.matches.length === 0
+              ? "当前账号暂无对局记录，可导入历史 JSON 或绑定 Cookie 开启在线查询。"
+              : "当前为纯本地档案，可随时导入新战绩或绑定 Cookie 开启自动同步。"}
+      </span>
+      <div className="r-wrap">
+        {queryEnabled && (
+          <a href="#accounts" className="r-primary" style={{ minHeight: 30, fontSize: 12 }}>
+            <RefreshCw size={13} />
+            {demo ? "创建并查询" : legacy ? "迁移凭证" : "绑定在线同步"}
           </a>
-          <a href="#accounts" className="r-btn">
-            账号管理
-          </a>
-        </div>
-      </div>
-
-      <div className="r-mini-tiles">
-        <a href="#history" className="r-mini-tile">
-          <div className="r-between">
-            <small>今日机甲战 · {officialToday === null ? "本地" : "官方"}</small>
-            <span className="r-badge" data-tone={mechaMet ? "win" : "unfinished"}>
-              {mechaMet ? "已达标" : `目标 ${MECHA_TODAY_GOAL} 场`}
-            </span>
-          </div>
-          <strong
-            className="r-mono"
-            style={{ color: mechaMet ? "var(--r-win)" : mechaToday > 0 ? "var(--r-accent)" : "var(--r-text-2)" }}
-          >
-            {mechaToday} / {MECHA_TODAY_GOAL} 场
-          </strong>
-        </a>
-
-        <FirstWinChestTile />
-
-        <a href="#week" className="r-mini-tile">
-          <div className="r-between">
-            <small>战绩周报</small>
-            <ArrowUpRight size={15} style={{ color: "var(--r-accent)" }} />
-          </div>
-          <strong className="r-mono">上周 {lastWeekCount} 场</strong>
-        </a>
-
-        <a href="#drops" className="r-mini-tile">
-          <div className="r-between">
-            <small>金品掉落</small>
-            <ArrowUpRight size={15} style={{ color: "var(--r-accent)" }} />
-          </div>
-          <strong className="r-mono">
-            {goldenLoaded || goldenCount > 0 ? `本季 ${goldenCount} 件` : "查看记录"}
-          </strong>
+        )}
+        <a href="#data" className={queryEnabled ? "r-btn" : "r-primary"} style={{ minHeight: 30, fontSize: 12 }}>
+          <Import size={13} />
+          导入 JSON
         </a>
       </div>
     </div>
   );
 }
 
+function DailyStatusPair() {
+  const { account, today } = usePanel();
+  const officialToday = account.official?.mecha?.day === today ? account.official.mecha.count : null;
+  const mechaToday = officialToday ?? mechaCountOnDay(account.matches, today);
+  const mechaMet = mechaToday >= MECHA_TODAY_GOAL;
+  const mechaPct = Math.min(100, Math.round((mechaToday / MECHA_TODAY_GOAL) * 100));
+
+  return (
+    <div className="r-daily-pair">
+      <FirstWinChestTile />
+
+      <a href="#history" className="r-daily-tile">
+        <div className="r-between" style={{ gap: 6 }}>
+          <small>今日机甲战</small>
+          <span className="r-badge" data-tone={mechaMet ? "win" : "unfinished"}>
+            {mechaMet ? "已达标" : `目标 ${MECHA_TODAY_GOAL}`}
+          </span>
+        </div>
+        <div className="r-daily-value">
+          <strong
+            className="r-mono"
+            style={{ color: mechaMet ? "var(--r-win)" : mechaToday > 0 ? "var(--r-accent)" : "var(--r-text-2)" }}
+          >
+            {mechaToday}
+            <span>/ {MECHA_TODAY_GOAL}</span>
+          </strong>
+          <small>{officialToday === null ? "本地" : "官方"}</small>
+        </div>
+        <div className="r-meter" data-tone={mechaMet ? "win" : undefined}>
+          <i style={{ width: `${mechaPct}%` }} />
+        </div>
+      </a>
+    </div>
+  );
+}
+
+function ModeSeasonCard() {
+  const { account } = usePanel();
+  const sync = account.sync ?? account.summary;
+  const hasOfficial = Boolean(sync?.stats);
+  const officialLabel = sync ? `S${sync.season} 官方` : "官方赛季";
+  const [view, setView] = useState("本地分布");
+  const activeView = hasOfficial && view === officialLabel ? officialLabel : "本地分布";
+
+  return (
+    <section className="r-card">
+      <Heading icon={ChartColumn} title={hasOfficial ? "模式与赛季汇总" : "模式分布"}>
+        {hasOfficial ? (
+          <Segments
+            label="切换统计口径"
+            items={["本地分布", officialLabel]}
+            value={activeView}
+            set={setView}
+          />
+        ) : (
+          <More to="maps">地图分布</More>
+        )}
+      </Heading>
+
+      {hasOfficial && sync?.stats && activeView === officialLabel ? (
+        <>
+          <Metrics
+            columns={2}
+            items={[
+              ["猎场", `${sync.stats.hunt} 场`],
+              ["塔防", `${sync.stats.tower} 场`],
+              ["时空追猎", `${sync.stats.timeHunt} 场`],
+              ["机甲战", `${sync.stats.mecha} 场`],
+            ]}
+          />
+          <p className="r-note" style={{ marginTop: 10 }}>
+            官方 S{sync.season} 累计在线 {duration(sync.stats.seconds)}；其余统计基于本地档案计算。
+          </p>
+        </>
+      ) : (
+        <ModeBreakdown rows={account.matches} />
+      )}
+    </section>
+  );
+}
+
 export function Overview() {
   const { account, library, openMatch } = usePanel();
-  const sync = account.sync ?? account.summary;
 
   const recentStats = useMemo(() => recentHuntStats(account.matches), [account.matches]);
   const recentHunt = recentStats.recent;
@@ -350,13 +385,12 @@ export function Overview() {
 
   return (
     <div className="r-stack">
-      <div className="r-bento-top">
-        <OverviewHero />
-        <StatusDeck />
-      </div>
+      <OverviewNotice />
 
       <div className="r-columns">
         <div className="r-stack">
+          <OverviewHero />
+
           <section className="r-card">
             <Heading icon={Swords} title="近五场猎场">
               <span className="r-note">
@@ -431,41 +465,26 @@ export function Overview() {
         </div>
 
         <aside className="r-stack">
-          {sync?.stats && (
-            <section className="r-card">
-              <Heading icon={ChartColumn} title={`S${sync.season} 腾讯赛季汇总`} />
-              <Metrics
-                columns={2}
-                items={[
-                  ["猎场", `${sync.stats.hunt} 场`],
-                  ["塔防", `${sync.stats.tower} 场`],
-                  ["时空追猎", `${sync.stats.timeHunt} 场`],
-                  ["机甲战", `${sync.stats.mecha} 场`],
-                ]}
-              />
-              <p className="r-note" style={{ marginTop: 10 }}>
-                官方累计在线时长 {duration(sync.stats.seconds)}；其余统计基于本地档案计算。
-              </p>
-            </section>
-          )}
+          <DailyStatusPair />
 
           <ActivitiesCard />
 
-          <section className="r-card">
-            <Heading icon={ChartColumn} title="模式分布">
-              <More to="maps">地图分布</More>
-            </Heading>
-            <ModeBreakdown rows={account.matches} />
-          </section>
+          <ModeSeasonCard />
+
+          <RecentDropsCard />
 
           <section className="r-card">
             <Heading icon={MapPinned} title="常玩地图">
-              <More to="maps">查看全部</More>
+              <More to="maps">地图分布</More>
             </Heading>
             {topMaps.length ? (
               <div className="r-stack-sm">
                 {topMaps.map(([mapId, games]) => {
                   const s = summarize(games);
+                  const drops = account.extras?.collections?.[String(mapId)];
+                  const totalDrops = drops?.length ?? 0;
+                  const ownedDrops = drops ? drops.filter((d) => d.owned).length : 0;
+                  const graduated = totalDrops > 0 && ownedDrops === totalDrops;
                   return (
                     <a
                       key={mapId}
@@ -483,12 +502,25 @@ export function Overview() {
                         <Picture path={mapArt(mapId)} sizes="64px" />
                       </span>
                       <span style={{ flex: 1, minWidth: 0 }}>
-                        <b style={{ display: "block", fontSize: 13 }}>{mapName(mapId)}</b>
+                        <span className="r-row" style={{ gap: 6 }}>
+                          <b style={{ fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {mapName(mapId)}
+                          </b>
+                          {totalDrops > 0 && (
+                            <span
+                              className="r-badge r-mono"
+                              data-tone={graduated ? "win" : "accent"}
+                              style={{ fontSize: 10, padding: "0 5px" }}
+                            >
+                              {graduated ? "已毕业" : `收集 ${ownedDrops}/${totalDrops}`}
+                            </span>
+                          )}
+                        </span>
                         <small>
                           通关率 {s.rate} · 最快 {s.fastest}
                         </small>
                       </span>
-                      <span className="r-mono" style={{ fontSize: 13, fontWeight: 650, color: "var(--r-accent)" }}>
+                      <span className="r-mono" style={{ fontSize: 13, fontWeight: 650, color: "var(--r-accent)", flex: "none" }}>
                         {games.length} 场
                       </span>
                     </a>

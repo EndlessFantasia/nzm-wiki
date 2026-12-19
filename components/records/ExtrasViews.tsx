@@ -67,6 +67,35 @@ export function OfficialAvatar({
 
 // ---------------- 每日首胜宝箱（概览卡片 + 05:00 刷新倒计时弹窗） ----------------
 
+function chestStatusMeta(count: number | null) {
+  if (count === null) {
+    return {
+      tone: "unfinished" as const,
+      label: "未同步",
+      description: "尚未获取今日首胜次数，本机同步后自动更新。",
+    };
+  }
+  if (count >= FIRST_WIN_CHEST_LIMIT) {
+    return {
+      tone: "loss" as const,
+      label: "次数已满",
+      description: `首胜宝箱次数已达上限（${FIRST_WIN_CHEST_LIMIT} 次），建议尽快通关以免次日 05:00 溢出。`,
+    };
+  }
+  if (count === 0) {
+    return {
+      tone: "win" as const,
+      label: "已打完",
+      description: "当前首胜宝箱次数已全部打完，等待每日 05:00 刷新补充。",
+    };
+  }
+  return {
+    tone: "accent" as const,
+    label: "待通关",
+    description: `当前还剩 ${count} 次首胜宝箱机会，通关对局即可获取，最多累计 ${FIRST_WIN_CHEST_LIMIT} 次。`,
+  };
+}
+
 function FirstWinChestDialog({
   count,
   close,
@@ -89,13 +118,7 @@ function FirstWinChestDialog({
   }, []);
 
   const countdown = formatCountdown(chestRefillSecondsLeft(nowSec));
-  const statusText = count === null
-    ? "尚未获取今日首胜次数，本机同步后自动更新。"
-    : count >= FIRST_WIN_CHEST_LIMIT
-      ? "可领次数已达上限，及时通关以免溢出。"
-      : count === 0
-        ? "今日首胜宝箱已全部领完，等待次日 05:00 刷新。"
-        : `当前还有 ${count} 次首胜宝箱可领取，最多累计 ${FIRST_WIN_CHEST_LIMIT} 次。`;
+  const status = chestStatusMeta(count);
 
   return (
     <dialog
@@ -123,15 +146,12 @@ function FirstWinChestDialog({
             <strong>{count === null ? "—" : count}</strong>
             <span>/ {FIRST_WIN_CHEST_LIMIT}</span>
           </div>
-          <span
-            className="r-badge"
-            data-tone={count === null ? "unfinished" : count >= FIRST_WIN_CHEST_LIMIT ? "loss" : count > 0 ? "accent" : "win"}
-          >
-            {count === null ? "未同步" : count >= FIRST_WIN_CHEST_LIMIT ? "次数已满" : count > 0 ? "可领取" : "已领完"}
+          <span className="r-badge" data-tone={status.tone}>
+            {status.label}
           </span>
         </div>
 
-        <p style={{ fontSize: 13.5 }}>{statusText}</p>
+        <p style={{ fontSize: 13.5 }}>{status.description}</p>
 
         <div className="r-chest-timer">
           <span className="r-row">
@@ -148,29 +168,46 @@ function FirstWinChestDialog({
 export function FirstWinChestTile() {
   const { account } = usePanel();
   const [open, setOpen] = useState(false);
+  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowSec(Math.floor(Date.now() / 1000)), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const count = account.extras?.firstWinCount ?? null;
   const full = count !== null && count >= FIRST_WIN_CHEST_LIMIT;
   const done = count === 0;
-  const badgeTone = count === null ? "unfinished" : full ? "loss" : done ? "win" : "accent";
-  const badgeLabel = count === null ? "未同步" : full ? "次数已满" : done ? "已领完" : "可领取";
+  const status = chestStatusMeta(count);
+  const pct = count === null ? 0 : Math.round((count / FIRST_WIN_CHEST_LIMIT) * 100);
+  const countdown = formatCountdown(chestRefillSecondsLeft(nowSec));
 
   return (
     <>
-      <button type="button" className="r-mini-tile" onClick={() => setOpen(true)}>
-        <div className="r-between">
+      <button type="button" className="r-daily-tile" onClick={() => setOpen(true)}>
+        <div className="r-between" style={{ gap: 6 }}>
           <small>首胜宝箱</small>
-          <span className="r-badge" data-tone={badgeTone}>
-            {badgeLabel}
+          <span className="r-badge" data-tone={status.tone}>
+            {status.label}
           </span>
         </div>
-        <strong
-          className="r-mono"
-          style={{
-            color: full ? "var(--r-loss)" : done ? "var(--r-win)" : count !== null ? "var(--r-accent)" : "var(--r-text-2)",
-          }}
-        >
-          {count === null ? "—" : count} / {FIRST_WIN_CHEST_LIMIT}
-        </strong>
+        <div className="r-daily-value">
+          <strong
+            className="r-mono"
+            style={{
+              color: full ? "var(--r-loss)" : done ? "var(--r-win)" : count !== null ? "var(--r-accent)" : "var(--r-text-2)",
+            }}
+          >
+            {count === null ? "—" : count}
+            <span>/ {FIRST_WIN_CHEST_LIMIT}</span>
+          </strong>
+          <small className="r-mono" title="距北京时间 05:00 刷新">
+            {countdown}
+          </small>
+        </div>
+        <div className="r-meter" data-tone={full ? "loss" : done ? "win" : undefined}>
+          <i style={{ width: `${pct}%` }} />
+        </div>
       </button>
       {open && <FirstWinChestDialog count={count} close={() => setOpen(false)} />}
     </>
@@ -422,22 +459,80 @@ export function MapDropsGrid({
   );
 }
 
+// ---------------- 概览近期金品掉落预览 ----------------
+
+export function RecentDropsCard() {
+  const { account, online, demo, extrasState } = usePanel();
+  const items = useMemo(() => account.extras?.goldenDrops ?? [], [account.extras?.goldenDrops]);
+  const total = account.extras?.goldenDropsTotal ?? items.length;
+  const loaded = Boolean(account.extras?.goldenDropsLoaded);
+  const preview = useMemo(() => items.slice(0, 3), [items]);
+
+  return (
+    <section className="r-card">
+      <Heading icon={Gem} title="近期金品掉落">
+        <More to="drops">{total > 0 ? `全部 ${total} 件` : "查看记录"}</More>
+      </Heading>
+
+      {preview.length > 0 ? (
+        <div className="r-recent-drops-grid">
+          {preview.map((item, idx) => (
+            <a
+              key={`${item.goodsId}-${item.dropTimestamp}-${idx}`}
+              href="#drops"
+              className="r-recent-drop"
+              data-quality={item.quality}
+              title={`${item.itemName} · ${goldenDropStageLabel(item)} · ${item.dropTime}`}
+            >
+              <div className="r-recent-drop-art">
+                <RemoteImage
+                  src={item.iconUrl}
+                  alt={item.itemName}
+                  fallback={<Gem size={20} style={{ color: "var(--r-accent)" }} />}
+                />
+                {item.isFirstDrop && (
+                  <span className="r-badge r-recent-drop-first" data-tone="accent">
+                    首掉
+                  </span>
+                )}
+              </div>
+              <strong>{item.itemName || "未知物品"}</strong>
+              <span>{item.dungeonName || goldenDropStageLabel(item) || "未知地图"}</span>
+              <small className="r-mono">{item.dropTime ? item.dropTime.slice(5, 16) : "—"}</small>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p className="r-note">
+          {extrasState.dropsLoading
+            ? "正在拉取本赛季金品掉落…"
+            : loaded || demo
+              ? "当前赛季暂未记录到金品掉落。"
+              : online
+                ? "暂未获取到本赛季金品掉落。"
+                : "开启在线同步后自动展示本赛季金品掉落。"}
+        </p>
+      )}
+    </section>
+  );
+}
+
 // ---------------- 金品掉落记录（#drops 子页） ----------------
 
 export function DropLog() {
   const { account, online, demo, extrasState, refreshDrops } = usePanel();
   const [mapFilter, setMapFilter] = useState("全部地图");
   const requestedRef = useRef(false);
+  const loaded = Boolean(account.extras?.goldenDropsLoaded);
 
   useEffect(() => {
-    if (!online || requestedRef.current) return;
+    if (!online || requestedRef.current || extrasState.dropsLoading || loaded) return;
     requestedRef.current = true;
     refreshDrops();
-  }, [online, refreshDrops]);
+  }, [online, refreshDrops, extrasState.dropsLoading, loaded]);
 
   const items = useMemo(() => account.extras?.goldenDrops ?? [], [account.extras?.goldenDrops]);
   const total = account.extras?.goldenDropsTotal ?? items.length;
-  const loaded = Boolean(account.extras?.goldenDropsLoaded);
   const loading = extrasState.dropsLoading;
   const error = extrasState.dropsError;
 
