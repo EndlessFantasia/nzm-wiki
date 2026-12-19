@@ -222,7 +222,7 @@ const STATUS_META: Record<
     label: "不覆盖",
     shortLabel: "否",
     icon: Minus,
-    className: "text-zinc-500",
+    className: "text-foreground-subtle",
   },
   unknown: {
     label: "待验证",
@@ -270,25 +270,25 @@ export function DamageSourcesOverview() {
   return (
     <section
       aria-labelledby="damage-source-module-heading"
-      className="overflow-hidden rounded-xl border border-zinc-600 bg-[linear-gradient(145deg,rgba(18,21,23,0.97),rgba(12,15,17,0.98))] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+      className="overflow-hidden rounded-xl border border-line-strong bg-surface-2 shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
     >
-      <header className="border-b border-zinc-700 bg-[#101315] px-4 py-3 sm:px-5">
+      <header className="border-b border-line bg-surface-1 px-4 py-3 sm:px-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 id="damage-source-module-heading" className="text-xl font-bold text-zinc-100">
+              <h2 id="damage-source-module-heading" className="text-xl font-bold text-foreground">
                 伤害类型与增伤覆盖
               </h2>
               <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200">
                 样式预览
               </span>
             </div>
-            <p className="mt-1 text-sm leading-5 text-zinc-400">
+            <p className="mt-1 text-sm leading-5 text-foreground-muted">
               选择一种伤害，查看哪些插件或增伤效果能影响它。
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-zinc-800 pt-3 text-xs lg:border-t-0 lg:pt-0">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line-subtle pt-3 text-xs lg:border-t-0 lg:pt-0">
             {(Object.keys(STATUS_META) as CoverageStatus[]).map((status) => (
               <CoverageMark key={status} status={status} />
             ))}
@@ -296,19 +296,19 @@ export function DamageSourcesOverview() {
         </div>
       </header>
 
-      <div className="border-b border-zinc-700 bg-zinc-950/40 px-4 py-3 sm:px-5">
+      <div className="border-b border-line bg-surface-inset/50 px-4 py-3 sm:px-5">
         <div className="grid gap-2 md:grid-cols-[minmax(15rem,1fr)_auto]">
           <label className="relative block min-w-0">
             <span className="sr-only">搜索插件或增伤效果</span>
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="搜索插件或增伤效果"
-              className="min-h-11 w-full rounded-lg border border-zinc-700 bg-zinc-900 py-2 pl-10 pr-3 text-base text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-[color:var(--guide-accent)] md:min-h-10"
+              className="min-h-11 w-full rounded-lg border border-line bg-surface-2 py-2 pl-10 pr-3 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)] md:min-h-10"
             />
           </label>
-          <div className="grid grid-cols-4 gap-1 rounded-lg border border-zinc-700 bg-zinc-900 p-1" role="group" aria-label="筛选条目类型">
+          <div className="grid grid-cols-4 gap-1 rounded-lg border border-line bg-surface-2 p-1" role="group" aria-label="筛选条目类型">
             {([
               ["all", "全部"],
               ["plugin", "插件"],
@@ -325,7 +325,7 @@ export function DamageSourcesOverview() {
                   className={`min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                     active
                       ? "bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)] shadow-[inset_0_0_0_1px_rgba(230,182,86,0.4)]"
-                      : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                      : "text-foreground-muted hover:bg-surface-3 hover:text-foreground"
                   }`}
                 >
                   {label}
@@ -337,12 +337,12 @@ export function DamageSourcesOverview() {
       </div>
 
       <div className="grid min-w-0 lg:grid-cols-[14rem_minmax(0,1fr)]">
-        <nav aria-label="伤害类型" className="border-b border-zinc-700 bg-[#0e1113] lg:border-r lg:border-b-0">
-          <div className="hidden px-4 py-3 text-xs font-semibold text-zinc-500 lg:block">伤害类型</div>
+        <nav aria-label="伤害类型" className="border-b border-line bg-surface-1 lg:border-r lg:border-b-0">
+          <div className="hidden px-4 py-3 text-xs font-semibold text-foreground-subtle lg:block">伤害类型</div>
           <div className="grid max-w-full grid-cols-2 gap-2 px-4 py-3 sm:grid-cols-3 lg:block lg:space-y-4 lg:px-2 lg:pb-4 lg:pt-0">
             {families.map((family) => (
               <div key={family} className="contents lg:block">
-                <p className="hidden px-2 pb-1 text-[11px] font-semibold text-zinc-600 lg:block">{family}</p>
+                <p className="hidden px-2 pb-1 text-[11px] font-semibold text-foreground-faint lg:block">{family}</p>
                 <div className="contents lg:block">
                   {DAMAGE_TYPES.filter((type) => type.family === family).map((type) => {
                     const Icon = type.icon;
@@ -356,7 +356,7 @@ export function DamageSourcesOverview() {
                         className={`flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:w-full ${
                           active
                             ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
-                            : "border-zinc-700 bg-zinc-900/65 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800"
+                            : "border-line bg-surface-2/80 text-foreground-secondary hover:border-line-active hover:bg-surface-3"
                         }`}
                       >
                         <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
@@ -371,23 +371,23 @@ export function DamageSourcesOverview() {
           </div>
         </nav>
 
-        <div className="min-w-0 bg-[#111416]">
-          <div className="grid gap-3 border-b border-zinc-700 px-4 py-4 sm:px-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center">
+        <div className="min-w-0 bg-surface-1">
+          <div className="grid gap-3 border-b border-line px-4 py-4 sm:px-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center">
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="text-lg font-bold text-zinc-100">{selectedType.label}</h3>
+                <h3 className="text-lg font-bold text-foreground">{selectedType.label}</h3>
                 <code className="font-mono text-xs text-amber-200">{selectedType.code}</code>
               </div>
-              <p className="mt-1 text-sm leading-5 text-zinc-400">{selectedType.summary}</p>
+              <p className="mt-1 text-sm leading-5 text-foreground-muted">{selectedType.summary}</p>
             </div>
-            <dl className="grid grid-cols-2 divide-x divide-zinc-700 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950/50 text-center">
+            <dl className="grid grid-cols-2 divide-x divide-line overflow-hidden rounded-lg border border-line bg-surface-inset/50 text-center">
               <div className="px-4 py-2">
-                <dt className="text-[10px] font-semibold text-zinc-500">当前条目</dt>
-                <dd className="mt-0.5 font-mono text-sm font-bold text-zinc-100">{visibleRows.length}</dd>
+                <dt className="text-[10px] font-semibold text-foreground-subtle">当前条目</dt>
+                <dd className="mt-0.5 font-mono text-sm font-bold text-foreground">{visibleRows.length}</dd>
               </div>
               <div className="px-4 py-2">
-                <dt className="text-[10px] font-semibold text-zinc-500">分类族</dt>
-                <dd className="mt-0.5 text-sm font-semibold text-zinc-200">{selectedType.family}</dd>
+                <dt className="text-[10px] font-semibold text-foreground-subtle">分类族</dt>
+                <dd className="mt-0.5 text-sm font-semibold text-foreground-secondary">{selectedType.family}</dd>
               </div>
             </dl>
           </div>
@@ -401,9 +401,9 @@ export function DamageSourcesOverview() {
                 {DAMAGE_TYPES.map(({ id }) => <col key={id} />)}
               </colgroup>
               <thead>
-                <tr className="bg-zinc-950/65 text-xs text-zinc-400">
-                  <th scope="col" className="border-r border-b border-zinc-700 px-3 py-2 text-left">名称</th>
-                  <th scope="col" className="border-r border-b border-zinc-700 px-2 py-2 text-left">类型</th>
+                <tr className="bg-surface-inset/70 text-xs text-foreground-muted">
+                  <th scope="col" className="border-r border-b border-line px-3 py-2 text-left">名称</th>
+                  <th scope="col" className="border-r border-b border-line px-2 py-2 text-left">类型</th>
                   {DAMAGE_TYPES.map((type) => (
                     <th
                       key={type.id}
@@ -411,7 +411,7 @@ export function DamageSourcesOverview() {
                       className={`border-r border-b px-2 py-2 text-center font-semibold last:border-r-0 ${
                         type.id === selectedType.id
                           ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
-                          : "border-zinc-700 text-zinc-300"
+                          : "border-line text-foreground-secondary"
                       }`}
                     >
                       <button
@@ -427,16 +427,16 @@ export function DamageSourcesOverview() {
               </thead>
               <tbody>
                 {visibleRows.map((row) => (
-                  <tr key={row.id} className="bg-[#111416] hover:bg-zinc-800/35">
-                    <th scope="row" className="border-r border-b border-zinc-800 px-3 py-2 text-left font-semibold text-zinc-100">
+                  <tr key={row.id} className="bg-surface-1 hover:bg-surface-3/40">
+                    <th scope="row" className="border-r border-b border-line-subtle px-3 py-2 text-left font-semibold text-foreground">
                       {row.label}
-                      <span className="mt-0.5 block font-mono text-[10px] font-normal text-zinc-500">{row.entry}</span>
+                      <span className="mt-0.5 block font-mono text-[10px] font-normal text-foreground-subtle">{row.entry}</span>
                     </th>
-                    <td className="border-r border-b border-zinc-800 px-2 py-2 text-xs text-zinc-400">{KIND_LABELS[row.kind]}</td>
+                    <td className="border-r border-b border-line-subtle px-2 py-2 text-xs text-foreground-muted">{KIND_LABELS[row.kind]}</td>
                     {DAMAGE_TYPES.map((type) => (
                       <td
                         key={type.id}
-                        className={`border-r border-b border-zinc-800 px-1 py-3 text-center last:border-r-0 ${
+                        className={`border-r border-b border-line-subtle px-1 py-3 text-center last:border-r-0 ${
                           type.id === selectedType.id ? "bg-amber-500/[0.045]" : ""
                         }`}
                       >
@@ -453,14 +453,14 @@ export function DamageSourcesOverview() {
             {visibleRows.map((row) => (
               <article
                 key={row.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-lg border border-zinc-700 bg-zinc-900/45 px-3 py-3"
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-lg border border-line bg-surface-2/60 px-3 py-3"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="font-semibold text-zinc-100">{row.label}</h4>
-                    <span className="rounded-md border border-zinc-700 bg-zinc-900 px-1.5 py-0.5 text-[10px] text-zinc-400">{KIND_LABELS[row.kind]}</span>
+                    <h4 className="font-semibold text-foreground">{row.label}</h4>
+                    <span className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-foreground-muted">{KIND_LABELS[row.kind]}</span>
                   </div>
-                  <p className="mt-1 break-words font-mono text-[11px] leading-5 text-zinc-500">{row.entry}</p>
+                  <p className="mt-1 break-words font-mono text-[11px] leading-5 text-foreground-subtle">{row.entry}</p>
                 </div>
                 <CoverageMark status={row.coverage[selectedType.id]} />
               </article>
@@ -468,12 +468,12 @@ export function DamageSourcesOverview() {
           </div>
 
           {visibleRows.length === 0 && (
-            <div className="px-4 py-12 text-center text-sm text-zinc-500">没有匹配的条目</div>
+            <div className="px-4 py-12 text-center text-sm text-foreground-subtle">没有匹配的条目</div>
           )}
         </div>
       </div>
 
-      <footer className="border-t border-zinc-700 bg-zinc-950/55 px-4 py-3 text-xs leading-5 text-zinc-500 sm:px-5">
+      <footer className="border-t border-line bg-surface-inset/50 px-4 py-3 text-xs leading-5 text-foreground-subtle sm:px-5">
         这版只确认界面样式。覆盖状态暂作排版示例，正式数据会在后续接入。
       </footer>
     </section>

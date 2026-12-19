@@ -124,7 +124,7 @@ function OverlimitCardItem({
         <span className="sr-only">品质：{qualityStyle.label}</span>
         <div aria-hidden="true" className={`h-1 w-full ${qualityStyle.bar}`} />
         <div
-          className="flow-root min-h-11 border-b border-zinc-700/80 px-2 py-2"
+          className="flow-root min-h-11 border-b border-line/80 px-2 py-2"
         >
           {/* Reserve the badges' intrinsic size without nesting links inside the card link. */}
           {factorLabels.length > 0 && (
@@ -165,10 +165,10 @@ function OverlimitCardItem({
             />
           </div>
 
-          <h3 className={`text-center text-base font-semibold leading-6 text-white sm:text-lg ${hasThreeEffectRows ? "mt-0" : "mt-4"}`}>
+          <h3 className={`text-center text-base font-semibold leading-6 text-foreground-strong sm:text-lg ${hasThreeEffectRows ? "mt-0" : "mt-4"}`}>
             {card.name}
           </h3>
-          <p className="mt-2 whitespace-pre-line break-words text-center text-[13px] leading-5 text-zinc-300">
+          <p className="mt-2 whitespace-pre-line break-words text-center text-[13px] leading-5 text-foreground-secondary">
             {renderInlineDescription(card.description)}
           </p>
         </div>
@@ -410,8 +410,8 @@ export default function OverlimitPageClient({
     <>
       <OverlimitVersionNavigation versions={versions} activePath={basePath} />
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-white">{title}</h1>
-        {subtitle && <p className="mt-3 text-sm leading-6 text-zinc-400">{subtitle}</p>}
+        <h1 className="text-3xl font-bold text-foreground-strong">{title}</h1>
+        {subtitle && <p className="mt-3 text-sm leading-6 text-foreground-muted">{subtitle}</p>}
       </header>
 
       <nav
@@ -429,8 +429,8 @@ export default function OverlimitPageClient({
               onClick={() => void selectModule(module.id)}
               className={`min-h-11 touch-manipulation rounded border px-4 py-2 text-base font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                 active
-                  ? "border-zinc-400 bg-zinc-600 text-white"
-                  : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-700 hover:text-white"
+                  ? "border-line-active bg-surface-active text-foreground-strong"
+                  : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
               }`}
             >
               {module.label}
@@ -447,14 +447,14 @@ export default function OverlimitPageClient({
             className="outline-none"
           >
         <h2 className="sr-only">卡片图鉴</h2>
-        <div className="mb-8 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
+        <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
           <div role="search" className="relative mb-6 max-w-xl">
             <label htmlFor="overlimit-search" className="sr-only">
               搜索卡片
             </label>
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle"
             />
             <input
               id="overlimit-search"
@@ -462,7 +462,7 @@ export default function OverlimitPageClient({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="搜索卡片名称、效果或词条"
-              className="min-h-11 w-full rounded border border-zinc-700 bg-zinc-900/80 py-2 pl-10 pr-11 text-base text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus-visible:border-zinc-400 focus-visible:underline"
+              className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus-visible:border-line-strong focus-visible:underline"
             />
             {query && (
               <button
@@ -470,7 +470,7 @@ export default function OverlimitPageClient({
                 onClick={() => setQuery("")}
                 aria-label="清空搜索"
                 title="清空搜索"
-                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
                 <X aria-hidden="true" className="h-4 w-4" /><span className="sr-only">清空搜索</span>
               </button>
@@ -479,7 +479,7 @@ export default function OverlimitPageClient({
 
           <div className="mb-5 grid gap-x-6 gap-y-4 lg:grid-cols-3">
           <fieldset>
-            <legend className="mb-3 text-lg font-semibold text-zinc-300">
+            <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               卡片品质
             </legend>
             <div className="grid max-w-md grid-cols-3 gap-2">
@@ -495,7 +495,7 @@ export default function OverlimitPageClient({
                     className={`flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded border px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? style.selected
-                        : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"
+                        : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
                     }`}
                   >
                     <span
@@ -510,7 +510,7 @@ export default function OverlimitPageClient({
           </fieldset>
 
           {slotOptions.length > 0 && <fieldset>
-            <legend className="mb-3 text-lg font-semibold text-zinc-300">
+            <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               卡片槽位
             </legend>
             <div className="grid max-w-lg grid-cols-5 gap-2">
@@ -524,8 +524,8 @@ export default function OverlimitPageClient({
                     onClick={() => slotState.toggle(slot)}
                     className={`flex min-h-11 touch-manipulation items-center justify-center rounded border px-3 py-2 text-sm font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
-                        ? "border-zinc-400 bg-zinc-600 text-white"
-                        : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"
+                        ? "border-line-active bg-surface-active text-foreground-strong"
+                        : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
                     }`}
                   >
                     {slot}插
@@ -540,8 +540,8 @@ export default function OverlimitPageClient({
                   onClick={() => slotState.toggle("unknown")}
                   className={`flex min-h-11 touch-manipulation items-center justify-center whitespace-nowrap rounded border px-1.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                     selectedSlots.has("unknown")
-                      ? "border-zinc-400 bg-zinc-600 text-white"
-                      : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"
+                      ? "border-line-active bg-surface-active text-foreground-strong"
+                      : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
                   }`}
                 >
                   无法确认
@@ -551,7 +551,7 @@ export default function OverlimitPageClient({
           </fieldset>}
 
           {existingIds && <fieldset>
-            <legend className="mb-3 text-lg font-semibold text-zinc-300">卡片来源</legend>
+            <legend className="mb-3 text-lg font-semibold text-foreground-secondary">卡片来源</legend>
             <div className="grid max-w-md grid-cols-3 gap-2">
               {([
                 { id: "all", label: "全部", count: initialCards.length },
@@ -561,8 +561,8 @@ export default function OverlimitPageClient({
                 <button key={option.id} type="button" aria-pressed={cardOrigin === option.id}
                   onClick={() => setCardOrigin(option.id)}
                   className={`flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${cardOrigin === option.id
-                    ? "border-zinc-400 bg-zinc-600 text-white"
-                    : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"}`}>
+                    ? "border-line-active bg-surface-active text-foreground-strong"
+                    : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"}`}>
                   {option.label}<span className="text-xs tabular-nums opacity-70">{option.count}</span>
                 </button>
               ))}
@@ -570,7 +570,7 @@ export default function OverlimitPageClient({
           </fieldset>}
 
           {weightOptions.length > 0 && <fieldset>
-            <legend className="mb-3 text-lg font-semibold text-zinc-300">
+            <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               抽取权重
             </legend>
             <div className="grid max-w-sm gap-1.5" style={{ gridTemplateColumns: `repeat(${Math.min(weightOptions.length, 6)}, minmax(0, 1fr))` }}>
@@ -585,8 +585,8 @@ export default function OverlimitPageClient({
                     onClick={() => weightState.toggle(weight)}
                     className={`flex min-h-10 touch-manipulation items-center justify-center rounded border px-1 py-1.5 text-xs font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
-                        ? "border-zinc-400 bg-zinc-600 text-white"
-                        : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"
+                        ? "border-line-active bg-surface-active text-foreground-strong"
+                        : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
                     }`}
                   >
                     {weight}
@@ -604,7 +604,7 @@ export default function OverlimitPageClient({
           />}
 
           <fieldset>
-            <legend className="mb-3 text-lg font-semibold text-zinc-300">
+            <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               套装词条
             </legend>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
@@ -624,7 +624,7 @@ export default function OverlimitPageClient({
                     className={`flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? "shadow-sm"
-                        : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"
+                        : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
                     }`}
                   >
                     <OverlimitBondIcon name={tag.name} className="h-4 w-4" />
@@ -637,7 +637,7 @@ export default function OverlimitPageClient({
         </div>
 
         <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
-          <div aria-live="polite" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-500">
+          <div aria-live="polite" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-foreground-subtle">
             <p>共 {filteredCards.length} 张卡片</p>
             {filteredCardsTotalWeight !== undefined && <p className="tabular-nums">
               当前筛选总权重：{filteredCardsTotalWeight}
@@ -648,7 +648,7 @@ export default function OverlimitPageClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="flex min-h-11 items-center gap-1.5 rounded px-3 text-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="flex min-h-11 items-center gap-1.5 rounded px-3 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
                 <RotateCcw aria-hidden="true" className="h-4 w-4" />
                 <span>重置筛选</span>
@@ -672,7 +672,7 @@ export default function OverlimitPageClient({
             ))}
           </div>
         ) : (
-          <div className="py-16 text-center text-zinc-500">
+          <div className="py-16 text-center text-foreground-subtle">
             没有符合条件的卡片
           </div>
         )}

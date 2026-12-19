@@ -56,8 +56,8 @@ export function FilterCheckbox({
           : highlighted
             ? "border-cyan-200/60 bg-[linear-gradient(135deg,rgba(14,165,233,0.08)_0%,rgba(24,24,27,0.96)_65%)] hover:border-cyan-200/80"
           : checked
-          ? "border-zinc-500 bg-zinc-700"
-          : "border-zinc-700 bg-zinc-800 hover:border-zinc-600"
+          ? "border-line-active bg-surface-active"
+          : "border-line bg-surface-3 hover:border-line-strong"
       }`}
     >
       <input
@@ -72,7 +72,7 @@ export function FilterCheckbox({
             ? textColorClass
             : highlighted
               ? "font-bold text-white"
-              : "text-zinc-300"
+              : "text-foreground-secondary"
         }`}
       >
         {sprite && <SpriteIcon sprite={sprite} size={60} className="shrink-0" />}
@@ -122,7 +122,7 @@ export function FilterSection<T>({
 }: FilterSectionProps<T>) {
   return (
     <fieldset className="mb-6 min-w-0">
-      <legend className="mb-3 text-lg font-semibold text-zinc-300">
+      <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
         {title}
       </legend>
       <div className={gridClass}>

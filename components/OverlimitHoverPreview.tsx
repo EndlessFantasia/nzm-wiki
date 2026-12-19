@@ -51,15 +51,15 @@ export function OverlimitHoverPreview({
       {(card.weight !== undefined || card.applicabilityKnown !== false) &&
         <HoverPreviewPanel open={isOpen} anchorRef={anchorRef} id={tooltipId} widthClassName="w-[min(13rem,calc(100vw-2rem))]">
             {card.weight !== undefined && <div className="flex items-center justify-between gap-3 px-2 py-3">
-              <div className="text-xs font-medium text-zinc-400">
+              <div className="text-xs font-medium text-foreground-muted">
                 抽取权重
               </div>
               <strong className="text-sm font-semibold tabular-nums text-[#e2c38b]">
                 {card.weight}
               </strong>
             </div>}
-            {card.applicabilityKnown !== false && <div className="border-t border-white/10 px-2 py-3">
-              <div className="mb-2.5 text-xs font-medium text-zinc-400">
+            {card.applicabilityKnown !== false && <div className="border-t border-line-subtle px-2 py-3">
+              <div className="mb-2.5 text-xs font-medium text-foreground-muted">
                 适用武器
               </div>
               <OverlimitWeaponApplicability

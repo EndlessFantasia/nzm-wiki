@@ -66,7 +66,7 @@ export default async function TagPage({
         className={`px-2 py-0.5 text-xs rounded transition-colors ${
           t === decodedTag
             ? "bg-blue-600 text-white"
-            : "bg-zinc-700 text-zinc-300 hover:bg-zinc-600"
+            : "bg-surface-3 text-foreground-secondary hover:bg-surface-hover"
         }`}
       >
         {t}
@@ -79,14 +79,14 @@ export default async function TagPage({
       <div className="flex items-center gap-2 mb-6">
         <Link
           href="/posts"
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 text-foreground-muted hover:text-foreground-strong transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span className="text-2xl font-bold text-white">文章归档</span>
+          <span className="text-2xl font-bold text-foreground-strong">文章归档</span>
         </Link>
-        <span className="text-zinc-600 text-xl">/</span>
-        <span className="text-xl text-zinc-300">{decodedTag}</span>
-        <span className="text-zinc-500 text-sm">({filteredPosts.length})</span>
+        <span className="text-foreground-faint text-xl">/</span>
+        <span className="text-xl text-foreground-secondary">{decodedTag}</span>
+        <span className="text-foreground-subtle text-sm">({filteredPosts.length})</span>
       </div>
       <ul className="space-y-3">
         {filteredPosts.map((post) => (
@@ -94,7 +94,7 @@ export default async function TagPage({
             {renderTags(post.tag)}
             <Link
               href={`/posts/${post.slug}`}
-              className="text-zinc-300 hover:text-white transition-colors"
+              className="text-foreground-secondary hover:text-foreground-strong transition-colors"
             >
               {post.title || post.slug}
             </Link>

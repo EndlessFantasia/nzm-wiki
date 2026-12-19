@@ -73,7 +73,7 @@ export default async function WeaponDetailPage({
   if (!document) {
     return (
       <div className="mx-auto max-w-3xl py-6">
-        <p className="text-zinc-500">武器不存在</p>
+        <p className="text-foreground-subtle">武器不存在</p>
       </div>
     );
   }

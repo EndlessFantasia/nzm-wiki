@@ -141,7 +141,7 @@ function AssetIcon({
     return (
       <div
         aria-hidden="true"
-        className={`flex shrink-0 items-center justify-center rounded border border-zinc-700 bg-zinc-950 text-zinc-600 ${className}`}
+        className={`flex shrink-0 items-center justify-center rounded border border-line bg-surface-inset text-foreground-faint ${className}`}
         style={{ width: size, height: size }}
       >
         <CircleDashed className="h-5 w-5" />
@@ -154,7 +154,7 @@ function AssetIcon({
       alt={alt}
       width={size}
       height={size}
-      className={`shrink-0 rounded border border-zinc-700 bg-zinc-950 object-contain ${className}`}
+      className={`shrink-0 rounded border border-line bg-surface-inset object-contain ${className}`}
     />
   );
 }
@@ -173,62 +173,62 @@ function DamageRow({ damage }: { damage: SummonDamageView }) {
       : undefined;
 
   return (
-    <div className="grid min-w-0 gap-2 border-t border-zinc-800/80 px-3 py-2 first:border-t-0 lg:grid-cols-[minmax(8.5rem,1.15fr)_minmax(7rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(18rem,2fr)] lg:items-start lg:gap-3 lg:px-4">
+    <div className="grid min-w-0 gap-2 border-t border-line-subtle px-3 py-2 first:border-t-0 lg:grid-cols-[minmax(8.5rem,1.15fr)_minmax(7rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(18rem,2fr)] lg:items-start lg:gap-3 lg:px-4">
       <div className="min-w-0">
-        <p className="m-0 text-sm font-semibold leading-5 text-zinc-100">{damage.name}</p>
-        <p className="m-0 mt-0.5 text-xs leading-4 text-zinc-500">
+        <p className="m-0 text-sm font-semibold leading-5 text-foreground">{damage.name}</p>
+        <p className="m-0 mt-0.5 text-xs leading-4 text-foreground-subtle">
           {settlementLabel(damage.settlements)}
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-1.5 lg:block">
-        <div className="rounded bg-zinc-950/55 px-2 py-1.5 lg:bg-transparent lg:p-0">
-          <span className="text-[11px] text-zinc-500 lg:hidden">单次白值</span>
-          <p className="m-0 text-base font-semibold leading-5 tabular-nums text-zinc-100">
+        <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:bg-transparent lg:p-0">
+          <span className="text-[11px] text-foreground-subtle lg:hidden">单次白值</span>
+          <p className="m-0 text-base font-semibold leading-5 tabular-nums text-foreground">
             {formatBaseDamage(damage.baseDamage)}
           </p>
           {damage.coefficient !== undefined && (
-            <p className="m-0 text-[11px] leading-4 text-zinc-500">
+            <p className="m-0 text-[11px] leading-4 text-foreground-subtle">
               {formatCoefficient(damage.coefficient, damage.attackStatLabel)}
             </p>
           )}
         </div>
-        <div className="rounded bg-zinc-950/55 px-2 py-1.5 lg:hidden">
-          <span className="text-[11px] text-zinc-500">节奏</span>
-          <p className="m-0 text-xs font-medium leading-5 text-zinc-200">{rateText}</p>
+        <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:hidden">
+          <span className="text-[11px] text-foreground-subtle">节奏</span>
+          <p className="m-0 text-xs font-medium leading-5 text-foreground-secondary">{rateText}</p>
           {shotIntervalText && (
-            <p className="m-0 text-[11px] leading-4 text-zinc-500">{shotIntervalText}</p>
+            <p className="m-0 text-[11px] leading-4 text-foreground-subtle">{shotIntervalText}</p>
           )}
         </div>
       </div>
 
       <div className="hidden min-w-0 lg:block">
-        <p className="m-0 text-xs font-medium leading-5 text-zinc-200">{rateText}</p>
+        <p className="m-0 text-xs font-medium leading-5 text-foreground-secondary">{rateText}</p>
         {shotIntervalText && (
-          <p className="m-0 text-[11px] leading-4 text-zinc-500">{shotIntervalText}</p>
+          <p className="m-0 text-[11px] leading-4 text-foreground-subtle">{shotIntervalText}</p>
         )}
       </div>
 
       <div className="grid grid-cols-2 gap-1.5 text-xs lg:block">
         <div>
-          <span className="text-zinc-500">元素 </span>
-          <span className="text-zinc-200">{damage.element ?? "未知"}</span>
+          <span className="text-foreground-subtle">元素 </span>
+          <span className="text-foreground-secondary">{damage.element ?? "未知"}</span>
         </div>
         <div>
-          <span className="text-zinc-500">暴击/弱点 </span>
-          <span className="text-zinc-200">
+          <span className="text-foreground-subtle">暴击/弱点 </span>
+          <span className="text-foreground-secondary">
             {damage.enableCritical ? "可" : "不可"} / {damage.enableWeakness ? "可" : "不可"}
           </span>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-4 text-zinc-400">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[11px] leading-4 text-foreground-muted">
         <MultiplierBadges relations={damage.multiplierRelations} variant="catalog-compact" />
         {damage.multiplierRelations.length === 0 && (
-          <span className="text-zinc-600">暂无可确定乘区</span>
+          <span className="text-foreground-faint">暂无可确定乘区</span>
         )}
         {damage.note && <span>{damage.note}</span>}
-        {damage.rate?.note && <span className="text-zinc-500">{damage.rate.note}</span>}
+        {damage.rate?.note && <span className="text-foreground-subtle">{damage.rate.note}</span>}
         {damage.sourceHref && (
           <Link
             href={damage.sourceHref}
@@ -246,11 +246,11 @@ function DamageRow({ damage }: { damage: SummonDamageView }) {
 function DamageSection({ entry }: { entry: SummonCatalogEntryView }) {
   return (
     <section aria-labelledby={`damage-title-${entry.id}`} className="mt-4">
-      <h3 id={`damage-title-${entry.id}`} className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+      <h3 id={`damage-title-${entry.id}`} className="m-0 mb-2 text-sm font-semibold text-foreground">
         伤害与攻击节奏
       </h3>
-      <div className="overflow-hidden rounded-md border border-zinc-800 bg-zinc-900/35">
-        <div className="hidden grid-cols-[minmax(8.5rem,1.15fr)_minmax(7rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(18rem,2fr)] gap-3 bg-zinc-950/70 px-4 py-2 text-[11px] font-medium text-zinc-500 lg:grid">
+      <div className="overflow-hidden rounded-md border border-line-subtle bg-surface-2/50">
+        <div className="hidden grid-cols-[minmax(8.5rem,1.15fr)_minmax(7rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(18rem,2fr)] gap-3 bg-surface-inset/70 px-4 py-2 text-[11px] font-medium text-foreground-subtle lg:grid">
           <span>伤害</span>
           <span>单次白值</span>
           <span>间隔 / 射速</span>
@@ -278,7 +278,7 @@ function MechanicCard({
   return (
     <article
       id={`summon-${entryId}-${mechanic.id}`}
-      className="scroll-mt-24 rounded-md border border-zinc-800 bg-zinc-950/35 p-3 target:border-cyan-700/70 target:bg-cyan-950/15"
+      className="scroll-mt-24 rounded-md border border-line-subtle bg-surface-inset/40 p-3 target:border-cyan-700/70 target:bg-cyan-950/15"
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
@@ -287,9 +287,9 @@ function MechanicCard({
           )}
           <div className="min-w-0">
           {!hideHeading && (
-            <h4 className="m-0 text-sm font-semibold leading-5 text-zinc-100">{mechanic.name}</h4>
+            <h4 className="m-0 text-sm font-semibold leading-5 text-foreground">{mechanic.name}</h4>
           )}
-          <p className={`m-0 text-xs leading-5 text-zinc-300 ${hideHeading ? "" : "mt-1"}`}>{mechanic.summary}</p>
+          <p className={`m-0 text-xs leading-5 text-foreground-secondary ${hideHeading ? "" : "mt-1"}`}>{mechanic.summary}</p>
           </div>
         </div>
         {mechanic.link && (
@@ -297,7 +297,7 @@ function MechanicCard({
             href={mechanic.link.href}
             title={mechanic.link.label}
             aria-label={mechanic.link.label}
-            className="relative inline-flex min-h-8 shrink-0 items-center gap-1 rounded border border-zinc-700 bg-zinc-900 px-2 text-[11px] text-zinc-300 after:absolute after:-inset-2 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="relative inline-flex min-h-8 shrink-0 items-center gap-1 rounded border border-line bg-surface-2 px-2 text-[11px] text-foreground-secondary after:absolute after:-inset-2 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             详情
             <ChevronRight aria-hidden="true" className="h-3 w-3" />
@@ -305,23 +305,23 @@ function MechanicCard({
         )}
       </div>
       {hasMore && (
-        <details className="mt-2 border-t border-zinc-800/80 pt-1">
-          <summary className="flex min-h-9 w-fit cursor-pointer select-none items-center text-[11px] text-zinc-500 hover:text-zinc-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+        <details className="mt-2 border-t border-line-subtle pt-1">
+          <summary className="flex min-h-9 w-fit cursor-pointer select-none items-center text-[11px] text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
             数值与补充
           </summary>
           {mechanic.facts && mechanic.facts.length > 0 && (
             <dl className="grid grid-cols-2 gap-1.5 pb-2 sm:grid-cols-4">
               {mechanic.facts.map((fact) => (
-                <div key={`${fact.label}:${fact.value}`} className="rounded bg-zinc-900/70 px-2 py-1.5">
-                  <dt className="text-[10px] leading-4 text-zinc-500">{fact.label}</dt>
-                  <dd className="m-0 text-xs font-medium leading-5 text-zinc-200">{fact.value}</dd>
-                  {fact.note && <p className="m-0 text-[10px] leading-4 text-zinc-600">{fact.note}</p>}
+                <div key={`${fact.label}:${fact.value}`} className="rounded bg-surface-2/80 px-2 py-1.5">
+                  <dt className="text-[10px] leading-4 text-foreground-subtle">{fact.label}</dt>
+                  <dd className="m-0 text-xs font-medium leading-5 text-foreground-secondary">{fact.value}</dd>
+                  {fact.note && <p className="m-0 text-[10px] leading-4 text-foreground-faint">{fact.note}</p>}
                 </div>
               ))}
             </dl>
           )}
           {mechanic.details?.map((detail) => (
-            <p key={detail} className="m-0 border-t border-zinc-800/60 py-1.5 text-xs leading-5 text-zinc-500 first:border-t-0">
+            <p key={detail} className="m-0 border-t border-line-subtle py-1.5 text-xs leading-5 text-foreground-subtle first:border-t-0">
               {detail}
             </p>
           ))}
@@ -336,15 +336,15 @@ function BuffCard({ buff }: { buff: SummonBuffView }) {
   return (
     <Link
       href={buff.href}
-      className="group relative flex min-w-0 gap-2.5 rounded-md border border-zinc-800 bg-zinc-950/35 p-2.5 hover:border-cyan-800 hover:bg-cyan-950/10 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+      className="group relative flex min-w-0 gap-2.5 rounded-md border border-line-subtle bg-surface-inset/40 p-2.5 hover:border-cyan-800 hover:bg-cyan-950/10 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
     >
       <AssetIcon src={buff.icon} alt="" size={36} className="h-9 w-9" />
       <div className="min-w-0 flex-1">
         <div className={`-mt-0.5 min-w-0 leading-4 ${hasMultiplierRelations ? "pr-20" : ""}`}>
-          <span className="text-xs font-semibold leading-4 text-zinc-200 group-hover:text-cyan-200">{buff.name}</span>
+          <span className="text-xs font-semibold leading-4 text-foreground-secondary group-hover:text-cyan-200">{buff.name}</span>
         </div>
-        <p className="m-0 line-clamp-2 text-[11px] leading-4 text-zinc-500">{buff.note ?? buff.summary}</p>
-        <span className="mt-1 block text-[10px] text-zinc-600">{buff.durationLabel}</span>
+        <p className="m-0 line-clamp-2 text-[11px] leading-4 text-foreground-subtle">{buff.note ?? buff.summary}</p>
+        <span className="mt-1 block text-[10px] text-foreground-faint">{buff.durationLabel}</span>
       </div>
       {hasMultiplierRelations && (
         <div className="absolute right-2.5 top-2.5 flex flex-wrap items-center justify-end gap-1">
@@ -364,23 +364,23 @@ function BuffCard({ buff }: { buff: SummonBuffView }) {
 
 function PerkCard({ perk }: { perk: SummonPerkView }) {
   return (
-    <article className="group flex min-w-0 gap-2.5 rounded-md border border-zinc-800 bg-zinc-950/35 p-2.5 hover:border-violet-800 hover:bg-violet-950/10 lg:h-full">
+    <article className="group flex min-w-0 gap-2.5 rounded-md border border-line-subtle bg-surface-inset/40 p-2.5 hover:border-violet-800 hover:bg-violet-950/10 lg:h-full">
       <AssetIcon src={perk.icon} alt="" size={36} className="h-9 w-9" />
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-start justify-between gap-2">
           <div className="flex min-w-0 flex-wrap items-center gap-1.5">
             <Link
               href={perk.href}
-              className="inline-flex min-w-0 items-center text-xs font-semibold leading-4 text-zinc-200 group-hover:text-violet-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+              className="inline-flex min-w-0 items-center text-xs font-semibold leading-4 text-foreground-secondary group-hover:text-violet-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
             >
               {perk.name}
             </Link>
-            <span className="shrink-0 text-[10px] text-zinc-600">{perk.slot} 号槽</span>
+            <span className="shrink-0 text-[10px] text-foreground-faint">{perk.slot} 号槽</span>
           </div>
           <MultiplierBadges relations={perk.multiplierRelations} variant="catalog-compact" className="shrink-0 justify-end" />
         </div>
         {perk.description && (
-          <p className="m-0 line-clamp-2 text-[11px] leading-4 text-zinc-500">{perk.description}</p>
+          <p className="m-0 line-clamp-2 text-[11px] leading-4 text-foreground-subtle">{perk.description}</p>
         )}
       </div>
     </article>
@@ -391,14 +391,14 @@ function TalentRow({ talent }: { talent: SummonTalentView }) {
   return (
     <Link
       href={talent.href}
-      className="group flex min-w-0 items-start gap-2.5 border-t border-zinc-800/70 py-2 first:border-t-0 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+      className="group flex min-w-0 items-start gap-2.5 border-t border-line-subtle py-2 first:border-t-0 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
     >
       <AssetIcon src={talent.icon} alt="" size={32} className="h-8 w-8" />
       <div className="min-w-0 flex-1">
-        <p className="m-0 text-xs font-medium leading-5 text-zinc-300 group-hover:text-violet-200">{talent.name}</p>
-        <p className="m-0 line-clamp-2 text-[11px] leading-4 text-zinc-600">{talent.descriptions[0]}</p>
+        <p className="m-0 text-xs font-medium leading-5 text-foreground-secondary group-hover:text-violet-200">{talent.name}</p>
+        <p className="m-0 line-clamp-2 text-[11px] leading-4 text-foreground-faint">{talent.descriptions[0]}</p>
       </div>
-      <span className="mt-1 text-[10px] text-zinc-700">{talent.id}</span>
+      <span className="mt-1 text-[10px] text-foreground-faint">{talent.id}</span>
     </Link>
   );
 }
@@ -411,7 +411,7 @@ function RelatedSection({ entry }: { entry: SummonCatalogEntryView }) {
     <section className={`mt-4 grid min-w-0 gap-3 ${hasCards && entry.talents.length > 0 ? "lg:grid-cols-2" : "grid-cols-1"}`}>
       {hasCards && (
         <div className="min-w-0">
-          <h3 className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+          <h3 className="m-0 mb-2 text-sm font-semibold text-foreground">
             Buff 与专属插件
           </h3>
           {entry.perkSelectionNote && (
@@ -427,13 +427,13 @@ function RelatedSection({ entry }: { entry: SummonCatalogEntryView }) {
       )}
       {entry.talents.length > 0 && (
         <div className="min-w-0">
-          <h3 className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+          <h3 className="m-0 mb-2 text-sm font-semibold text-foreground">
             S3 天赋链
           </h3>
-          <details className="rounded-md border border-zinc-800 bg-zinc-950/35 px-3">
-            <summary className="flex min-h-10 cursor-pointer select-none items-center justify-between gap-2 text-xs font-medium text-zinc-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+          <details className="rounded-md border border-line-subtle bg-surface-inset/40 px-3">
+            <summary className="flex min-h-10 cursor-pointer select-none items-center justify-between gap-2 text-xs font-medium text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
               查看 {entry.talents.length} 个已发布节点
-              <span className="text-[10px] text-zinc-600">S3</span>
+              <span className="text-[10px] text-foreground-faint">S3</span>
             </summary>
             <div className="pb-2">
               {entry.talents.map((talent) => <TalentRow key={`${talent.kind}:${talent.id}`} talent={talent} />)}
@@ -467,27 +467,27 @@ function SummonEntry({
   return (
     <article
       id={`summon-${entry.id}`}
-      className={`scroll-mt-24 overflow-hidden rounded-lg border bg-zinc-900/30 transition-colors duration-200 target:border-cyan-600/70 target:bg-cyan-950/10 motion-reduce:transition-none ${
-        linked ? "border-cyan-700/70 bg-cyan-950/10" : "border-zinc-800"
+      className={`scroll-mt-24 overflow-hidden rounded-lg border bg-surface-2/50 transition-colors duration-200 target:border-cyan-600/70 target:bg-cyan-950/10 motion-reduce:transition-none ${
+        linked ? "border-cyan-700/70 bg-cyan-950/10" : "border-line-subtle"
       }`}
     >
-      <header className={`flex min-w-0 flex-col gap-3 border-b bg-zinc-950/45 p-3 transition-colors duration-200 sm:flex-row sm:items-start sm:p-4 motion-reduce:transition-none ${expanded ? "border-zinc-800" : "border-transparent"}`}>
+      <header className={`flex min-w-0 flex-col gap-3 border-b bg-surface-inset/50 p-3 transition-colors duration-200 sm:flex-row sm:items-start sm:p-4 motion-reduce:transition-none ${expanded ? "border-line-subtle" : "border-transparent"}`}>
         <div className="flex min-w-0 items-start gap-3">
           <AssetIcon src={entry.icon} alt={entry.name} size={64} className="h-14 w-14 sm:h-16 sm:w-16" />
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
-              <h2 className="m-0 text-base font-bold leading-6 text-zinc-50 sm:text-lg">{entry.name}</h2>
+              <h2 className="m-0 text-base font-bold leading-6 text-foreground-strong sm:text-lg">{entry.name}</h2>
               <span className={`rounded border px-2 py-0.5 text-[11px] ${KIND_STYLES[entry.kind]}`}>
                 {entry.kindLabel}
               </span>
             </div>
-            <p className="m-0 mt-1.5 max-w-4xl text-sm leading-5 text-zinc-300">{entry.summary}</p>
+            <p className="m-0 mt-1.5 max-w-4xl text-sm leading-5 text-foreground-secondary">{entry.summary}</p>
           </div>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <Link
             href={entry.source.href}
-            className="relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 text-xs font-medium text-zinc-300 after:absolute after:-inset-1 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9"
+            className="relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded border border-line bg-surface-2 px-3 text-xs font-medium text-foreground-secondary after:absolute after:-inset-1 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9"
           >
             {entry.source.label}
             <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
@@ -499,7 +499,7 @@ function SummonEntry({
             aria-controls={`summon-details-${entry.id}`}
             className={`inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9 motion-reduce:transition-none ${
               expanded
-                ? "border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-cyan-700 hover:text-cyan-200"
+                ? "border-line bg-surface-2 text-foreground-secondary hover:border-cyan-700 hover:text-cyan-200"
                 : "border-cyan-500/75 bg-cyan-950/80 text-cyan-100 hover:border-cyan-400 hover:bg-cyan-900/60"
             }`}
           >
@@ -525,17 +525,17 @@ function SummonEntry({
       >
         <div className="min-h-0 overflow-hidden">
           <div className={`p-3 transition-transform duration-300 sm:p-4 motion-reduce:transform-none motion-reduce:transition-none ${expanded ? "translate-y-0" : "-translate-y-1"}`}>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-zinc-800 bg-zinc-800 sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line-subtle bg-surface-3 sm:grid-cols-3 lg:grid-cols-6">
           {facts.map(({ label, value }) => (
-            <div key={label} className="min-w-0 bg-zinc-950/75 px-2.5 py-2">
-              <dt className="text-[10px] leading-4 text-zinc-600">{label}</dt>
-              <dd className="m-0 mt-0.5 break-words text-xs leading-5 text-zinc-300">{value}</dd>
+            <div key={label} className="min-w-0 bg-surface-inset/80 px-2.5 py-2">
+              <dt className="text-[10px] leading-4 text-foreground-faint">{label}</dt>
+              <dd className="m-0 mt-0.5 break-words text-xs leading-5 text-foreground-secondary">{value}</dd>
             </div>
           ))}
         </dl>
 
         <section className="mt-4" aria-labelledby={`mechanics-title-${entry.id}`}>
-          <h3 id={`mechanics-title-${entry.id}`} className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+          <h3 id={`mechanics-title-${entry.id}`} className="m-0 mb-2 text-sm font-semibold text-foreground">
             技能与机制
           </h3>
           <div className="grid min-w-0 gap-2 lg:grid-cols-2">
@@ -548,11 +548,11 @@ function SummonEntry({
         <DamageSection entry={entry} />
         <RelatedSection entry={entry} />
 
-        <details className="mt-4 border-t border-zinc-800/80">
-          <summary className="flex min-h-10 w-fit cursor-pointer select-none items-center text-xs text-zinc-500 hover:text-zinc-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+        <details className="mt-4 border-t border-line-subtle">
+          <summary className="flex min-h-10 w-fit cursor-pointer select-none items-center text-xs text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
             证据边界与配置说明
           </summary>
-          <ul className="m-0 space-y-1 pb-1 pl-5 text-xs leading-5 text-zinc-500">
+          <ul className="m-0 space-y-1 pb-1 pl-5 text-xs leading-5 text-foreground-subtle">
             <li>数据状态：{EVIDENCE_LABELS[entry.evidenceLevel]}</li>
             {entry.evidenceNotes.map((note) => <li key={note}>{note}</li>)}
           </ul>
@@ -566,13 +566,13 @@ function SummonEntry({
 
 function SharedSystems({ catalog }: { catalog: SummonCatalogView }) {
   return (
-    <section id="summon-shared-systems" aria-label="召唤流搭配" className="scroll-mt-24 rounded-lg border border-zinc-800 bg-zinc-900/30 p-3 sm:p-4">
+    <section id="summon-shared-systems" aria-label="召唤流搭配" className="scroll-mt-24 rounded-lg border border-line-subtle bg-surface-2/50 p-3 sm:p-4">
       <div className="grid min-w-0 gap-4 lg:grid-cols-2 lg:items-stretch">
         <div className="grid min-w-0 gap-4">
           <div className="grid gap-2">
             {catalog.sharedSystems.map((system) => (
               <div key={system.id}>
-                <h3 className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+                <h3 className="m-0 mb-2 text-sm font-semibold text-foreground">
                   {system.name}
                 </h3>
                 <MechanicCard entryId="shared" hideHeading mechanic={system} />
@@ -580,15 +580,15 @@ function SharedSystems({ catalog }: { catalog: SummonCatalogView }) {
             ))}
           </div>
           <div className="min-w-0">
-            <h3 className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+            <h3 className="m-0 mb-2 text-sm font-semibold text-foreground">
               通用 Buff
             </h3>
             <div className="grid gap-2 sm:grid-cols-2">
               {catalog.sharedBuffs.map((buff) => <BuffCard key={`${buff.target}:${buff.buffId}`} buff={buff} />)}
             </div>
             {catalog.sharedTalents.length > 0 && (
-              <details className="mt-2 rounded-md border border-zinc-800 bg-zinc-950/35 px-3">
-                <summary className="flex min-h-10 cursor-pointer select-none items-center justify-between gap-2 text-xs font-medium text-zinc-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+              <details className="mt-2 rounded-md border border-line-subtle bg-surface-inset/40 px-3">
+                <summary className="flex min-h-10 cursor-pointer select-none items-center justify-between gap-2 text-xs font-medium text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
                   相关 S3 联动
                 </summary>
                 <div className="pb-2">{catalog.sharedTalents.map((talent) => <TalentRow key={`${talent.kind}:${talent.id}`} talent={talent} />)}</div>
@@ -597,7 +597,7 @@ function SharedSystems({ catalog }: { catalog: SummonCatalogView }) {
           </div>
         </div>
         <div className="min-w-0 lg:flex lg:flex-col">
-          <h3 className="m-0 mb-2 text-sm font-semibold text-zinc-100">
+          <h3 className="m-0 mb-2 text-sm font-semibold text-foreground">
             通用召唤插件
           </h3>
           <div className="grid gap-2 sm:grid-cols-2 lg:flex-1 lg:auto-rows-fr">
@@ -691,13 +691,13 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
   }), [catalog.entries, deferredSearch, kind, summonFilters]);
 
   return (
-    <div className="not-prose my-6 min-w-0 text-zinc-200">
+    <div className="not-prose my-6 min-w-0 text-foreground-secondary">
       <nav
         aria-label="按召唤物筛选"
-        className="flex min-w-0 flex-col gap-2 rounded-lg border border-zinc-800 bg-zinc-950/55 p-2 sm:flex-row sm:items-center"
+        className="flex min-w-0 flex-col gap-2 rounded-lg border border-line-subtle bg-surface-inset/60 p-2 sm:flex-row sm:items-center"
       >
         <div className="flex shrink-0 items-center px-1">
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground-secondary">
             <ListFilter aria-hidden="true" className="h-4 w-4 text-cyan-400" />
             召唤物筛选
           </span>
@@ -725,10 +725,10 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
                 className={`inline-flex min-h-10 shrink-0 touch-manipulation items-center gap-2 rounded border px-2.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                   selected
                     ? "border-cyan-600 bg-cyan-950/45 text-cyan-200"
-                    : "border-zinc-800 bg-zinc-950/60 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                    : "border-line-subtle bg-surface-inset/60 text-foreground-muted hover:border-line hover:text-foreground-secondary"
                 }`}
               >
-                <AssetIcon src={entry.icon} alt="" size={24} className="h-6 w-6 border-zinc-800" />
+                <AssetIcon src={entry.icon} alt="" size={24} className="h-6 w-6 border-line-subtle" />
                 {entry.name}
               </button>
             );
@@ -736,23 +736,23 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
         </div>
       </nav>
 
-      <section aria-label="筛选召唤物" className="mt-3 rounded-lg border border-zinc-800 bg-zinc-950/55 p-2.5 sm:p-3">
+      <section aria-label="筛选召唤物" className="mt-3 rounded-lg border border-line-subtle bg-surface-inset/60 p-2.5 sm:p-3">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <label className="relative min-w-0 flex-1">
-            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-600" />
+            <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
             <input
               type="search"
               value={search}
               onChange={(event) => updateQuery({ sq: event.target.value, summon: null, section: null }, "")}
               placeholder="搜名称、射速、技能、Buff、插件或乘区…"
-              className="h-11 w-full rounded border border-zinc-700 bg-zinc-900 pl-9 pr-9 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-cyan-700 focus:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:h-9"
+              className="h-11 w-full rounded border border-line bg-surface-2 pl-9 pr-9 text-sm text-foreground placeholder:text-foreground-faint focus:border-cyan-700 focus:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:h-9"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => updateQuery({ sq: null }, "")}
                 aria-label="清除搜索"
-                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-zinc-500 hover:text-zinc-200 focus-visible:outline-none focus-visible:underline"
+                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline"
               >
                 <X aria-hidden="true" className="h-4 w-4" />
               </button>
@@ -767,7 +767,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
                 className={`min-h-10 shrink-0 rounded border px-3 text-xs font-medium focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9 ${
                   kind === option.value
                     ? "border-cyan-600 bg-cyan-950/45 text-cyan-200"
-                    : "border-zinc-800 bg-zinc-900 text-zinc-500 hover:border-zinc-700 hover:text-zinc-300"
+                    : "border-line-subtle bg-surface-2 text-foreground-subtle hover:border-line hover:text-foreground-secondary"
                 }`}
               >
                 {option.label}
@@ -775,7 +775,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
             ))}
           </div>
           {(search || kind !== "all" || summonFilters.size > 0) && (
-            <span className="shrink-0 text-xs text-zinc-600">{visibleEntries.length} / {catalog.entries.length}</span>
+            <span className="shrink-0 text-xs text-foreground-faint">{visibleEntries.length} / {catalog.entries.length}</span>
           )}
         </div>
       </section>
@@ -791,13 +791,13 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
           />
         ))}
         {visibleEntries.length === 0 && (
-          <div className="flex min-h-40 flex-col items-center justify-center rounded-lg border border-dashed border-zinc-800 bg-zinc-950/40 px-4 text-center">
-            <Search aria-hidden="true" className="h-6 w-6 text-zinc-700" />
-            <p className="m-0 mt-2 text-sm font-medium text-zinc-300">没有匹配的召唤物</p>
+          <div className="flex min-h-40 flex-col items-center justify-center rounded-lg border border-dashed border-line-subtle bg-surface-inset/50 px-4 text-center">
+            <Search aria-hidden="true" className="h-6 w-6 text-foreground-faint" />
+            <p className="m-0 mt-2 text-sm font-medium text-foreground-secondary">没有匹配的召唤物</p>
             <button
               type="button"
               onClick={() => updateQuery({ sq: null, "summon-kind": null, "summon-filter": null, summon: null, section: null }, "")}
-              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded border border-zinc-700 bg-zinc-900 px-3 text-xs text-zinc-300 hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded border border-line bg-surface-2 px-3 text-xs text-foreground-secondary hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
             >
               <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
               重置筛选

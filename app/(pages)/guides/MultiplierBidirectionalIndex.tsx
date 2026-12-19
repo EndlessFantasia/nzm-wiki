@@ -219,14 +219,14 @@ export function MultiplierBidirectionalIndex({ targets }: {
     <section aria-labelledby="multiplier-index-heading">
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 id="multiplier-index-heading" className="text-xl font-bold text-zinc-100">
+          <h2 id="multiplier-index-heading" className="text-xl font-bold text-foreground">
             增伤类型双向索引
           </h2>
-          <p className="mt-1 text-sm leading-6 text-zinc-400">
+          <p className="mt-1 text-sm leading-6 text-foreground-muted">
             选择乘区后，可继续按增伤类型或关键词精确过滤。
           </p>
         </div>
-        <div className="grid grid-cols-2 rounded-md border border-zinc-700 bg-zinc-900 p-1">
+        <div className="grid grid-cols-2 rounded-md border border-line bg-surface-2 p-1">
           {(
             [
               { id: "providers", label: "增伤来源", icon: Zap },
@@ -241,7 +241,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
               className={`flex min-h-11 items-center justify-center gap-2 rounded border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 sm:min-h-9 ${
                 view === id
                   ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
-                  : "border-transparent text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                  : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
               }`}
             >
               <Icon aria-hidden="true" className="h-4 w-4" />
@@ -251,8 +251,8 @@ export function MultiplierBidirectionalIndex({ targets }: {
         </div>
       </div>
 
-      <fieldset className="mb-4 rounded-lg border border-zinc-700 bg-zinc-900/55 p-3 sm:p-4">
-        <legend className="px-1 text-sm font-semibold text-zinc-100">
+      <fieldset className="mb-4 rounded-lg border border-line bg-surface-2/60 p-3 sm:p-4">
+        <legend className="px-1 text-sm font-semibold text-foreground">
           <span className="inline-flex items-center gap-2">
             <ListFilter aria-hidden="true" className="h-4 w-4 text-[color:var(--guide-accent)]" />
             筛选
@@ -260,7 +260,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
         </legend>
 
         <div>
-          <p className="mb-2 text-xs font-medium text-zinc-400">乘区</p>
+          <p className="mb-2 text-xs font-medium text-foreground-muted">乘区</p>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {INDEX_MULTIPLIER_FACTORS.map((factor) => {
               const selected = factor.id === selectedFactorId;
@@ -274,7 +274,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
                   className={`min-h-11 cursor-pointer touch-manipulation rounded-md border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                     selected
                       ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
-                      : "border-zinc-700 bg-zinc-950/45 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800 hover:text-zinc-100"
+                      : "border-line bg-surface-inset/50 text-foreground-secondary hover:border-line-active hover:bg-surface-3 hover:text-foreground"
                   }`}
                 >
                   {factor.label}
@@ -284,13 +284,13 @@ export function MultiplierBidirectionalIndex({ targets }: {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3 border-t border-zinc-800 pt-4 sm:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="mt-4 grid gap-3 border-t border-line-subtle pt-4 sm:grid-cols-[minmax(0,1fr)_15rem]">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-zinc-400">关键词</span>
+            <span className="mb-1.5 block text-xs font-medium text-foreground-muted">关键词</span>
             <span className="relative block">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle"
               />
               <input
                 type="search"
@@ -301,16 +301,16 @@ export function MultiplierBidirectionalIndex({ targets }: {
                     ? "搜索技能、插件、卡片或羁绊"
                     : "搜索武器或伤害来源"
                 }
-                className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-950/55 py-2 pl-10 pr-3 text-base text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-[color:var(--guide-accent)]"
+                className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 py-2 pl-10 pr-3 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)]"
               />
             </span>
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-zinc-400">增伤类型</span>
+            <span className="mb-1.5 block text-xs font-medium text-foreground-muted">增伤类型</span>
             <select
               value={effectiveModifier}
               onChange={(event) => updateQuery({ modifier: event.target.value })}
-              className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-950/55 px-3 py-2 text-base text-zinc-200 outline-none transition-colors focus:border-[color:var(--guide-accent)]"
+              className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
             >
               <option value="">全部类型</option>
               {modifierOptions.map((modifier) => (
@@ -324,33 +324,33 @@ export function MultiplierBidirectionalIndex({ targets }: {
       </fieldset>
 
       {modifierOptions.filter(modifier => modifier.effects.length === 0).map(modifier => (
-        <p key={modifier.id} className="mb-3 text-sm leading-6 text-zinc-400">
+        <p key={modifier.id} className="mb-3 text-sm leading-6 text-foreground-muted">
           {modifier.summary}
         </p>
       ))}
 
-      <p aria-live="polite" className="mb-2 text-xs tabular-nums text-zinc-500">
+      <p aria-live="polite" className="mb-2 text-xs tabular-nums text-foreground-subtle">
         {resultCount} 个结果
       </p>
 
       {resultCount > 0 ? (
-        <ul className="divide-y divide-zinc-800 rounded-lg border border-zinc-700 bg-zinc-900/55">
+        <ul className="divide-y divide-line-subtle rounded-lg border border-line bg-surface-2/60">
           {view === "providers"
             ? providerItems.map((item) => (
                   <li key={item.id}>
                     <Link
                       href={item.href}
-                      className="flex min-h-14 items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-zinc-800/70 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4"
+                      className="flex min-h-14 items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-surface-3/80 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4"
                     >
                       <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold text-zinc-100">
+                        <span className="block truncate text-sm font-semibold text-foreground">
                           {item.label}
                         </span>
-                        <span className="mt-0.5 block text-xs text-zinc-500">
+                        <span className="mt-0.5 block text-xs text-foreground-subtle">
                           {item.sourceTypeLabel} · {item.modifierTypeLabels}
                         </span>
                       </span>
-                      <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-zinc-500" />
+                      <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-foreground-subtle" />
                     </Link>
                   </li>
                 ))
@@ -358,23 +358,23 @@ export function MultiplierBidirectionalIndex({ targets }: {
                 <li key={target.id}>
                   <Link
                     href={target.href}
-                    className="flex min-h-14 items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-zinc-800/70 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4"
+                    className="flex min-h-14 items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-surface-3/80 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4"
                   >
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-zinc-100">
+                      <span className="block truncate text-sm font-semibold text-foreground">
                         {target.sourceLabel}
                       </span>
-                      <span className="mt-0.5 block truncate text-xs text-zinc-500">
+                      <span className="mt-0.5 block truncate text-xs text-foreground-subtle">
                         武器 · {target.label}
                       </span>
                     </span>
-                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-zinc-500" />
+                    <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-foreground-subtle" />
                   </Link>
                 </li>
               ))}
         </ul>
       ) : (
-        <div className="rounded-lg border border-dashed border-zinc-700 px-4 py-10 text-center text-sm text-zinc-500">
+        <div className="rounded-lg border border-dashed border-line px-4 py-10 text-center text-sm text-foreground-subtle">
           当前筛选下没有已核验的来源
         </div>
       )}

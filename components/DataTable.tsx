@@ -63,10 +63,10 @@ export function DataTable({ headers, align, nowrap, iconSize = 24, data }: DataT
   const nowrapSet = new Set(nowrap || []);
 
   return (
-    <div className="detail-panel detail-table not-prose my-4 overflow-x-auto rounded-xl border border-zinc-700">
+    <div className="detail-panel detail-table not-prose my-4 overflow-x-auto rounded-xl border border-line">
       <table className="w-full min-w-max text-sm">
         <thead>
-          <tr className="bg-zinc-800/80">
+          <tr className="bg-surface-3/80">
             {headers.map((header, i) => (
               <th
                 key={i}
@@ -83,7 +83,7 @@ export function DataTable({ headers, align, nowrap, iconSize = 24, data }: DataT
             return (
               <tr
                 key={rowIndex}
-                className="border-t border-zinc-700/50 bg-zinc-800/30 transition-colors hover:bg-zinc-700/30"
+                className="border-t border-line-subtle bg-surface-3/30 transition-colors hover:bg-surface-active/30"
               >
                 {cells.map((cell, cellIndex) => (
                   <td

@@ -67,7 +67,7 @@ function Avatar({
   // Fallback: 平台图标
   if (iconPath) {
     return (
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-700/50 flex-shrink-0">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-3 flex-shrink-0">
         <Image
           src={getAssetPath(iconPath)}
           alt={platform}
@@ -81,7 +81,7 @@ function Avatar({
 
   // 兜底：首字母圆圈
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-700/50 text-zinc-400 text-lg font-bold flex-shrink-0">
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-3 text-foreground-muted text-lg font-bold flex-shrink-0">
       {alt.charAt(0)}
     </div>
   );
@@ -154,7 +154,7 @@ function CoreCard({ person }: { person: CoreContributor }) {
       className={`group relative flex items-center gap-4 rounded-xl border transition-colors p-4 ${
         flair
           ? `credit-${flair} overflow-hidden`
-          : "border-zinc-800 bg-zinc-800/40 hover:bg-zinc-800/70 hover:border-zinc-700"
+          : "border-line-subtle bg-surface-2 hover:bg-surface-3/70 hover:border-line"
       }`}
     >
       {flair === "frost" && (
@@ -176,13 +176,13 @@ function CoreCard({ person }: { person: CoreContributor }) {
           href={person.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 hover:text-white transition-colors"
+          className={`inline-flex items-center gap-2 transition-colors ${flair ? "hover:text-white" : "hover:text-foreground-strong"}`}
         >
-          <span className={`font-semibold transition-colors truncate ${flair ? "credit-name" : "text-zinc-200 group-hover:text-white"}`}>
+          <span className={`font-semibold transition-colors truncate ${flair ? "credit-name" : "text-foreground-secondary group-hover:text-foreground-strong"}`}>
             {person.name}
           </span>
           <svg
-            className={`h-4 w-4 flex-shrink-0 transition-colors ${flair ? "credit-link-icon" : "text-zinc-500 group-hover:text-zinc-300"}`}
+            className={`h-4 w-4 flex-shrink-0 transition-colors ${flair ? "credit-link-icon" : "text-foreground-subtle group-hover:text-foreground-secondary"}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -196,7 +196,7 @@ function CoreCard({ person }: { person: CoreContributor }) {
           </svg>
         </a>
         {hasDesc && (
-          <p className={`text-sm transition-colors mt-0.5 ${flair ? "credit-desc" : "text-zinc-400 group-hover:text-zinc-300"}`}>
+          <p className={`text-sm transition-colors mt-0.5 ${flair ? "credit-desc" : "text-foreground-muted group-hover:text-foreground-secondary"}`}>
             {person.description}
           </p>
         )}
@@ -205,7 +205,7 @@ function CoreCard({ person }: { person: CoreContributor }) {
             href={person.extraLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-0.5 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            className={`inline-block mt-0.5 text-xs transition-colors ${flair ? "text-zinc-500 hover:text-zinc-300" : "text-foreground-subtle hover:text-foreground-secondary"}`}
           >
             {person.extraLabel} →
           </a>
@@ -229,18 +229,18 @@ function Pagination({
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
-        className="flex items-center justify-center h-9 w-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+        className="flex items-center justify-center h-9 w-9 rounded-lg bg-surface-3 hover:bg-surface-hover text-foreground-muted hover:text-foreground-strong transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         aria-label="上一页"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
-      <span className="text-sm text-zinc-500 tabular-nums select-none">
+      <span className="text-sm text-foreground-subtle tabular-nums select-none">
         {page} / {total}
       </span>
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={page >= total}
-        className="flex items-center justify-center h-9 w-9 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+        className="flex items-center justify-center h-9 w-9 rounded-lg bg-surface-3 hover:bg-surface-hover text-foreground-muted hover:text-foreground-strong transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         aria-label="下一页"
       >
         <ChevronRight className="h-5 w-5" />
@@ -264,8 +264,8 @@ export function CreditsPage({
   return (
     <div className="mx-auto max-w-3xl py-6 md:py-10 px-4">
       {/* 标题 */}
-      <h1 className="text-2xl font-bold text-white mb-2">致谢</h1>
-      <p className="text-zinc-400 mb-8">
+      <h1 className="text-2xl font-bold text-foreground-strong mb-2">致谢</h1>
+      <p className="text-foreground-muted mb-8">
         感谢为逆战未来 Wiki 做出贡献的每一位玩家和创作者
       </p>
 
@@ -275,7 +275,7 @@ export function CreditsPage({
           <div className="animate-in fade-in duration-200">
             <h2
               id="main-credits"
-              className="scroll-mt-6 text-sm font-medium text-zinc-500 mb-4 tracking-wide"
+              className="scroll-mt-6 text-sm font-medium text-foreground-subtle mb-4 tracking-wide"
             >
               核心致谢
             </h2>
@@ -288,7 +288,7 @@ export function CreditsPage({
         )}
         {page === 2 && (
           <div className="animate-in fade-in duration-200">
-            <h2 className="text-sm font-medium text-zinc-500 mb-3 tracking-wide">
+            <h2 className="text-sm font-medium text-foreground-subtle mb-3 tracking-wide">
               内容致谢
             </h2>
             <div className="grid gap-2 sm:grid-cols-2 [&>*]:my-0">
@@ -302,7 +302,7 @@ export function CreditsPage({
                 />
               ))}
             </div>
-            <p className="mt-4 text-sm text-zinc-500 text-center">
+            <p className="mt-4 text-sm text-foreground-subtle text-center">
               以及所有不愿意透露姓名的贡献者
             </p>
           </div>

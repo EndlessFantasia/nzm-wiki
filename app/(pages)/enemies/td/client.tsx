@@ -28,12 +28,12 @@ export default function TDEnemiesClient({
   return (
     <div className="mx-auto max-w-4xl">
       {showHeading && (
-        <h1 className="mb-8 text-3xl font-bold text-white">塔防敌人图鉴</h1>
+        <h1 className="mb-8 text-3xl font-bold text-foreground-strong">塔防敌人图鉴</h1>
       )}
 
       {grouped.map((group) => (
         <section key={group.type} className="mb-10">
-          <h2 className="mb-4 text-xl font-bold text-zinc-300">
+          <h2 className="mb-4 text-xl font-bold text-foreground-secondary">
             {group.label}
           </h2>
           <EnemyCardGrid>
@@ -45,7 +45,7 @@ export default function TDEnemiesClient({
       ))}
 
       {enemies.length === 0 && (
-        <div className="py-16 text-center text-zinc-500">
+        <div className="py-16 text-center text-foreground-subtle">
           没有敌人数据
         </div>
       )}

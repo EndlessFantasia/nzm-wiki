@@ -45,7 +45,7 @@ export default function DesktopSettingsButton() {
       href={DESKTOP_SETTINGS_PATH}
       aria-label={label}
       title={label}
-      className="relative flex h-11 w-11 items-center justify-center rounded-md text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:underline"
+      className="relative flex h-11 w-11 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
     >
       <Settings aria-hidden="true" className="h-4 w-4" />
       {updateAvailable && (

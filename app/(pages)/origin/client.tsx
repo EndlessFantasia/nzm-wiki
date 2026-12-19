@@ -14,7 +14,7 @@ import { getAssetPath } from "@/lib/path";
 import { revealLocatedTarget } from "@/lib/locate-target";
 
 const qualityOptions = [5, 4, 3] as const;
-const inactiveFilter = "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white";
+const inactiveFilter = "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong";
 const filterButton = "flex min-h-11 touch-manipulation items-center justify-center gap-1 rounded border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 sm:gap-2 sm:px-3";
 
 function RuneIcon({ path, quality }: { path: string; quality: OriginRuneQuality }) {
@@ -48,22 +48,22 @@ function RuneDetails({ rune, tagNames, showOperation }: {
   const relations = getProviderRelationsForSource({ type: "origin-rune", id: rune.id });
   const chip = "inline-flex items-center rounded border px-2 py-1 text-xs";
   return (
-    <div className="min-w-0 bg-[#15171b]">
-      <div className="flex items-center gap-2 border-b border-white/[0.08] bg-white/[0.025] px-4 py-3">
-        <h2 className="min-w-0 flex-1 break-words text-sm font-semibold leading-6 text-white">{rune.name}</h2>
+    <div className="min-w-0 bg-surface-2">
+      <div className="flex items-center gap-2 border-b border-line-subtle bg-surface-3/40 px-4 py-3">
+        <h2 className="min-w-0 flex-1 break-words text-sm font-semibold leading-6 text-foreground-strong">{rune.name}</h2>
       </div>
       <div className="px-4 py-3.5">
-        <div className="mb-2 text-xs font-medium text-zinc-400">强化效果</div>
-        <div className="break-words text-sm leading-6 text-zinc-200">
+        <div className="mb-2 text-xs font-medium text-foreground-muted">强化效果</div>
+        <div className="break-words text-sm leading-6 text-foreground-secondary">
           <RuneDescription description={rune.description} />
         </div>
       </div>
-      <div className="border-t border-white/10 px-4 py-3.5">
-        <div className="mb-2.5 text-xs font-medium text-zinc-400">强化属性</div>
+      <div className="border-t border-line-subtle px-4 py-3.5">
+        <div className="mb-2.5 text-xs font-medium text-foreground-muted">强化属性</div>
         <div className="flex flex-wrap items-center gap-1.5">
           <span className={`${chip} font-medium ${quality.active}`}>{quality.label}品质</span>
-          <span className={`${chip} border-white/10 bg-white/5 text-zinc-200`}>{rune.category === "special" ? "特殊强化" : "普通强化"}</span>
-          {rune.tagIds.map((id) => <span key={id} className={`${chip} border-white/10 bg-white/5 text-zinc-200`}>{tagNames.get(id)}</span>)}
+          <span className={`${chip} border-line bg-surface-3/60 text-foreground-secondary`}>{rune.category === "special" ? "特殊强化" : "普通强化"}</span>
+          {rune.tagIds.map((id) => <span key={id} className={`${chip} border-line bg-surface-3/60 text-foreground-secondary`}>{tagNames.get(id)}</span>)}
           {relations.length > 0 && <MultiplierBadges relations={relations} variant="catalog-compact" showOperation={showOperation}
             className="[&_a]:min-h-[26px]" />}
         </div>
@@ -96,12 +96,12 @@ function RuneCard({ rune, tagNames, showOperation }: {
       <span className="sr-only">{quality.label}品质，{rune.category === "special" ? "特殊强化" : "普通强化"}</span>
       <span className={`pointer-events-none absolute inset-x-0.5 top-0.5 flex-wrap gap-0.5 ${relations.length ? (hasMultipleFactors || rune.tagIds.length > 1 ? "hidden" : "hidden sm:flex") : "flex"}`}>
         {rune.tagIds.map((id) => <span key={id}
-          className="rounded border border-white/30 bg-zinc-700 px-[3px] py-px text-[10px] font-medium leading-3 text-zinc-200">
+          className="rounded border border-line-active bg-surface-active px-[3px] py-px text-[10px] font-medium leading-3 text-foreground-secondary">
           {tagNames.get(id)}
         </span>)}
       </span>
       <RuneIcon path={rune.icon} quality={rune.quality} />
-      <h3 className="mt-2 w-full break-words text-center text-sm font-medium leading-tight text-white">{rune.name}</h3>
+      <h3 className="mt-2 w-full break-words text-center text-sm font-medium leading-tight text-foreground-strong">{rune.name}</h3>
     </Link>
     {relations.length > 0 && <MultiplierBadges relations={relations} variant="catalog-compact"
       showOperation={showOperation}
@@ -148,33 +148,33 @@ export default function OriginRunesClient({ catalog, showOperation, onShowOperat
 
   return (
     <section id="runes" aria-label="强化图鉴" className="scroll-mt-6">
-      <div className="mb-5 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
+      <div className="mb-5 rounded-lg border border-line bg-surface-2 p-4">
         <div role="search" className="relative mb-6 max-w-xl">
           <label htmlFor="origin-rune-search" className="sr-only">搜索强化名称或 ID</label>
-          <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
           <input id="origin-rune-search" type="search" value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索强化名称或 ID"
-            className="min-h-11 w-full rounded border border-zinc-700 bg-zinc-900/80 py-2 pl-10 pr-11 text-base text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus-visible:border-zinc-400 focus-visible:underline" />
+            className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus-visible:border-line-strong focus-visible:underline" />
           {query && <button type="button" onClick={() => setQuery("")} aria-label="清空搜索" title="清空搜索"
-            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-zinc-400 outline-none hover:bg-zinc-800 hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white">
+            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong">
             <X aria-hidden="true" className="h-4 w-4" />
           </button>}
         </div>
         <div className="grid gap-x-6 gap-y-5 lg:grid-cols-2">
           <fieldset>
-            <legend className="mb-3 text-base font-semibold text-zinc-300">强化分类</legend>
+            <legend className="mb-3 text-base font-semibold text-foreground-secondary">强化分类</legend>
             <div className="grid max-w-md grid-cols-2 gap-2">
               {([{ id: "special", label: "特殊强化" }, { id: "normal", label: "普通强化" }] as const).map((item) =>
                 <button key={item.id} type="button" aria-pressed={categories.has(item.id)}
                   onClick={() => setCategories(toggleSet(categories, item.id))}
-                  className={`${filterButton} ${categories.has(item.id) ? "border-zinc-400 bg-zinc-600 text-white" : inactiveFilter}`}>
+                  className={`${filterButton} ${categories.has(item.id) ? "border-line-active bg-surface-active text-foreground-strong" : inactiveFilter}`}>
                   {item.label}
                 </button>)}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-3 text-base font-semibold text-zinc-300">强化品质</legend>
+            <legend className="mb-3 text-base font-semibold text-foreground-secondary">强化品质</legend>
             <div className="grid max-w-md grid-cols-3 gap-2">
               {qualityOptions.map((quality) => <button key={quality} type="button" aria-pressed={qualities.has(quality)}
                 onClick={() => setQualities(toggleSet(qualities, quality))}
@@ -186,38 +186,38 @@ export default function OriginRunesClient({ catalog, showOperation, onShowOperat
           </fieldset>
         </div>
         <fieldset className="mt-5">
-          <legend className="mb-3 text-base font-semibold text-zinc-300">强化标签</legend>
+          <legend className="mb-3 text-base font-semibold text-foreground-secondary">强化标签</legend>
           <button type="button" aria-expanded={showMobileTags} onClick={() => setShowMobileTags(!showMobileTags)}
-            className="mb-2 flex min-h-11 w-full items-center justify-between border border-zinc-700 bg-zinc-800 px-3 text-sm text-zinc-300 outline-none focus-visible:underline lg:hidden">
+            className="mb-2 flex min-h-11 w-full items-center justify-between border border-line bg-surface-3 px-3 text-sm text-foreground-secondary outline-none focus-visible:underline lg:hidden">
             {showMobileTags ? "收起标签" : "展开标签"}
             <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform ${showMobileTags ? "rotate-180" : ""}`} />
           </button>
           <div className={`${showMobileTags ? "grid" : "hidden"} grid-cols-3 gap-2 sm:grid-cols-5 lg:grid lg:grid-cols-7`}>
             {catalog.tags.map((tag) => <button key={tag.id} type="button" aria-pressed={tagIds.has(tag.id)}
               onClick={() => setTagIds(toggleSet(tagIds, tag.id))}
-              className={`${filterButton} min-w-0 px-2 ${tagIds.has(tag.id) ? "border-zinc-400 bg-zinc-600 text-white" : inactiveFilter}`}>
+              className={`${filterButton} min-w-0 px-2 ${tagIds.has(tag.id) ? "border-line-active bg-surface-active text-foreground-strong" : inactiveFilter}`}>
               <span className="min-w-0 break-words">{tag.name}</span>
             </button>)}
           </div>
         </fieldset>
         <fieldset className="mt-5">
-          <legend className="mb-3 text-base font-semibold text-zinc-300">开发者选项</legend>
+          <legend className="mb-3 text-base font-semibold text-foreground-secondary">开发者选项</legend>
           <button type="button" aria-pressed={showOperation} onClick={() => onShowOperationChange(!showOperation)}
-            className={`${filterButton} ${showOperation ? "border-zinc-400 bg-zinc-600 text-white" : inactiveFilter}`}>
+            className={`${filterButton} ${showOperation ? "border-line-active bg-surface-active text-foreground-strong" : inactiveFilter}`}>
             显示运算符
           </button>
         </fieldset>
       </div>
       <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
-        <p aria-live="polite" className="text-sm text-zinc-400">共 {filtered.length} 项强化</p>
+        <p aria-live="polite" className="text-sm text-foreground-muted">共 {filtered.length} 项强化</p>
         {hasFilters && <button type="button" onClick={resetFilters}
-          className="flex min-h-11 items-center gap-1.5 px-3 text-sm text-zinc-400 outline-none hover:text-white focus-visible:underline">
+          className="flex min-h-11 items-center gap-1.5 px-3 text-sm text-foreground-muted outline-none hover:text-foreground-strong focus-visible:underline">
           <RotateCcw aria-hidden="true" className="h-4 w-4" />重置筛选
         </button>}
       </div>
       {filtered.length ? <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
         {filtered.map((rune) => <RuneCard key={rune.id} rune={rune} tagNames={tagNames} showOperation={showOperation} />)}
-      </div> : <div className="py-16 text-center text-zinc-400">没有符合条件的强化</div>}
+      </div> : <div className="py-16 text-center text-foreground-muted">没有符合条件的强化</div>}
     </section>
   );
 }

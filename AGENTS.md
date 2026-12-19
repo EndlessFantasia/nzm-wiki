@@ -10,6 +10,7 @@
 
 ## 界面视觉约定
 
+- 全站底色、表面层级、边框与文字配色遵循 [`docs/standards/color-tokens.md`](docs/standards/color-tokens.md)，单一数据源位于 `app/globals.css` 的 `:root` 与 `@theme inline`。新页面与新组件统一使用语义 Token（`bg-canvas`、`bg-surface-1/2/3/hover/active/inset`、`border-line/line-subtle/line-strong/line-active`、`text-foreground*`），不再新增裸 `bg-zinc-800/900`、`border-zinc-700` 或硬编码中性灰 Hex。
 - 筛选项、标签和分段控件的选中态禁止使用外扩 `ring`、`outline`、双层描边或内外描边叠加。选中状态只使用单层边框、背景色、文字色等不会形成套框的方式表达。
 - 鼠标或触控选中控件后不得残留焦点描边。键盘操作仍须保留可见焦点提示，但必须通过 `:focus-visible` 单独实现，并优先使用文字下划线等非套框样式，不能把焦点态与选中态绑定。
 

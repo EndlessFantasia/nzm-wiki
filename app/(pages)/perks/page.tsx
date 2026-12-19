@@ -22,7 +22,7 @@ export default function PerksPage() {
         { href: "/perks", label: `${contentVersion.version.toUpperCase()}（待更新）` },
         ...(preview ? [{ href: "/perks/preview", label: preview.season.label }] : []),
       ]} />
-      <p className="text-zinc-400">上一赛季插件已归档，正式版内容正在更新。{preview && "预览内容仍可通过上方入口查看。"}</p>
+      <p className="text-foreground-muted">上一赛季插件已归档，正式版内容正在更新。{preview && "预览内容仍可通过上方入口查看。"}</p>
     </div>
   );
   return (

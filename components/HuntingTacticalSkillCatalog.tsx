@@ -23,7 +23,7 @@ export function HuntingTacticalSkillCatalog({
       {isStarship && (
         <h2
           id="星舰战术道具"
-          className="mb-5 scroll-mt-20 text-2xl font-semibold text-zinc-100"
+          className="mb-5 scroll-mt-20 text-2xl font-semibold text-foreground"
         >
           星舰战术道具
         </h2>
@@ -32,9 +32,9 @@ export function HuntingTacticalSkillCatalog({
         {entries.map((skill) => (
           <article
             key={skill.id}
-            className={`relative flex min-h-40 gap-4 rounded-lg border border-zinc-700 bg-zinc-900/70 p-4 sm:p-5 ${isStarship ? "hover:border-zinc-500" : ""}`}
+            className={`relative flex min-h-40 gap-4 rounded-lg border border-line bg-surface-2/80 p-4 sm:p-5 ${isStarship ? "hover:border-line-active" : ""}`}
           >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-zinc-600 bg-zinc-950">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-line-strong bg-surface-inset">
               <Image
                 src={getAssetPath(skill.icon)}
                 alt=""
@@ -46,14 +46,14 @@ export function HuntingTacticalSkillCatalog({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <CardHeading className="text-lg font-semibold leading-7 text-zinc-100">
+                <CardHeading className="text-lg font-semibold leading-7 text-foreground">
                   {"slug" in skill ? (
                     <Link
                       href={`${HUNTING_TACTICAL_SKILLS_PATH}/${skill.slug}`}
                       className="inline-flex items-center gap-2 after:absolute after:inset-0 focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none"
                     >
                       {skill.name}
-                      <ArrowRight aria-hidden="true" className="size-4 text-zinc-400" />
+                      <ArrowRight aria-hidden="true" className="size-4 text-foreground-muted" />
                     </Link>
                   ) : skill.name}
                 </CardHeading>
@@ -63,7 +63,7 @@ export function HuntingTacticalSkillCatalog({
                   </span>
                 )}
               </div>
-              <p className="mt-3 text-sm leading-6 text-zinc-300">
+              <p className="mt-3 text-sm leading-6 text-foreground-secondary">
                 {skill.description}
               </p>
             </div>
@@ -82,20 +82,20 @@ export function StarshipTacticalItemIntro({ slug }: { slug: string }) {
     <div className="not-prose">
       <Link
         href={`${HUNTING_TACTICAL_SKILLS_PATH}#星舰战术道具`}
-        className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-300 hover:underline focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none"
+        className="inline-flex min-h-11 items-center gap-2 text-sm text-foreground-secondary hover:underline focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
         返回星舰战术道具
       </Link>
-      <div className="mt-2 flex items-center gap-4 rounded-lg border border-zinc-700 bg-zinc-900/70 p-4">
+      <div className="mt-2 flex items-center gap-4 rounded-lg border border-line bg-surface-2/80 p-4">
         <Image
           src={getAssetPath(item.icon)}
           alt=""
           width={64}
           height={64}
-          className="size-16 shrink-0 rounded-md border border-zinc-600 bg-zinc-950 p-1"
+          className="size-16 shrink-0 rounded-md border border-line-strong bg-surface-inset p-1"
         />
-        <p className="text-sm leading-6 text-zinc-200">{item.description}</p>
+        <p className="text-sm leading-6 text-foreground-secondary">{item.description}</p>
       </div>
     </div>
   );

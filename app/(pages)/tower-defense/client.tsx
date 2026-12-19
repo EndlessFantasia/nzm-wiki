@@ -45,7 +45,7 @@ export default function TowerDefensePageClient({
   return (
     <>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-3xl font-bold text-white">塔防图鉴</h1>
+        <h1 className="text-3xl font-bold text-foreground-strong">塔防图鉴</h1>
         <p className="w-fit bg-blue-500/20 px-3 py-2 text-sm font-medium text-blue-100">
           TODO：重做陷阱详情页
         </p>
@@ -61,10 +61,10 @@ export default function TowerDefensePageClient({
               type="button"
               aria-pressed={active}
               onClick={() => selectModule(module.id)}
-              className={`min-h-11 touch-manipulation rounded border px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 ${
+              className={`min-h-11 touch-manipulation rounded border px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active ${
                 active
-                  ? "border-zinc-400 bg-zinc-600 text-white"
-                  : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-700 hover:text-white"
+                  ? "border-line-active bg-surface-active text-foreground-strong"
+                  : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-active hover:text-foreground-strong"
               }`}
             >
               {module.label}

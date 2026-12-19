@@ -26,12 +26,12 @@ const PLATFORM_ICONS: Record<Platform, string | null> = {
 const PLATFORM_COLORS: Record<Platform, string> = {
   bilibili: "text-[#00A1D6]",
   youtube: "text-[#FF0000]",
-  twitter: "text-white",
-  github: "text-white",
-  douyin: "text-white",
+  twitter: "text-foreground-strong",
+  github: "text-foreground-strong",
+  douyin: "text-foreground-strong",
   tieba: "text-[#503ac2]",
   // tieba: "text-[#4E6EF2]",
-  link: "text-zinc-400",
+  link: "text-foreground-muted",
 };
 
 interface CreditProps {
@@ -45,11 +45,11 @@ export function Credit({ platform = "link", author, url, title }: CreditProps) {
   const iconPath = PLATFORM_ICONS[platform];
 
   return (
-    <div className="detail-panel not-prose my-4 rounded-xl border border-zinc-700 bg-zinc-800/80 to-zinc-800/40 p-4 backdrop-blur-sm">
+    <div className="detail-panel not-prose my-4 rounded-xl border border-line bg-surface-2 p-4 backdrop-blur-sm">
       <div className="flex items-center gap-3">
         {/* 图标 */}
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-700/50 ${PLATFORM_COLORS[platform] || "text-zinc-400"}`}
+          className={`flex h-10 w-10 items-center justify-center rounded-lg bg-surface-3 ${PLATFORM_COLORS[platform] || "text-foreground-muted"}`}
         >
           {iconPath ? (
             <Image
@@ -67,7 +67,7 @@ export function Credit({ platform = "link", author, url, title }: CreditProps) {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="h-5 w-5 text-zinc-400"
+              className="h-5 w-5 text-foreground-muted"
               aria-hidden="true"
             >
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
@@ -78,24 +78,24 @@ export function Credit({ platform = "link", author, url, title }: CreditProps) {
 
         {/* 内容 */}
         <div className="flex-1 min-w-0">
-          <div className="text-xs text-zinc-500 mb-0.5">致谢参考</div>
+          <div className="text-xs text-foreground-subtle mb-0.5">致谢参考</div>
           <Link
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 text-zinc-200 hover:text-white transition-colors"
+            className="group flex items-center gap-2 text-foreground-secondary hover:text-foreground-strong transition-colors"
           >
             <span className="font-medium truncate">{author}</span>
             {title && (
               <>
-                <span className="text-zinc-600">·</span>
-                <span className="text-sm text-zinc-400 truncate group-hover:text-zinc-300">
+                <span className="text-foreground-faint">·</span>
+                <span className="text-sm text-foreground-muted truncate group-hover:text-foreground-secondary">
                   {title}
                 </span>
               </>
             )}
             <svg
-              className="h-4 w-4 flex-shrink-0 text-zinc-500 group-hover:text-zinc-300 transition-colors"
+              className="h-4 w-4 flex-shrink-0 text-foreground-subtle group-hover:text-foreground-secondary transition-colors"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

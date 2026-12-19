@@ -16,7 +16,7 @@ function PerkLinks({ perks }: { perks: Perk[] }) {
               perk={perk}
               href={`/perks/${perk.slug.split("/").map(encodeURIComponent).join("/")}`}
             >
-              <span className="detail-panel detail-perk flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 transition-colors group-hover:border-white/20 group-hover:bg-white/[0.06]">
+              <span className="detail-panel detail-perk flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 transition-colors group-hover:border-line-strong group-hover:bg-surface-3">
                 {perk.icon ? (
                   <Image
                     src={getAssetPath(`/webp/icons/perks/${perk.icon}.webp`)}
@@ -26,11 +26,11 @@ function PerkLinks({ perks }: { perks: Perk[] }) {
                     className={`h-7 w-7 shrink-0 object-contain${offline ? " grayscale opacity-50" : ""}`}
                   />
                 ) : null}
-                <span className="min-w-0 text-sm font-medium text-zinc-200 [overflow-wrap:anywhere]">
+                <span className="min-w-0 text-sm font-medium text-foreground-secondary [overflow-wrap:anywhere]">
                   {perk.name}
                   {offline && <span className="sr-only">（未上线）</span>}
                 </span>
-                <span className="detail-muted shrink-0 border-l border-white/10 pl-2 text-xs text-zinc-400">
+                <span className="detail-muted shrink-0 border-l border-line-subtle pl-2 text-xs text-foreground-muted">
                   {perk.slot}号槽
                 </span>
               </span>
@@ -56,7 +56,7 @@ export function WeaponExclusivePerks({
 
   return (
     <section aria-labelledby="weapon-exclusive-perks" className="not-prose mt-6 space-y-3">
-      <h2 id="weapon-exclusive-perks" className="detail-heading text-sm font-semibold text-zinc-300">
+      <h2 id="weapon-exclusive-perks" className="detail-heading text-sm font-semibold text-foreground-secondary">
         专属插件
       </h2>
       <PerkLinks perks={[...online, ...offline]} />

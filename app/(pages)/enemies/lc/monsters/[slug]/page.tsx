@@ -22,5 +22,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const monster = getHunterMonsters().find(item => item.slug === decodeURIComponent(slug));
   if (!monster) notFound();
   const { content } = getMDXDetail("enemies/lc/monsters", monster.slug);
-  return <Suspense fallback={<p className="text-zinc-400">正在加载怪物档案…</p>}><HunterMonsterDetail monster={monster}><MDXRemote source={content} /></HunterMonsterDetail></Suspense>;
+  return <Suspense fallback={<p className="text-foreground-muted">正在加载怪物档案…</p>}><HunterMonsterDetail monster={monster}><MDXRemote source={content} /></HunterMonsterDetail></Suspense>;
 }

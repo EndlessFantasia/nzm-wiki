@@ -238,7 +238,7 @@ export function OverlimitWeaponApplicability({
           return (
             <span
               key={type}
-              className={`inline-flex items-center ${compact ? "gap-0.5" : "gap-1.5"} rounded border border-white/10 bg-white/5 text-zinc-200 ${typeItemClass}`}
+              className={`inline-flex items-center ${compact ? "gap-0.5" : "gap-1.5"} rounded border border-line bg-surface-3/60 text-foreground-secondary ${typeItemClass}`}
             >
               <SpriteIcon
                 sprite={WEAPON_TYPE_SPRITES[type]}
@@ -251,7 +251,7 @@ export function OverlimitWeaponApplicability({
         })}
         {hasUnknownWeaponTypes && (
           <span
-            className={`inline-flex items-center rounded border border-white/10 bg-white/5 text-zinc-400 ${typeItemClass}`}
+            className={`inline-flex items-center rounded border border-line bg-surface-3/60 text-foreground-muted ${typeItemClass}`}
           >
             其他武器类型
           </span>

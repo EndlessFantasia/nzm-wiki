@@ -37,12 +37,12 @@ export default function TrapsClient({
     <>
       {showHeading && (
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white">陷阱图鉴</h1>
+          <h1 className="text-3xl font-bold text-foreground-strong">陷阱图鉴</h1>
         </div>
       )}
 
       {/* 筛选区域 */}
-      <div className="mb-8 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
+      <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
         <FilterSection
           title="位置类型"
           items={TRAP_TYPES}
@@ -54,7 +54,7 @@ export default function TrapsClient({
         {hasFilter && (
           <button
             onClick={resetFilters}
-            className="mt-2 text-sm text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="mt-2 text-sm text-foreground-subtle hover:text-foreground-secondary transition-colors"
           >
             重置筛选
           </button>
@@ -62,7 +62,7 @@ export default function TrapsClient({
       </div>
 
       {/* 结果统计 */}
-      <p className="mb-4 text-sm text-zinc-500">
+      <p className="mb-4 text-sm text-foreground-subtle">
         共 {filteredTraps.length} 个陷阱
       </p>
 
@@ -74,7 +74,7 @@ export default function TrapsClient({
       </div>
 
       {filteredTraps.length === 0 && (
-        <div className="py-16 text-center text-zinc-500">
+        <div className="py-16 text-center text-foreground-subtle">
           没有符合条件的陷阱
         </div>
       )}

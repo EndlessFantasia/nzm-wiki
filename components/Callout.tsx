@@ -22,9 +22,9 @@ type CalloutColor = "gray" | "blue" | "green" | "yellow" | "red" | "purple";
 
 const COLOR_MAP: Record<CalloutColor, { bg: string; border: string; bar: string }> = {
   gray: {
-    bg: "bg-zinc-800/30",
-    border: "border-zinc-700",
-    bar: "bg-zinc-500",
+    bg: "bg-surface-3/30",
+    border: "border-line",
+    bar: "bg-line-active",
   },
   blue: {
     bg: "bg-blue-500/10",

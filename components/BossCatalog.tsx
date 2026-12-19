@@ -35,8 +35,8 @@ function BossCard({ boss, eager = false }: { boss: Boss; eager?: boolean }) {
       href={withDifficulty(`/bosses/${encodeURIComponent(boss.slug)}`)}
       className="catalog-card group block h-full touch-manipulation rounded-lg outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
     >
-      <article className="catalog-card-frame flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900/70 group-hover:border-[#d1ac69]/70 group-hover:bg-zinc-800/90">
-        <div className="relative aspect-square w-full overflow-hidden border-b border-zinc-700 bg-zinc-950/80">
+      <article className="catalog-card-frame flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-surface-2 group-hover:border-[#d1ac69]/55 group-hover:bg-surface-3">
+        <div className="relative aspect-square w-full overflow-hidden border-b border-line-subtle bg-surface-inset">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(209,172,105,0.18),_transparent_68%)]"
@@ -56,16 +56,16 @@ function BossCard({ boss, eager = false }: { boss: Boss; eager?: boolean }) {
         </div>
 
         <div className="flex flex-1 flex-col px-3 py-3">
-          <h3 className="min-h-12 break-words text-base font-semibold leading-6 text-zinc-100">
+          <h3 className="min-h-12 break-words text-base font-semibold leading-6 text-foreground">
             {boss.title}
           </h3>
           {boss.nickname && (
-            <p className="mt-1 break-words text-sm leading-5 text-zinc-400">
+            <p className="mt-1 break-words text-sm leading-5 text-foreground-muted">
               {boss.nickname}
             </p>
           )}
-          <div className="mt-auto flex min-h-14 flex-col items-start gap-1 border-t border-zinc-800 pt-3 text-sm">
-            <span className="text-zinc-500">{mode === "origin" && roomIndex === null && getOriginBossRoomIndices(boss.slug, difficulty as OriginDifficulty) === null ? "基础血量" : "血量"}</span>
+          <div className="mt-auto flex min-h-14 flex-col items-start gap-1 border-t border-line-subtle pt-3 text-sm">
+            <span className="text-foreground-subtle">{mode === "origin" && roomIndex === null && getOriginBossRoomIndices(boss.slug, difficulty as OriginDifficulty) === null ? "基础血量" : "血量"}</span>
             <BossCardHealth boss={boss} />
           </div>
         </div>
@@ -84,7 +84,7 @@ function MapBanner({
   eager?: boolean;
 }) {
   return (
-    <div className="relative isolate min-h-24 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900">
+    <div className="relative isolate min-h-24 overflow-hidden rounded-lg border border-line bg-surface-2">
       {group.image && (
         <FadeInImage
           src={getAssetPath(group.image)}
@@ -217,13 +217,13 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
 
   return (
     <div>
-      <h1 className="mb-6 text-3xl font-bold text-white">敌人图鉴</h1>
+      <h1 className="mb-6 text-3xl font-bold text-foreground-strong">敌人图鉴</h1>
 
       <EnemyCatalogNav active="bosses" />
 
       <section
         aria-label="首领检索、地图筛选与血量设置"
-        className="mb-8 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4"
+        className="mb-8 rounded-lg border border-line bg-surface-2 p-4"
       >
         <div role="search" className="relative max-w-xl">
           <label htmlFor="boss-search" className="sr-only">
@@ -231,7 +231,7 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
           </label>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle"
           />
           <input
             id="boss-search"
@@ -239,7 +239,7 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索首领名称、简介或地图"
-            className="min-h-11 w-full rounded border border-zinc-700 bg-zinc-900/80 py-2 pl-10 pr-11 text-base text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-500/30"
+            className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-line-strong"
           />
           {query && (
             <button
@@ -247,26 +247,26 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
               onClick={() => setQuery("")}
               aria-label="清空搜索"
               title="清空搜索"
-              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+              className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active"
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-start gap-x-8 gap-y-5 border-t border-zinc-700/80 pt-5">
+        <div className="mt-5 flex flex-wrap items-start gap-x-8 gap-y-5 border-t border-line-subtle pt-5">
           <BossModeControl />
           {mode !== "overlimit" && <BossDifficultyControl bossOnly />}
         </div>
 
-        <div className="relative mt-5 flex flex-wrap items-start gap-x-4 gap-y-5 border-t border-zinc-700/80 pt-5">
-          {mode === "origin" && <p aria-live="polite" className="absolute right-0 top-5 text-sm text-zinc-500">
+        <div className="relative mt-5 flex flex-wrap items-start gap-x-4 gap-y-5 border-t border-line-subtle pt-5">
+          {mode === "origin" && <p aria-live="polite" className="absolute right-0 top-5 text-sm text-foreground-subtle">
             共 {resultCount} 位首领
           </p>}
           <div className={mode === "origin" ? "min-w-0 max-w-full" : "min-w-0 flex-1"}>
             <div className="mb-3 flex min-h-8 flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-zinc-300">地图筛选</h2>
-              {mode !== "origin" && <p aria-live="polite" className="text-sm text-zinc-500">
+              <h2 className="text-base font-semibold text-foreground-secondary">地图筛选</h2>
+              {mode !== "origin" && <p aria-live="polite" className="text-sm text-foreground-subtle">
                 共 {resultCount} 位首领
               </p>}
             </div>
@@ -275,10 +275,10 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
                 type="button"
                 aria-pressed={activeMapId === null}
                 onClick={() => setSelectedMapId(null)}
-                className={`min-h-11 touch-manipulation rounded border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 ${
+                className={`min-h-11 touch-manipulation rounded border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active ${
                   activeMapId === null
                     ? "border-[#d1ac69]/70 bg-[#d1ac69]/15 text-[#e1c58f]"
-                    : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-700 hover:text-white"
+                    : "border-line bg-surface-3 text-foreground-secondary hover:border-line-active hover:bg-surface-active hover:text-foreground-strong"
                 }`}
               >
                 {mode === "origin" ? "全部线路" : "全部地图"}
@@ -291,10 +291,10 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setSelectedMapId(map.id)}
-                    className={`min-h-11 touch-manipulation rounded border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 ${
+                    className={`min-h-11 touch-manipulation rounded border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active ${
                       selected
                         ? "border-[#d1ac69]/70 bg-[#d1ac69]/15 text-[#e1c58f]"
-                        : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-700 hover:text-white"
+                        : "border-line bg-surface-3 text-foreground-secondary hover:border-line-active hover:bg-surface-active hover:text-foreground-strong"
                     }`}
                   >
                     {map.name}
@@ -334,12 +334,12 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
           })}
         </div>
       ) : (
-        <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-lg border border-zinc-800 bg-zinc-900/30 px-4 text-center">
-          <p className="text-zinc-400">没有符合条件的首领</p>
+        <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-lg border border-line-subtle bg-surface-2/50 px-4 text-center">
+          <p className="text-foreground-muted">没有符合条件的首领</p>
           <button
             type="button"
             onClick={resetFilters}
-            className="flex min-h-11 items-center gap-2 rounded px-3 text-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+            className="flex min-h-11 items-center gap-2 rounded px-3 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active"
           >
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
             重置筛选

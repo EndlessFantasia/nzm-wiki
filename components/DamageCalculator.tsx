@@ -233,7 +233,7 @@ export function DamageCalculator() {
   };
 
   return (
-    <div className="not-prose rounded-lg border border-zinc-700/80 bg-zinc-900/80 p-4 sm:p-5">
+    <div className="not-prose rounded-lg border border-line bg-surface-2 p-4 sm:p-5">
       {/* 武器选择 */}
       {weapons.length > 0 && (
         <div className="mb-3">
@@ -364,7 +364,7 @@ export function DamageCalculator() {
             editingPerkLabel ? (
               <input
                 type="text"
-                className="w-20 rounded border border-zinc-600/80 bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-300 outline-none focus:border-zinc-400"
+                className="w-20 rounded border border-line-strong bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-secondary outline-none focus:border-line-active"
                 value={perkLabel}
                 onChange={(e) => setPerkLabel(e.target.value)}
                 onBlur={() => setEditingPerkLabel(false)}
@@ -375,7 +375,7 @@ export function DamageCalculator() {
               />
             ) : (
               <span
-                className="cursor-pointer hover:text-zinc-300"
+                className="cursor-pointer hover:text-foreground-secondary"
                 onClick={() => setEditingPerkLabel(true)}
               >
                 {perkLabel || "插件乘区"}
@@ -392,11 +392,11 @@ export function DamageCalculator() {
       {/* 额外乘区 */}
       {extras.length > 0 && (
         <div className="mt-3 space-y-2">
-          <div className="text-xs text-zinc-400">
+          <div className="text-xs text-foreground-muted">
             {editingSectionName ? (
               <input
                 type="text"
-                className="w-20 rounded border border-zinc-600/80 bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-300 outline-none focus:border-zinc-400"
+                className="w-20 rounded border border-line-strong bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-secondary outline-none focus:border-line-active"
                 value={extraSectionName}
                 onChange={(e) => setExtraSectionName(e.target.value)}
                 onBlur={() => setEditingSectionName(false)}
@@ -407,7 +407,7 @@ export function DamageCalculator() {
               />
             ) : (
               <span
-                className="cursor-pointer hover:text-zinc-300"
+                className="cursor-pointer hover:text-foreground-secondary"
                 onClick={() => setEditingSectionName(true)}
               >
                 {extraSectionName || "额外乘区"}
@@ -419,7 +419,7 @@ export function DamageCalculator() {
               <div className="w-24 shrink-0">
                 <input
                   type="text"
-                  className="w-full rounded-md border border-zinc-600/80 bg-zinc-800 px-2.5 py-1.5 text-sm text-zinc-100 outline-none transition-colors focus:border-zinc-400"
+                  className="w-full rounded-md border border-line-strong bg-surface-3 px-2.5 py-1.5 text-sm text-foreground outline-none transition-colors focus:border-line-active"
                   value={e.name}
                   onChange={(ev) => updateExtra(e.id, "name", ev.target.value)}
                   placeholder="名称"
@@ -435,7 +435,7 @@ export function DamageCalculator() {
               </div>
               <button
                 type="button"
-                className="mb-0.5 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-zinc-600/80 bg-zinc-800 text-sm text-zinc-400 transition-colors hover:border-red-500/50 hover:bg-red-950/30 hover:text-red-400"
+                className="mb-0.5 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-line-strong bg-surface-3 text-sm text-foreground-muted transition-colors hover:border-red-500/50 hover:bg-red-950/30 hover:text-red-400"
                 onClick={() => removeExtra(e.id)}
               >
                 ×
@@ -447,37 +447,37 @@ export function DamageCalculator() {
 
       <button
         type="button"
-        className="mt-3 rounded-md border border-dashed border-zinc-600/80 bg-zinc-800/50 px-3 py-1.5 text-xs text-zinc-400 transition-colors hover:border-zinc-500 hover:text-zinc-300"
+        className="mt-3 rounded-md border border-dashed border-line-strong bg-surface-3/50 px-3 py-1.5 text-xs text-foreground-muted transition-colors hover:border-line-active hover:text-foreground-secondary"
         onClick={addExtra}
       >
         + 添加乘区
       </button>
 
       {/* 分割线 */}
-      <div className="my-4 border-t border-zinc-700/60" />
+      <div className="my-4 border-t border-line-subtle" />
 
       {/* 输出 */}
       <div className="grid grid-cols-4 gap-3">
-        <div className="rounded-md border border-zinc-700/60 bg-zinc-800/40 px-3 py-2.5">
-          <div className="text-[11px] text-zinc-500">普通命中</div>
-          <div className="mt-1 text-lg font-semibold tabular-nums text-zinc-100">
+        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+          <div className="text-[11px] text-foreground-subtle">普通命中</div>
+          <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
             {Math.round(dmgNormal).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-zinc-700/60 bg-zinc-800/40 px-3 py-2.5">
-          <div className="text-[11px] text-zinc-500">弱点命中</div>
+        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+          <div className="text-[11px] text-foreground-subtle">弱点命中</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-yellow-400">
             {Math.round(dmgWeakpoint).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-zinc-700/60 bg-zinc-800/40 px-3 py-2.5">
-          <div className="text-[11px] text-zinc-500">普通暴击</div>
+        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+          <div className="text-[11px] text-foreground-subtle">普通暴击</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-orange-400">
             {Math.round(dmgCrit).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-zinc-700/60 bg-zinc-800/40 px-3 py-2.5">
-          <div className="text-[11px] text-zinc-500">弱点暴击</div>
+        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+          <div className="text-[11px] text-foreground-subtle">弱点暴击</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-red-400">
             {Math.round(dmgWeakpointCrit).toLocaleString()}
           </div>
@@ -485,15 +485,15 @@ export function DamageCalculator() {
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <div className="rounded-md border border-zinc-700/60 bg-zinc-800/40 px-3 py-2.5">
-          <div className="text-[11px] text-zinc-500">DPS (不换弹)</div>
-          <div className="mt-1 text-lg font-semibold tabular-nums text-zinc-100">
+        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+          <div className="text-[11px] text-foreground-subtle">DPS (不换弹)</div>
+          <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
             {Math.round(dpsNoReload).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-zinc-700/60 bg-zinc-800/40 px-3 py-2.5">
-          <div className="text-[11px] text-zinc-500">DPS (含换弹)</div>
-          <div className="mt-1 text-lg font-semibold tabular-nums text-zinc-100">
+        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+          <div className="text-[11px] text-foreground-subtle">DPS (含换弹)</div>
+          <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
             {Math.round(dpsWithReload).toLocaleString()}
           </div>
         </div>
@@ -537,12 +537,12 @@ function InputField({
 
   return (
     <div>
-      <label className="mb-1.5 block text-xs text-zinc-400">{label}</label>
+      <label className="mb-1.5 block text-xs text-foreground-muted">{label}</label>
       <div className="flex items-center gap-1">
         <div className="relative flex-1">
           <input
             type="number"
-            className="w-full appearance-none rounded-md border border-zinc-600/80 bg-zinc-800 py-1.5 pl-3 pr-7 text-sm tabular-nums text-zinc-100 outline-none transition-colors focus:border-zinc-400 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
+            className="w-full appearance-none rounded-md border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
             value={display}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
@@ -554,15 +554,15 @@ function InputField({
             step={step}
           />
           {unit && (
-            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-500">
+            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-foreground-subtle">
               {unit}
             </span>
           )}
         </div>
-        <div className="flex shrink-0 flex-col overflow-hidden rounded border border-zinc-600/80">
+        <div className="flex shrink-0 flex-col overflow-hidden rounded border border-line-strong">
           <button
             type="button"
-            className="flex h-[14px] w-5 items-center justify-center bg-zinc-800 text-[10px] leading-none text-zinc-400 transition-colors hover:bg-zinc-700 hover:text-zinc-200 active:bg-zinc-600"
+            className="flex h-[14px] w-5 items-center justify-center bg-surface-3 text-[10px] leading-none text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground-secondary active:bg-surface-active"
             onClick={() => {
               const next =
                 decimals !== undefined
@@ -573,10 +573,10 @@ function InputField({
           >
             ▲
           </button>
-          <div className="h-px bg-zinc-600/80" />
+          <div className="h-px bg-line-strong" />
           <button
             type="button"
-            className="flex h-[14px] w-5 items-center justify-center bg-zinc-800 text-[10px] leading-none text-zinc-400 transition-colors hover:bg-zinc-700 hover:text-zinc-200 active:bg-zinc-600"
+            className="flex h-[14px] w-5 items-center justify-center bg-surface-3 text-[10px] leading-none text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground-secondary active:bg-surface-active"
             onClick={() => {
               const next =
                 decimals !== undefined
@@ -602,7 +602,7 @@ function CritModeToggle({
 }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span className="inline-flex items-center gap-1 text-xs text-zinc-400">
+      <span className="inline-flex items-center gap-1 text-xs text-foreground-muted">
         <SpriteIcon
           sprite={STAT_SPRITES.crit}
           size={14}
@@ -610,25 +610,25 @@ function CritModeToggle({
         />
         暴击
       </span>
-      <span className="inline-flex overflow-hidden rounded border border-zinc-600/80 text-[10px] leading-none">
+      <span className="inline-flex overflow-hidden rounded border border-line-strong text-[10px] leading-none">
         <button
           type="button"
           className={`px-1.5 py-0.5 transition-colors ${
             mode === "detail"
-              ? "bg-zinc-700 text-zinc-200"
-              : "bg-zinc-800 text-zinc-500 hover:text-zinc-300"
+              ? "bg-surface-active text-foreground-secondary"
+              : "bg-surface-3 text-foreground-subtle hover:text-foreground-secondary"
           }`}
           onClick={() => onToggle("detail")}
         >
           暴击率/伤害
         </button>
-        <span className="w-px bg-zinc-600/80" />
+        <span className="w-px bg-line-strong" />
         <button
           type="button"
           className={`px-1.5 py-0.5 transition-colors ${
             mode === "direct"
-              ? "bg-zinc-700 text-zinc-200"
-              : "bg-zinc-800 text-zinc-500 hover:text-zinc-300"
+              ? "bg-surface-active text-foreground-secondary"
+              : "bg-surface-3 text-foreground-subtle hover:text-foreground-secondary"
           }`}
           onClick={() => onToggle("direct")}
         >
@@ -714,11 +714,11 @@ function WeaponSelect({
 
   return (
     <div ref={containerRef} className="relative">
-      <label className="mb-1.5 block text-xs text-zinc-400">武器模板</label>
+      <label className="mb-1.5 block text-xs text-foreground-muted">武器模板</label>
       <input
         ref={inputRef}
         type="text"
-        className="w-full rounded-md border border-zinc-600/80 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-100 outline-none transition-colors focus:border-zinc-400"
+        className="w-full rounded-md border border-line-strong bg-surface-3 px-3 py-1.5 text-sm text-foreground outline-none transition-colors focus:border-line-active"
         placeholder={selected ?? "搜索武器名称或拼音缩写"}
         value={query}
         onChange={(e) => {
@@ -732,18 +732,18 @@ function WeaponSelect({
       {open && filtered.length > 0 && (
         <div
           ref={listRef}
-          className="absolute z-10 mt-1 max-h-52 w-full overflow-y-auto rounded-md border border-zinc-600/80 bg-zinc-800 py-1 shadow-lg"
+          className="absolute z-10 mt-1 max-h-52 w-full overflow-y-auto rounded-md border border-line-strong bg-surface-3 py-1 shadow-lg"
         >
           {filtered.map((w, i) => {
             const rarityColor =
               RARITY_OPTIONS.find((r) => r.type === w.rarity)?.color ??
-              "text-zinc-300";
+              "text-foreground-secondary";
             return (
               <button
                 key={`${w.game_mode ?? "unknown"}:${w.title}`}
                 type="button"
                 className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm transition-colors ${
-                  i === highlightIndex ? "bg-zinc-700" : "hover:bg-zinc-700/50"
+                  i === highlightIndex ? "bg-surface-active" : "hover:bg-surface-hover"
                 }`}
                 onMouseEnter={() => setHighlightIndex(i)}
                 onMouseDown={(e) => {
@@ -755,7 +755,7 @@ function WeaponSelect({
                   {w.title}
                 </span>
                 {w.weapon_type && (
-                  <span className="shrink-0 text-[10px] text-zinc-500">
+                  <span className="shrink-0 text-[10px] text-foreground-subtle">
                     {w.weapon_type}
                   </span>
                 )}
@@ -797,20 +797,20 @@ function ExprField({
   return (
     <div>
       {label && (
-        <label className="mb-1.5 block text-xs text-zinc-400">{label}</label>
+        <label className="mb-1.5 block text-xs text-foreground-muted">{label}</label>
       )}
       <div className="relative">
         <input
           type="text"
-          className={`w-full rounded-md border bg-zinc-800 px-3 py-1.5 text-sm tabular-nums text-zinc-100 outline-none transition-colors focus:border-zinc-400 ${
-            invalid ? "border-red-500/60" : "border-zinc-600/80"
+          className={`w-full rounded-md border bg-surface-3 px-3 py-1.5 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active ${
+            invalid ? "border-red-500/60" : "border-line-strong"
           }`}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="1 + 0.3 或 130%"
         />
         {parsedHint && (
-          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-500">
+          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-foreground-subtle">
             {parsedHint}
           </span>
         )}

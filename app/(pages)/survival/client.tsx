@@ -24,7 +24,7 @@ const HOVER = "(hover: hover) and (pointer: fine) and (min-width: 1024px)";
 const BASE_ATTACK = 500;
 const ELEMENT_ICONS = new Map<string, string>(ELEMENT_TYPES.map((element) => [element.type, element.iconSrc]));
 const DAMAGE_COLUMNS = "@lg:grid @lg:grid-cols-[minmax(0,1fr)_5.5rem_4.5rem_3.5rem_4rem_5.5rem] @lg:items-center @lg:gap-x-3";
-const cardBase = "flex h-full w-full min-w-0 touch-manipulation rounded-lg border border-zinc-700 bg-zinc-800/50 text-left transition-colors outline-none hover:border-zinc-500 hover:bg-zinc-700/50 focus-visible:[&_.card-name]:underline focus-visible:[&_.card-name]:decoration-2 focus-visible:[&_.card-name]:underline-offset-4";
+const cardBase = "flex h-full w-full min-w-0 touch-manipulation rounded-lg border border-line bg-surface-2 text-left transition-colors outline-none hover:border-line-strong hover:bg-surface-3 focus-visible:[&_.card-name]:underline focus-visible:[&_.card-name]:decoration-2 focus-visible:[&_.card-name]:underline-offset-4";
 
 function parseHash(hash: string): Entry | null {
   const match = /^#(skill|passive|special)-(\d+)$/.exec(hash);
@@ -47,22 +47,22 @@ function Tags({ tags }: { tags: SurvivalTag[] }) {
 }
 
 function Text({ children, muted = false }: { children: string; muted?: boolean }) {
-  return <p className={`whitespace-pre-line break-words ${muted ? "text-xs leading-5 text-zinc-400" : "text-sm leading-6 text-zinc-100"}`}>
+  return <p className={`whitespace-pre-line break-words ${muted ? "text-xs leading-5 text-foreground-muted" : "text-sm leading-6 text-foreground"}`}>
     {children}
   </p>;
 }
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
-  return <div className="border-t border-white/10 px-4 py-3">
-    <div className="mb-2 text-xs font-medium text-zinc-400">{title}</div>
+  return <div className="border-t border-line-subtle px-4 py-3">
+    <div className="mb-2 text-xs font-medium text-foreground-muted">{title}</div>
     {children}
   </div>;
 }
 
 function LevelList({ levels, showCurrent }: { levels: SurvivalBuffNode[]; showCurrent: boolean }) {
-  return <ol className="divide-y divide-white/[0.06]">
+  return <ol className="divide-y divide-line-subtle">
     {levels.map((level, index) => <li key={level.id} className={`flex gap-3 first:pt-0 last:pb-0 ${showCurrent ? "py-2" : "py-1"}`}>
-      <span className="w-6 shrink-0 font-mono text-xs font-semibold leading-6 text-zinc-500">{LEVELS[index]}</span>
+      <span className="w-6 shrink-0 font-mono text-xs font-semibold leading-6 text-foreground-subtle">{LEVELS[index]}</span>
       <div className="min-w-0 flex-1 space-y-1">
         <Text>{level.description}</Text>
         {showCurrent && index > 0 && level.currentLevelDescription && level.currentLevelDescription !== level.description &&
@@ -77,14 +77,14 @@ function RefItem({ icon, name, note, onClick }: { icon: string; name: string; no
   const body = <>
     <Icon src={icon} size={32} />
     <span className="min-w-0 flex-1">
-      <span className="ref-name block break-words text-sm font-medium text-white">{name}</span>
-      {note && <span className="block break-words text-xs leading-5 text-zinc-400">{note}</span>}
+      <span className="ref-name block break-words text-sm font-medium text-foreground-strong">{name}</span>
+      {note && <span className="block break-words text-xs leading-5 text-foreground-muted">{note}</span>}
     </span>
   </>;
-  const shape = "flex w-full items-center gap-3 rounded border border-white/10 bg-white/[0.03] px-3 py-2 text-left";
+  const shape = "flex w-full items-center gap-3 rounded border border-line bg-surface-3/50 px-3 py-2 text-left";
   if (!onClick) return <div className={shape}>{body}</div>;
   return <button type="button" onClick={onClick}
-    className={`${shape} min-h-11 touch-manipulation outline-none transition-colors hover:border-white/25 hover:bg-white/[0.06] focus-visible:[&_.ref-name]:underline focus-visible:[&_.ref-name]:underline-offset-4`}>
+    className={`${shape} min-h-11 touch-manipulation outline-none transition-colors hover:border-line-strong hover:bg-surface-hover/80 focus-visible:[&_.ref-name]:underline focus-visible:[&_.ref-name]:underline-offset-4`}>
     {body}
   </button>;
 }
@@ -109,27 +109,27 @@ function DamageRow({ source, compact }: { source: SurvivalDamageSource; compact:
   const coefficient = `HpCalScale ${source.hpCalScale}`;
   const toughness = source.toughness === null ? "-" : String(source.toughness);
   const permission = <span className="inline-flex gap-x-2">
-    <span className={source.critical ? "text-zinc-100" : "text-zinc-500"}>{source.critical ? "暴击" : "无暴击"}</span>
-    <span className={source.weakpoint ? "text-zinc-100" : "text-zinc-500"}>{source.weakpoint ? "弱点" : "无弱点"}</span>
+    <span className={source.critical ? "text-foreground" : "text-foreground-subtle"}>{source.critical ? "暴击" : "无暴击"}</span>
+    <span className={source.weakpoint ? "text-foreground" : "text-foreground-subtle"}>{source.weakpoint ? "弱点" : "无弱点"}</span>
   </span>;
   return <li className={`py-2 first:pt-0 last:pb-0 ${DAMAGE_COLUMNS}`}>
     <div className="flex items-baseline justify-between gap-3">
-      <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium leading-6 text-white">
+      <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium leading-6 text-foreground-strong">
         {source.label}
         {source.scope === "ultimate" && <span className="rounded border border-amber-400/40 px-1 py-px text-[11px] font-normal leading-4 text-amber-200/90">终极</span>}
-        {compact && source.pending && <span className="rounded border border-zinc-500/50 px-1 py-px text-[11px] font-normal leading-4 text-zinc-400">待核验</span>}
+        {compact && source.pending && <span className="rounded border border-line-strong px-1 py-px text-[11px] font-normal leading-4 text-foreground-muted">待核验</span>}
       </span>
       <span className="shrink-0 text-sm font-semibold leading-6 text-[#e2c38b] tabular-nums @lg:hidden" title={coefficient}>{damage}</span>
     </div>
-    <span className="hidden text-sm leading-6 text-zinc-300 @lg:block">{type}</span>
+    <span className="hidden text-sm leading-6 text-foreground-secondary @lg:block">{type}</span>
     <span className="hidden text-right text-sm font-semibold leading-6 text-[#e2c38b] tabular-nums @lg:block" title={coefficient}>{damage}</span>
-    <span className="hidden text-right text-sm leading-6 text-zinc-300 tabular-nums @lg:block">{toughness}</span>
-    <span className="hidden text-sm leading-6 text-zinc-300 @lg:block"><Element name={source.element} /></span>
+    <span className="hidden text-right text-sm leading-6 text-foreground-secondary tabular-nums @lg:block">{toughness}</span>
+    <span className="hidden text-sm leading-6 text-foreground-secondary @lg:block"><Element name={source.element} /></span>
     <span className="hidden text-xs leading-6 @lg:block">{permission}</span>
-    <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-5 text-zinc-300 @lg:hidden">
+    <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-5 text-foreground-secondary @lg:hidden">
       <span>{type}</span>
       <Element name={source.element} size={14} />
-      <span><span className="text-zinc-500">破韧</span> <span className="tabular-nums">{toughness}</span></span>
+      <span><span className="text-foreground-subtle">破韧</span> <span className="tabular-nums">{toughness}</span></span>
       {permission}
     </div>
     {!compact && source.pending && <p className="mt-1 border-l-2 border-amber-400/50 pl-2 text-xs leading-5 text-amber-200/80 @lg:col-span-6">
@@ -143,11 +143,11 @@ function DamageBlock({ sources, compact }: { sources: SurvivalDamageSource[]; co
   if (!sources.length) return null;
   return <Block title="伤害结算">
     <div className="@container">
-      <div aria-hidden="true" className={`mb-1 hidden text-xs text-zinc-500 ${DAMAGE_COLUMNS}`}>
+      <div aria-hidden="true" className={`mb-1 hidden text-xs text-foreground-subtle ${DAMAGE_COLUMNS}`}>
         <span>来源</span><span>类型</span><span className="text-right">伤害</span><span className="text-right">破韧</span>
         <span>元素</span><span>暴击/弱点</span>
       </div>
-      <ul className="divide-y divide-white/[0.06]">
+      <ul className="divide-y divide-line-subtle">
         {sources.map((source) => <DamageRow key={`${source.scope}-${source.asset}-${source.key}-${source.level}`}
           source={source} compact={compact} />)}
       </ul>
@@ -158,17 +158,17 @@ function DamageBlock({ sources, compact }: { sources: SurvivalDamageSource[]; co
 function DetailHeader({ icon, name, meta, tags, onClose }: {
   icon: string; name: string; meta: string; tags: SurvivalTag[]; onClose?: () => void;
 }) {
-  return <div className={`flex items-center gap-3 border-b border-white/[0.08] bg-white/[0.025] py-3 pl-4 ${onClose ? "pr-1" : "pr-4"}`}>
+  return <div className={`flex items-center gap-3 border-b border-line-subtle bg-surface-3/40 py-3 pl-4 ${onClose ? "pr-1" : "pr-4"}`}>
     <Icon src={icon} size={48} />
     <div className="min-w-0 flex-1 space-y-1">
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <h2 className="break-words text-base font-semibold leading-6 text-white">{name}</h2>
-        <span className="text-xs text-zinc-400">{meta}</span>
+        <h2 className="break-words text-base font-semibold leading-6 text-foreground-strong">{name}</h2>
+        <span className="text-xs text-foreground-muted">{meta}</span>
       </div>
       <Tags tags={tags} />
     </div>
     {onClose && <button type="button" onClick={onClose} aria-label="关闭详情" title="关闭"
-      className="flex h-11 w-11 shrink-0 items-center justify-center self-start text-zinc-400 outline-none hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white">
+      className="flex h-11 w-11 shrink-0 items-center justify-center self-start text-foreground-muted outline-none hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong">
       <X aria-hidden="true" className="h-5 w-5" />
     </button>}
   </div>;
@@ -200,18 +200,18 @@ function SkillDetails({ skill, lookup, select, onClose }: DetailProps & { skill:
         <DamageBlock sources={skill.damageSources} compact={!select} />
         <Block title="升级路线"><LevelList levels={skill.levels} showCurrent={Boolean(select)} /></Block>
       </div>
-      <div className="lg:border-l lg:border-white/10">
+      <div className="lg:border-l lg:border-line-subtle">
         <Block title="终极进化">
           <div className="flex gap-3">
             <Icon src={skill.ultimate.icon} size={40} />
             <div className="min-w-0 flex-1 space-y-1">
-              <h3 className="text-sm font-semibold leading-6 text-white">{skill.ultimate.name}</h3>
+              <h3 className="text-sm font-semibold leading-6 text-foreground-strong">{skill.ultimate.name}</h3>
               <Text>{skill.ultimate.description}</Text>
               {skill.ultimate.currentLevelDescription && <Text muted>{skill.ultimate.currentLevelDescription}</Text>}
             </div>
           </div>
           {passive && <div className="mt-3 space-y-2">
-            <p className="text-xs leading-5 text-zinc-400">进化条件：{skill.name}升到 V 级，并持有配套被动</p>
+            <p className="text-xs leading-5 text-foreground-muted">进化条件：{skill.name}升到 V 级，并持有配套被动</p>
             <RefItem icon={passive.levels[0].icon} name={passive.name} note={select && passive.levels[0].description}
               onClick={select && (() => select({ kind: "passive", id: passive.id }))} />
           </div>}
@@ -236,9 +236,9 @@ function PassiveDetails({ passive, lookup, select, onClose }: DetailProps & { pa
   return <>
     <DetailHeader icon={passive.levels[0].icon} name={passive.name} meta={skill ? "配套被动" : "通用被动"}
       tags={passive.tags} onClose={onClose} />
-    {attributes.length > 0 && <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 pt-3 text-xs text-zinc-400">
+    {attributes.length > 0 && <div className="flex flex-wrap gap-x-4 gap-y-1 px-4 pt-3 text-xs text-foreground-muted">
       {attributes.map((attribute) => <span key={attribute.label}>
-        {attribute.label}<span className="ml-1.5 font-mono text-zinc-200">{attribute.values.join(" / ")}</span>
+        {attribute.label}<span className="ml-1.5 font-mono text-foreground-secondary">{attribute.values.join(" / ")}</span>
       </span>)}
     </div>}
     <Block title="升级路线"><LevelList levels={passive.levels} showCurrent={false} /></Block>
@@ -263,25 +263,25 @@ function SpecialDetails({ special, lookup, select, onClose }: DetailProps & { sp
     {special.buff && <Block title="配置效果">
       <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm leading-6">
         {(lookup.buffEffects[special.id] ?? []).map((effect) => <div key={effect.modifierKey} className="flex gap-1.5">
-          <dt className="text-zinc-400">{effect.label}</dt>
+          <dt className="text-foreground-muted">{effect.label}</dt>
           <dd className="font-semibold text-[#e2c38b] tabular-nums">{effect.value}</dd>
         </div>)}
         <div className="flex gap-1.5">
-          <dt className="text-zinc-400">持续</dt>
-          <dd className="text-zinc-100 tabular-nums">{special.buff.duration} 秒</dd>
+          <dt className="text-foreground-muted">持续</dt>
+          <dd className="text-foreground tabular-nums">{special.buff.duration} 秒</dd>
         </div>
       </dl>
-      {select && <p className="mt-1 text-xs leading-5 text-zinc-500">取自 Modifier 配置，与游戏描述不一致时以此为准。</p>}
+      {select && <p className="mt-1 text-xs leading-5 text-foreground-subtle">取自 Modifier 配置，与游戏描述不一致时以此为准。</p>}
     </Block>}
     {targets.length > 0 && <Block title="临时进化技能">
-      <p className="mb-2 text-xs leading-5 text-zinc-400">持有其中任一技能时才会出现</p>
+      <p className="mb-2 text-xs leading-5 text-foreground-muted">持有其中任一技能时才会出现</p>
       <div className="space-y-2">
         {targets.map((skill) => <RefItem key={skill.id} icon={skill.levels[0].icon} name={skill.name}
           onClick={select && (() => select({ kind: "skill", id: skill.id }))} />)}
       </div>
     </Block>}
     {special.kind === "allMaxReward" && <Block title="出现条件">
-      <p className="text-sm leading-6 text-zinc-200">携带的技能与被动全部满级后出现</p>
+      <p className="text-sm leading-6 text-foreground-secondary">携带的技能与被动全部满级后出现</p>
     </Block>}
   </>;
 }
@@ -332,8 +332,8 @@ function Section({ id, title, count, className, children }: {
   id: string; title: string; count: number; className: string; children: ReactNode;
 }) {
   return <section aria-labelledby={id}>
-    <h2 id={id} className="mb-3 flex items-baseline gap-2 text-lg font-semibold text-white">
-      {title}<span className="text-sm font-normal text-zinc-500">{count}</span>
+    <h2 id={id} className="mb-3 flex items-baseline gap-2 text-lg font-semibold text-foreground-strong">
+      {title}<span className="text-sm font-normal text-foreground-subtle">{count}</span>
     </h2>
     <div className={`grid gap-3 ${className}`}>{children}</div>
   </section>;
@@ -343,8 +343,8 @@ function TileContent({ icon, name, note }: { icon: string; name: string; note: s
   return <>
     <Icon src={icon} size={40} />
     <span className="min-w-0 flex-1">
-      <span className="card-name block break-words text-sm font-medium leading-5 text-white">{name}</span>
-      <span className="block break-words text-xs leading-4 text-zinc-400">{note}</span>
+      <span className="card-name block break-words text-sm font-medium leading-5 text-foreground-strong">{name}</span>
+      <span className="block break-words text-xs leading-4 text-foreground-muted">{note}</span>
     </span>
   </>;
 }
@@ -402,7 +402,7 @@ export default function SurvivalCodexClient({ codex, buffEffects }: {
             <Icon src={skill.levels[0].icon} size={48} />
             <span className="min-w-0 flex-1 space-y-1.5">
               <span className="flex flex-wrap items-baseline justify-between gap-x-2">
-                <span className="card-name break-words text-sm font-semibold leading-5 text-white">{skill.name}</span>
+                <span className="card-name break-words text-sm font-semibold leading-5 text-foreground-strong">{skill.name}</span>
                 {main && <span title={`${main.label} · ${main.element} · HpCalScale ${main.hpCalScale}`}
                   className="inline-flex items-center gap-1 text-xs font-semibold leading-5 text-[#e2c38b] tabular-nums">
                   {elementIcon && <Image src={getAssetPath(elementIcon)} alt={main.element} width={14} height={14}
@@ -411,7 +411,7 @@ export default function SurvivalCodexClient({ codex, buffEffects }: {
                 </span>}
               </span>
               <Tags tags={skill.tags} />
-              <span className="block break-words text-xs leading-4 text-zinc-400">终极 · {skill.ultimate.name}</span>
+              <span className="block break-words text-xs leading-4 text-foreground-muted">终极 · {skill.ultimate.name}</span>
             </span>
           </EntryCard>;
         })}
@@ -433,7 +433,7 @@ export default function SurvivalCodexClient({ codex, buffEffects }: {
       </Section>
     </div>
     <dialog ref={dialogRef} onClose={() => { setSelected(null); triggerRef.current?.focus(); }} aria-label="详情"
-      className={`m-auto max-h-[85dvh] w-[min(92vw,440px)] max-w-none overflow-y-auto ${selected?.kind === "skill" ? "lg:w-[min(92vw,46rem)]" : ""} border border-zinc-600 bg-[#15171b] p-0 text-white shadow-2xl backdrop:bg-black/70`}>
+      className={`m-auto max-h-[85dvh] w-[min(92vw,440px)] max-w-none overflow-y-auto ${selected?.kind === "skill" ? "lg:w-[min(92vw,46rem)]" : ""} border border-line-strong bg-surface-2 p-0 text-foreground-strong shadow-2xl backdrop:bg-black/70`}>
       {selected && <EntryDetails entry={selected} lookup={lookup} select={select} onClose={() => setSelected(null)} />}
     </dialog>
   </>;

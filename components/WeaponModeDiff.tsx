@@ -110,12 +110,12 @@ export function WeaponModeDiff({
 
   return (
     <section className="not-prose my-6">
-      <h2 className="detail-heading mb-3 text-lg font-semibold text-white">
+      <h2 className="detail-heading mb-3 text-lg font-semibold text-foreground-strong">
         猎场 / 塔防数值差异
       </h2>
-      <div className="detail-panel detail-table overflow-x-auto rounded-xl border border-zinc-700">
+      <div className="detail-panel detail-table overflow-x-auto rounded-xl border border-line">
         <table className="w-full min-w-[34rem] text-sm">
-          <thead className="bg-zinc-800/80 text-zinc-300">
+          <thead className="bg-surface-3/80 text-foreground-secondary">
             <tr>
               <th className="px-3 py-2.5 text-left font-medium">来源</th>
               <th className="px-3 py-2.5 text-left font-medium">字段</th>
@@ -127,18 +127,18 @@ export function WeaponModeDiff({
             {rows.map((row) => (
               <tr
                 key={`${row.sourceId}:${row.field}`}
-                className="border-t border-zinc-700/60 bg-zinc-900/40"
+                className="border-t border-line-subtle bg-surface-2/40"
               >
-                <td className="whitespace-nowrap px-3 py-2 text-zinc-200">
+                <td className="whitespace-nowrap px-3 py-2 text-foreground-secondary">
                   {row.sourceName}
                 </td>
-                <td className="detail-muted whitespace-nowrap px-3 py-2 text-zinc-400">
+                <td className="detail-muted whitespace-nowrap px-3 py-2 text-foreground-muted">
                   {getWeaponModeDiffFieldLabel(row)}
                 </td>
-                <td className="whitespace-nowrap px-3 py-2 text-right text-zinc-100">
+                <td className="whitespace-nowrap px-3 py-2 text-right text-foreground">
                   {cellValue(row, "lc")}
                 </td>
-                <td className="whitespace-nowrap px-3 py-2 text-right text-zinc-100">
+                <td className="whitespace-nowrap px-3 py-2 text-right text-foreground">
                   {cellValue(row, "td")}
                 </td>
               </tr>

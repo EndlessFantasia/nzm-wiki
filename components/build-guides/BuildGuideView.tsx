@@ -40,7 +40,7 @@ function PerkIcon({
     return (
       <span
         aria-hidden="true"
-        className={`flex ${className} shrink-0 items-center justify-center text-zinc-700`}
+        className={`flex ${className} shrink-0 items-center justify-center text-foreground-faint`}
       >
         <Minus className="h-3.5 w-3.5" />
       </span>
@@ -57,7 +57,7 @@ function PerkIcon({
   ) : (
     <span
       aria-hidden="true"
-      className={`flex ${className} shrink-0 items-center justify-center rounded border border-zinc-700 bg-black/20 text-zinc-500`}
+      className={`flex ${className} shrink-0 items-center justify-center rounded border border-line bg-surface-inset/50 text-foreground-subtle`}
     >
       ?
     </span>
@@ -119,7 +119,7 @@ function BuildPerkPreview({
             className="flex min-w-0 flex-col items-center justify-start"
           >
             <PerkIcon perk={perk} className="h-16 w-16" />
-            <span className="mt-1 block w-full truncate text-center text-xs leading-4 text-zinc-400">
+            <span className="mt-1 block w-full truncate text-center text-xs leading-4 text-foreground-muted">
               {perkName}
             </span>
           </span>
@@ -139,12 +139,12 @@ function BuildWeaponPreview({
   perks: ResolvedBuildGuide["perks"]["primary"];
 }) {
   return (
-    <div className="grid gap-3 border-t border-zinc-800 py-3 sm:grid-cols-[minmax(0,1fr)_18rem] sm:items-center">
+    <div className="grid gap-3 border-t border-line-subtle py-3 sm:grid-cols-[minmax(0,1fr)_18rem] sm:items-center">
       <div className="flex min-w-0 items-center gap-3">
         <WeaponIcon weapon={weapon} className="h-14 w-24 shrink-0" />
         <span className="min-w-0">
-          <span className="block text-[11px] text-zinc-500">{label}</span>
-          <strong className="mt-0.5 block text-sm font-semibold leading-5 text-zinc-200">
+          <span className="block text-[11px] text-foreground-subtle">{label}</span>
+          <strong className="mt-0.5 block text-sm font-semibold leading-5 text-foreground-secondary">
             {weapon.title}
           </strong>
         </span>
@@ -157,8 +157,8 @@ function BuildWeaponPreview({
 export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
   if (guides.length === 0) {
     return (
-      <div className="mx-auto flex min-h-52 max-w-3xl items-center justify-center border-y border-zinc-800 px-6 text-center">
-        <p className="text-sm leading-6 text-zinc-400">暂无公开的搭配攻略</p>
+      <div className="mx-auto flex min-h-52 max-w-3xl items-center justify-center border-y border-line-subtle px-6 text-center">
+        <p className="text-sm leading-6 text-foreground-muted">暂无公开的搭配攻略</p>
       </div>
     );
   }
@@ -167,7 +167,7 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
     <ul className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:max-w-none">
       {guides.map((guide) => (
         <li key={guide.slug}>
-          <article className="group relative flex min-h-full flex-col rounded-lg border border-zinc-700 bg-zinc-900/55 p-4 transition-colors duration-200 hover:border-[#d1ac69]/70 hover:bg-zinc-900 motion-reduce:transition-none sm:p-5 lg:[zoom:0.66] 2xl:[zoom:0.9]">
+          <article className="group relative flex min-h-full flex-col rounded-lg border border-line bg-surface-2/60 p-4 transition-colors duration-200 hover:border-[#d1ac69]/70 hover:bg-surface-2 motion-reduce:transition-none sm:p-5 lg:[zoom:0.66] 2xl:[zoom:0.9]">
             <Link
               href={`/builds/${encodeURIComponent(guide.slug)}`}
               aria-labelledby={`build-guide-title-${guide.slug}`}
@@ -182,7 +182,7 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
                   {guide.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-zinc-700 bg-zinc-800/70 px-2 py-0.5 text-xs text-zinc-400"
+                      className="rounded border border-line bg-surface-3/80 px-2 py-0.5 text-xs text-foreground-muted"
                     >
                       {tag}
                     </span>
@@ -190,26 +190,26 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
                 </div>
                 <h2
                   id={`build-guide-title-${guide.slug}`}
-                  className="text-lg font-semibold text-zinc-100 sm:text-xl"
+                  className="text-lg font-semibold text-foreground sm:text-xl"
                 >
                   {guide.title}
                 </h2>
               </div>
               <ArrowRight
                 aria-hidden="true"
-                className="mt-1 h-5 w-5 shrink-0 text-zinc-500 transition-colors group-hover:text-[#e2c38b]"
+                className="mt-1 h-5 w-5 shrink-0 text-foreground-subtle transition-colors group-hover:text-[#e2c38b]"
               />
             </div>
 
             <div className="pointer-events-none relative z-10 mt-2 flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-              <p className="min-w-0 text-sm leading-6 text-zinc-400">
+              <p className="min-w-0 text-sm leading-6 text-foreground-muted">
                 {guide.summary}
               </p>
               <Link
                 href="/credits#main-credits"
-                className="pointer-events-auto relative z-20 inline-flex shrink-0 cursor-pointer touch-manipulation whitespace-nowrap py-1 text-xs text-zinc-500 hover:text-zinc-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="pointer-events-auto relative z-20 inline-flex shrink-0 cursor-pointer touch-manipulation whitespace-nowrap py-1 text-xs text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
-                搭配来源：<span className="text-zinc-300">{guide.source}</span>
+                搭配来源：<span className="text-foreground-secondary">{guide.source}</span>
               </Link>
             </div>
 
@@ -226,20 +226,20 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
               />
             </div>
 
-            <div className="pointer-events-none relative z-10 grid gap-3 border-t border-zinc-800 pt-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+            <div className="pointer-events-none relative z-10 grid gap-3 border-t border-line-subtle pt-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
               <div className="flex min-w-0 items-center gap-2">
                 <WeaponIcon
                   weapon={guide.weapons.melee}
                   className="h-12 w-20 shrink-0"
                 />
                 <div className="min-w-0">
-                  <p className="text-[11px] text-zinc-500">近战武器</p>
-                  <p className="mt-0.5 text-sm font-medium text-zinc-200">
+                  <p className="text-[11px] text-foreground-subtle">近战武器</p>
+                  <p className="mt-0.5 text-sm font-medium text-foreground-secondary">
                     {guide.weapons.melee.title}
                   </p>
                 </div>
               </div>
-              <div className="flex min-w-0 items-center gap-2 sm:border-l sm:border-zinc-800 sm:pl-3">
+              <div className="flex min-w-0 items-center gap-2 sm:border-l sm:border-line-subtle sm:pl-3">
                 <Image
                   src={getAssetPath(guide.talent.treeIcon)}
                   alt=""
@@ -248,8 +248,8 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
                   className="h-11 w-11 shrink-0 object-contain"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-zinc-500">赛季天赋</p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-zinc-200">
+                  <p className="text-[11px] text-foreground-subtle">赛季天赋</p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-foreground-secondary">
                     {guide.talent.treeName} · {guide.talent.passive.name}
                   </p>
                 </div>
@@ -268,11 +268,11 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
 export function BuildGuideCatalog({ guides }: { guides: BuildGuideSummary[] }) {
   return (
     <div className="mx-auto w-full max-w-6xl 2xl:max-w-none">
-      <header className="mb-6 flex flex-col gap-2 border-b border-zinc-700 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
+      <header className="mb-6 flex flex-col gap-2 border-b border-line pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
         <div>
-          <h1 className="text-2xl font-bold text-white sm:text-3xl">搭配攻略</h1>
+          <h1 className="text-2xl font-bold text-foreground-strong sm:text-3xl">搭配攻略</h1>
         </div>
-        <p className="text-sm tabular-nums text-zinc-500">
+        <p className="text-sm tabular-nums text-foreground-subtle">
           {guides.length > 0 ? `${guides.length} 篇攻略` : "暂无公开内容"}
         </p>
       </header>
@@ -295,7 +295,7 @@ function PerkGrid({
             <li key={slot}>
               <div
                 aria-label={`${slot} 号槽：无插件`}
-                className="flex min-h-16 items-center gap-2 px-2.5 py-2 text-zinc-600 sm:gap-3 sm:px-3"
+                className="flex min-h-16 items-center gap-2 px-2.5 py-2 text-foreground-faint sm:gap-3 sm:px-3"
               >
                 <PerkIcon perk={null} />
                 <span className="min-w-0">
@@ -312,12 +312,12 @@ function PerkGrid({
           <li key={slot}>
             <Link
               href={perk.href}
-              className="group flex min-h-16 cursor-pointer touch-manipulation items-center gap-2 rounded-lg border border-zinc-700/80 bg-zinc-900/55 px-2.5 py-2 transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-zinc-900 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none sm:gap-3 sm:px-3"
+              className="group flex min-h-16 cursor-pointer touch-manipulation items-center gap-2 rounded-lg border border-line/80 bg-surface-2/60 px-2.5 py-2 transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-surface-2 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none sm:gap-3 sm:px-3"
             >
               <PerkIcon perk={perk} />
               <span className="min-w-0">
-                <span className="block text-[11px] text-zinc-500">{slot} 号槽</span>
-                <strong className="mt-0.5 block text-sm font-medium leading-5 text-zinc-200">
+                <span className="block text-[11px] text-foreground-subtle">{slot} 号槽</span>
+                <strong className="mt-0.5 block text-sm font-medium leading-5 text-foreground-secondary">
                   {perk.name}
                 </strong>
               </span>
@@ -340,17 +340,17 @@ function WeaponBuildSection({
 }) {
   return (
     <section aria-label={label} className="min-w-0">
-      <p className="text-xs font-medium text-zinc-500">{label}</p>
+      <p className="text-xs font-medium text-foreground-subtle">{label}</p>
       <Link
         href={weapon.href}
         className="group mt-2 flex min-h-24 cursor-pointer touch-manipulation items-center gap-4 focus-visible:outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
       >
         <WeaponIcon weapon={weapon} className="h-20 w-32 shrink-0 sm:h-24 sm:w-40" />
         <div className="min-w-0">
-          <h3 className="text-xl font-semibold text-zinc-100 sm:text-2xl">
+          <h3 className="text-xl font-semibold text-foreground sm:text-2xl">
             {weapon.title}
           </h3>
-          <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors group-hover:text-[#e2c38b]">
+          <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-foreground-subtle transition-colors group-hover:text-[#e2c38b]">
             查看武器详情
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </span>
@@ -368,11 +368,11 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href="/builds"
-            className="min-h-11 cursor-pointer touch-manipulation content-center text-zinc-400 hover:text-[#e2c38b] focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="min-h-11 cursor-pointer touch-manipulation content-center text-foreground-muted hover:text-[#e2c38b] focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             搭配攻略
           </Link>
-          <span aria-hidden="true" className="text-zinc-700">/</span>
+          <span aria-hidden="true" className="text-foreground-faint">/</span>
           <span className="rounded border border-[#d1ac69]/35 bg-[#d1ac69]/10 px-2 py-0.5 font-semibold text-[#e2c38b]">
             S3
           </span>
@@ -382,14 +382,14 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
             </span>
           )}
         </div>
-        <h1 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{guide.title}</h1>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-zinc-400">{guide.summary}</p>
+        <h1 className="mt-3 text-3xl font-bold text-foreground-strong sm:text-4xl">{guide.title}</h1>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-foreground-muted">{guide.summary}</p>
         {guide.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
             {guide.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded border border-zinc-700 bg-zinc-900/70 px-2.5 py-1 text-xs text-zinc-400"
+                className="rounded border border-line bg-surface-2/80 px-2.5 py-1 text-xs text-foreground-muted"
               >
                 {tag}
               </span>
@@ -399,7 +399,7 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
       </header>
 
       <section aria-labelledby="build-loadout-heading" className="pt-3 pb-2 sm:pt-4 sm:pb-3">
-        <h2 id="build-loadout-heading" className="text-xl font-semibold text-zinc-100">
+        <h2 id="build-loadout-heading" className="text-xl font-semibold text-foreground">
           武器与插件
         </h2>
         <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-10">
@@ -415,7 +415,7 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
           />
         </div>
 
-        <section aria-label="近战武器" className="mt-8 border-t border-zinc-700 pt-4 lg:mt-10">
+        <section aria-label="近战武器" className="mt-8 border-t border-line pt-4 lg:mt-10">
           <Link
             href={guide.weapons.melee.href}
             className="group flex min-h-24 cursor-pointer touch-manipulation items-center gap-4 focus-visible:outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
@@ -425,29 +425,29 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
               className="h-20 w-32 shrink-0 sm:h-24 sm:w-44"
             />
             <div className="min-w-0">
-              <p className="text-xs font-medium text-zinc-500">近战武器</p>
-              <h3 className="mt-1 text-xl font-semibold text-zinc-100 sm:text-2xl">
+              <p className="text-xs font-medium text-foreground-subtle">近战武器</p>
+              <h3 className="mt-1 text-xl font-semibold text-foreground sm:text-2xl">
                 {guide.weapons.melee.title}
               </h3>
             </div>
             <ArrowRight
               aria-hidden="true"
-              className="ml-auto h-5 w-5 shrink-0 text-zinc-600 transition-colors group-hover:text-[#e2c38b]"
+              className="ml-auto h-5 w-5 shrink-0 text-foreground-faint transition-colors group-hover:text-[#e2c38b]"
             />
           </Link>
         </section>
       </section>
 
-      <section aria-labelledby="build-talent-heading" className="border-t border-zinc-700 py-7 sm:py-9">
+      <section aria-labelledby="build-talent-heading" className="border-t border-line py-7 sm:py-9">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-medium text-zinc-500">赛季天赋</p>
-            <h2 id="build-talent-heading" className="mt-1 text-xl font-semibold text-zinc-100">
+            <p className="text-xs font-medium text-foreground-subtle">赛季天赋</p>
+            <h2 id="build-talent-heading" className="mt-1 text-xl font-semibold text-foreground">
               S3 天赋方案
             </h2>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-zinc-500">通用路线</span>
+            <span className="text-sm text-foreground-subtle">通用路线</span>
             <code className="rounded border border-[#d1ac69]/45 bg-[#d1ac69]/10 px-3 py-1.5 text-lg font-bold tabular-nums text-[#e2c38b]">
               {guide.talent.route}
             </code>
@@ -467,14 +467,14 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
               className="h-12 w-12 shrink-0 object-contain"
             />
             <div className="min-w-0">
-              <span className="block text-xs text-zinc-500">主动天赋</span>
-              <h3 className="mt-1 text-lg font-semibold text-zinc-100">
+              <span className="block text-xs text-foreground-subtle">主动天赋</span>
+              <h3 className="mt-1 text-lg font-semibold text-foreground">
                 {guide.talent.treeName}
               </h3>
             </div>
             <ArrowRight
               aria-hidden="true"
-              className="mt-4 h-5 w-5 text-zinc-600 transition-colors group-hover:text-[#e2c38b]"
+              className="mt-4 h-5 w-5 text-foreground-faint transition-colors group-hover:text-[#e2c38b]"
             />
           </Link>
           <Link
@@ -489,28 +489,28 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
               className="h-12 w-12 shrink-0 object-contain"
             />
             <div className="min-w-0">
-              <span className="block text-xs text-zinc-500">被动天赋卡</span>
-              <h3 className="mt-1 text-lg font-semibold text-zinc-100">
+              <span className="block text-xs text-foreground-subtle">被动天赋卡</span>
+              <h3 className="mt-1 text-lg font-semibold text-foreground">
                 {guide.talent.passive.name}
               </h3>
             </div>
             <ArrowRight
               aria-hidden="true"
-              className="mt-4 h-5 w-5 text-zinc-600 transition-colors group-hover:text-[#e2c38b]"
+              className="mt-4 h-5 w-5 text-foreground-faint transition-colors group-hover:text-[#e2c38b]"
             />
           </Link>
         </div>
 
-        <h3 className="mt-7 text-sm font-semibold text-zinc-300">通用节点</h3>
+        <h3 className="mt-7 text-sm font-semibold text-foreground-secondary">通用节点</h3>
         <ol className="mt-3 grid gap-3 lg:grid-cols-5">
           {guide.talent.nodes.map((node, index) => (
             <li key={node.id}>
               <Link
                 href={node.href}
-                className="group flex min-h-full cursor-pointer touch-manipulation flex-col rounded-lg border border-zinc-700 bg-zinc-900/45 p-3 text-left transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-zinc-900 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none"
+                className="group flex min-h-full cursor-pointer touch-manipulation flex-col rounded-lg border border-line bg-surface-2/60 p-3 text-left transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-surface-2 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-zinc-700 bg-black/25 text-xs font-bold text-[#e2c38b]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-line bg-surface-inset/50 text-xs font-bold text-[#e2c38b]">
                     {index + 1}
                   </span>
                   <Image
@@ -521,17 +521,17 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
                     className="h-11 w-11 shrink-0 object-contain"
                   />
                   <span className="min-w-0 flex-1">
-                    <strong className="block text-sm font-medium leading-5 text-zinc-200">
+                    <strong className="block text-sm font-medium leading-5 text-foreground-secondary">
                       {node.name}
                     </strong>
-                    <span className="mt-0.5 block text-xs tabular-nums text-zinc-500">
+                    <span className="mt-0.5 block text-xs tabular-nums text-foreground-subtle">
                       {node.level}/{node.level}
                     </span>
                   </span>
                 </span>
                 <TalentDescription
                   value={node.description}
-                  className="mt-3 space-y-1 text-xs leading-5 text-zinc-400"
+                  className="mt-3 space-y-1 text-xs leading-5 text-foreground-muted"
                 />
               </Link>
             </li>

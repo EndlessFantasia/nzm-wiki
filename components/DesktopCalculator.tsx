@@ -29,7 +29,7 @@ export default function DesktopCalculator() {
   }, []);
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-zinc-900">
+    <div className="flex h-dvh flex-col overflow-hidden bg-surface-2">
       <CalculatorPanel active onClose={() => void desktopWindow()?.close()} />
     </div>
   );

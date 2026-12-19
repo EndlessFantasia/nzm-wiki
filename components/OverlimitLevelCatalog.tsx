@@ -96,7 +96,7 @@ function LevelToggle({
       aria-controls="level-catalog-list"
       aria-expanded={expanded}
       onClick={onToggle}
-      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-zinc-800/20 px-4 text-sm font-medium text-zinc-400 transition-colors hover:bg-zinc-800/60 hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-zinc-400"
+      className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 bg-surface-3/30 px-4 text-sm font-medium text-foreground-muted transition-colors hover:bg-surface-3/80 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-line-active"
     >
       {expanded
         ? `收起至 ${DEFAULT_MAX_LEVEL} 级`
@@ -113,40 +113,40 @@ function Summary({ catalog }: { catalog: OverlimitLevelCatalogData }) {
   const mixedPoolProbabilities = getMixedPoolProbabilities(catalog);
 
   return (
-    <dl className="grid grid-cols-2 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-800/30 lg:grid-cols-[28%_repeat(4,minmax(0,1fr))]">
-      <div className="col-span-2 border-b border-zinc-700 p-4 lg:col-span-1 lg:border-b-0 lg:border-r">
-        <dt className="text-xs font-medium text-zinc-500">必定进入四插池等级</dt>
-        <dd className="mt-2 text-base font-semibold tabular-nums text-zinc-100">
+    <dl className="grid grid-cols-2 overflow-hidden rounded-lg border border-line bg-surface-2 lg:grid-cols-[28%_repeat(4,minmax(0,1fr))]">
+      <div className="col-span-2 border-b border-line p-4 lg:col-span-1 lg:border-b-0 lg:border-r">
+        <dt className="text-xs font-medium text-foreground-subtle">必定进入四插池等级</dt>
+        <dd className="mt-2 text-base font-semibold tabular-nums text-foreground">
           {catalog.slot4.guaranteedLevels.join("、")}
         </dd>
       </div>
-      <div className="border-b border-r border-zinc-700 p-4 lg:border-b-0">
-        <dt className="text-xs font-medium text-zinc-500">四插池基础概率</dt>
-        <dd className="mt-2 text-xl font-semibold tabular-nums text-zinc-100">
+      <div className="border-b border-r border-line p-4 lg:border-b-0">
+        <dt className="text-xs font-medium text-foreground-subtle">四插池基础概率</dt>
+        <dd className="mt-2 text-xl font-semibold tabular-nums text-foreground">
           {formatPercentage(catalog.slot4.baseProbability)}
         </dd>
       </div>
-      <div className="border-b border-zinc-700 p-4 lg:border-b-0 lg:border-r">
-        <dt className="text-xs font-medium text-zinc-500">
+      <div className="border-b border-line p-4 lg:border-b-0 lg:border-r">
+        <dt className="text-xs font-medium text-foreground-subtle">
           每多 1 张四插卡提升四插池概率
         </dt>
         <dd className="mt-2 text-xl font-semibold tabular-nums text-emerald-300">
           +{formatPercentage(catalog.slot4.bonusPerObtainedSlot4)}
         </dd>
       </div>
-      <div className="border-r border-zinc-700 p-4">
-        <dt className="text-xs font-medium text-zinc-500">2x 暴击概率</dt>
-        <dd className="mt-2 text-xl font-semibold tabular-nums text-zinc-100">
+      <div className="border-r border-line p-4">
+        <dt className="text-xs font-medium text-foreground-subtle">2x 暴击概率</dt>
+        <dd className="mt-2 text-xl font-semibold tabular-nums text-foreground">
           {formatPercentage(catalog.criticalProbability)}
         </dd>
       </div>
       <div className="p-4">
-        <dt className="text-xs font-medium text-zinc-500">混池内插槽概率</dt>
-        <dd className="mt-2 flex flex-col gap-1 text-sm font-semibold tabular-nums text-zinc-100 sm:flex-row sm:items-center sm:gap-1.5">
+        <dt className="text-xs font-medium text-foreground-subtle">混池内插槽概率</dt>
+        <dd className="mt-2 flex flex-col gap-1 text-sm font-semibold tabular-nums text-foreground sm:flex-row sm:items-center sm:gap-1.5">
           <span className="whitespace-nowrap">
             1–3 插 {formatPercentage(mixedPoolProbabilities.nonSlot4)}
           </span>
-          <span aria-hidden="true" className="hidden text-zinc-600 sm:inline">
+          <span aria-hidden="true" className="hidden text-foreground-faint sm:inline">
             /
           </span>
           <span className="whitespace-nowrap">
@@ -174,7 +174,7 @@ function DesktopLevelTable({
   const guaranteedLevels = new Set(catalog.slot4.guaranteedLevels);
 
   return (
-    <div className="relative hidden rounded-lg border border-zinc-700 md:block">
+    <div className="relative hidden rounded-lg border border-line md:block">
       <table
         aria-describedby="level-probability-note"
         className="w-full table-fixed border-collapse text-sm"
@@ -191,22 +191,22 @@ function DesktopLevelTable({
           <col className="w-[18%]" />
         </colgroup>
         <thead>
-          <tr className="border-b border-zinc-700">
-            <th className="sticky top-(--site-header-height) z-10 bg-zinc-800/95 px-3 py-3 text-center font-medium text-zinc-300 backdrop-blur">
+          <tr className="border-b border-line">
+            <th className="sticky top-(--site-header-height) z-10 bg-surface-3/95 px-3 py-3 text-center font-medium text-foreground-secondary backdrop-blur">
               等级
             </th>
             {QUALITY_ORDER.map((quality) => (
               <th
                 key={quality}
-                className="sticky top-(--site-header-height) z-10 bg-zinc-800/95 px-3 py-3 text-center font-medium backdrop-blur"
+                className="sticky top-(--site-header-height) z-10 bg-surface-3/95 px-3 py-3 text-center font-medium backdrop-blur"
               >
                 <QualityLabel quality={quality} />
               </th>
             ))}
-            <th className="sticky top-(--site-header-height) z-10 bg-zinc-800/95 px-3 py-3 text-center font-medium text-zinc-300 backdrop-blur">
+            <th className="sticky top-(--site-header-height) z-10 bg-surface-3/95 px-3 py-3 text-center font-medium text-foreground-secondary backdrop-blur">
               四插池概率
             </th>
-            <th className="sticky top-(--site-header-height) z-10 bg-zinc-800/95 px-3 py-3 text-center font-medium text-zinc-300 backdrop-blur">
+            <th className="sticky top-(--site-header-height) z-10 bg-surface-3/95 px-3 py-3 text-center font-medium text-foreground-secondary backdrop-blur">
               2x 暴击概率
             </th>
           </tr>
@@ -219,11 +219,11 @@ function DesktopLevelTable({
             return (
               <tr
                 key={level.level}
-                className="border-t border-zinc-700/50 bg-zinc-900/20 transition-colors hover:bg-zinc-800/60"
+                className="border-t border-line-subtle bg-surface-2/40 transition-colors hover:bg-surface-3/60"
               >
                 <th
                   scope="row"
-                  className="px-3 py-2.5 text-center font-semibold tabular-nums text-zinc-200"
+                  className="px-3 py-2.5 text-center font-semibold tabular-nums text-foreground-secondary"
                 >
                   {level.level}
                 </th>
@@ -235,7 +235,7 @@ function DesktopLevelTable({
                     {formatPercentage(probabilities[quality])}
                   </td>
                 ))}
-                <td className="px-3 py-2.5 text-center tabular-nums text-zinc-200">
+                <td className="px-3 py-2.5 text-center tabular-nums text-foreground-secondary">
                   {guaranteed ? (
                     <span className="inline-flex items-center justify-center gap-2 font-semibold text-[#e2c58d]">
                       100%
@@ -247,14 +247,14 @@ function DesktopLevelTable({
                     formatPercentage(catalog.slot4.baseProbability)
                   )}
                 </td>
-                <td className="px-3 py-2.5 text-center tabular-nums text-zinc-200">
+                <td className="px-3 py-2.5 text-center tabular-nums text-foreground-secondary">
                   {formatPercentage(catalog.criticalProbability)}
                 </td>
               </tr>
             );
           })}
           {hiddenLevelCount > 0 && (
-            <tr className="border-t border-zinc-700/60">
+            <tr className="border-t border-line-subtle">
               <td colSpan={6} className="p-0">
                 <LevelToggle
                   expanded={expanded}
@@ -286,7 +286,7 @@ function MobileLevelList({
   const guaranteedLevels = new Set(catalog.slot4.guaranteedLevels);
 
   return (
-    <ol className="overflow-hidden rounded-lg border border-zinc-700 md:hidden">
+    <ol className="overflow-hidden rounded-lg border border-line md:hidden">
       {levels.map((level) => {
         const probabilities = getQualityProbabilities(level);
         const guaranteed = guaranteedLevels.has(level.level);
@@ -294,10 +294,10 @@ function MobileLevelList({
         return (
           <li
             key={level.level}
-            className="border-t border-zinc-700/60 bg-zinc-900/20 first:border-t-0"
+            className="border-t border-line-subtle bg-surface-2/40 first:border-t-0"
           >
-            <div className="flex min-h-11 items-center justify-between border-b border-zinc-800 px-3 py-2">
-              <h3 className="text-sm font-semibold tabular-nums text-zinc-100">
+            <div className="flex min-h-11 items-center justify-between border-b border-line-subtle px-3 py-2">
+              <h3 className="text-sm font-semibold tabular-nums text-foreground">
                 等级 {level.level}
               </h3>
               {guaranteed && (
@@ -307,31 +307,31 @@ function MobileLevelList({
               )}
             </div>
 
-            <dl className="grid grid-cols-3 divide-x divide-zinc-800">
+            <dl className="grid grid-cols-3 divide-x divide-line-subtle">
               {QUALITY_ORDER.map((quality) => (
                 <div key={quality} className="px-2 py-2.5 text-center">
                   <dt className={`text-xs ${OVERLIMIT_QUALITY_STYLES[quality].text}`}>
                     {OVERLIMIT_QUALITY_STYLES[quality].label}
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold tabular-nums text-zinc-100">
+                  <dd className="mt-1 text-sm font-semibold tabular-nums text-foreground">
                     {formatPercentage(probabilities[quality])}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <dl className="grid grid-cols-2 divide-x divide-zinc-800 border-t border-zinc-800 bg-zinc-800/20">
+            <dl className="grid grid-cols-2 divide-x divide-line-subtle border-t border-line-subtle bg-surface-3/30">
               <div className="px-3 py-2.5">
-                <dt className="text-xs text-zinc-500">四插池概率</dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums text-zinc-100">
+                <dt className="text-xs text-foreground-subtle">四插池概率</dt>
+                <dd className="mt-1 text-sm font-semibold tabular-nums text-foreground">
                   {guaranteed
                     ? "100%"
                     : formatPercentage(catalog.slot4.baseProbability)}
                 </dd>
               </div>
               <div className="px-3 py-2.5">
-                <dt className="text-xs text-zinc-500">2x 暴击</dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums text-zinc-100">
+                <dt className="text-xs text-foreground-subtle">2x 暴击</dt>
+                <dd className="mt-1 text-sm font-semibold tabular-nums text-foreground">
                   {formatPercentage(catalog.criticalProbability)}
                 </dd>
               </div>
@@ -340,7 +340,7 @@ function MobileLevelList({
         );
       })}
       {hiddenLevelCount > 0 && (
-        <li className="border-t border-zinc-700/60">
+        <li className="border-t border-line-subtle">
           <LevelToggle
             expanded={expanded}
             hiddenLevelCount={hiddenLevelCount}
@@ -358,20 +358,20 @@ function RerollCostTable({ costs }: { costs: OverlimitRerollCost[] }) {
   return (
     <section aria-labelledby="reroll-cost-title" className="mt-10">
       <div className="mb-4">
-        <h3 id="reroll-cost-title" className="text-lg font-semibold text-zinc-100">
+        <h3 id="reroll-cost-title" className="text-lg font-semibold text-foreground">
           重抽费用
         </h3>
-        <p className="mt-1 text-sm text-zinc-500">连续相同费用按次数区间合并展示。</p>
+        <p className="mt-1 text-sm text-foreground-subtle">连续相同费用按次数区间合并展示。</p>
       </div>
-      <div className="overflow-hidden rounded-lg border border-zinc-700">
+      <div className="overflow-hidden rounded-lg border border-line">
         <table className="w-full text-sm">
           <caption className="sr-only">超限猎场各次重抽所需费用</caption>
-          <thead className="bg-zinc-800/80">
+          <thead className="bg-surface-3/80">
             <tr>
-              <th className="px-4 py-3 text-left font-medium text-zinc-300">
+              <th className="px-4 py-3 text-left font-medium text-foreground-secondary">
                 重抽次数
               </th>
-              <th className="px-4 py-3 text-right font-medium text-zinc-300">
+              <th className="px-4 py-3 text-right font-medium text-foreground-secondary">
                 费用
               </th>
             </tr>
@@ -380,17 +380,17 @@ function RerollCostTable({ costs }: { costs: OverlimitRerollCost[] }) {
             {ranges.map((range) => (
               <tr
                 key={`${range.start}-${range.end}`}
-                className="border-t border-zinc-700/50 bg-zinc-900/20"
+                className="border-t border-line-subtle bg-surface-2/40"
               >
                 <th
                   scope="row"
-                  className="px-4 py-2.5 text-left font-medium tabular-nums text-zinc-300"
+                  className="px-4 py-2.5 text-left font-medium tabular-nums text-foreground-secondary"
                 >
                   {range.start === range.end
                     ? range.start
                     : `${range.start}–${range.end}`}
                 </th>
-                <td className="px-4 py-2.5 text-right font-semibold tabular-nums text-zinc-100">
+                <td className="px-4 py-2.5 text-right font-semibold tabular-nums text-foreground">
                   {integerFormatter.format(range.cost)}
                 </td>
               </tr>
@@ -468,10 +468,10 @@ export function OverlimitLevelCatalog({
   return (
     <section aria-labelledby="levels-title">
       <header className="mb-5">
-        <h2 id="levels-title" className="text-2xl font-semibold text-zinc-100">
+        <h2 id="levels-title" className="text-2xl font-semibold text-foreground">
           等级图鉴
         </h2>
-        <p id="level-probability-note" className="mt-2 text-sm leading-6 text-zinc-400">
+        <p id="level-probability-note" className="mt-2 text-sm leading-6 text-foreground-muted">
           普通等级先以 10% 概率进入四插池，每多 1 张四插卡提升 8 个百分点。
           未进入时走混池，混池内会出现 1–4 插插件。
         </p>

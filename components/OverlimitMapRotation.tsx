@@ -227,7 +227,7 @@ function CurrentMapCard({
   onSearchBonds: (activeBonds: OverlimitBondName[]) => void;
 }) {
   return (
-    <article className="relative isolate overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900 p-4">
+    <article className="relative isolate overflow-hidden rounded-lg border border-line bg-zinc-900 p-4">
       <MapBackdrop
         mapName={map.name}
         variant="current"
@@ -253,7 +253,7 @@ function PeriodStatus({ state }: { state: RotationPeriodState }) {
         state === "current"
           ? "border-emerald-700/60 bg-emerald-950/50 text-emerald-300"
           : state === "past"
-            ? "border-zinc-700 bg-zinc-800 text-zinc-400"
+            ? "border-line bg-surface-3 text-foreground-muted"
             : "border-sky-800/70 bg-sky-950/40 text-sky-300"
       }`}
     >
@@ -285,15 +285,15 @@ function SchedulePeriod({
       className={`overflow-hidden rounded-lg border ${
         state === "current"
           ? "border-emerald-800/80 bg-emerald-950/10"
-          : "border-zinc-800 bg-zinc-900/30"
+          : "border-line-subtle bg-surface-2/50"
       }`}
     >
-      <header className="flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-4 py-2.5">
+      <header className="flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-line-subtle px-4 py-2.5">
         <h3
           id={titleId}
-          className="flex items-center gap-2 text-sm font-semibold text-zinc-200"
+          className="flex items-center gap-2 text-sm font-semibold text-foreground-secondary"
         >
-          <CalendarDays aria-hidden="true" className="h-4 w-4 text-zinc-500" />
+          <CalendarDays aria-hidden="true" className="h-4 w-4 text-foreground-subtle" />
           <span className="tabular-nums">{formatRotationPeriod(period)}</span>
         </h3>
         <PeriodStatus state={state} />
@@ -354,10 +354,10 @@ export function OverlimitMapRotation({
       <section aria-labelledby="featured-rotation-title" className="mb-8">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="mb-1 text-sm text-zinc-500">{schedule.season} 赛季 · 按北京时间凌晨 2 点换档</p>
+            <p className="mb-1 text-sm text-foreground-subtle">{schedule.season} 赛季 · 按北京时间凌晨 2 点换档</p>
             <h2
               id="featured-rotation-title"
-              className="text-xl font-semibold text-zinc-100"
+              className="text-xl font-semibold text-foreground"
             >
               {timing.phase === "upcoming"
                 ? "下一档期"
@@ -367,8 +367,8 @@ export function OverlimitMapRotation({
             </h2>
           </div>
           {timing.featuredPeriod && (
-            <p className="flex min-h-8 items-center gap-2 rounded border border-zinc-700 bg-zinc-900/60 px-3 py-1 text-sm text-zinc-300">
-              <Clock3 aria-hidden="true" className="h-4 w-4 text-zinc-500" />
+            <p className="flex min-h-8 items-center gap-2 rounded border border-line bg-surface-2 px-3 py-1 text-sm text-foreground-secondary">
+              <Clock3 aria-hidden="true" className="h-4 w-4 text-foreground-subtle" />
               <span className="tabular-nums">
                 {formatRotationPeriod(timing.featuredPeriod)}
               </span>
@@ -379,7 +379,7 @@ export function OverlimitMapRotation({
         {timing.phase === "loading" ? (
           <div
             aria-busy="true"
-            className="flex min-h-28 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/30 text-sm text-zinc-500"
+            className="flex min-h-28 items-center justify-center rounded-lg border border-line-subtle bg-surface-2/50 text-sm text-foreground-subtle"
           >
             正在识别当前档期
           </div>
@@ -396,7 +396,7 @@ export function OverlimitMapRotation({
             ))}
           </div>
         ) : (
-          <div className="flex min-h-28 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/30 text-sm text-zinc-500">
+          <div className="flex min-h-28 items-center justify-center rounded-lg border border-line-subtle bg-surface-2/50 text-sm text-foreground-subtle">
             本赛季排期已全部结束
           </div>
         )}
@@ -406,7 +406,7 @@ export function OverlimitMapRotation({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2
             id="full-rotation-title"
-            className="text-xl font-semibold text-zinc-100"
+            className="text-xl font-semibold text-foreground"
           >
             完整排期
           </h2>
@@ -416,7 +416,7 @@ export function OverlimitMapRotation({
             aria-checked={showDetails}
             aria-expanded={showDetails}
             onClick={() => setShowDetails((visible) => !visible)}
-            className="group flex min-h-11 cursor-pointer touch-manipulation items-center gap-3 rounded-lg px-2.5 text-sm text-zinc-300 transition-colors hover:bg-zinc-800/70 hover:text-white outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="group flex min-h-11 cursor-pointer touch-manipulation items-center gap-3 rounded-lg px-2.5 text-sm text-foreground-secondary transition-colors hover:bg-surface-3/70 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             <span>显示详细轮换</span>
             <span
@@ -424,7 +424,7 @@ export function OverlimitMapRotation({
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 motion-reduce:transition-none ${
                 showDetails
                   ? "border-emerald-500 bg-emerald-600"
-                  : "border-zinc-600 bg-zinc-800 group-hover:border-zinc-500"
+                  : "border-line-strong bg-surface-3 group-hover:border-line-active"
               }`}
             >
               <span

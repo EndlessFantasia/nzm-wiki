@@ -31,7 +31,7 @@ export async function BossDetailPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-5xl">
         <section
           aria-labelledby="boss-title"
-          className="relative isolate overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900"
+          className="relative isolate overflow-hidden rounded-lg border border-line bg-zinc-900"
         >
           {mapImage && (
             <FadeInImage

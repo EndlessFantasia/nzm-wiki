@@ -41,7 +41,7 @@ const nodeStyle = { width: 56, height: nodePx };
 // 连线从节点底边直通下一节点，名称垫底色压在线上
 const nodeName = "w-auto! whitespace-nowrap rounded-sm bg-[#15171a] px-1";
 const chip = "inline-flex min-h-[26px] items-center gap-1.5 rounded border px-2 py-1 text-xs leading-4";
-const chipLink = `${chip} border-white/10 bg-white/5 text-zinc-200 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white`;
+const chipLink = `${chip} border-line bg-surface-3/60 text-foreground-secondary transition-colors hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong`;
 
 function branchTheme(branchId: OriginTalentBranchId): CSSProperties {
   const color = branchColors[branchId];
@@ -62,8 +62,8 @@ function rowPercent(row: number, offset: number, rows: number) {
 }
 
 function DetailSection({ label, children }: { label: string; children: ReactNode }) {
-  return <div className="mt-3 border-t border-white/10 pt-3">
-    <div className="mb-2 text-xs font-medium leading-4 text-zinc-400">{label}</div>
+  return <div className="mt-3 border-t border-line-subtle pt-3">
+    <div className="mb-2 text-xs font-medium leading-4 text-foreground-muted">{label}</div>
     {children}
   </div>;
 }
@@ -95,7 +95,7 @@ function OriginTalentDetails({ talent, catalog, levels, unlockedRunes, showOpera
   const totalLevels = getOriginTalentTotals(catalog.talents, levels).level - level;
   const talentButton = (target: OriginTalent, suffix?: string) =>
     <button key={target.id} type="button" onClick={() => onSelect(target)} className={chipLink}>
-      {target.name}{suffix && <span className="text-zinc-400">{suffix}</span>}
+      {target.name}{suffix && <span className="text-foreground-muted">{suffix}</span>}
     </button>;
   const previewCost = preview?.cost ?? 0;
   const output = <output aria-label="当前等级">{level}/{talent.maxLevel}</output>;
@@ -106,7 +106,7 @@ function OriginTalentDetails({ talent, catalog, levels, unlockedRunes, showOpera
       headingActions={onClose && <span className="flex shrink-0 items-start gap-1">
         {output}
         <button type="button" onClick={onClose} aria-label="关闭天赋详情" title="关闭"
-          className="-mr-2 -mt-2 flex h-11 w-11 items-center justify-center text-zinc-400 hover:text-white">
+          className="-mr-2 -mt-2 flex h-11 w-11 items-center justify-center text-foreground-muted hover:text-foreground-strong">
           <X aria-hidden="true" className="h-5 w-5" />
         </button>
       </span>}
@@ -114,15 +114,15 @@ function OriginTalentDetails({ talent, catalog, levels, unlockedRunes, showOpera
         canDecrease={level > 0} canIncrease={unlocked && level < talent.maxLevel} onChange={onChangeLevel} />}>
       {talent.maxLevel > 1 && <TalentLevelPreview level={previewLevel} maxLevel={talent.maxLevel} onChange={setPreviewLevel} />}
       <div className="mt-3">
-        <div className="mb-1 text-xs font-medium leading-4 text-zinc-400">天赋效果</div>
-        <p className="whitespace-pre-line break-words text-zinc-100">{preview?.description ?? talent.description}</p>
+        <div className="mb-1 text-xs font-medium leading-4 text-foreground-muted">天赋效果</div>
+        <p className="whitespace-pre-line break-words text-foreground">{preview?.description ?? talent.description}</p>
       </div>
       {getOriginTalentCost(talent, talent.maxLevel) > 0 && <DetailSection label="升级消耗">
         <div className="flex flex-wrap gap-1.5">
-          <span className={`${chip} border-white/10 bg-white/5 tabular-nums text-zinc-200`}>
+          <span className={`${chip} border-line bg-surface-3/60 tabular-nums text-foreground-secondary`}>
             {talent.maxLevel > 1 ? `${previewLevel} 级 ${previewCost}` : previewCost}
           </span>
-          {talent.maxLevel > 1 && previewLevel > 1 && <span className={`${chip} border-white/10 bg-white/5 tabular-nums text-zinc-300`}>
+          {talent.maxLevel > 1 && previewLevel > 1 && <span className={`${chip} border-line bg-surface-3/60 tabular-nums text-foreground-secondary`}>
             累计 {getOriginTalentCost(talent, previewLevel)}
           </span>}
         </div>
@@ -140,7 +140,7 @@ function OriginTalentDetails({ talent, catalog, levels, unlockedRunes, showOpera
             const target = byId.get(prerequisite.id);
             return target && talentButton(target, ` ${prerequisite.level} 级`);
           })}
-          {talent.requiredTotalLevels > 0 && <span className={`${chip} border-white/10 bg-white/5 tabular-nums text-zinc-300`}>
+          {talent.requiredTotalLevels > 0 && <span className={`${chip} border-line bg-surface-3/60 tabular-nums text-foreground-secondary`}>
             其他天赋合计 {talent.requiredTotalLevels} 级（当前 {totalLevels}）
           </span>}
         </div>
@@ -262,8 +262,8 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
   return <section id="talents" aria-label="原点天赋图鉴" className="space-y-3">
     <div className="flex justify-end">
       <div aria-live="polite" className="flex flex-wrap gap-1.5">
-        <span className={`${chip} border-white/10 bg-white/5 tabular-nums text-zinc-200`}>已点 {totals.level}/{totals.maxLevel} 级</span>
-        <span className={`${chip} border-white/10 bg-white/5 tabular-nums text-zinc-200`}>材料 {totals.cost}/{totals.maxCost}</span>
+        <span className={`${chip} border-line bg-surface-3/60 tabular-nums text-foreground-secondary`}>已点 {totals.level}/{totals.maxLevel} 级</span>
+        <span className={`${chip} border-line bg-surface-3/60 tabular-nums text-foreground-secondary`}>材料 {totals.cost}/{totals.maxCost}</span>
       </div>
     </div>
     <div className="grid grid-cols-3 gap-2 lg:hidden">
@@ -277,7 +277,7 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
           }}
           className={`min-h-11 touch-manipulation rounded border px-2 text-sm font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${active
             ? "border-[color:var(--talent-accent)] bg-[color:var(--talent-accent-soft)] text-[color:var(--talent-accent)]"
-            : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700/70 hover:text-white"}`}>
+            : "border-line bg-surface-3 text-foreground-secondary hover:bg-surface-hover hover:text-foreground-strong"}`}>
           {branch.name}
         </button>;
       })}
@@ -289,10 +289,10 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
             const talents = catalog.talents.filter((talent) => talent.branchId === branch.id);
             const branchTotals = getOriginTalentTotals(talents, levels);
             return <div key={branch.id} aria-label={`${branch.name}天赋树`} style={branchTheme(branch.id)}
-              className={`min-w-0 rounded-lg border border-white/10 border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-1 pb-3 ${activeBranch === branch.id ? "block" : "hidden lg:block"}`}>
+              className={`min-w-0 rounded-lg border border-line border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-1 pb-3 ${activeBranch === branch.id ? "block" : "hidden lg:block"}`}>
               <div className="flex items-baseline justify-between gap-2 px-2 pb-1 pt-2">
                 <h2 className="text-sm font-semibold text-[color:var(--talent-accent)]">{branch.name}</h2>
-                <span className="text-xs tabular-nums text-zinc-400">{branchTotals.level}/{branchTotals.maxLevel} 级 · 材料 {branchTotals.cost}</span>
+                <span className="text-xs tabular-nums text-foreground-muted">{branchTotals.level}/{branchTotals.maxLevel} 级 · 材料 {branchTotals.cost}</span>
               </div>
               <BranchTree talents={talents} levels={levels} selectedId={selected?.id ?? ""}
                 onSelect={(talent) => selectTalent(talent, true)} onIncrease={increase} />
@@ -300,13 +300,13 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
           })}
         </div>
         {ultimate && <div style={branchTheme(4)}
-          className="mt-3 flex items-center gap-4 rounded-lg border border-white/10 border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-4 py-2.5 sm:px-6">
+          className="mt-3 flex items-center gap-4 rounded-lg border border-line border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-4 py-2.5 sm:px-6">
           <TalentNode anchorId={`talent-${ultimate.id}`} className="scroll-mt-24" nameClassName="hidden!" node={ultimate} selected={selected?.id === ultimate.id}
             level={levels[ultimate.id] ?? 0} unlocked={isOriginTalentUnlocked(ultimate, levels)} style={{ ...nodeStyle, margin: 0 }}
             onSelect={() => selectTalent(ultimate, true)} onIncrease={() => increase(ultimate)} />
           <div className="min-w-0">
-            <h2 className="text-sm font-semibold text-white"><span className="text-[color:var(--talent-accent)]">终极天赋</span> · {ultimate.name}</h2>
-            <p className="mt-0.5 text-xs leading-5 text-zinc-400">
+            <h2 className="text-sm font-semibold text-foreground-strong"><span className="text-[color:var(--talent-accent)]">终极天赋</span> · {ultimate.name}</h2>
+            <p className="mt-0.5 text-xs leading-5 text-foreground-muted">
               其他天赋合计 {ultimate.requiredTotalLevels} 级后解锁（当前 {totals.level - (levels[ultimate.id] ?? 0)}）
             </p>
           </div>
@@ -314,7 +314,7 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
       </TalentWorkspace>
     </div>
     <dialog ref={dialogRef} onClose={() => { setDialogOpen(false); document.getElementById(`talent-${selected?.id}`)?.focus(); }}
-      aria-label="天赋详情" className="m-auto max-h-[85dvh] w-[min(92vw,420px)] max-w-none overflow-y-auto rounded-lg border border-zinc-600 bg-zinc-950 p-0 text-white shadow-2xl backdrop:bg-black/70">
+      aria-label="天赋详情" className="m-auto max-h-[85dvh] w-[min(92vw,420px)] max-w-none overflow-y-auto rounded-lg border border-line-strong bg-surface-inset p-0 text-foreground-strong shadow-2xl backdrop:bg-black/70">
       {dialogOpen && details(() => setDialogOpen(false))}
     </dialog>
   </section>;

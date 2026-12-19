@@ -437,8 +437,8 @@ export function CalculatorPanel({
 
 
   const valueInputClass = (invalid: boolean) =>
-    `w-full min-w-0 rounded-md border bg-zinc-800 py-1.5 pl-2.5 ${isGeneral ? "pr-20" : "pr-14"} text-sm tabular-nums text-zinc-100 outline-none transition-colors placeholder:text-zinc-600 focus:border-zinc-400 ${
-      invalid ? "border-red-500/60" : "border-zinc-700"
+    `w-full min-w-0 rounded-md border bg-surface-3 py-1.5 pl-2.5 ${isGeneral ? "pr-20" : "pr-14"} text-sm tabular-nums text-foreground outline-none transition-colors placeholder:text-foreground-faint focus:border-line-active ${
+      invalid ? "border-red-500/60" : "border-line"
     }`;
 
   const renderRow = (
@@ -451,7 +451,7 @@ export function CalculatorPanel({
         type="text"
         value={row.label}
         onChange={(e) => updateRow(row.id, "label", e.target.value)}
-        className="w-16 shrink-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-sm text-zinc-400 outline-none transition-colors placeholder:text-zinc-700 hover:border-zinc-700 focus:border-zinc-500 focus:text-zinc-200"
+        className="w-16 shrink-0 rounded border border-transparent bg-transparent px-1 py-0.5 text-sm text-foreground-muted outline-none transition-colors placeholder:text-foreground-faint hover:border-line focus:border-line-active focus:text-foreground-secondary"
         placeholder={isGeneral ? "备注" : undefined}
         title="点击改名"
         spellCheck={false}
@@ -473,8 +473,8 @@ export function CalculatorPanel({
             row.value === null
               ? "text-red-400"
               : typeof row.value === "number"
-                ? isGeneral ? "text-amber-200/80" : "text-zinc-400"
-                : "text-zinc-600"
+                ? isGeneral ? "text-amber-200/80" : "text-foreground-muted"
+                : "text-foreground-faint"
           }`}
         >
           {row.value === null ? "无法识别" : hint}
@@ -483,7 +483,7 @@ export function CalculatorPanel({
       <button
         type="button"
         onClick={() => removeRow(row.id)}
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-zinc-600 opacity-0 outline-none transition-opacity hover:bg-zinc-800 hover:text-red-400 focus-visible:opacity-100 group-hover:opacity-100"
+        className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-foreground-faint opacity-0 outline-none transition-opacity hover:bg-surface-3 hover:text-red-400 focus-visible:opacity-100 group-hover:opacity-100"
         title="删除这一行"
       >
         <X className="h-3.5 w-3.5" />
@@ -495,12 +495,12 @@ export function CalculatorPanel({
     <>
     {/* 标题栏 - 可拖拽 */}
     <div
-      className={`flex items-center justify-between border-b border-zinc-700 bg-zinc-800 px-3 py-1.5 ${headerClassName}`}
+      className={`flex items-center justify-between border-b border-line bg-surface-3 px-3 py-1.5 ${headerClassName}`}
       onMouseDown={onHeaderMouseDown}
       data-tauri-drag-region={onHeaderMouseDown ? undefined : ""}
     >
       <div
-        className="flex rounded-md bg-zinc-900/70 p-0.5 text-xs"
+        className="flex rounded-md bg-surface-inset/50 p-0.5 text-xs"
         onMouseDown={(e) => e.stopPropagation()}
       >
         {MODE_OPTIONS.map((option) => (
@@ -510,8 +510,8 @@ export function CalculatorPanel({
             onClick={() => setMode(option.value)}
             className={`rounded px-2.5 py-1 outline-none transition-colors focus-visible:underline ${
               state.mode === option.value
-                ? "bg-zinc-700 text-zinc-100"
-                : "text-zinc-500 hover:text-zinc-300"
+                ? "bg-surface-active text-foreground"
+                : "text-foreground-subtle hover:text-foreground-secondary"
             }`}
           >
             {option.label}
@@ -521,14 +521,14 @@ export function CalculatorPanel({
       <div className="flex gap-1" onMouseDown={(e) => e.stopPropagation()}>
         <button
           onClick={resetCurrent}
-          className="rounded p-1 text-zinc-500 hover:bg-zinc-700 hover:text-zinc-300"
+          className="rounded p-1 text-foreground-subtle hover:bg-surface-hover hover:text-foreground-secondary"
           title="清空当前页"
         >
           <Eraser className="h-4 w-4" />
         </button>
         <button
           onClick={onClose}
-          className="rounded p-1 text-zinc-500 hover:bg-zinc-700 hover:text-zinc-300"
+          className="rounded p-1 text-foreground-subtle hover:bg-surface-hover hover:text-foreground-secondary"
           title="关闭 (Esc)"
         >
           <X className="h-4 w-4" />
@@ -549,7 +549,7 @@ export function CalculatorPanel({
       ) : (
         <>
           <div className="mb-2.5 flex items-center gap-1.5">
-            <span className="mr-0.5 text-xs text-zinc-500">触发</span>
+            <span className="mr-0.5 text-xs text-foreground-subtle">触发</span>
             {CONDITION_OPTIONS.filter((option) => isZoneVisible(option.value, state.zones)).map((option) => {
               const active = state.conditions[option.value];
               return (
@@ -561,7 +561,7 @@ export function CalculatorPanel({
                   className={`rounded border px-2 py-0.5 text-xs outline-none transition-colors focus-visible:underline ${
                     active
                       ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
-                      : "border-zinc-700 text-zinc-500 hover:text-zinc-300"
+                      : "border-line text-foreground-subtle hover:text-foreground-secondary"
                   }`}
                 >
                   {option.label}
@@ -570,7 +570,7 @@ export function CalculatorPanel({
             })}
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-16 shrink-0 px-1 text-sm text-zinc-300" title="武器白值 × 模式攻击力（猎场 500，塔防 400）">
+            <span className="w-16 shrink-0 px-1 text-sm text-foreground-secondary" title="武器白值 × 模式攻击力（猎场 500，塔防 400）">
               基础伤害
             </span>
             <div className="relative min-w-0 flex-1">
@@ -587,7 +587,7 @@ export function CalculatorPanel({
                 spellCheck={false}
               />
               {typeof baseValue === "number" && (
-                <span className="pointer-events-none absolute right-2.5 top-1/2 max-w-[4.5rem] -translate-y-1/2 truncate text-xs tabular-nums text-zinc-400">
+                <span className="pointer-events-none absolute right-2.5 top-1/2 max-w-[4.5rem] -translate-y-1/2 truncate text-xs tabular-nums text-foreground-muted">
                   = {formatNumber(baseValue, 2)}
                 </span>
               )}
@@ -595,7 +595,7 @@ export function CalculatorPanel({
             <span className="w-6 shrink-0" />
           </div>
           {state.source && (
-            <p className="-mt-0.5 truncate pl-18 text-xs text-zinc-500" title={state.source}>
+            <p className="-mt-0.5 truncate pl-18 text-xs text-foreground-subtle" title={state.source}>
               来自 {state.source}
             </p>
           )}
@@ -604,7 +604,7 @@ export function CalculatorPanel({
               key={zone.id}
               className={`flex items-center gap-2 transition-opacity ${zone.active ? "" : "opacity-40"}`}
             >
-              <span className="w-16 shrink-0 cursor-help px-1 text-sm text-zinc-400" title={zone.note}>
+              <span className="w-16 shrink-0 cursor-help px-1 text-sm text-foreground-muted" title={zone.note}>
                 {zone.label}
               </span>
               <div className="relative min-w-0 flex-1">
@@ -625,8 +625,8 @@ export function CalculatorPanel({
                     zone.value === null
                       ? "text-red-400"
                       : typeof zone.value === "number" && zone.active
-                        ? "text-zinc-400"
-                        : "text-zinc-600"
+                        ? "text-foreground-muted"
+                        : "text-foreground-faint"
                   }`}
                 >
                   {zone.value === null
@@ -644,9 +644,9 @@ export function CalculatorPanel({
                     aria-haspopup="listbox"
                     aria-expanded={shopMenuOpen}
                     title="猎场商店攻击力"
-                    className={`h-[34px] w-20 rounded-md border bg-zinc-800 px-2 text-sm tabular-nums outline-none transition-colors hover:border-zinc-500 focus-visible:underline ${
-                      shopMenuOpen ? "border-zinc-500" : "border-zinc-700"
-                    } ${state.shopAttackLevel > 0 ? "font-semibold text-zinc-100" : "text-zinc-600"}`}
+                    className={`h-[34px] w-20 rounded-md border bg-surface-3 px-2 text-sm tabular-nums outline-none transition-colors hover:border-line-active focus-visible:underline ${
+                      shopMenuOpen ? "border-line-active" : "border-line"
+                    } ${state.shopAttackLevel > 0 ? "font-semibold text-foreground" : "text-foreground-faint"}`}
                   >
                     {formatShopAttack(shopAttackBonus)}
                   </button>
@@ -655,7 +655,7 @@ export function CalculatorPanel({
                     onClick={() => setShopMenuOpen((open) => !open)}
                     tabIndex={-1}
                     aria-hidden="true"
-                    className="flex h-6 w-6 items-center justify-center rounded text-zinc-500 transition-colors hover:text-zinc-200"
+                    className="flex h-6 w-6 items-center justify-center rounded text-foreground-subtle transition-colors hover:text-foreground-secondary"
                   >
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${shopMenuOpen ? "rotate-180" : ""}`}
@@ -665,7 +665,7 @@ export function CalculatorPanel({
                     <div
                       role="listbox"
                       aria-label="猎场商店攻击力"
-                      className="absolute right-8 top-full z-20 mt-1 max-h-52 w-20 overflow-y-auto rounded-md border border-zinc-700 bg-zinc-800 py-1 shadow-xl"
+                      className="absolute right-8 top-full z-20 mt-1 max-h-52 w-20 overflow-y-auto rounded-md border border-line bg-surface-3 py-1 shadow-xl"
                     >
                       {SHOP_ATTACK.rows.map((row) => {
                         const selected = row.level === state.shopAttackLevel;
@@ -678,8 +678,8 @@ export function CalculatorPanel({
                             onClick={() => setShopAttackLevel(row.level)}
                             className={`block w-full px-2 py-1 text-center text-sm tabular-nums outline-none transition-colors focus-visible:underline ${
                               selected
-                                ? "bg-zinc-700 text-zinc-100"
-                                : "text-zinc-400 hover:bg-zinc-700/50 hover:text-zinc-200"
+                                ? "bg-surface-active text-foreground"
+                                : "text-foreground-muted hover:bg-surface-hover hover:text-foreground-secondary"
                             }`}
                           >
                             {formatShopAttack(row.bonus)}
@@ -707,7 +707,7 @@ export function CalculatorPanel({
       <button
         type="button"
         onClick={addRow}
-        className="ml-18 flex items-center gap-1 rounded px-1 py-1 text-xs text-zinc-500 outline-none transition-colors hover:text-zinc-300 focus-visible:underline"
+        className="ml-18 flex items-center gap-1 rounded px-1 py-1 text-xs text-foreground-subtle outline-none transition-colors hover:text-foreground-secondary focus-visible:underline"
       >
         <Plus className="h-3.5 w-3.5" />
         {isGeneral ? "添加一行" : "自定义乘区"}
@@ -715,25 +715,25 @@ export function CalculatorPanel({
     </div>
 
     {/* 结果 */}
-    <div className="border-t border-zinc-800 bg-zinc-950 px-3 py-2.5">
+    <div className="border-t border-line-subtle bg-surface-inset px-3 py-2.5">
       {isGeneral ? (
         <>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-foreground-subtle">
               {validLines.length > 1 ? `合计 · ${validLines.length} 项` : "结果"}
             </span>
             <span className="text-xl font-semibold tabular-nums text-amber-200">
               {formatNumber(lineSum, 4)}
             </span>
           </div>
-          <div className="mt-0.5 truncate text-right text-xs tabular-nums text-zinc-600" title={sumFormula}>
+          <div className="mt-0.5 truncate text-right text-xs tabular-nums text-foreground-faint" title={sumFormula}>
             {sumFormula || "回车算下一行，所有行自动相加"}
           </div>
         </>
       ) : (
         <>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-foreground-subtle">
               {multiplierResult !== null ? "结果" : "总倍率"}
               {activeConditionLabel && ` · ${activeConditionLabel}`}
             </span>
@@ -743,7 +743,7 @@ export function CalculatorPanel({
                 : `×${formatNumber(totalMultiplier, 4)}`}
             </span>
           </div>
-          <div className="mt-0.5 truncate text-right text-xs tabular-nums text-zinc-600" title={multiplierFormula}>
+          <div className="mt-0.5 truncate text-right text-xs tabular-nums text-foreground-faint" title={multiplierFormula}>
             {multiplierFormula || "同乘区加算，% 可省略：30 20 = ×1.5"}
           </div>
         </>
@@ -1021,7 +1021,7 @@ export function Calculator() {
           <div
             onMouseDown={handleIconMouseDown}
             onClick={handleButtonClick}
-            className={`flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800 text-zinc-300 shadow-lg ring-1 ring-zinc-700 transition-all hover:bg-zinc-700 hover:text-white hover:scale-110 ${isDragging === "icon" ? "cursor-grabbing" : "cursor-grab"}`}
+            className={`flex h-12 w-12 items-center justify-center rounded-full bg-surface-3 text-foreground-secondary shadow-lg ring-1 ring-line transition-all hover:bg-surface-hover hover:text-foreground-strong hover:scale-110 ${isDragging === "icon" ? "cursor-grabbing" : "cursor-grab"}`}
             title="计算器"
           >
             <CalculatorIcon className="h-6 w-6 pointer-events-none" />
@@ -1031,7 +1031,7 @@ export function Calculator() {
 
       {!native && (
         <div
-          className={`hidden md:flex fixed z-50 flex-col overflow-hidden rounded-lg bg-zinc-900 shadow-2xl ring-1 ring-zinc-700 ${
+          className={`hidden md:flex fixed z-50 flex-col overflow-hidden rounded-lg bg-surface-2 shadow-2xl ring-1 ring-line ${
             isOpen
               ? "scale-100 opacity-100"
               : "pointer-events-none scale-75 opacity-0"
@@ -1043,7 +1043,7 @@ export function Calculator() {
             className="absolute left-1 top-1 w-4 h-4 cursor-nwse-resize z-10 group"
             onMouseDown={handleResizeNWMouseDown}
           >
-            <div className="absolute left-0 top-0 w-3 h-3 border-l-2 border-t-2 border-zinc-600 rounded-tl-md opacity-40 group-hover:opacity-80 transition-opacity" />
+            <div className="absolute left-0 top-0 w-3 h-3 border-l-2 border-t-2 border-line-strong rounded-tl-md opacity-40 group-hover:opacity-80 transition-opacity" />
           </div>
 
           {/* 右下角调整大小手柄 - 四分之一圆弧 */}
@@ -1051,7 +1051,7 @@ export function Calculator() {
             className="absolute right-1 bottom-1 w-4 h-4 cursor-nwse-resize z-10 group"
             onMouseDown={handleResizeSEMouseDown}
           >
-            <div className="absolute right-0 bottom-0 w-3 h-3 border-r-2 border-b-2 border-zinc-600 rounded-br-md opacity-40 group-hover:opacity-80 transition-opacity" />
+            <div className="absolute right-0 bottom-0 w-3 h-3 border-r-2 border-b-2 border-line-strong rounded-br-md opacity-40 group-hover:opacity-80 transition-opacity" />
           </div>
 
           <CalculatorPanel

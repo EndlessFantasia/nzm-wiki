@@ -19,7 +19,7 @@ function shortName(skin: WeaponSkin) {
 function PreviewSegment({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="px-4 py-3.5">
-      <div className="mb-2 text-xs font-medium text-zinc-400">{label}</div>
+      <div className="mb-2 text-xs font-medium text-foreground-muted">{label}</div>
       {children}
     </div>
   );
@@ -51,7 +51,7 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
         }}
         className="group block w-full text-left focus-visible:outline-none"
       >
-        <span className="detail-panel flex flex-col overflow-hidden rounded-lg border transition-colors group-hover:border-white/20 group-hover:bg-white/[0.06]">
+        <span className="detail-panel flex flex-col overflow-hidden rounded-lg border transition-colors group-hover:border-line-strong group-hover:bg-surface-3">
           <span className="relative block aspect-[8/3] w-full">
             <FadeInImage
               src={getAssetPath(getWeaponSkinIcon(skin))}
@@ -64,7 +64,7 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
           <span className="flex h-5 items-center gap-1.5 px-2.5 pb-2 leading-5 box-content">
             <span
               className={`min-w-0 truncate text-xs underline-offset-4 group-focus-visible:underline ${
-                skin.original ? "text-zinc-400" : "text-zinc-200"
+                skin.original ? "text-foreground-muted" : "text-foreground-secondary"
               }`}
             >
               {shortName(skin)}
@@ -82,8 +82,8 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
         id={tooltipId}
         widthClassName="w-[min(26rem,calc(100vw-2rem))]"
       >
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-b border-white/[0.08] bg-white/[0.025] px-4 py-3">
-          <p className="min-w-0 truncate text-sm font-semibold text-white">{skin.name}</p>
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-b border-line-subtle bg-surface-3/30 px-4 py-3">
+          <p className="min-w-0 truncate text-sm font-semibold text-foreground-strong">{skin.name}</p>
           <span className={`text-xs font-medium ${rarityText}`}>{skin.rarity}</span>
           {skin.tags.map((tag) => (
             <span
@@ -94,14 +94,14 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
             </span>
           ))}
         </div>
-        <div className="divide-y divide-white/10">
+        <div className="divide-y divide-line-subtle">
           {skin.access.length > 0 && (
             <PreviewSegment label="获取途径">
               <div className="flex flex-wrap gap-1.5">
                 {skin.access.map((access) => (
                   <span
                     key={access}
-                    className="inline-flex items-center rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-zinc-200"
+                    className="inline-flex items-center rounded border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-secondary"
                   >
                     {access}
                   </span>
@@ -111,12 +111,12 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
           )}
           {skin.description && (
             <PreviewSegment label="简介">
-              <p className="text-sm leading-6 text-zinc-200">{skin.description}</p>
+              <p className="text-sm leading-6 text-foreground-secondary">{skin.description}</p>
             </PreviewSegment>
           )}
           {story && (
             <PreviewSegment label="背景故事">
-              <p className="line-clamp-[8] whitespace-pre-line text-sm leading-6 text-zinc-300">{story}</p>
+              <p className="line-clamp-[8] whitespace-pre-line text-sm leading-6 text-foreground-secondary">{story}</p>
             </PreviewSegment>
           )}
         </div>
@@ -131,7 +131,7 @@ export function WeaponSkins({ skins }: { skins: WeaponSkin[] }) {
 
   return (
     <section aria-labelledby="weapon-skins" className="not-prose mt-6 space-y-3">
-      <h2 id="weapon-skins" className="detail-heading text-sm font-semibold text-zinc-300">
+      <h2 id="weapon-skins" className="detail-heading text-sm font-semibold text-foreground-secondary">
         涂装
         <span className="detail-muted ml-2 text-xs font-normal">{skins.length - 1} 款</span>
       </h2>

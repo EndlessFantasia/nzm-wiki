@@ -66,25 +66,25 @@ export function PerkHoverPreview({
       </CatalogLink>
 
       <HoverPreviewPanel open={isOpen} anchorRef={anchorRef} id={tooltipId}>
-            <div className="border-b border-white/[0.08] bg-white/[0.025] px-4 py-3">
-              <p className="truncate text-sm font-semibold text-white">
+            <div className="border-b border-line-subtle bg-surface-3/30 px-4 py-3">
+              <p className="truncate text-sm font-semibold text-foreground-strong">
                 {perk.name}
               </p>
             </div>
 
             <div className="px-4 py-3.5">
-              <div className="mb-2 text-xs font-medium text-zinc-400">
+              <div className="mb-2 text-xs font-medium text-foreground-muted">
                 插件效果
               </div>
-              <p className="whitespace-pre-line text-sm leading-6 text-zinc-200 [&_strong]:font-semibold [&_strong]:text-[#e2bd75]">
+              <p className="whitespace-pre-line text-sm leading-6 text-foreground-secondary [&_strong]:font-semibold [&_strong]:text-[#e2bd75]">
                 {perk.description
                   ? renderInlineDescription(perk.description)
                   : "暂无插件效果说明"}
               </p>
             </div>
 
-            <div className="border-t border-white/10 px-4 py-3.5">
-              <div className="mb-2.5 text-xs font-medium text-zinc-400">
+            <div className="border-t border-line-subtle px-4 py-3.5">
+              <div className="mb-2.5 text-xs font-medium text-foreground-muted">
                 适用武器
               </div>
 
@@ -98,7 +98,7 @@ export function PerkHoverPreview({
                   {applicableWeaponTypes.map((type) => (
                     <span
                       key={type}
-                      className="inline-flex items-center gap-1.5 rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-zinc-200"
+                      className="inline-flex items-center gap-1.5 rounded border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-secondary"
                     >
                       <SpriteIcon
                         sprite={WEAPON_TYPE_SPRITES[type]}
@@ -109,7 +109,7 @@ export function PerkHoverPreview({
                     </span>
                   ))}
                   {hasUnknownWeaponTypes && (
-                    <span className="inline-flex items-center rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-zinc-400">
+                    <span className="inline-flex items-center rounded border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-muted">
                       其他武器类型
                     </span>
                   )}

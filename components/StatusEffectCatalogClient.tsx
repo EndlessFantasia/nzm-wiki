@@ -195,21 +195,21 @@ function StatusEffectTechnicalDetails({
   numericals: Record<string, StatusEffectNumericalReference[]>;
 }) {
   return (
-    <details className="mt-3 border-t border-zinc-800 pt-2">
-      <summary className="flex min-h-11 w-fit cursor-pointer select-none items-center text-xs font-medium text-zinc-400 hover:text-zinc-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+    <details className="mt-3 border-t border-line-subtle pt-2">
+      <summary className="flex min-h-11 w-fit cursor-pointer select-none items-center text-xs font-medium text-foreground-muted hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
         原始配置 · {entry.variants.length} 个变体
       </summary>
-      <div className="space-y-3 pb-1 text-xs leading-5 text-zinc-400">
+      <div className="space-y-3 pb-1 text-xs leading-5 text-foreground-muted">
         <p className="m-0 break-all">
-          <span className="text-zinc-500">BuffID：</span>{entry.buffId}
+          <span className="text-foreground-subtle">BuffID：</span>{entry.buffId}
         </p>
         {entry.variants.map((variant, index) => (
           <section
             key={`${variant.rowName}-${index}`}
-            className="min-w-0 rounded border border-zinc-800 bg-zinc-950/60 p-3"
+            className="min-w-0 rounded border border-line-subtle bg-surface-inset/60 p-3"
           >
             <div className="grid min-w-0 gap-x-6 gap-y-1 md:grid-cols-[minmax(12rem,1fr)_minmax(0,2fr)]">
-              <p className="m-0 min-w-0 break-all text-zinc-200">
+              <p className="m-0 min-w-0 break-all text-foreground-secondary">
                 {variant.rowName}
               </p>
               <p className="m-0 break-words">
@@ -223,8 +223,8 @@ function StatusEffectTechnicalDetails({
               </p>
             </div>
             {variant.modifierIds.length > 0 && (
-              <div className="mt-2 space-y-1 border-t border-zinc-800 pt-2">
-                <p className="m-0 text-zinc-500">属性修正</p>
+              <div className="mt-2 space-y-1 border-t border-line-subtle pt-2">
+                <p className="m-0 text-foreground-subtle">属性修正</p>
                 {variant.modifierIds.map((id) => (
                   <p key={id} className="m-0 break-words">
                     <ModifierReference id={id} references={modifiers} />
@@ -233,8 +233,8 @@ function StatusEffectTechnicalDetails({
               </div>
             )}
             {variant.numericalId !== null && (
-              <p className="m-0 mt-2 break-words border-t border-zinc-800 pt-2">
-                <span className="text-zinc-500">伤害配置：</span>{" "}
+              <p className="m-0 mt-2 break-words border-t border-line-subtle pt-2">
+                <span className="text-foreground-subtle">伤害配置：</span>{" "}
                 <NumericalReference id={variant.numericalId} references={numericals} />
               </p>
             )}
@@ -253,10 +253,10 @@ function RelatedContentList({ items }: { items: StatusEffectRelatedContent[] }) 
   const renderItems = (values: StatusEffectRelatedContent[]) => (
     <ul className="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
       {values.map((item) => (
-        <li key={`${item.id}:${item.href}`} className="min-w-0 rounded border border-zinc-800 bg-zinc-950/45 p-3">
+        <li key={`${item.id}:${item.href}`} className="min-w-0 rounded border border-line-subtle bg-surface-inset/50 p-3">
           <div className="flex min-w-0 items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="m-0 text-[11px] font-medium text-zinc-500">
+              <p className="m-0 text-[11px] font-medium text-foreground-subtle">
                 {item.typeLabel}{item.season ? ` · ${item.season}` : ""}
               </p>
               <Link
@@ -270,12 +270,12 @@ function RelatedContentList({ items }: { items: StatusEffectRelatedContent[] }) 
             <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] ${
               item.relation === "confirmed-source"
                 ? "border-emerald-800 bg-emerald-950/50 text-emerald-300"
-                : "border-zinc-700 bg-zinc-900 text-zinc-400"
+                : "border-line bg-surface-2 text-foreground-muted"
             }`}>
               {item.relationLabel}
             </span>
           </div>
-          <p className="m-0 mt-2 text-xs leading-5 text-zinc-500">{item.note}</p>
+          <p className="m-0 mt-2 text-xs leading-5 text-foreground-subtle">{item.note}</p>
           {item.factorLabels.length > 0 && (
             <p className="m-0 mt-1 text-[11px] text-violet-300">
               {item.factorLabels.join(" · ")}
@@ -299,10 +299,10 @@ function RelatedContentList({ items }: { items: StatusEffectRelatedContent[] }) 
       )}
       {sameMultiplier.length > 0 && (
         <section>
-          <h4 className="m-0 mb-1 text-xs font-semibold text-zinc-300">
+          <h4 className="m-0 mb-1 text-xs font-semibold text-foreground-secondary">
             同乘区内容参考
           </h4>
-          <p className="m-0 mb-2 text-xs leading-5 text-zinc-500">
+          <p className="m-0 mb-2 text-xs leading-5 text-foreground-subtle">
             这些内容使用同一伤害通道，方便继续查增伤机制；它们不一定会施加当前 Buff。
           </p>
           {renderItems(sameMultiplier)}
@@ -345,17 +345,17 @@ function StatusEffectRow({
               alt=""
               width={40}
               height={40}
-              className="h-10 w-10 shrink-0 rounded border border-zinc-700 bg-zinc-950 object-contain"
+              className="h-10 w-10 shrink-0 rounded border border-line bg-surface-inset object-contain"
             />
           ) : (
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-zinc-800 bg-zinc-950 text-zinc-600">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-line-subtle bg-surface-inset text-foreground-faint">
               <CircleDashed aria-hidden="true" size={19} />
             </div>
           )}
           <div className="min-w-0 lg:col-start-2">
             <p
               id={`buff-label-${entry.buffId}`}
-              className="m-0 break-words text-sm font-semibold leading-5 text-zinc-100"
+              className="m-0 break-words text-sm font-semibold leading-5 text-foreground"
             >
               {entry.name}
             </p>
@@ -380,7 +380,7 @@ function StatusEffectRow({
         </div>
 
         <div className="min-w-0 lg:col-start-3">
-          <p className="m-0 break-words text-sm leading-5 text-zinc-200">
+          <p className="m-0 break-words text-sm leading-5 text-foreground-secondary">
             {entry.summary}
           </p>
           {entry.multiplierRelations.length > 0 && (
@@ -399,31 +399,31 @@ function StatusEffectRow({
         </div>
 
         <dl className="grid grid-cols-2 gap-1.5 text-xs lg:contents">
-          <div className="rounded bg-zinc-950/55 px-2 py-1.5 lg:col-start-4">
-            <dt className="text-zinc-500">持续</dt>
-            <dd className="m-0 mt-1 text-zinc-200">{formatDurationSet(entry.variants)}</dd>
+          <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:col-start-4">
+            <dt className="text-foreground-subtle">持续</dt>
+            <dd className="m-0 mt-1 text-foreground-secondary">{formatDurationSet(entry.variants)}</dd>
           </div>
-          <div className="rounded bg-zinc-950/55 px-2 py-1.5 lg:col-start-5">
-            <dt className="text-zinc-500">最多叠加</dt>
-            <dd className="m-0 mt-1 text-zinc-200">{formatStackSet(entry.variants)}</dd>
+          <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:col-start-5">
+            <dt className="text-foreground-subtle">最多叠加</dt>
+            <dd className="m-0 mt-1 text-foreground-secondary">{formatStackSet(entry.variants)}</dd>
           </div>
         </dl>
       </div>
 
-      <details className="mt-2 border-t border-zinc-800/80">
-        <summary className="flex min-h-11 w-fit cursor-pointer select-none items-center gap-2 text-xs font-medium text-zinc-400 hover:text-zinc-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9">
+      <details className="mt-2 border-t border-line-subtle">
+        <summary className="flex min-h-11 w-fit cursor-pointer select-none items-center gap-2 text-xs font-medium text-foreground-muted hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9">
           <BookOpenText aria-hidden="true" className="h-4 w-4" />
           效果与关联内容
           {(confirmedCount > 0 || entry.multiplierRelations.length > 0) && (
-            <span className="text-zinc-600">
+            <span className="text-foreground-faint">
               · {confirmedCount > 0 ? `${confirmedCount} 个确认来源` : `${entry.multiplierRelations.length} 个乘区`}
             </span>
           )}
         </summary>
         <div className="pb-1 pt-1">
           {otherDescriptions.length > 0 && (
-            <div className="mb-3 rounded border border-zinc-800 bg-zinc-950/40 p-3 text-xs leading-5 text-zinc-400">
-              <p className="m-0 mb-1 font-medium text-zinc-300">其他配置描述</p>
+            <div className="mb-3 rounded border border-line-subtle bg-surface-inset/50 p-3 text-xs leading-5 text-foreground-muted">
+              <p className="m-0 mb-1 font-medium text-foreground-secondary">其他配置描述</p>
               {otherDescriptions.slice(0, 6).map((description) => (
                 <p key={description} className="m-0 break-words">{description}</p>
               ))}
@@ -588,11 +588,11 @@ export function StatusEffectCatalogClient({
 
   return (
     <div className="not-prose my-6 min-w-0">
-      <div className="rounded-lg border border-zinc-800 bg-zinc-900/65 p-3 sm:p-4">
+      <div className="rounded-lg border border-line-subtle bg-surface-2/70 p-3 sm:p-4">
         <div className="grid gap-3 lg:grid-cols-[minmax(15rem,0.8fr)_minmax(18rem,1.4fr)] lg:items-end">
           <fieldset className="min-w-0">
-            <legend className="mb-1.5 text-xs font-medium text-zinc-400">查看方式</legend>
-            <div className="grid grid-cols-2 gap-1 rounded border border-zinc-800 bg-zinc-950 p-1">
+            <legend className="mb-1.5 text-xs font-medium text-foreground-muted">查看方式</legend>
+            <div className="grid grid-cols-2 gap-1 rounded border border-line-subtle bg-surface-inset p-1">
               {([
                 ["practical", "玩家视图", "按战斗用途整理"],
                 ["config", "完整配置", "查看全部内部记录"],
@@ -609,12 +609,12 @@ export function StatusEffectCatalogClient({
                     }}
                     className={`min-h-11 rounded border px-3 py-1 text-left focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
-                        ? "border-cyan-700 bg-cyan-950/50 text-white"
-                        : "border-transparent text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
+                        ? "border-cyan-700 bg-cyan-950/50 text-foreground-strong"
+                        : "border-transparent text-foreground-muted hover:bg-surface-2 hover:text-foreground"
                     }`}
                   >
                     <span className="block text-sm font-medium">{label}</span>
-                    <span className="hidden text-[10px] text-zinc-500 sm:block">{description}</span>
+                    <span className="hidden text-[10px] text-foreground-subtle sm:block">{description}</span>
                   </button>
                 );
               })}
@@ -622,12 +622,12 @@ export function StatusEffectCatalogClient({
           </fieldset>
 
           <label className="min-w-0">
-            <span className="mb-1.5 block text-xs font-medium text-zinc-400">搜索状态与关联内容</span>
+            <span className="mb-1.5 block text-xs font-medium text-foreground-muted">搜索状态与关联内容</span>
             <span className="relative block">
               <Search
                 aria-hidden="true"
                 size={17}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-subtle"
               />
               <input
                 type="search"
@@ -637,7 +637,7 @@ export function StatusEffectCatalogClient({
                   resetVisible();
                 }}
                 placeholder="例如：易伤、武器伤害、插件名、S3 天赋或 BuffID"
-                className="h-11 w-full rounded border border-zinc-700 bg-zinc-950 py-2 pl-9 pr-11 text-sm text-zinc-100 placeholder:text-zinc-600 focus-visible:border-zinc-400 focus-visible:outline-none"
+                className="h-11 w-full rounded border border-line bg-surface-inset py-2 pl-9 pr-11 text-sm text-foreground placeholder:text-foreground-faint focus-visible:border-line-active focus-visible:outline-none"
               />
               {search && (
                 <button
@@ -645,7 +645,7 @@ export function StatusEffectCatalogClient({
                   onClick={() => setFilter("q", null)}
                   aria-label="清空搜索"
                   title="清空搜索"
-                  className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-zinc-500 hover:text-zinc-100 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                  className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-foreground-subtle hover:text-foreground focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
                 >
                   <span className="sr-only">清空</span>
                   <X aria-hidden="true" size={17} />
@@ -656,7 +656,7 @@ export function StatusEffectCatalogClient({
         </div>
 
         <div className="mt-4">
-          <p className="m-0 mb-1.5 text-xs font-medium text-zinc-400">按战斗用途浏览</p>
+          <p className="m-0 mb-1.5 text-xs font-medium text-foreground-muted">按战斗用途浏览</p>
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-4">
             <button
               type="button"
@@ -665,11 +665,11 @@ export function StatusEffectCatalogClient({
               className={`min-h-11 rounded border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                 group === "all"
                   ? "border-cyan-700 bg-cyan-950/50 text-cyan-100"
-                  : "border-zinc-800 bg-zinc-950/40 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200"
+                  : "border-line-subtle bg-surface-inset/50 text-foreground-muted hover:border-line-strong hover:text-foreground-secondary"
               }`}
             >
               <span className="font-medium">全部用途</span>
-              <span className="ml-1 text-zinc-600">{availableEntries.length}</span>
+              <span className="ml-1 text-foreground-faint">{availableEntries.length}</span>
             </button>
             {groups.map((item) => {
               const selected = group === item.id;
@@ -683,33 +683,33 @@ export function StatusEffectCatalogClient({
                   className={`min-h-11 rounded border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                     selected
                       ? "border-cyan-700 bg-cyan-950/50 text-cyan-100"
-                      : "border-zinc-800 bg-zinc-950/40 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200"
+                      : "border-line-subtle bg-surface-inset/50 text-foreground-muted hover:border-line-strong hover:text-foreground-secondary"
                   }`}
                 >
                   <span className="font-medium">{item.label}</span>
-                  <span className="ml-1 text-zinc-600">{groupCounts.get(item.id) ?? 0}</span>
+                  <span className="ml-1 text-foreground-faint">{groupCounts.get(item.id) ?? 0}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <details className="mt-3 rounded border border-zinc-800 bg-zinc-950/30 px-3">
-          <summary className="flex min-h-11 cursor-pointer select-none items-center gap-2 text-xs font-medium text-zinc-400 hover:text-zinc-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+        <details className="mt-3 rounded border border-line-subtle bg-surface-inset/30 px-3">
+          <summary className="flex min-h-11 cursor-pointer select-none items-center gap-2 text-xs font-medium text-foreground-muted hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
             <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
             更多筛选{activeAdvancedFilters > 0 ? ` · 已选 ${activeAdvancedFilters} 项` : ""}
           </summary>
           <div
-            className={`grid gap-3 border-t border-zinc-800 py-3 ${
+            className={`grid gap-3 border-t border-line-subtle py-3 ${
               view === "config" ? "md:grid-cols-3" : "md:grid-cols-2"
             }`}
           >
             <label className="min-w-0">
-              <span className="mb-1.5 block text-xs text-zinc-500">增益 / 减益</span>
+              <span className="mb-1.5 block text-xs text-foreground-subtle">增益 / 减益</span>
               <select
                 value={polarity}
                 onChange={(event) => setFilter("polarity", event.target.value)}
-                className="h-11 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-sm text-zinc-200 focus-visible:border-zinc-400 focus-visible:outline-none"
+                className="h-11 w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
               >
                 <option value="all">全部</option>
                 {availablePolarities.map((value) => (
@@ -719,11 +719,11 @@ export function StatusEffectCatalogClient({
             </label>
 
             <label className="min-w-0">
-              <span className="mb-1.5 block text-xs text-zinc-500">关联内容</span>
+              <span className="mb-1.5 block text-xs text-foreground-subtle">关联内容</span>
               <select
                 value={related}
                 onChange={(event) => setFilter("source", event.target.value)}
-                className="h-11 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-sm text-zinc-200 focus-visible:border-zinc-400 focus-visible:outline-none"
+                className="h-11 w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
               >
                 <option value="all">全部</option>
                 <option value="confirmed">有确认施加来源</option>
@@ -736,11 +736,11 @@ export function StatusEffectCatalogClient({
 
             {view === "config" ? (
               <label className="min-w-0">
-                <span className="mb-1.5 block text-xs text-zinc-500">原始配置分类</span>
+                <span className="mb-1.5 block text-xs text-foreground-subtle">原始配置分类</span>
                 <select
                   value={category}
                   onChange={(event) => setFilter("category", event.target.value)}
-                  className="h-11 w-full rounded border border-zinc-700 bg-zinc-950 px-3 text-sm text-zinc-200 focus-visible:border-zinc-400 focus-visible:outline-none"
+                  className="h-11 w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
                 >
                   <option value="all">全部分类</option>
                   {categories.map((value) => (
@@ -752,9 +752,9 @@ export function StatusEffectCatalogClient({
           </div>
         </details>
 
-        <div className="mt-3 text-xs text-zinc-500" aria-live="polite">
+        <div className="mt-3 text-xs text-foreground-subtle" aria-live="polite">
           <p className="m-0">
-            找到 <span className="font-medium text-zinc-300">{filteredEntries.length}</span> 项，当前显示 {visibleEntries.length} 项
+            找到 <span className="font-medium text-foreground-secondary">{filteredEntries.length}</span> 项，当前显示 {visibleEntries.length} 项
           </p>
         </div>
 
@@ -767,7 +767,7 @@ export function StatusEffectCatalogClient({
                 updateCatalogQuery({ buff: null });
                 resetVisible();
               }}
-              className="min-h-8 px-2 font-medium hover:text-white focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+              className="min-h-8 px-2 font-medium hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
             >
               显示全部
             </button>
@@ -776,7 +776,7 @@ export function StatusEffectCatalogClient({
       </div>
 
       {visibleEntries.length > 0 ? (
-        <div className="mt-3 divide-y divide-zinc-800 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900/40">
+        <div className="mt-3 divide-y divide-line-subtle overflow-hidden rounded-lg border border-line-subtle bg-surface-2/50">
           {visibleEntries.map((entry) => (
             <StatusEffectRow
               key={entry.buffId}
@@ -788,14 +788,14 @@ export function StatusEffectCatalogClient({
           ))}
         </div>
       ) : (
-        <div className="mt-3 rounded-lg border border-dashed border-zinc-700 px-4 py-12 text-center">
-          <Filter aria-hidden="true" className="mx-auto h-6 w-6 text-zinc-600" />
-          <p className="m-0 mt-3 text-sm text-zinc-400">没有符合当前条件的状态</p>
-          <p className="m-0 mt-1 text-xs text-zinc-600">可以换一个关键词，或清空用途与高级筛选。</p>
+        <div className="mt-3 rounded-lg border border-dashed border-line px-4 py-12 text-center">
+          <Filter aria-hidden="true" className="mx-auto h-6 w-6 text-foreground-faint" />
+          <p className="m-0 mt-3 text-sm text-foreground-muted">没有符合当前条件的状态</p>
+          <p className="m-0 mt-1 text-xs text-foreground-faint">可以换一个关键词，或清空用途与高级筛选。</p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 min-h-11 rounded border border-zinc-700 bg-zinc-900 px-4 text-sm font-medium text-zinc-300 hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="mt-4 min-h-11 rounded border border-line bg-surface-2 px-4 text-sm font-medium text-foreground-secondary hover:border-line-active hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             重置筛选
           </button>
@@ -806,7 +806,7 @@ export function StatusEffectCatalogClient({
         <button
           type="button"
           onClick={() => setVisibleCount((count) => count + pageSize)}
-          className="mt-4 min-h-11 w-full rounded border border-zinc-700 bg-zinc-900 px-4 text-sm font-medium text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+          className="mt-4 min-h-11 w-full rounded border border-line bg-surface-2 px-4 text-sm font-medium text-foreground-secondary hover:border-line-active hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
         >
           继续加载（剩余 {filteredEntries.length - visibleEntries.length} 项）
         </button>

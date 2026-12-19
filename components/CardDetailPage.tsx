@@ -43,9 +43,9 @@ export async function CardDetailPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-6xl">
         <section
           aria-labelledby="card-title"
-          className="grid overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900/70 lg:grid-cols-[430px_minmax(0,1fr)]"
+          className="grid overflow-hidden rounded-lg border border-line bg-surface-2 lg:grid-cols-[430px_minmax(0,1fr)]"
         >
-          <div className="flex items-center justify-center border-b border-zinc-700 bg-zinc-950/55 p-5 sm:p-7 lg:border-r lg:border-b-0">
+          <div className="flex items-center justify-center border-b border-line bg-surface-inset/55 p-5 sm:p-7 lg:border-r lg:border-b-0">
             <div className="relative aspect-[960/1266] w-full max-w-[320px] overflow-hidden rounded-md shadow-2xl shadow-black/35 lg:max-w-[360px]">
               <Image
                 src={getAssetPath(icon)}
@@ -67,7 +67,7 @@ export async function CardDetailPage({ slug }: { slug: string }) {
                 {typeDetails.label}
               </span>
               {tag && (
-                <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-zinc-600 bg-zinc-800/70 px-2.5 py-1 text-sm text-zinc-300">
+                <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-line-strong bg-surface-3/70 px-2.5 py-1 text-sm text-foreground-secondary">
                   <Tag aria-hidden="true" className="h-4 w-4" />
                   {tag}
                 </span>
@@ -76,19 +76,19 @@ export async function CardDetailPage({ slug }: { slug: string }) {
 
             <h1
               id="card-title"
-              className="mt-5 break-words text-3xl font-bold text-zinc-50 sm:text-4xl"
+              className="mt-5 break-words text-3xl font-bold text-foreground-strong sm:text-4xl"
             >
               {title}
             </h1>
 
-            <section aria-labelledby="card-effect-heading" className="mt-8 border-t border-zinc-700 pt-6">
+            <section aria-labelledby="card-effect-heading" className="mt-8 border-t border-line pt-6">
               <h2
                 id="card-effect-heading"
-                className="text-sm font-semibold text-zinc-400"
+                className="text-sm font-semibold text-foreground-muted"
               >
                 卡片效果
               </h2>
-              <p className="mt-2 max-w-2xl text-base leading-7 text-zinc-100 sm:text-lg sm:leading-8">
+              <p className="mt-2 max-w-2xl text-base leading-7 text-foreground sm:text-lg sm:leading-8">
                 {effect}
               </p>
             </section>
@@ -97,11 +97,11 @@ export async function CardDetailPage({ slug }: { slug: string }) {
               <section
                 id="multiplier-provider"
                 aria-labelledby="card-multiplier-heading"
-                className="mt-6 border-t border-zinc-700 pt-6"
+                className="mt-6 border-t border-line pt-6"
               >
                 <h2
                   id="card-multiplier-heading"
-                  className="mb-3 text-sm font-semibold text-zinc-400"
+                  className="mb-3 text-sm font-semibold text-foreground-muted"
                 >
                   伤害乘区
                 </h2>

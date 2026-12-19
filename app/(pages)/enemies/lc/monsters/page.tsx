@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Suspense fallback={<p className="text-zinc-400">正在加载怪物图鉴…</p>}><HunterMonsterCatalog monsters={getHunterMonsters()} /></Suspense>;
+  return <Suspense fallback={<p className="text-foreground-muted">正在加载怪物图鉴…</p>}><HunterMonsterCatalog monsters={getHunterMonsters()} /></Suspense>;
 }

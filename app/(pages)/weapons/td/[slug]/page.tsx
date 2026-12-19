@@ -67,7 +67,7 @@ export default async function TDWeaponDetailPage({
   if (!document) {
     return (
       <div className="mx-auto max-w-3xl py-6">
-        <p className="text-zinc-500">武器不存在</p>
+        <p className="text-foreground-subtle">武器不存在</p>
       </div>
     );
   }
@@ -92,7 +92,7 @@ export default async function TDWeaponDetailPage({
       <WeaponAttenuationChart />
       <MultiplierProviderPanel
         source={{ type: "weapon", slug: weapon.slug }}
-        className="detail-panel not-prose mt-4 rounded-xl border border-zinc-700 bg-zinc-900/60"
+        className="detail-panel not-prose mt-4 rounded-xl border border-line bg-surface-2"
       />
       {hasWeaponModeDiff && lcWeapon ? (
         <WeaponModeDiffTable lcWeapon={lcWeapon} tdWeapon={document.weapon} />
@@ -131,7 +131,7 @@ export default async function TDWeaponDetailPage({
         {!hasWeaponSkill && (
           <MultiplierProviderPanel
             source={{ type: "weapon", slug: weapon.slug }}
-            className="detail-panel mt-4 rounded-xl border border-zinc-700 bg-zinc-900/60"
+            className="detail-panel mt-4 rounded-xl border border-line bg-surface-2"
           />
         )}
         {document.content.trim() && (

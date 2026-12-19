@@ -17,7 +17,7 @@ import {
 } from "@/lib/desktop";
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 text-sm font-medium tracking-wide text-zinc-500">{children}</h2>;
+  return <h2 className="mb-3 text-sm font-medium tracking-wide text-foreground-subtle">{children}</h2>;
 }
 
 function Switch({
@@ -40,17 +40,17 @@ function Switch({
       className="group flex w-full cursor-pointer touch-manipulation items-center justify-between gap-4 px-4 py-3 text-left outline-none"
     >
       <span>
-        <span className="block text-zinc-200 group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
+        <span className="block text-foreground-secondary group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
           {label}
         </span>
-        <span className="mt-0.5 block text-sm text-zinc-500">{hint}</span>
+        <span className="mt-0.5 block text-sm text-foreground-subtle">{hint}</span>
       </span>
       <span
         aria-hidden="true"
         className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 motion-reduce:transition-none ${
           checked
             ? "border-emerald-500 bg-emerald-600"
-            : "border-zinc-600 bg-zinc-800 group-hover:border-zinc-500"
+            : "border-line-strong bg-surface-3 group-hover:border-line-active"
         }`}
       >
         <span
@@ -64,7 +64,7 @@ function Switch({
 }
 
 const textButtonClass =
-  "shrink-0 cursor-pointer rounded-md px-2.5 py-1 text-sm text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 disabled:cursor-default disabled:text-zinc-600 disabled:hover:bg-transparent";
+  "shrink-0 cursor-pointer rounded-md px-2.5 py-1 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 disabled:cursor-default disabled:text-foreground-faint disabled:hover:bg-transparent";
 
 function ShortcutSettings({
   shortcuts,
@@ -140,22 +140,22 @@ function ShortcutSettings({
   return (
     <section>
       <div className="mb-3 flex items-center justify-between gap-4">
-        <h2 className="text-sm font-medium tracking-wide text-zinc-500">全局快捷键</h2>
+        <h2 className="text-sm font-medium tracking-wide text-foreground-subtle">全局快捷键</h2>
         <button type="button" onClick={resetAll} disabled={isDefault} className={`-my-1 ${textButtonClass}`}>
           恢复默认
         </button>
       </div>
-      <ul className="divide-y divide-zinc-800 rounded-lg border border-zinc-800 bg-zinc-900/60">
+      <ul className="divide-y divide-line-subtle rounded-lg border border-line-subtle bg-surface-2">
         {shortcuts.map((shortcut) => {
           const isRecording = recording === shortcut.action;
           const rowMessage = message?.action === shortcut.action ? message.text : null;
           return (
             <li key={shortcut.action} className="px-4 py-3">
               <div className="flex items-center justify-between gap-4">
-                <span className="min-w-0 text-zinc-200">{shortcut.label}</span>
+                <span className="min-w-0 text-foreground-secondary">{shortcut.label}</span>
                 <span className="flex items-center gap-3">
                   {isRecording ? (
-                    <span className="text-sm text-zinc-500">Esc 取消</span>
+                    <span className="text-sm text-foreground-subtle">Esc 取消</span>
                   ) : !shortcut.keys || shortcut.registered ? null : (
                     <span
                       className="text-sm text-red-400"
@@ -173,10 +173,10 @@ function ShortcutSettings({
                     title={isRecording ? "再次点击取消" : shortcut.keys ? "点击修改" : "点击绑定"}
                     className={`min-w-24 cursor-pointer rounded border px-2 py-1 text-center font-mono text-xs transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${
                       isRecording
-                        ? "border-emerald-500 bg-zinc-800 text-emerald-300"
+                        ? "border-emerald-500 bg-surface-3 text-emerald-300"
                         : shortcut.keys
-                          ? "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-500 hover:text-white"
-                          : "border-dashed border-zinc-600 text-zinc-500 hover:border-zinc-400 hover:text-zinc-300"
+                          ? "border-line bg-surface-3 text-foreground-secondary hover:border-line-active hover:text-foreground-strong"
+                          : "border-dashed border-line-strong text-foreground-subtle hover:border-line-active hover:text-foreground-secondary"
                     }`}
                   >
                     {isRecording ? "按下组合键…" : (shortcut.keys ?? "未绑定")}
@@ -245,7 +245,7 @@ function DesktopSettingsPanel() {
 
   if (error) {
     return (
-      <p className="rounded-lg border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-400">
+      <p className="rounded-lg border border-line-subtle bg-surface-2 px-4 py-3 text-sm text-foreground-muted">
         读取桌面端设置失败，可能需要更新桌面端：{error}
       </p>
     );
@@ -256,7 +256,7 @@ function DesktopSettingsPanel() {
     <div className="space-y-8">
       <section>
         <SectionTitle>窗口</SectionTitle>
-        <div className="rounded-lg border border-zinc-800 bg-zinc-900/60">
+        <div className="rounded-lg border border-line-subtle bg-surface-2">
           <Switch
             checked={settings.pinned}
             label="窗口置顶"
@@ -269,7 +269,7 @@ function DesktopSettingsPanel() {
       {settings.desktopCache !== undefined && (
         <section>
           <SectionTitle>缓存</SectionTitle>
-          <div className="divide-y divide-zinc-800 rounded-lg border border-zinc-800 bg-zinc-900/60">
+          <div className="divide-y divide-line-subtle rounded-lg border border-line-subtle bg-surface-2">
             <Switch
               checked={settings.desktopCache}
               label="桌面端缓存"
@@ -278,8 +278,8 @@ function DesktopSettingsPanel() {
             />
             <div className="flex items-center justify-between gap-4 px-4 py-3">
               <span>
-                <span className="block text-zinc-200">刷新缓存</span>
-                <span className="mt-0.5 block text-sm text-zinc-500">
+                <span className="block text-foreground-secondary">刷新缓存</span>
+                <span className="mt-0.5 block text-sm text-foreground-subtle">
                   清空本地磁盘缓存并重新加载页面，站点里的偏好设置不受影响；也可从托盘菜单使用
                 </span>
               </span>
@@ -381,13 +381,13 @@ function AboutSettings({
   return (
     <section>
       <SectionTitle>关于</SectionTitle>
-      <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 px-4 py-3">
+      <div className="rounded-lg border border-line-subtle bg-surface-2 px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           <span>
-            <span className="block text-zinc-200">桌面端版本</span>
+            <span className="block text-foreground-secondary">桌面端版本</span>
             <span
               title={status.kind === "error" ? status.message : undefined}
-              className={`mt-0.5 block text-sm ${status.kind === "error" ? "text-red-400" : "text-zinc-500"}`}
+              className={`mt-0.5 block text-sm ${status.kind === "error" ? "text-red-400" : "text-foreground-subtle"}`}
             >
               v{version}
               {statusText && ` · ${statusText}`}
@@ -400,7 +400,7 @@ function AboutSettings({
           )}
         </div>
         {update?.notes && (
-          <p className="mt-2 whitespace-pre-line border-t border-zinc-800 pt-2 text-sm text-zinc-400">
+          <p className="mt-2 whitespace-pre-line border-t border-line-subtle pt-2 text-sm text-foreground-muted">
             {update.notes}
           </p>
         )}
@@ -414,11 +414,11 @@ export default function DesktopSettings() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 md:py-10">
-      <h1 className="mb-2 text-2xl font-bold text-white">桌面端设置</h1>
+      <h1 className="mb-2 text-2xl font-bold text-foreground-strong">桌面端设置</h1>
       {isDesktop ? (
         <DesktopSettingsPanel />
       ) : (
-        <p className="rounded-lg border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-400">
+        <p className="rounded-lg border border-line-subtle bg-surface-2 px-4 py-3 text-sm text-foreground-muted">
           这里是逆战未来维基桌面端的设置页，需要在桌面端中打开。
         </p>
       )}

@@ -25,7 +25,7 @@ export function BossCardHealth({ boss }: { boss: Boss }) {
       } ${
         ready
           ? "font-mono text-[#e1c58f]"
-          : "h-5 w-20 animate-pulse rounded bg-zinc-700"
+          : "h-5 w-20 animate-pulse rounded bg-surface-active"
       }`}
     >
       {ready ? mode === "origin"

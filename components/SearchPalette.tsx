@@ -48,7 +48,7 @@ const categoryColors: Record<string, string> = {
   卡牌: "text-blue-400",
   状态效果: "text-cyan-400",
   召唤物: "text-emerald-400",
-  文章: "text-zinc-400",
+  文章: "text-foreground-muted",
   搭配攻略: "text-amber-300",
   工具: "text-amber-400",
 };
@@ -219,10 +219,10 @@ export function SearchPalette() {
       <div
         role="dialog"
         aria-label="搜索资料"
-        className="palette-panel relative flex max-h-[85dvh] w-full min-w-0 max-w-xl flex-col overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-2xl sm:max-h-[76dvh]"
+        className="palette-panel relative flex max-h-[85dvh] w-full min-w-0 max-w-xl flex-col overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl sm:max-h-[76dvh]"
       >
-        <div className="flex shrink-0 items-center gap-2 border-b border-zinc-800 px-3 py-2 sm:gap-3 sm:px-4">
-          <Search aria-hidden="true" className="size-5 shrink-0 text-zinc-400" />
+        <div className="flex shrink-0 items-center gap-2 border-b border-line-subtle px-3 py-2 sm:gap-3 sm:px-4">
+          <Search aria-hidden="true" className="size-5 shrink-0 text-foreground-muted" />
           <input
             ref={inputRef}
             type="text"
@@ -235,7 +235,7 @@ export function SearchPalette() {
             onChange={(e) => changeQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="搜索资料，空格分隔多个关键词"
-            className="h-10 min-w-0 flex-1 bg-transparent text-base text-zinc-100 outline-none placeholder:text-zinc-500 sm:text-sm"
+            className="h-10 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-foreground-subtle sm:text-sm"
             autoComplete="off"
             spellCheck={false}
           />
@@ -243,7 +243,7 @@ export function SearchPalette() {
             <button
               aria-label="清空输入"
               onClick={() => { changeQuery(""); inputRef.current?.focus(); }}
-              className="flex size-8 shrink-0 items-center justify-center rounded text-zinc-400 outline-none hover:text-white focus-visible:bg-zinc-700"
+              className="flex size-8 shrink-0 items-center justify-center rounded text-foreground-muted outline-none hover:text-foreground-strong focus-visible:bg-surface-active"
             >
               <X className="size-4" />
             </button>
@@ -251,7 +251,7 @@ export function SearchPalette() {
           <button
             aria-label="关闭搜索"
             onClick={() => setIsOpen(false)}
-            className="shrink-0 rounded px-2 py-1.5 text-sm text-zinc-400 outline-none hover:text-white focus-visible:underline sm:bg-zinc-800 sm:text-xs"
+            className="shrink-0 rounded px-2 py-1.5 text-sm text-foreground-muted outline-none hover:text-foreground-strong focus-visible:underline sm:bg-surface-3 sm:text-xs"
           >
             <span className="sm:hidden">取消</span>
             <span className="hidden sm:inline">Esc</span>
@@ -259,7 +259,7 @@ export function SearchPalette() {
         </div>
 
         {phrase && matches.length > 0 && (
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-zinc-800 px-4 py-2 text-xs text-zinc-400">
+          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line-subtle px-4 py-2 text-xs text-foreground-muted">
             <span aria-live="polite">{results.length} 条结果</span>
             <div className="relative">
               <select
@@ -270,7 +270,7 @@ export function SearchPalette() {
                   resetSelection();
                   inputRef.current?.focus();
                 }}
-                className="max-w-[55vw] appearance-none rounded-md border border-zinc-700 bg-zinc-800 py-2 pr-8 pl-3 text-zinc-200 outline-none hover:border-zinc-500 focus-visible:underline"
+                className="max-w-[55vw] appearance-none rounded-md border border-line bg-surface-3 py-2 pr-8 pl-3 text-foreground-secondary outline-none hover:border-line-active focus-visible:underline"
               >
                 <option value="">全部分类 ({matches.length})</option>
                 {Array.from(counts, ([name, count]) => (
@@ -284,12 +284,12 @@ export function SearchPalette() {
 
         <div ref={listRef} className="max-h-[28rem] min-h-0 overflow-y-auto overscroll-contain p-2">
           {!phrase && recent.length > 0 && (
-            <div className="mb-2 border-b border-zinc-800 px-2 pb-3">
-              <div className="mb-1 flex items-center justify-between text-xs text-zinc-400">
+            <div className="mb-2 border-b border-line-subtle px-2 pb-3">
+              <div className="mb-1 flex items-center justify-between text-xs text-foreground-muted">
                 <span className="flex items-center gap-1.5"><History className="size-3.5" />最近搜索</span>
                 <button
                   onClick={() => { saveHistory([]); inputRef.current?.focus(); }}
-                  className="p-2 outline-none hover:text-white focus-visible:underline"
+                  className="p-2 outline-none hover:text-foreground-strong focus-visible:underline"
                 >
                   清空
                 </button>
@@ -299,7 +299,7 @@ export function SearchPalette() {
                   <button
                     key={value}
                     onClick={() => { changeQuery(value); inputRef.current?.focus(); }}
-                    className="max-w-full truncate rounded-md bg-zinc-800 px-3 py-2 text-xs text-zinc-300 outline-none hover:bg-zinc-700 focus-visible:underline"
+                    className="max-w-full truncate rounded-md bg-surface-3 px-3 py-2 text-xs text-foreground-secondary outline-none hover:bg-surface-hover focus-visible:underline"
                   >
                     {value}
                   </button>
@@ -307,14 +307,14 @@ export function SearchPalette() {
               </div>
             </div>
           )}
-          {!phrase && <p className="px-2 py-1.5 text-xs text-zinc-400">快捷入口</p>}
+          {!phrase && <p className="px-2 py-1.5 text-xs text-foreground-muted">快捷入口</p>}
           {phrase && !results.length && (
-            <div role="status" className="px-3 py-8 text-center text-sm text-zinc-400">
+            <div role="status" className="px-3 py-8 text-center text-sm text-foreground-muted">
               {failed ? (
                 <>
                   搜索索引加载失败
                   <button
-                    className="ml-3 text-zinc-200 underline underline-offset-4"
+                    className="ml-3 text-foreground-secondary underline underline-offset-4"
                     onClick={() => { setFailed(false); inputRef.current?.focus(); }}
                   >
                     重试
@@ -342,22 +342,22 @@ export function SearchPalette() {
                   onClick={() => navigateTo(item)}
                   className={`flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-3 text-left text-sm outline-none transition-colors focus-visible:underline sm:px-3 ${
                     i === selectedIndex
-                      ? "bg-zinc-800 text-white"
-                      : "text-zinc-300 hover:bg-zinc-800/60 hover:text-white"
+                      ? "bg-surface-3 text-foreground-strong"
+                      : "text-foreground-secondary hover:bg-surface-3/60 hover:text-foreground-strong"
                   }`}
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{highlightTitle(item.title, terms)}</span>
                     {context && (
-                      <span title={context} className="mt-0.5 block truncate text-xs text-zinc-400">{context}</span>
+                      <span title={context} className="mt-0.5 block truncate text-xs text-foreground-muted">{context}</span>
                     )}
                   </span>
                   {phrase && (
-                    <span className={`shrink-0 text-xs ${categoryColors[item.category] ?? "text-zinc-400"}`}>
+                    <span className={`shrink-0 text-xs ${categoryColors[item.category] ?? "text-foreground-muted"}`}>
                       {item.category === "特性" ? "插件" : item.category}
                     </span>
                   )}
-                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-zinc-500" />
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-foreground-subtle" />
                 </button>
               );
             })}
@@ -365,14 +365,14 @@ export function SearchPalette() {
           {limit < results.length && (
             <button
               onClick={() => setLimit(limit + PAGE_SIZE)}
-              className="w-full rounded-lg py-3 text-sm text-zinc-400 outline-none hover:bg-zinc-800 hover:text-white focus-visible:underline"
+              className="w-full rounded-lg py-3 text-sm text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:underline"
             >
               显示更多（{limit} / {results.length}）
             </button>
           )}
         </div>
 
-        <div className="hidden shrink-0 items-center justify-between border-t border-zinc-800 px-4 py-2.5 text-xs text-zinc-400 sm:flex">
+        <div className="hidden shrink-0 items-center justify-between border-t border-line-subtle px-4 py-2.5 text-xs text-foreground-muted sm:flex">
           <span>↑ ↓ 选择　Enter 打开</span>
           <span>支持拼音及首字母</span>
         </div>

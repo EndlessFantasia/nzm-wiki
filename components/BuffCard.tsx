@@ -107,7 +107,7 @@ export function BuffCardGrid({
           <div className="flex items-center gap-3">
             <label
               htmlFor="card-size"
-              className="text-sm font-medium text-zinc-300"
+              className="text-sm font-medium text-foreground-secondary"
             >
               卡片大小
             </label>
@@ -118,7 +118,7 @@ export function BuffCardGrid({
               max={300}
               defaultValue={defaultSize}
               onChange={handleSizeChange}
-              className="w-28 h-1.5 rounded-full appearance-none bg-zinc-700 cursor-pointer
+              className="w-28 h-1.5 rounded-full appearance-none bg-surface-active cursor-pointer
                 [&::-webkit-slider-thumb]:appearance-none
                 [&::-webkit-slider-thumb]:w-4
                 [&::-webkit-slider-thumb]:h-4
@@ -145,10 +145,10 @@ export function BuffCardGrid({
                 onChange={handleEffectToggle}
                 className="peer sr-only"
               />
-              <div className="w-9 h-5 rounded-full bg-zinc-700 peer-checked:bg-zinc-500 transition-colors" />
+              <div className="w-9 h-5 rounded-full bg-surface-active peer-checked:bg-line-active transition-colors" />
               <div className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4" />
             </div>
-            <span className="text-sm font-medium text-zinc-300 group-hover:text-zinc-200 transition-colors">
+            <span className="text-sm font-medium text-foreground-secondary group-hover:text-foreground transition-colors">
               显示详细描述
             </span>
           </label>
@@ -186,8 +186,8 @@ export function BuffDetail({
       : "border-rose-400/40 bg-rose-400/10 text-rose-200";
 
   return (
-    <section className="not-prose grid max-w-5xl overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900/70 md:grid-cols-[280px_minmax(0,1fr)]">
-      <div className="flex items-center justify-center border-b border-zinc-700 bg-zinc-950/55 p-5 md:border-r md:border-b-0">
+    <section className="not-prose grid max-w-5xl overflow-hidden rounded-lg border border-line bg-surface-2 md:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="flex items-center justify-center border-b border-line bg-surface-inset/55 p-5 md:border-r md:border-b-0">
         <div className="relative aspect-[960/1266] w-full max-w-60 overflow-hidden rounded-md shadow-xl shadow-black/30">
           <Image
             src={getAssetPath(icon)}
@@ -202,8 +202,8 @@ export function BuffDetail({
         <span className={`inline-flex rounded border px-2.5 py-1 text-sm font-medium ${badgeStyle}`}>
           {typeLabel}
         </span>
-        <h2 className="mt-4 text-2xl font-bold text-zinc-50">{name}</h2>
-        <p className="mt-5 border-t border-zinc-700 pt-5 text-base leading-7 text-zinc-100">
+        <h2 className="mt-4 text-2xl font-bold text-foreground-strong">{name}</h2>
+        <p className="mt-5 border-t border-line pt-5 text-base leading-7 text-foreground">
           {effect}
         </p>
         {children}

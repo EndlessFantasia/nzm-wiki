@@ -59,19 +59,19 @@ function ChartTooltip({ active, payload, costLabel, bonusLabel, color }: Tooltip
   if (!isPoint(point)) return null;
 
   return (
-    <div className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm shadow-lg">
-      <p className="text-zinc-400">
-        等级 <span className="text-zinc-200 tabular-nums">{point.level}</span>
+    <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm shadow-lg">
+      <p className="text-foreground-muted">
+        等级 <span className="text-foreground-secondary tabular-nums">{point.level}</span>
       </p>
-      <p className="text-zinc-400">
+      <p className="text-foreground-muted">
         {bonusLabel}{" "}
         <span className="tabular-nums" style={{ color }}>
           {formatBonus(point.bonus)}
         </span>
       </p>
-      <p className="text-zinc-400">
+      <p className="text-foreground-muted">
         {costLabel}{" "}
-        <span className="text-zinc-200 tabular-nums">
+        <span className="text-foreground-secondary tabular-nums">
           {point.totalCost.toLocaleString("zh-CN")}
         </span>
       </p>
@@ -111,10 +111,10 @@ export function HuntingGrowthChart({
             domain={[0, maxCost]}
             ticks={costTicks}
             tickFormatter={formatCost}
-            stroke="#71717a"
-            tick={{ fill: "#a1a1aa", fontSize: 12 }}
-            axisLine={{ stroke: "#3f3f46" }}
-            tickLine={{ stroke: "#3f3f46" }}
+            stroke="var(--foreground-subtle)"
+            tick={{ fill: "var(--foreground-muted)", fontSize: 12 }}
+            axisLine={{ stroke: "var(--line)" }}
+            tickLine={{ stroke: "var(--line)" }}
           />
           <YAxis
             dataKey="bonus"
@@ -122,10 +122,10 @@ export function HuntingGrowthChart({
             domain={[0, bonusTicks.at(-1)!]}
             ticks={bonusTicks}
             tickFormatter={(value) => `${Math.round(Number(value) * 100)}%`}
-            stroke="#71717a"
-            tick={{ fill: "#a1a1aa", fontSize: 12 }}
-            axisLine={{ stroke: "#3f3f46" }}
-            tickLine={{ stroke: "#3f3f46" }}
+            stroke="var(--foreground-subtle)"
+            tick={{ fill: "var(--foreground-muted)", fontSize: 12 }}
+            axisLine={{ stroke: "var(--line)" }}
+            tickLine={{ stroke: "var(--line)" }}
             width={52}
           />
           <Tooltip
@@ -146,7 +146,7 @@ export function HuntingGrowthChart({
             strokeWidth={2}
             fill={`url(#${gradientId})`}
             dot={false}
-            activeDot={{ r: 4, fill: color, stroke: "#18181b", strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: color, stroke: "var(--surface-2)", strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </AreaChart>

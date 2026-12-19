@@ -30,7 +30,7 @@ function EnemyImage({
   if (hasError) {
     return (
       <div
-        className={`flex items-center justify-center bg-zinc-800 text-[10px] text-zinc-600 ${className ?? ""}`}
+        className={`flex items-center justify-center bg-surface-3 text-[10px] text-foreground-faint ${className ?? ""}`}
       >
         No IMG
       </div>
@@ -80,7 +80,7 @@ export function EnemyCard({ enemy }: { enemy: Enemy }) {
         className={`not-prose relative flex h-32 w-full overflow-hidden rounded border ${style.border} ${style.bg} transition-all duration-300 ${style.hoverBorder} ${style.hoverBg} ${style.hoverShadow}`}
       >
         {/* 左侧图片区域 */}
-        <div className={`w-32 shrink-0 border-r ${style.divider} bg-black/20`}>
+        <div className={`w-32 shrink-0 border-r ${style.divider} bg-surface-inset/50`}>
           <EnemyImage
             imageName={enemy.slug}
             alt={enemy.title}
@@ -94,7 +94,7 @@ export function EnemyCard({ enemy }: { enemy: Enemy }) {
           <div className="mb-2 flex items-start justify-between gap-2">
             <div className="w-fit min-w-0">
               <h3
-                className={`truncate text-lg font-bold text-white transition-colors ${style.hoverText}`}
+                className={`truncate text-lg font-bold text-foreground-strong transition-colors ${style.hoverText}`}
               >
                 {enemy.title}
               </h3>
@@ -124,7 +124,7 @@ export function EnemyCard({ enemy }: { enemy: Enemy }) {
           <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 text-sm">
             {hasValue(enemy.hp) && (
               <>
-                <span className="text-xs font-medium text-zinc-500">血量</span>
+                <span className="text-xs font-medium text-foreground-subtle">血量</span>
                 <span
                   className={`font-mono ${style.text} overflow-hidden text-ellipsis whitespace-nowrap text-base tabular-nums tracking-wide`}
                 >
@@ -134,10 +134,10 @@ export function EnemyCard({ enemy }: { enemy: Enemy }) {
             )}
             {hasValue(enemy.attack) && (
               <>
-                <span className="text-xs font-medium text-zinc-500">
+                <span className="text-xs font-medium text-foreground-subtle">
                   攻击力
                 </span>
-                <span className="font-mono overflow-hidden text-ellipsis whitespace-nowrap text-base tabular-nums tracking-wide text-zinc-300">
+                <span className="font-mono overflow-hidden text-ellipsis whitespace-nowrap text-base tabular-nums tracking-wide text-foreground-secondary">
                   {enemy.attack}
                 </span>
               </>
@@ -217,18 +217,18 @@ export function EnemyDetailCard({ enemy }: { enemy: Enemy }) {
             }}
           >
             <div className="flex items-center gap-3">
-              <h1 className="text-3xl font-bold text-white">{enemy.title}</h1>
+              <h1 className="text-3xl font-bold text-foreground-strong">{enemy.title}</h1>
               <span className={`text-sm font-medium ${style.text}`}>
                 {style.label}
               </span>
             </div>
             {enemy.nickname && (
-              <p className="mt-1 text-sm text-zinc-400">{enemy.nickname}</p>
+              <p className="mt-1 text-sm text-foreground-muted">{enemy.nickname}</p>
             )}
           </div>
 
           {enemy.description && (
-            <p className="text-sm leading-relaxed text-zinc-300">
+            <p className="text-sm leading-relaxed text-foreground-secondary">
               {enemy.description}
             </p>
           )}
@@ -244,11 +244,11 @@ export function EnemyDetailCard({ enemy }: { enemy: Enemy }) {
             <div className="grid grid-cols-2 gap-8">
               {visibleStats.map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1">
-                  <span className="text-xs font-medium text-zinc-500">
+                  <span className="text-xs font-medium text-foreground-subtle">
                     {stat.label}
                   </span>
                   <span
-                    className={`font-mono text-base leading-none font-semibold tabular-nums tracking-wide ${stat.color ?? "text-white"}`}
+                    className={`font-mono text-base leading-none font-semibold tabular-nums tracking-wide ${stat.color ?? "text-foreground-strong"}`}
                   >
                     {stat.value}
                   </span>
@@ -262,7 +262,7 @@ export function EnemyDetailCard({ enemy }: { enemy: Enemy }) {
         {/* 右侧图片区 */}
         <div className="flex shrink-0 justify-center self-start sm:justify-end sm:self-start">
           <div
-            className={`relative h-48 w-48 shrink-0 overflow-hidden rounded border ${style.divider} bg-black/20 sm:h-56 sm:w-56`}
+            className={`relative h-48 w-48 shrink-0 overflow-hidden rounded border ${style.divider} bg-surface-inset/50 sm:h-56 sm:w-56`}
           >
             <EnemyImage
               imageName={enemy.slug}

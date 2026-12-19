@@ -5,7 +5,7 @@ import { getAssetPath } from "@/lib/path";
 // 外层容器
 export function WeaponSkill({ children }: { children: React.ReactNode }) {
   return (
-    <div className="not-prose flex flex-col px-8 py-2 bg-[#1e1f20] rounded-xl border border-white/5 shadow-lg my-6">
+    <div className="not-prose flex flex-col px-8 py-2 bg-surface-2 rounded-xl border border-line-subtle shadow-lg my-6">
       {children}
     </div>
   );
@@ -56,9 +56,9 @@ function SkillMeta({
       {items.map((item) => (
         <span
           key={item.label}
-          className="text-[12px] px-2 py-0.5 rounded-sm font-bold tracking-wider flex items-center justify-center bg-[#30393e] text-slate-300"
+          className="text-[12px] px-2 py-0.5 rounded-sm font-bold tracking-wider flex items-center justify-center bg-surface-3 text-foreground-secondary"
         >
-          {item.label} <span className="text-slate-300">{item.value}</span>
+          {item.label} <span className="text-foreground-secondary">{item.value}</span>
         </span>
       ))}
     </>
@@ -77,7 +77,7 @@ function BaseSkillItem({
   children,
 }: BaseSkillProps) {
   return (
-    <div className="flex items-start gap-6 border-b border-white/6 py-6 last:border-0">
+    <div className="flex items-start gap-6 border-b border-line-subtle py-6 last:border-0">
       {/* 技能图标 */}
       <div className="shrink-0 w-16 h-16 relative mt-1">
         <Image
@@ -93,9 +93,9 @@ function BaseSkillItem({
         {/* 标题栏 */}
         <div className="flex items-center gap-3 mb-3.5 flex-wrap">
           {/* 左侧竖线装饰 */}
-          <div className="w-0.75 h-4.5 bg-gray-200 rounded-full shadow-sm"></div>
+          <div className="w-0.75 h-4.5 bg-foreground-secondary rounded-full shadow-sm"></div>
 
-          <h3 className="text-[20px] font-bold text-gray-50 leading-none tracking-wide">
+          <h3 className="text-[20px] font-bold text-foreground-strong leading-none tracking-wide">
             {name}
           </h3>
 
@@ -113,7 +113,7 @@ function BaseSkillItem({
         </div>
 
         {/* 技能描述 */}
-        <div className="text-slate-400 text-[16px] leading-[1.7] pr-4">
+        <div className="text-foreground-muted text-[16px] leading-[1.7] pr-4">
           {children || "技能描述信息(待更新)"}
         </div>
       </div>
@@ -128,7 +128,7 @@ export function ActiveSkill(props: ActiveSkillProps) {
   return (
     <BaseSkillItem
       tag="主动技能"
-      tagColor="bg-[#30393e] text-slate-300"
+      tagColor="bg-surface-3 text-foreground-secondary"
       {...props}
     />
   );
@@ -139,7 +139,7 @@ export function PassiveSkill(props: Omit<BaseSkillProps, "tagColor">) {
   return (
     <BaseSkillItem
       // tag="被动技能"
-      // tagColor="bg-[#30393e] text-slate-300"
+      // tagColor="bg-surface-3 text-foreground-secondary"
       {...props}
       tag={undefined}
     />

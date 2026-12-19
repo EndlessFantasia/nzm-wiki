@@ -134,7 +134,7 @@ function HoverPreviewSurface({
       data-placement={position?.placement}
       data-state={state}
       onAnimationEnd={onAnimationEnd}
-      className={`catalog-hover-preview pointer-events-none fixed z-[100] max-h-[calc(100dvh-2rem)] overflow-hidden rounded-lg border border-white/[0.09] bg-[#16181c] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_2px_6px_rgba(0,0,0,0.35),0_20px_44px_-12px_rgba(0,0,0,0.7)] ${widthClassName}`}
+      className={`catalog-hover-preview pointer-events-none fixed z-[100] max-h-[calc(100dvh-2rem)] overflow-hidden rounded-lg border border-line bg-surface-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_2px_6px_rgba(0,0,0,0.35),0_20px_44px_-12px_rgba(0,0,0,0.7)] ${widthClassName}`}
       style={{
         left: position?.left ?? 0,
         top: position?.top ?? 0,

@@ -256,10 +256,10 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
       />
 
       {/* 命令面板 */}
-      <div className="palette-panel relative w-full max-w-lg mx-4 overflow-hidden rounded-xl bg-zinc-900 shadow-2xl ring-1 ring-zinc-700">
+      <div className="palette-panel relative w-full max-w-lg mx-4 overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl">
         {/* 搜索框 */}
-        <div className="flex items-center gap-3 border-b border-zinc-800 px-4 py-3">
-          <Search className="h-5 w-5 text-zinc-500" />
+        <div className="flex items-center gap-3 border-b border-line-subtle px-4 py-3">
+          <Search className="h-5 w-5 text-foreground-subtle" />
           <input
             ref={inputRef}
             type="text"
@@ -267,11 +267,11 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
             onChange={handleQueryChange}
             onKeyDown={handleKeyDown}
             placeholder="输入命令..."
-            className="flex-1 bg-transparent text-sm text-zinc-200 outline-none placeholder:text-zinc-600"
+            className="flex-1 bg-transparent text-sm text-foreground-secondary outline-none placeholder:text-foreground-faint"
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd className="hidden rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-500 sm:inline">
+          <kbd className="hidden rounded bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-subtle sm:inline">
             ESC
           </kbd>
         </div>
@@ -279,7 +279,7 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
         {/* 命令列表 */}
         <div className="max-h-80 overflow-y-auto p-2">
           {filteredCommands.length === 0 ? (
-            <div className="px-3 py-8 text-center text-sm text-zinc-500">
+            <div className="px-3 py-8 text-center text-sm text-foreground-subtle">
               没有找到匹配的命令
             </div>
           ) : (
@@ -289,19 +289,19 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
                 onClick={() => executeCommand(cmd)}
                 className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
                   index === selectedIndex
-                    ? "bg-zinc-800 text-white"
-                    : "text-zinc-400 hover:bg-zinc-800/50 hover:text-zinc-200"
+                    ? "bg-surface-3 text-foreground-strong"
+                    : "text-foreground-muted hover:bg-surface-3/50 hover:text-foreground-secondary"
                 }`}
               >
                 {cmd.icon && (
-                  <span className="flex h-8 w-8 items-center justify-center rounded bg-zinc-800 text-zinc-400">
+                  <span className="flex h-8 w-8 items-center justify-center rounded bg-surface-3 text-foreground-muted">
                     {cmd.icon}
                   </span>
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-medium truncate">{cmd.name}</div>
                   {cmd.description && (
-                    <div className="text-xs text-zinc-500 truncate">
+                    <div className="text-xs text-foreground-subtle truncate">
                       {cmd.description}
                     </div>
                   )}
@@ -312,17 +312,17 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
         </div>
 
         {/* 底部提示 */}
-        <div className="flex items-center justify-between border-t border-zinc-800 px-4 py-2 text-xs text-zinc-600">
+        <div className="flex items-center justify-between border-t border-line-subtle px-4 py-2 text-xs text-foreground-faint">
           <div className="flex gap-2">
             <span>
-              <kbd className="rounded bg-zinc-800 px-1 py-0.5">↑↓</kbd> 选择
+              <kbd className="rounded bg-surface-3 px-1 py-0.5">↑↓</kbd> 选择
             </span>
             <span>
-              <kbd className="rounded bg-zinc-800 px-1 py-0.5">Enter</kbd> 执行
+              <kbd className="rounded bg-surface-3 px-1 py-0.5">Enter</kbd> 执行
             </span>
           </div>
           <span>
-            <kbd className="rounded bg-zinc-800 px-1 py-0.5">Ctrl+Shift+P</kbd>
+            <kbd className="rounded bg-surface-3 px-1 py-0.5">Ctrl+Shift+P</kbd>
           </span>
         </div>
       </div>

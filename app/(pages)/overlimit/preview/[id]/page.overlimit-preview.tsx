@@ -30,8 +30,8 @@ export default async function PreviewCardPage({ params }: { params: Promise<{ id
   if (!card || !catalog || !preview) notFound();
   return <div className="mx-auto max-w-4xl py-6">
     <OverlimitVersionNavigation versions={getOverlimitVersions()} activePath="/overlimit/preview" />
-    <p className="mb-4 text-sm text-zinc-400">
-      <Link href="/overlimit/preview" className="hover:text-white focus-visible:underline">{catalog.season.label} 超限图鉴</Link>
+    <p className="mb-4 text-sm text-foreground-muted">
+      <Link href="/overlimit/preview" className="hover:text-foreground-strong focus-visible:underline">{catalog.season.label} 超限图鉴</Link>
       <span> · 预下载内容，以正式上线为准</span>
     </p>
     <OverlimitCardDetail card={card} sourceSeason={getPreviewSeasonKey(preview)} />

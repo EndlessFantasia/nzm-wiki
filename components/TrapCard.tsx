@@ -12,7 +12,7 @@ function TrapImage({ name, size = 128, className }: { name: string; size?: numbe
   if (hasError) {
     return (
       <div
-        className={`flex items-center justify-center bg-zinc-800 text-zinc-500 ${className ?? ""}`}
+        className={`flex items-center justify-center bg-surface-3 text-foreground-subtle ${className ?? ""}`}
         style={className ? undefined : { width: size, height: size }}
       >
         No Image
@@ -36,11 +36,11 @@ function TrapImage({ name, size = 128, className }: { name: string; size?: numbe
 export function TrapCard({ trap }: { trap: Trap }) {
   return (
     <CatalogLink href={`/traps/${encodeURIComponent(trap.slug)}`} className="catalog-card block">
-      <div className="catalog-card-frame rounded-lg border-2 border-zinc-700 bg-zinc-800/50 p-4 hover:border-zinc-600">
+      <div className="catalog-card-frame rounded-lg border-2 border-line bg-surface-2 p-4 hover:border-line-strong">
         <div className="flex justify-center mb-3">
           <TrapImage name={trap.title} />
         </div>
-        <h3 className="text-center text-lg font-semibold text-white">{trap.title}</h3>
+        <h3 className="text-center text-lg font-semibold text-foreground-strong">{trap.title}</h3>
       </div>
     </CatalogLink>
   );
@@ -72,19 +72,19 @@ export function TrapDetailCard({ trap }: { trap: Trap }) {
   const visibleStats = stats.filter((s) => !isEmpty(s.value));
 
   return (
-    <div className="rounded-lg border-2 border-zinc-700 bg-zinc-800/50 p-6">
+    <div className="rounded-lg border-2 border-line bg-surface-2 p-6">
       {/* 头部：左侧信息 + 右侧图片 */}
       <div className="flex flex-col-reverse sm:flex-row gap-4 sm:gap-6">
         {/* 左侧信息 */}
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-white">{trap.title}</h1>
+          <h1 className="text-2xl font-bold text-foreground-strong">{trap.title}</h1>
           {trap.position && (
-            <p className="mt-1 text-sm text-zinc-400">{trap.position}</p>
+            <p className="mt-1 text-sm text-foreground-muted">{trap.position}</p>
           )}
 
           {/* 描述 */}
           {trap.description && (
-            <p className="mt-4 text-sm text-zinc-300 leading-relaxed">
+            <p className="mt-4 text-sm text-foreground-secondary leading-relaxed">
               {trap.description}
             </p>
           )}
@@ -92,12 +92,12 @@ export function TrapDetailCard({ trap }: { trap: Trap }) {
           {/* 属性 */}
           {visibleStats.length > 0 && (
             <div className="mt-4">
-              <h2 className="mb-2 text-sm font-semibold text-zinc-400">陷阱属性</h2>
+              <h2 className="mb-2 text-sm font-semibold text-foreground-muted">陷阱属性</h2>
               <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
                 {visibleStats.map((stat) => (
                   <div key={stat.label} className="flex justify-between">
-                    <span className="text-zinc-500">{stat.label}</span>
-                    <span className="text-white">{formatValue(stat.value!)}</span>
+                    <span className="text-foreground-subtle">{stat.label}</span>
+                    <span className="text-foreground-strong">{formatValue(stat.value!)}</span>
                   </div>
                 ))}
               </div>

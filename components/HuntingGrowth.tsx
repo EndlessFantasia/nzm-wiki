@@ -37,9 +37,9 @@ function FactorBar({ bonusLabel, factorId }: { bonusLabel: string; factorId: Mul
   const factorLabel = MULTIPLIER_FACTORS.find((factor) => factor.id === factorId)?.label ?? factorId;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-zinc-700/70 px-4 py-2.5 sm:px-5">
-      <p className="text-sm text-zinc-400">
-        {bonusLabel}属于<span className="text-zinc-200">{factorLabel}</span>，对全部伤害生效
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line-subtle px-4 py-2.5 sm:px-5">
+      <p className="text-sm text-foreground-muted">
+        {bonusLabel}属于<span className="text-foreground-secondary">{factorLabel}</span>，对全部伤害生效
       </p>
       <Link
         href={resolveMultiplierFactorHref(factorId, { view: "providers" })}
@@ -69,10 +69,10 @@ function formatMultiplier(value: number): string {
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <div className="min-w-0 px-4 py-3 sm:px-5">
-      <dt className="text-xs leading-5 text-zinc-500">{label}</dt>
-      <dd className="mt-0.5 text-lg font-semibold leading-7 text-zinc-100 tabular-nums">
+      <dt className="text-xs leading-5 text-foreground-subtle">{label}</dt>
+      <dd className="mt-0.5 text-lg font-semibold leading-7 text-foreground tabular-nums">
         {value}
-        {note && <span className="ml-1.5 text-xs font-normal text-zinc-500">{note}</span>}
+        {note && <span className="ml-1.5 text-xs font-normal text-foreground-subtle">{note}</span>}
       </dd>
     </div>
   );
@@ -91,7 +91,7 @@ function GrowthTable({
 
   return (
     <table className="w-full text-sm tabular-nums">
-      <thead className="bg-zinc-800/80 text-zinc-300">
+      <thead className="bg-surface-3/80 text-foreground-secondary">
         <tr>
           <th scope="col" className="whitespace-nowrap px-2.5 py-2.5 text-left font-medium sm:px-5">等级</th>
           <th scope="col" className="whitespace-nowrap px-2.5 py-2.5 text-right font-medium sm:px-5">{meta.bonusLabel}</th>
@@ -105,9 +105,9 @@ function GrowthTable({
           return (
             <tr
               key={row.level}
-              className={`border-t border-zinc-700/50 ${beyondShop ? "bg-amber-400/[0.04]" : ""}`}
+              className={`border-t border-line-subtle ${beyondShop ? "bg-amber-400/[0.04]" : ""}`}
             >
-              <td className="whitespace-nowrap px-2.5 py-2 text-zinc-200 sm:px-5">
+              <td className="whitespace-nowrap px-2.5 py-2 text-foreground-secondary sm:px-5">
                 {row.level}
                 {beyondShop && (
                   <span className="ml-1.5 rounded border border-amber-400/40 px-1 py-px text-[11px] text-amber-200/90 sm:ml-2 sm:px-1.5">
@@ -117,19 +117,19 @@ function GrowthTable({
               </td>
               <td className="whitespace-nowrap px-2.5 py-2 text-right sm:px-5">
                 <span style={{ color: row.level === 0 ? undefined : meta.color }}>
-                  {row.level === 0 ? <span className="text-zinc-500">0%</span> : formatBonus(row.bonus)}
+                  {row.level === 0 ? <span className="text-foreground-subtle">0%</span> : formatBonus(row.bonus)}
                 </span>
                 {meta.showMultiplier && (
-                  <span className="ml-2 hidden min-w-[3.25rem] text-left text-xs text-zinc-500 sm:inline-block">
+                  <span className="ml-2 hidden min-w-[3.25rem] text-left text-xs text-foreground-subtle sm:inline-block">
                     {formatMultiplier(row.bonus)}
                   </span>
                 )}
               </td>
-              <td className="whitespace-nowrap px-2.5 py-2 text-right text-zinc-300 sm:px-5">
-                {row.cost === null ? <span className="text-zinc-600">—</span> : formatInteger(row.cost)}
+              <td className="whitespace-nowrap px-2.5 py-2 text-right text-foreground-secondary sm:px-5">
+                {row.cost === null ? <span className="text-foreground-faint">—</span> : formatInteger(row.cost)}
               </td>
-              <td className="whitespace-nowrap px-2.5 py-2 text-right text-zinc-200 sm:px-5">
-                {row.totalCost === null ? <span className="text-zinc-600">—</span> : formatInteger(row.totalCost)}
+              <td className="whitespace-nowrap px-2.5 py-2 text-right text-foreground-secondary sm:px-5">
+                {row.totalCost === null ? <span className="text-foreground-faint">—</span> : formatInteger(row.totalCost)}
               </td>
             </tr>
           );
@@ -148,9 +148,9 @@ export function HuntingGrowth({ kind }: { kind: HuntingGrowthKind }) {
   const hasBeyondShop = absoluteMax.level > shopMax.level;
 
   return (
-    <section id={`growth-${kind}`} className="not-prose my-5 scroll-mt-20 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900/35">
+    <section id={`growth-${kind}`} className="not-prose my-5 scroll-mt-20 overflow-hidden rounded-xl border border-line bg-surface-2/50">
       {meta.factorId && <FactorBar bonusLabel={meta.bonusLabel} factorId={meta.factorId} />}
-      <dl className="grid grid-cols-2 divide-zinc-700/70 border-b border-zinc-700/70 sm:grid-cols-4 sm:divide-x">
+      <dl className="grid grid-cols-2 divide-line-subtle border-b border-line-subtle sm:grid-cols-4 sm:divide-x">
         <Stat
           label={hasBeyondShop ? "商店满级" : "满级"}
           value={`${shopMax.level} 级`}
@@ -175,7 +175,7 @@ export function HuntingGrowth({ kind }: { kind: HuntingGrowthKind }) {
         )}
       </dl>
 
-      <div className="border-b border-zinc-700/70 px-2 pb-2 pt-4 sm:px-4">
+      <div className="border-b border-line-subtle px-2 pb-2 pt-4 sm:px-4">
         <HuntingGrowthChart
           points={purchasable.map((row) => ({
             level: row.level,
@@ -186,7 +186,7 @@ export function HuntingGrowth({ kind }: { kind: HuntingGrowthKind }) {
           bonusLabel={meta.bonusLabel}
           costLabel={`累计${meta.costUnit}`}
         />
-        <p className="px-2 pt-1 text-center text-xs text-zinc-500">
+        <p className="px-2 pt-1 text-center text-xs text-foreground-subtle">
           横轴为累计{meta.costUnit}，纵轴为{meta.bonusLabel}
         </p>
       </div>

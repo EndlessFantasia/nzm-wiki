@@ -37,13 +37,13 @@ export default function OriginCatalogClient({ runes, affixes, talents, unlockedR
         { id: "talents", label: "原点天赋" },
       ] as const).map((item) => "disabled" in item ?
         <button key={item.id} type="button" disabled title="暂未开放"
-          className="min-h-11 cursor-not-allowed rounded border border-zinc-700 bg-zinc-800 px-4 py-2 text-base font-semibold text-zinc-500">
+          className="min-h-11 cursor-not-allowed rounded border border-line bg-surface-3 px-4 py-2 text-base font-semibold text-foreground-subtle">
           {item.label}
         </button> :
         <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "page" : undefined}
           className={`flex min-h-11 touch-manipulation items-center rounded border px-4 py-2 text-base font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${active === item.id
-            ? "border-zinc-400 bg-zinc-600 text-white"
-            : "border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-zinc-600 hover:bg-zinc-700/70 hover:text-white"}`}>
+            ? "border-line-active bg-surface-active text-foreground-strong"
+            : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"}`}>
           {item.label}
         </a>)}
     </nav>

@@ -20,7 +20,7 @@ function formatCell(value: string | number) {
 }
 
 const LEVEL_COLORS: Record<number, string> = {
-  1: "bg-zinc-400",
+  1: "bg-foreground-muted",
   2: "bg-[#4b6b2f]",
   3: "bg-[#b19f37]",
   4: "bg-[#5b2c82]",
@@ -28,7 +28,7 @@ const LEVEL_COLORS: Record<number, string> = {
 
 export function LevelTable({ headers, data }: LevelTableProps) {
   return (
-    <div className="not-prose my-4 overflow-x-auto rounded-xl border border-zinc-700">
+    <div className="not-prose my-4 overflow-x-auto rounded-xl border border-line">
       <table className="w-full min-w-max text-sm">
         <colgroup>
           <col className="w-6" />
@@ -37,12 +37,12 @@ export function LevelTable({ headers, data }: LevelTableProps) {
           ))}
         </colgroup>
         <thead>
-          <tr className="bg-zinc-800/80">
+          <tr className="bg-surface-3/80">
             <th className="p-0" />
             {headers.map((header, i) => (
               <th
                 key={i}
-                className="px-4 py-3 text-center font-medium text-zinc-300"
+                className="px-4 py-3 text-center font-medium text-foreground-secondary"
               >
                 {header}
               </th>
@@ -52,11 +52,11 @@ export function LevelTable({ headers, data }: LevelTableProps) {
         <tbody>
           {data.map((row, rowIndex) => {
             const level = Number(row[0]);
-            const colorClass = LEVEL_COLORS[level] || "bg-zinc-400";
+            const colorClass = LEVEL_COLORS[level] || "bg-foreground-muted";
             return (
               <tr
                 key={rowIndex}
-                className="border-t border-zinc-700/50 bg-zinc-800/30 transition-colors hover:bg-zinc-700/30"
+                className="border-t border-line-subtle bg-surface-3/30 transition-colors hover:bg-surface-active/30"
               >
                 {/* 装饰竖条 */}
                 <td className="relative p-0">
@@ -67,7 +67,7 @@ export function LevelTable({ headers, data }: LevelTableProps) {
                 {row.map((cell, cellIndex) => (
                   <td
                     key={cellIndex}
-                    className={`px-4 py-2.5 text-center text-zinc-300 ${cellIndex === 0 ? "font-medium" : ""}`}
+                    className={`px-4 py-2.5 text-center text-foreground-secondary ${cellIndex === 0 ? "font-medium" : ""}`}
                   >
                     {formatCell(cell)}
                   </td>

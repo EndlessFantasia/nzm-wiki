@@ -6,7 +6,7 @@ import { useIsDesktop } from "@/hooks/useIsDesktop";
 import { DESKTOP_MAXIMIZED_EVENT, desktopWindow } from "@/lib/desktop";
 
 const controlClass =
-  "flex h-full w-12 items-center justify-center text-zinc-400 transition-colors hover:text-white focus-visible:outline-none";
+  "flex h-full w-12 items-center justify-center text-foreground-muted transition-colors focus-visible:outline-none";
 
 function WindowControls() {
   const [maximized, setMaximized] = useState(false);
@@ -25,7 +25,7 @@ function WindowControls() {
         onClick={() => void desktopWindow()?.minimize()}
         aria-label="最小化"
         title="最小化"
-        className={`${controlClass} hover:bg-zinc-800 focus-visible:bg-zinc-800`}
+        className={`${controlClass} hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-3 focus-visible:text-foreground-strong`}
       >
         <Minus aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
       </button>
@@ -34,7 +34,7 @@ function WindowControls() {
         onClick={() => void desktopWindow()?.toggleMaximize()}
         aria-label={maximized ? "还原" : "最大化"}
         title={maximized ? "还原" : "最大化"}
-        className={`${controlClass} hover:bg-zinc-800 focus-visible:bg-zinc-800`}
+        className={`${controlClass} hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-3 focus-visible:text-foreground-strong`}
       >
         {maximized ? (
           <Copy aria-hidden="true" className="h-3.5 w-3.5 -scale-x-100" strokeWidth={1.5} />
@@ -47,7 +47,7 @@ function WindowControls() {
         onClick={() => void desktopWindow()?.close()}
         aria-label="关闭"
         title="关闭"
-        className={`${controlClass} hover:bg-[#c42b1c] focus-visible:bg-[#c42b1c]`}
+        className={`${controlClass} hover:bg-[#c42b1c] hover:text-white focus-visible:bg-[#c42b1c] focus-visible:text-white`}
       >
         <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
       </button>

@@ -45,7 +45,7 @@ export default async function BuildGuidePage({
       <TableOfContents enabled={guide.content.trim().length > 0} />
       <BuildGuideDetail guide={guide} />
       {guide.content.trim() && (
-        <article className="prose prose-lg prose-invert mx-auto max-w-4xl border-t border-zinc-700 py-8 sm:py-10">
+        <article className="prose prose-lg prose-invert mx-auto max-w-4xl border-t border-line py-8 sm:py-10">
           <MDXRemote
             source={guide.content}
             components={mdxComponents}

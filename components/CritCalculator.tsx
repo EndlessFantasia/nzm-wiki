@@ -87,7 +87,7 @@ export function CritCalculator({
   const dmgBoost = result.dmgMultiplier - 1;
 
   return (
-    <div className="not-prose my-6 rounded-lg border border-zinc-700/80 bg-zinc-900/80 p-4 sm:p-5">
+    <div className="not-prose my-6 rounded-lg border border-line bg-surface-2 p-4 sm:p-5">
       {/* 输入区 */}
       <div
         className={`grid gap-3 ${hasStacking ? "grid-cols-3" : "grid-cols-2"}`}
@@ -124,7 +124,7 @@ export function CritCalculator({
       </div>
 
       {/* 分割线 */}
-      <div className="my-4 border-t border-zinc-700/60" />
+      <div className="my-4 border-t border-line-subtle" />
 
       {/* 输出区 */}
       <div
@@ -194,12 +194,12 @@ function InputField({
 
   return (
     <div>
-      <label className="mb-1.5 block text-xs text-zinc-400">{label}</label>
+      <label className="mb-1.5 block text-xs text-foreground-muted">{label}</label>
       <div className="flex items-center gap-1">
         <div className="relative flex-1">
           <input
             type="number"
-            className="w-full appearance-none rounded-md border border-zinc-600/80 bg-zinc-800 py-1.5 pl-3 pr-7 text-sm tabular-nums text-zinc-100 outline-none transition-colors focus:border-zinc-400 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
+            className="w-full appearance-none rounded-md border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
             value={draft ?? value}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
@@ -210,22 +210,22 @@ function InputField({
             max={max}
             step={step}
           />
-          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-zinc-500">
+          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-foreground-subtle">
             {unit}
           </span>
         </div>
-        <div className="flex shrink-0 flex-col overflow-hidden rounded border border-zinc-600/80">
+        <div className="flex shrink-0 flex-col overflow-hidden rounded border border-line-strong">
           <button
             type="button"
-            className="flex h-[14px] w-5 items-center justify-center bg-zinc-800 text-[10px] leading-none text-zinc-400 transition-colors hover:bg-zinc-700 hover:text-zinc-200 active:bg-zinc-600"
+            className="flex h-[14px] w-5 items-center justify-center bg-surface-3 text-[10px] leading-none text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground-secondary active:bg-surface-active"
             onClick={() => onChange(Math.min(value + step, max))}
           >
             ▲
           </button>
-          <div className="h-px bg-zinc-600/80" />
+          <div className="h-px bg-line-strong" />
           <button
             type="button"
-            className="flex h-[14px] w-5 items-center justify-center bg-zinc-800 text-[10px] leading-none text-zinc-400 transition-colors hover:bg-zinc-700 hover:text-zinc-200 active:bg-zinc-600"
+            className="flex h-[14px] w-5 items-center justify-center bg-surface-3 text-[10px] leading-none text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground-secondary active:bg-surface-active"
             onClick={() => onChange(Math.max(value - step, min))}
           >
             ▼
@@ -252,17 +252,17 @@ function ResultCard({
       className={`rounded-md border px-3 py-2.5 ${
         highlight
           ? "border-amber-600/40 bg-amber-950/20"
-          : "border-zinc-700/60 bg-zinc-800/40"
+          : "border-line-subtle bg-surface-3/50"
       }`}
     >
-      <div className="text-[11px] text-zinc-500">{label}</div>
+      <div className="text-[11px] text-foreground-subtle">{label}</div>
       <div
         className={`mt-1 text-lg font-semibold tabular-nums ${
-          highlight ? "text-amber-400" : "text-zinc-100"
+          highlight ? "text-amber-400" : "text-foreground"
         }`}
       >
         {value}
-        <span className="ml-0.5 text-xs font-normal text-zinc-500">{unit}</span>
+        <span className="ml-0.5 text-xs font-normal text-foreground-subtle">{unit}</span>
       </div>
     </div>
   );

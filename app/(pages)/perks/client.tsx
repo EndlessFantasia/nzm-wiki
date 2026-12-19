@@ -119,11 +119,11 @@ function PerkCard({ perk, showLinglong }: { perk: Perk; showLinglong: boolean })
               className="h-20 w-20 translate-y-[3px] object-contain"
             />
           ) : (
-            <div className="flex h-20 w-20 items-center justify-center bg-zinc-700 text-zinc-400">
+            <div className="flex h-20 w-20 items-center justify-center bg-surface-3 text-foreground-muted">
               ?
             </div>
           )}
-          <h3 className="mt-2 text-center text-sm font-medium leading-tight text-white">
+          <h3 className="mt-2 text-center text-sm font-medium leading-tight text-foreground-strong">
             {perk.name}
           </h3>
           {tag && (
@@ -319,11 +319,11 @@ export default function PerksPageClient({
           ...(previewLabel ? [{ href: "/perks/preview", label: previewLabel }] : []),
         ]}
       />
-      <h1 className="mb-8 text-3xl font-bold text-white">插件图鉴</h1>
-      {isPreview && <p className="-mt-4 mb-6 text-sm leading-6 text-zinc-400">仅显示新增和调整的插件，最终以正式上线为准。<Link className="ml-2 text-amber-300 hover:underline focus-visible:underline focus-visible:outline-none" href="/preview">查看天赋、新武器与平衡调整 →</Link></p>}
+      <h1 className="mb-8 text-3xl font-bold text-foreground-strong">插件图鉴</h1>
+      {isPreview && <p className="-mt-4 mb-6 text-sm leading-6 text-foreground-muted">仅显示新增和调整的插件，最终以正式上线为准。<Link className="ml-2 text-amber-300 hover:underline focus-visible:underline focus-visible:outline-none" href="/preview">查看天赋、新武器与平衡调整 →</Link></p>}
 
       {/* Filter section */}
-      <div className="mb-8 rounded-lg border border-zinc-700 bg-zinc-800/50 p-4">
+      <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
         <FilterSection
           title="稀有度"
           items={RARITY_OPTIONS.map((item) => ({
@@ -350,7 +350,7 @@ export default function PerksPageClient({
           onToggle={weaponApplicabilityState.toggle}
         />
 
-        {isPreview && <h2 className="mb-3 text-lg font-semibold text-zinc-300">快速筛选</h2>}
+        {isPreview && <h2 className="mb-3 text-lg font-semibold text-foreground-secondary">快速筛选</h2>}
         <div className={isPreview ? "grid min-w-0 gap-x-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,4fr)]" : undefined}>
         {isPreview && (
           <FilterSection
@@ -400,7 +400,7 @@ export default function PerksPageClient({
         </div>
       </div>
 
-      <p className="mb-4 text-sm text-zinc-500">
+      <p className="mb-4 text-sm text-foreground-subtle">
         插件总数 {filteredPerks.length}
       </p>
 
@@ -412,10 +412,10 @@ export default function PerksPageClient({
           return (
             <section key={slot} className="mb-10">
               <div className="mb-4 flex items-center gap-3">
-                <h2 className="text-xl font-semibold text-zinc-300">
+                <h2 className="text-xl font-semibold text-foreground-secondary">
                   {slot}号槽位
                 </h2>
-                <span className="text-sm text-zinc-500">
+                <span className="text-sm text-foreground-subtle">
                   ({slotPerks.length}个)
                 </span>
               </div>
@@ -438,7 +438,7 @@ export default function PerksPageClient({
       )}
 
       {filteredPerks.length === 0 && (
-        <div className="py-16 text-center text-zinc-500">
+        <div className="py-16 text-center text-foreground-subtle">
           没有符合条件的插件
         </div>
       )}

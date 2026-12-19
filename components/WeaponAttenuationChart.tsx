@@ -127,18 +127,18 @@ function CustomTooltip({
   const hasPellets = pellets !== null && pellets > 1;
 
   return (
-    <div className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm shadow-lg">
-      <p className="text-zinc-400">
-        距离 <span className="text-zinc-200">{formatNumber(data.distance, 1)}m</span>
+    <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm shadow-lg">
+      <p className="text-foreground-muted">
+        距离 <span className="text-foreground-secondary">{formatNumber(data.distance, 1)}m</span>
       </p>
-      <p className="text-zinc-400">
+      <p className="text-foreground-muted">
         伤害{" "}
         <span className="text-sky-400">
           {formatNumber(data.damage, 1)}
           {hasPellets ? ` x ${pellets}` : ""}
         </span>
       </p>
-      <p className="text-zinc-400">
+      <p className="text-foreground-muted">
         百分比 <span className="text-amber-400">{formatPercent(data.percent)}</span>
       </p>
     </div>
@@ -183,7 +183,7 @@ export function WeaponAttenuationChart() {
   );
 
   return (
-    <div className="detail-panel not-prose my-6 h-72 w-full rounded-xl border border-zinc-700/50 bg-zinc-900/30 p-3 sm:h-80 sm:p-4">
+    <div className="detail-panel not-prose my-6 h-72 w-full rounded-xl border border-line-subtle bg-surface-2/60 p-3 sm:h-80 sm:p-4">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
           <defs>

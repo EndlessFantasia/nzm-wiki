@@ -22,7 +22,7 @@ export default function OriginPage() {
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8">
       <header className="mb-6">
-        <h1 className="text-3xl font-bold text-white">原点图鉴</h1>
+        <h1 className="text-3xl font-bold text-foreground-strong">原点图鉴</h1>
       </header>
       <OriginCatalogClient runes={runes} affixes={affixes} talents={talents}
         unlockedRunes={unlockedRunes} />

@@ -41,7 +41,7 @@ export default async function TDEnemyDetailPage({
   if (!enemy) {
     return (
       <div className="mx-auto max-w-3xl py-6 sm:p-10">
-        <p className="text-zinc-500">敌人不存在</p>
+        <p className="text-foreground-subtle">敌人不存在</p>
       </div>
     );
   }

@@ -103,7 +103,7 @@ export default async function PerkDetailPage({
       source={normalizeDescriptionMarkup(perk.description)}
       components={mdxComponents}
     />
-  ) : isPreview ? <p className="text-zinc-400">效果尚未公开。</p> : undefined;
+  ) : isPreview ? <p className="text-foreground-muted">效果尚未公开。</p> : undefined;
 
   return (
     <>
@@ -113,7 +113,7 @@ export default async function PerkDetailPage({
         style={customStyle}
       >
         <nav aria-label="插件版本" className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-          <span className="text-zinc-400">
+          <span className="text-foreground-muted">
             {isPreview ? preview?.label ?? perk.season : `${contentVersion.version.toUpperCase()} 正式版`}
           </span>
           {isPreview && currentEdition && (
@@ -153,7 +153,7 @@ export default async function PerkDetailPage({
         ) : (
           <MultiplierProviderPanel
             source={multiplierSource}
-            className="mt-4 rounded-lg border border-zinc-700 bg-zinc-900/60"
+            className="mt-4 rounded-lg border border-line bg-surface-2"
           />
         )}
 

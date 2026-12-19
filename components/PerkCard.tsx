@@ -56,20 +56,20 @@ export function PerkDetailCard({
             className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24"
           />
         ) : (
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-white/10 bg-black/20 text-zinc-500 sm:h-24 sm:w-24">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-line bg-surface-inset/50 text-foreground-subtle sm:h-24 sm:w-24">
             ?
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="text-xl font-bold text-white sm:text-2xl">{name}</h1>
+          <h1 className="text-xl font-bold text-foreground-strong sm:text-2xl">{name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-            <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-white/10 bg-black/15 px-2.5 py-1 text-zinc-300">
-              <Layers3 aria-hidden="true" className="h-4 w-4 text-zinc-500" />
+            <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-line bg-surface-inset/35 px-2.5 py-1 text-foreground-secondary">
+              <Layers3 aria-hidden="true" className="h-4 w-4 text-foreground-subtle" />
               {SLOT_LABELS[slot]}
             </span>
             {rarity && (
               <span
-                className={`inline-flex min-h-8 items-center rounded border border-current/25 bg-black/10 px-2.5 py-1 font-medium ${rarityStyle.text}`}
+                className={`inline-flex min-h-8 items-center rounded border border-current/25 bg-surface-inset/25 px-2.5 py-1 font-medium ${rarityStyle.text}`}
               >
                 {rarity}
               </span>
@@ -79,18 +79,18 @@ export function PerkDetailCard({
       </div>
 
       {description && (
-        <div className="border-t border-white/10 px-4 py-5 sm:px-6">
-          <h2 className="mb-2 text-sm font-medium text-zinc-400">
+        <div className="border-t border-line-subtle px-4 py-5 sm:px-6">
+          <h2 className="mb-2 text-sm font-medium text-foreground-muted">
             插件效果
           </h2>
-          <div className="text-base leading-7 text-zinc-200 [&_p]:m-0 [&_strong]:font-semibold [&_strong]:text-[#e2bd75]">
+          <div className="text-base leading-7 text-foreground-secondary [&_p]:m-0 [&_strong]:font-semibold [&_strong]:text-[#e2bd75]">
             {description}
           </div>
         </div>
       )}
 
-      <div className="border-t border-white/10 px-4 py-5 sm:px-6">
-        <h2 className="mb-3 text-sm font-medium text-zinc-400">
+      <div className="border-t border-line-subtle px-4 py-5 sm:px-6">
+        <h2 className="mb-3 text-sm font-medium text-foreground-muted">
           适用武器
         </h2>
         <div>
@@ -106,7 +106,7 @@ export function PerkDetailCard({
                   {applicableWeaponTypes.map((type) => (
                     <span
                       key={type}
-                      className="inline-flex min-h-9 items-center gap-2 rounded border border-[#d1ac69]/40 bg-black/15 px-3 py-1.5 text-sm text-zinc-200"
+                      className="inline-flex min-h-9 items-center gap-2 rounded border border-[#d1ac69]/40 bg-surface-inset/35 px-3 py-1.5 text-sm text-foreground-secondary"
                     >
                       <SpriteIcon
                         sprite={WEAPON_TYPE_SPRITES[type]}
@@ -117,7 +117,7 @@ export function PerkDetailCard({
                     </span>
                   ))}
                   {hasUnknownWeaponTypes && (
-                    <span className="inline-flex min-h-9 items-center rounded border border-[#d1ac69]/40 bg-black/15 px-3 py-1.5 text-sm text-zinc-400">
+                    <span className="inline-flex min-h-9 items-center rounded border border-[#d1ac69]/40 bg-surface-inset/35 px-3 py-1.5 text-sm text-foreground-muted">
                       其他武器类型
                     </span>
                   )}

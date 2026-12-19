@@ -313,7 +313,7 @@ function MeleeCatalogStats({
           <col className="w-[25%]" />
           <col className="w-[21%]" />
         </colgroup>
-        <thead className="text-zinc-500">
+        <thead className="text-foreground-subtle">
           <tr>
             <th className="text-left font-normal">招式</th>
             <th className="text-right font-normal">伤害</th>
@@ -324,16 +324,16 @@ function MeleeCatalogStats({
         <tbody>
           {sources.map((source) => (
             <tr key={source.id}>
-              <th className="text-left font-normal text-zinc-500">
+              <th className="text-left font-normal text-foreground-subtle">
                 {source.name}
               </th>
-              <td className="text-right text-white">
+              <td className="text-right text-foreground-strong">
                 {formatDamage(source, hpMultiplier)}
               </td>
-              <td className="text-right text-white">
+              <td className="text-right text-foreground-strong">
                 {formatElementRate(source)}
               </td>
-              <td className="text-right text-white">
+              <td className="text-right text-foreground-strong">
                 {formatPrecise(getResolvedFieldValue(source.damage.toughness))}
               </td>
             </tr>
@@ -342,14 +342,14 @@ function MeleeCatalogStats({
       </table>
       <dl className="mt-2 grid min-h-6 grid-cols-2 gap-x-6 text-base leading-6">
         <div className="flex min-w-0 justify-between gap-3">
-          <dt className="text-zinc-500">弱点倍率</dt>
-          <dd className="text-white">
+          <dt className="text-foreground-subtle">弱点倍率</dt>
+          <dd className="text-foreground-strong">
             {weakness === undefined ? "-" : `${formatValue(weakness)}×`}
           </dd>
         </div>
         <div className="flex min-w-0 justify-between gap-3">
-          <dt className="text-zinc-500">暴击</dt>
-          <dd className="text-white">{allCritical ? "可暴击" : "-"}</dd>
+          <dt className="text-foreground-subtle">暴击</dt>
+          <dd className="text-foreground-strong">{allCritical ? "可暴击" : "-"}</dd>
         </div>
       </dl>
     </div>
@@ -378,7 +378,7 @@ function MeleeDetailStats({
 
   return (
     <div className="mb-4">
-      <h2 className="mb-2 text-sm font-semibold text-zinc-400">近战连段</h2>
+      <h2 className="mb-2 text-sm font-semibold text-foreground-muted">近战连段</h2>
       {sources.map((source) => (
         <span
           key={source.id}
@@ -401,7 +401,7 @@ function MeleeDetailStats({
           return (
             <section key={`${title}-${groupIndex}`}>
               {showGroupLabels && (
-                <h3 className="mb-1.5 text-sm font-semibold text-zinc-300">
+                <h3 className="mb-1.5 text-sm font-semibold text-foreground-secondary">
                   {group.label ?? "默认模式"}
                 </h3>
               )}
@@ -413,7 +413,7 @@ function MeleeDetailStats({
                   <col className="w-1/4" />
                   <col className="w-1/4" />
                 </colgroup>
-                <thead className="text-zinc-500">
+                <thead className="text-foreground-subtle">
                   <tr>
                     <th className="text-left font-normal">招式</th>
                     <th aria-hidden="true" />
@@ -424,29 +424,29 @@ function MeleeDetailStats({
                 <tbody>
                   {group.sources.map((source) => (
                     <tr key={source.id}>
-                      <th className="text-left font-normal text-zinc-500">
+                      <th className="text-left font-normal text-foreground-subtle">
                         {source.name}
                       </th>
                       <td className="pl-1 sm:pl-3">
                         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-                          <span className="text-zinc-500">伤害</span>
-                          <span className="text-white">
+                          <span className="text-foreground-subtle">伤害</span>
+                          <span className="text-foreground-strong">
                             {formatDamage(source, hpMultiplier)}
                           </span>
                         </div>
                       </td>
                       <td className="pl-1 sm:pl-3">
                         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-                          <span className="text-zinc-500">元素异常</span>
-                          <span className="text-white">
+                          <span className="text-foreground-subtle">元素异常</span>
+                          <span className="text-foreground-strong">
                             {formatElementRate(source)}
                           </span>
                         </div>
                       </td>
                       <td className="pl-1 sm:pl-3">
                         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-                          <span className="text-zinc-500">破韧</span>
-                          <span className="text-white">
+                          <span className="text-foreground-subtle">破韧</span>
+                          <span className="text-foreground-strong">
                             {formatPrecise(
                               getResolvedFieldValue(source.damage.toughness),
                             )}
@@ -458,24 +458,24 @@ function MeleeDetailStats({
                 </tbody>
               </table>
               <div className="grid grid-cols-2 items-baseline gap-x-3 gap-y-1.5 text-sm leading-6 tabular-nums sm:grid-cols-4 sm:gap-x-0">
-                <span className="text-left text-zinc-500">通用属性</span>
+                <span className="text-left text-foreground-subtle">通用属性</span>
                 <div className="flex justify-between gap-2 pl-3">
-                  <span className="text-zinc-500">弱点倍率</span>
-                  <span className="text-white">
+                  <span className="text-foreground-subtle">弱点倍率</span>
+                  <span className="text-foreground-strong">
                     {weakness === undefined
                       ? "-"
                       : `${formatValue(weakness)}×`}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 pl-3">
-                  <span className="text-zinc-500">暴击</span>
-                  <span className="text-white">
+                  <span className="text-foreground-subtle">暴击</span>
+                  <span className="text-foreground-strong">
                     {allCritical ? "可暴击" : "否"}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 pl-3">
-                  <span className="text-zinc-500">弱点</span>
-                  <span className="text-white">
+                  <span className="text-foreground-subtle">弱点</span>
+                  <span className="text-foreground-strong">
                     {allWeakness ? "可弱点" : "否"}
                   </span>
                 </div>
@@ -520,9 +520,9 @@ function SimpleCard({ weapon }: { weapon: WeaponCatalogEntry }) {
             />
           </div>
         )}
-        <h3 className="mb-2 text-base font-semibold text-white">{weapon.title}</h3>
+        <h3 className="mb-2 text-base font-semibold text-foreground-strong">{weapon.title}</h3>
         <WeaponImage name={weapon.title} size="small" />
-        {!mode && <div className="mt-2 text-xs text-zinc-500">不可攻击</div>}
+        {!mode && <div className="mt-2 text-xs text-foreground-subtle">不可攻击</div>}
         </div>
       </CatalogLink>
       {SHOW_WEAPON_DAMAGE_SOURCE_MULTIPLIERS && mode && (
@@ -567,10 +567,10 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
         <div
           className={`catalog-card-frame flex h-[408px] w-full min-w-0 flex-col rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg} p-5`}
         >
-          <h3 className="text-xl font-semibold text-white">{weapon.title}</h3>
-          <div className="mt-1 text-sm text-zinc-400">{weapon.useType}</div>
+          <h3 className="text-xl font-semibold text-foreground-strong">{weapon.title}</h3>
+          <div className="mt-1 text-sm text-foreground-muted">{weapon.useType}</div>
           <WeaponImage name={weapon.title} />
-          <div className="mt-auto border-t border-zinc-700 pt-3 text-sm text-zinc-500">
+          <div className="mt-auto border-t border-line pt-3 text-sm text-foreground-subtle">
             不可攻击
           </div>
         </div>
@@ -597,8 +597,8 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
           </div>
         )}
 
-        <h3 className="text-xl font-semibold text-white">{weapon.title}</h3>
-        <div className="mt-1 mb-4 flex flex-wrap items-center gap-1.5 text-sm text-zinc-400">
+        <h3 className="text-xl font-semibold text-foreground-strong">{weapon.title}</h3>
+        <div className="mt-1 mb-4 flex flex-wrap items-center gap-1.5 text-sm text-foreground-muted">
           {weapon.useType && <span>{weapon.useType}</span>}
           {weaponType && (!isMelee || weaponType !== weapon.useType) && (
             <span>· {weaponType}</span>
@@ -624,12 +624,12 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-y-2 text-base tabular-nums sm:grid-cols-2 sm:gap-x-6">
             <div className="flex justify-between">
-                <span className="text-zinc-500">单发伤害</span>
-                <span className="text-white">{formatDamage(mode, hpMul)}</span>
+                <span className="text-foreground-subtle">单发伤害</span>
+                <span className="text-foreground-strong">{formatDamage(mode, hpMul)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">射速</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">射速</span>
+                <span className="text-foreground-strong">
                   {formatValue(
                     !weapon.previewRpm ||
                       getResolvedFieldValue(weapon.previewRpm) === undefined
@@ -639,20 +639,20 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">弹夹</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">弹夹</span>
+                <span className="text-foreground-strong">
                   {formatValue(getResolvedFieldValue(weapon.magazine))}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">总弹量</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">总弹量</span>
+                <span className="text-foreground-strong">
                   {formatValue(getResolvedFieldValue(weapon.totalAmmo))}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">弱点倍率</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">弱点倍率</span>
+                <span className="text-foreground-strong">
                   {getResolvedFieldValue(mode.enableWeakness) === true
                     ? withUnit(
                         formatPrecise(
@@ -664,22 +664,22 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">破韧伤害</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">破韧伤害</span>
+                <span className="text-foreground-strong">
                   {formatPrecise(getResolvedFieldValue(mode.damage.toughness))}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">换弹时间</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">换弹时间</span>
+                <span className="text-foreground-strong">
                   {fullReload === undefined
                     ? "-"
                     : `${(Math.ceil(fullReload * 100) / 100).toFixed(2)}s`}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">技能冷却</span>
-                <span className="text-white">
+                <span className="text-foreground-subtle">技能冷却</span>
+                <span className="text-foreground-strong">
                   {withUnit(formatValue(chargeTime), "s")}
                 </span>
               </div>
@@ -754,7 +754,7 @@ export function ModeStats({
     return (
       <div id={`damage-source-${mode.id}`} className="mb-3 scroll-mt-24">
         {showName && (
-          <h3 className="mb-1.5 text-sm font-semibold text-zinc-300">
+          <h3 className="mb-1.5 text-sm font-semibold text-foreground-secondary">
             {mode.name}
           </h3>
         )}
@@ -788,7 +788,7 @@ export function ModeStats({
     return (
       <div id={`damage-source-${mode.id}`} className="mb-3 scroll-mt-24">
         {showName && (
-          <h3 className="mb-1.5 text-sm font-semibold text-zinc-300">
+          <h3 className="mb-1.5 text-sm font-semibold text-foreground-secondary">
             {mode.name}
           </h3>
         )}
@@ -865,7 +865,7 @@ export function ModeStats({
   return (
     <div id={`damage-source-${mode.id}`} className="mb-3 scroll-mt-24">
       {showName && (
-        <h3 className="mb-1.5 text-sm font-semibold text-zinc-300">
+        <h3 className="mb-1.5 text-sm font-semibold text-foreground-secondary">
           {mode.name}
           <ImportToCalculatorButton
             payload={buildCalculatorImport(mode, hpMultiplier, weaponTitle)}
@@ -942,8 +942,8 @@ export function ModeStats({
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-1">
-      <span className="text-zinc-500 shrink-0">{label}</span>
-      <span className="text-white text-right tabular-nums">{value}</span>
+      <span className="text-foreground-subtle shrink-0">{label}</span>
+      <span className="text-foreground-strong text-right tabular-nums">{value}</span>
     </div>
   );
 }
@@ -980,7 +980,7 @@ function ImportToCalculatorButton({ payload }: { payload: CalculatorImport | und
       onClick={() => importToCalculator(payload)}
       title="导入计算器"
       aria-label={`将${payload.source}导入计算器`}
-      className="ml-1.5 hidden h-4 w-4 items-center justify-center rounded align-[-2px] text-zinc-500 outline-none transition-colors hover:text-amber-200 focus-visible:text-amber-200 md:inline-flex"
+      className="ml-1.5 hidden h-4 w-4 items-center justify-center rounded align-[-2px] text-foreground-subtle outline-none transition-colors hover:text-amber-200 focus-visible:text-amber-200 md:inline-flex"
     >
       <CalculatorIcon className="h-3.5 w-3.5" />
     </button>
@@ -1023,7 +1023,7 @@ function SkillSection({
 
   return (
     <div className="mb-3">
-      <h2 className="mb-2 text-sm font-semibold text-zinc-400">
+      <h2 className="mb-2 text-sm font-semibold text-foreground-muted">
         技能 / 特殊效果
       </h2>
       {visible.map((m) => {
@@ -1050,7 +1050,7 @@ function SkillSection({
         <div className="text-center">
           <button
             onClick={() => setExpanded(true)}
-            className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="text-xs text-foreground-subtle hover:text-foreground-secondary transition-colors"
           >
             展开更多 ({hiddenCount})
           </button>
@@ -1060,7 +1060,7 @@ function SkillSection({
         <div className="text-center">
           <button
             onClick={() => setExpanded(false)}
-            className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            className="text-xs text-foreground-subtle hover:text-foreground-secondary transition-colors"
           >
             收起
           </button>
@@ -1128,8 +1128,8 @@ export function WeaponDetailCard() {
       {/* 头部 */}
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">{weapon.title}</h1>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+          <h1 className="text-2xl font-bold text-foreground-strong">{weapon.title}</h1>
+          <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-foreground-muted">
             {weapon.useType && <span>{weapon.useType}</span>}
             {weaponType && (!isMelee || weaponType !== weapon.useType) && (
               <span>· {weaponType}</span>
@@ -1138,7 +1138,7 @@ export function WeaponDetailCard() {
             {tags.map((tag) => (
               <span key={tag} className="flex items-center gap-2">
                 <span>·</span>
-                <span className="rounded bg-zinc-700 px-2 py-0.5 text-xs text-zinc-300">
+                <span className="rounded bg-surface-active px-2 py-0.5 text-xs text-foreground-secondary">
                   {tag}
                 </span>
               </span>
@@ -1168,7 +1168,7 @@ export function WeaponDetailCard() {
 
       {/* 射击模式 */}
       {!mode ? (
-        <div className="mb-3 border-t border-zinc-700 pt-4 text-sm text-zinc-500">
+        <div className="mb-3 border-t border-line pt-4 text-sm text-foreground-subtle">
           不可攻击
         </div>
       ) : isMelee && meleeModes.length > 0 ? (
@@ -1181,7 +1181,7 @@ export function WeaponDetailCard() {
                   key={source.id}
                   className="scroll-mt-24"
                 >
-                  <p className="mb-1 text-xs text-zinc-500">{source.name}</p>
+                  <p className="mb-1 text-xs text-foreground-subtle">{source.name}</p>
                   <DamageSourceMultiplierBadges
                     profile={buildDamageProfile(source)}
                   />
@@ -1206,8 +1206,8 @@ export function WeaponDetailCard() {
             className={
               "mb-2 text-sm font-semibold " +
               (specialModes.length > 0
-                ? "text-zinc-300"
-                : "text-zinc-400")
+                ? "text-foreground-secondary"
+                : "text-foreground-muted")
             }
           >
             {primaryModes[0]!.name}
@@ -1237,7 +1237,7 @@ export function WeaponDetailCard() {
       {/* 武器衰减 */}
       {!isMelee && mode?.attenuation.status === "applicable" && (
         <div className="mb-4">
-          <h2 className="mb-2 text-sm font-semibold text-zinc-400">武器衰减</h2>
+          <h2 className="mb-2 text-sm font-semibold text-foreground-muted">武器衰减</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-sm">
             <Stat
               label="开始衰减"
@@ -1261,7 +1261,7 @@ export function WeaponDetailCard() {
         shootingEnergy ||
         skillDuration !== undefined) && (
         <div className="mb-4">
-          <h2 className="mb-2 text-sm font-semibold text-zinc-400">武器属性</h2>
+          <h2 className="mb-2 text-sm font-semibold text-foreground-muted">武器属性</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-sm">
           {!isMelee && <Stat label="弹夹" value={formatValue(getResolvedFieldValue(weapon.magazine))} />}
           {!isMelee && <Stat label="总弹量" value={formatValue(getResolvedFieldValue(weapon.totalAmmo))} />}
@@ -1270,14 +1270,14 @@ export function WeaponDetailCard() {
           {!isMelee && showReloadDetail && reloadTime !== undefined ? (
             <>
               <div className="flex justify-between gap-1 text-sm">
-                <span className="text-zinc-500 shrink-0">换弹动画</span>
-                <span className="text-white text-right">
+                <span className="text-foreground-subtle shrink-0">换弹动画</span>
+                <span className="text-foreground-strong text-right">
                   {reloadTime.toFixed(2)}s
                 </span>
               </div>
               <div className="flex justify-between gap-1 text-sm">
-                <span className="text-zinc-500 shrink-0">换弹后摇</span>
-                <span className="text-white text-right">
+                <span className="text-foreground-subtle shrink-0">换弹后摇</span>
+                <span className="text-foreground-strong text-right">
                   {(reloadRecovery ?? 0).toFixed(2)}s
                 </span>
               </div>
@@ -1297,10 +1297,10 @@ export function WeaponDetailCard() {
               className="flex justify-between gap-1 text-sm cursor-pointer"
               onClick={() => setShowReloadDetail(!showReloadDetail)}
             >
-              <span className="text-zinc-500 shrink-0">
+              <span className="text-foreground-subtle shrink-0">
                 换弹详情 {showReloadDetail ? "▴" : "▸"}
               </span>
-              <span className="text-white text-right">&nbsp;</span>
+              <span className="text-foreground-strong text-right">&nbsp;</span>
             </div>
           )}
           <Stat

@@ -10,13 +10,54 @@
 
 @plugin "@tailwindcss/typography";
 
+/* 全站语义配色单一数据源（规范见 docs/standards/color-tokens.md） */
 :root {
+  /* 表面阶梯 */
   --canvas: #191919;
   --surface-1: #141516;
-  --surface-2: #1b1d1f;
+  --surface-2: #1e1f20;
+  --surface-3: #27272a;
+  --surface-hover: #323236;
+  --surface-active: #3f3f46;
   --surface-inset: #080a0c;
+
+  /* 边框阶梯 */
+  --line: #3f3f46;
+  --line-subtle: rgb(63 63 70 / 55%);
+  --line-strong: #52525b;
+  --line-active: #71717a;
+
+  /* 文字阶梯 */
   --background: var(--canvas);
+  --foreground-strong: #ffffff;
   --foreground: #f0efed;
+  --foreground-secondary: #d4d4d8;
+  --foreground-muted: #a1a1aa;
+  --foreground-subtle: #71717a;
+  --foreground-faint: #52525b;
+
+  /* 强调与文档排版 */
+  --accent: #fbbf24;
+  --accent-heading: #f59e0b;
+  --accent-prose: #60a5fa;
+  --accent-callout: #3b82f6;
+  --accent-callout-bg: rgb(59 130 246 / 10%);
+
+  /* 游戏语义色（稀有度与元素） */
+  --rarity-common: #9ca3af;
+  --rarity-rare: #5589ab;
+  --rarity-epic: #a65aae;
+  --rarity-legendary: #d1ac69;
+  --element-fire: #f8c618;
+  --element-ice: #90f5ff;
+  --element-shock: #a09eff;
+  --element-corrosive: #c3db2a;
+  --element-kinetic: #becacc;
+
+  /* 滚动条 */
+  --scrollbar-thumb: #4b5563;
+  --scrollbar-thumb-hover: #6b7280;
+
   --card-effect-display: block;
 }
 
@@ -25,8 +66,32 @@
   --color-canvas: var(--canvas);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
   --color-surface-inset: var(--surface-inset);
+  --color-line: var(--line);
+  --color-line-subtle: var(--line-subtle);
+  --color-line-strong: var(--line-strong);
+  --color-line-active: var(--line-active);
+  --color-foreground-strong: var(--foreground-strong);
   --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-foreground-faint: var(--foreground-faint);
+  --color-accent: var(--accent);
+  --color-accent-heading: var(--accent-heading);
+  --color-accent-prose: var(--accent-prose);
+  --color-rarity-common: var(--rarity-common);
+  --color-rarity-rare: var(--rarity-rare);
+  --color-rarity-epic: var(--rarity-epic);
+  --color-rarity-legendary: var(--rarity-legendary);
+  --color-element-fire: var(--element-fire);
+  --color-element-ice: var(--element-ice);
+  --color-element-shock: var(--element-shock);
+  --color-element-corrosive: var(--element-corrosive);
+  --color-element-kinetic: var(--element-kinetic);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -189,17 +254,39 @@ dialog[open] {
   }
 }
 
-/* Prose 基础文字颜色 */
+/* Prose 基础语义配色（跟随全站 Token，兼容后续浅色模式） */
 .prose {
   --tw-prose-body: var(--foreground);
-  --tw-prose-headings: var(--foreground);
+  --tw-prose-headings: var(--foreground-strong);
+  --tw-prose-lead: var(--foreground-muted);
+  --tw-prose-links: var(--foreground-strong);
+  --tw-prose-bold: var(--accent-prose);
+  --tw-prose-counters: var(--foreground-muted);
+  --tw-prose-bullets: var(--foreground-subtle);
+  --tw-prose-hr: var(--line-subtle);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-captions: var(--foreground-muted);
+  --tw-prose-code: var(--foreground-strong);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line-subtle);
   --tw-prose-invert-body: var(--foreground);
-  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground-strong);
+  --tw-prose-invert-lead: var(--foreground-muted);
+  --tw-prose-invert-links: var(--foreground-strong);
+  --tw-prose-invert-bold: var(--accent-prose);
+  --tw-prose-invert-counters: var(--foreground-muted);
+  --tw-prose-invert-bullets: var(--foreground-subtle);
+  --tw-prose-invert-hr: var(--line-subtle);
+  --tw-prose-invert-quotes: var(--foreground);
+  --tw-prose-invert-captions: var(--foreground-muted);
+  --tw-prose-invert-code: var(--foreground-strong);
+  --tw-prose-invert-th-borders: var(--line);
+  --tw-prose-invert-td-borders: var(--line-subtle);
 }
 
 /* 武器详情辅助面板沿用技能介绍卡的中性配色。 */
 .weapon-detail {
-  --weapon-panel-background: #1e1f20;
+  --weapon-panel-background: var(--surface-2);
   --weapon-panel-border: rgb(255 255 255 / 5%);
 }
 
@@ -248,7 +335,7 @@ dialog[open] {
 /* Callout / Blockquote 样式 */
 .prose blockquote {
   position: relative;
-  background: rgba(59, 130, 246, 0.1);
+  background: var(--accent-callout-bg);
   border-radius: 0.5rem;
   padding: 1rem 1.25rem;
   padding-left: 1.5rem;
@@ -265,7 +352,7 @@ dialog[open] {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: #3b82f6;
+  background: var(--accent-callout);
   border-radius: 2px;
 }
 
@@ -278,11 +365,11 @@ dialog[open] {
 }
 
 .prose blockquote strong {
-  color: #60a5fa;
+  color: var(--accent-prose);
 }
 
 .prose strong {
-  color: #60a5fa;
+  color: var(--accent-prose);
 }
 
 /* Heading 装饰符号 */
@@ -299,7 +386,7 @@ dialog[open] {
   transform: translateY(-50%);
   width: 4px;
   height: 1em;
-  background: #f59e0b;
+  background: var(--accent-heading);
   border-radius: 2px;
 }
 
@@ -1262,18 +1349,18 @@ body:has(.home-page) {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #4b5563;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Firefox 滚动条 */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #4b5563 transparent;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
 /* 全屏模式样式 */

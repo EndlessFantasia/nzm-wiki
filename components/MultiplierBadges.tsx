@@ -48,7 +48,7 @@ export function MultiplierBadges({
             <span
               key={factorId}
               aria-hidden="true"
-              className="col-start-1 row-start-1 rounded bg-zinc-900"
+              className="col-start-1 row-start-1 rounded bg-surface-2"
               style={{ transform: `translate(3px, ${index % 2 === 0 ? -4 : 4}px)` }}
             >
               <span className={`flex h-6 whitespace-nowrap rounded border px-2 py-0.5 text-[11px] font-medium leading-4 ${getMultiplierFactorStyle(factorId)}`}>
@@ -56,14 +56,14 @@ export function MultiplierBadges({
               </span>
             </span>
           ))}
-          <span className="relative col-start-1 row-start-1 rounded bg-zinc-900">
+          <span className="relative col-start-1 row-start-1 rounded bg-surface-2">
             <span className={`flex h-6 items-center justify-center whitespace-nowrap rounded border px-2 py-0.5 text-[11px] font-medium leading-4 ${getMultiplierFactorStyle(front.factorId)}`}>
               {front.factorLabel}
             </span>
           </span>
         </summary>
         <div className="multiplier-badge-preview absolute right-0 top-full z-20 pt-2">
-          <div className="rounded-md border border-zinc-700 bg-zinc-900 p-2 shadow-lg">
+          <div className="rounded-md border border-line bg-surface-2 p-2 shadow-lg">
             <MultiplierBadges relations={relations} showOperation={showOperation} className="w-max flex-col items-stretch" />
           </div>
         </div>
@@ -178,11 +178,11 @@ export function MultiplierProviderRows({
             id={placementSource?.anchor}
             className={
               framed
-                ? "detail-inset grid gap-3 rounded-lg border border-white/10 bg-black/10 px-3 py-3 sm:grid-cols-[minmax(9rem,1fr)_auto] sm:items-center"
+                ? "detail-inset grid gap-3 rounded-lg border border-line-subtle bg-surface-inset/40 px-3 py-3 sm:grid-cols-[minmax(9rem,1fr)_auto] sm:items-center"
                 : "flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
             }
           >
-            <span className="text-sm text-zinc-200">
+            <span className="text-sm text-foreground-secondary">
               {effectRelations[0].effectLabel ??
                 effectRelations[0].modifierTypeLabel}
             </span>
@@ -207,9 +207,9 @@ export function MultiplierProviderPanel({
   return (
     <section
       aria-label="提供的增伤类型"
-      className={`border-t border-white/10 px-4 py-4 sm:px-6 ${className}`}
+      className={`border-t border-line-subtle px-4 py-4 sm:px-6 ${className}`}
     >
-      <h2 className="detail-heading mb-3 text-sm font-medium text-zinc-400">
+      <h2 className="detail-heading mb-3 text-sm font-medium text-foreground-muted">
         提供的增伤类型
       </h2>
       <MultiplierProviderRows relations={relations} />

@@ -33,9 +33,9 @@ type RangedWeaponRole = keyof BuildGuideSource["perks"];
 type EditorTab = "content" | "mdx";
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 text-sm text-zinc-100 outline-none transition-colors placeholder:text-zinc-600 hover:border-zinc-600 focus-visible:border-[#d1ac69]";
+  "h-11 w-full rounded-md border border-line bg-surface-inset px-3 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-faint hover:border-line-strong focus-visible:border-[#d1ac69]";
 const TEXTAREA_CLASS =
-  "w-full resize-y rounded-md border border-zinc-700 bg-zinc-950 px-3 py-3 text-sm leading-6 text-zinc-100 outline-none transition-colors placeholder:text-zinc-600 hover:border-zinc-600 focus-visible:border-[#d1ac69]";
+  "w-full resize-y rounded-md border border-line bg-surface-inset px-3 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-foreground-faint hover:border-line-strong focus-visible:border-[#d1ac69]";
 const BUTTON_FOCUS =
   "focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4";
 
@@ -127,7 +127,7 @@ function Field({
 }) {
   return (
     <div className="min-w-0">
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-zinc-400">
+      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-foreground-muted">
         {label}
       </label>
       {children}
@@ -198,21 +198,21 @@ function ImageSelect({
       >
         <span className="min-w-0 truncate">{selected?.label ?? "请选择"}</span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform ${open ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-foreground-subtle transition-transform ${open ? "rotate-180" : ""}`}
         />
       </button>
       {open && (
-        <div className="absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-md border border-zinc-700 bg-zinc-950 shadow-2xl shadow-black/50">
+        <div className="absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-md border border-line bg-surface-inset shadow-2xl shadow-black/50">
           {options.length > 8 && (
-            <label className="sticky top-0 z-10 flex h-11 items-center gap-2 border-b border-zinc-800 bg-zinc-950 px-3">
-              <Search className="h-4 w-4 shrink-0 text-zinc-600" />
+            <label className="sticky top-0 z-10 flex h-11 items-center gap-2 border-b border-line-subtle bg-surface-inset px-3">
+              <Search className="h-4 w-4 shrink-0 text-foreground-faint" />
               <span className="sr-only">搜索{label}</span>
               <input
                 autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={`搜索${label}`}
-                className="min-w-0 flex-1 bg-transparent text-sm text-zinc-100 outline-none placeholder:text-zinc-600"
+                className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-foreground-faint"
               />
             </label>
           )}
@@ -230,7 +230,7 @@ function ImageSelect({
                 className={`flex min-h-12 w-full items-center gap-3 rounded px-2 py-1.5 text-left text-sm ${BUTTON_FOCUS} ${
                   option.value === value
                     ? "bg-[#d1ac69]/15 text-[#e2c38b]"
-                    : "text-zinc-300 hover:bg-zinc-900 hover:text-white"
+                    : "text-foreground-secondary hover:bg-surface-2 hover:text-foreground-strong"
                 }`}
               >
                 <span className="flex h-10 w-14 shrink-0 items-center justify-center">
@@ -243,14 +243,14 @@ function ImageSelect({
                       className="h-10 w-14 object-contain"
                     />
                   ) : (
-                    <span className="h-8 w-8 rounded bg-zinc-900" />
+                    <span className="h-8 w-8 rounded bg-surface-2" />
                   )}
                 </span>
                 <span className="min-w-0 flex-1 break-words">{option.label}</span>
               </button>
             ))}
             {filtered.length === 0 && (
-              <p className="px-3 py-4 text-center text-sm text-zinc-600">
+              <p className="px-3 py-4 text-center text-sm text-foreground-faint">
                 没有匹配项
               </p>
             )}
@@ -300,7 +300,7 @@ function PerkSelect({
             className="h-9 w-9 object-contain"
           />
         ) : (
-          <span className="text-xs tabular-nums text-zinc-600">{slot}</span>
+          <span className="text-xs tabular-nums text-foreground-faint">{slot}</span>
         )}
       </div>
       <ImageSelect
@@ -350,7 +350,7 @@ function LoadoutEditor({
         <div className="min-w-0 flex-1">
           <label
             htmlFor={`weapon-${role}`}
-            className="mb-1 block text-xs font-medium text-zinc-500"
+            className="mb-1 block text-xs font-medium text-foreground-subtle"
           >
             {useType}
           </label>
@@ -589,28 +589,28 @@ export function BuildGuideEditor({
   );
 
   return (
-    <div className="min-h-[calc(100dvh-var(--site-header-height))] bg-background text-zinc-100">
+    <div className="min-h-[calc(100dvh-var(--site-header-height))] bg-background text-foreground">
       <form onSubmit={handleSave}>
-        <header className="sticky top-(--site-header-height) z-30 border-b border-zinc-800 bg-background/95 backdrop-blur-sm">
+        <header className="sticky top-(--site-header-height) z-30 border-b border-line-subtle bg-background/95 backdrop-blur-sm">
           <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-3 sm:px-6 xl:px-8">
             <a
               href={getAssetPath("/editor")}
               aria-label="返回内容编辑器"
               title="返回内容编辑器"
-              className={`flex h-11 w-11 shrink-0 items-center justify-center text-zinc-400 hover:text-white ${BUTTON_FOCUS}`}
+              className={`flex h-11 w-11 shrink-0 items-center justify-center text-foreground-muted hover:text-foreground-strong ${BUTTON_FOCUS}`}
             >
               <ArrowLeft className="h-5 w-5" />
             </a>
             <div className="mr-auto min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-semibold text-white sm:text-lg">
+                <h1 className="text-base font-semibold text-foreground-strong sm:text-lg">
                   攻略编辑器
                 </h1>
                 {dirty && (
                   <span className="text-xs text-[#d1ac69]">未保存</span>
                 )}
               </div>
-              <p className="truncate text-xs text-zinc-500">
+              <p className="truncate text-xs text-foreground-subtle">
                 {currentFile || "新攻略"}
               </p>
             </div>
@@ -642,7 +642,7 @@ export function BuildGuideEditor({
                 type="button"
                 onClick={handleNew}
                 title="新建攻略"
-                className={`flex h-11 items-center gap-2 px-3 text-sm text-zinc-400 hover:text-white ${BUTTON_FOCUS}`}
+                className={`flex h-11 items-center gap-2 px-3 text-sm text-foreground-muted hover:text-foreground-strong ${BUTTON_FOCUS}`}
               >
                 <FilePlus2 className="h-4 w-4" />
                 <span className="hidden sm:inline">新建</span>
@@ -651,7 +651,7 @@ export function BuildGuideEditor({
                 type="button"
                 onClick={handleCopy}
                 title="复制 MDX"
-                className={`flex h-11 w-11 items-center justify-center text-zinc-400 hover:text-white ${BUTTON_FOCUS}`}
+                className={`flex h-11 w-11 items-center justify-center text-foreground-muted hover:text-foreground-strong ${BUTTON_FOCUS}`}
               >
                 <Clipboard className="h-4 w-4" />
               </button>
@@ -661,7 +661,7 @@ export function BuildGuideEditor({
                 rel="noreferrer"
                 title="打开攻略"
                 aria-label="打开攻略"
-                className={`flex h-11 w-11 items-center justify-center text-zinc-400 hover:text-white ${BUTTON_FOCUS}`}
+                className={`flex h-11 w-11 items-center justify-center text-foreground-muted hover:text-foreground-strong ${BUTTON_FOCUS}`}
               >
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -693,10 +693,10 @@ export function BuildGuideEditor({
 
         <div className="mx-auto grid max-w-[1600px] gap-0 px-4 sm:px-6 xl:grid-cols-[minmax(0,1fr)_28rem] xl:px-8">
           <main className="min-w-0 xl:pr-8">
-            <section className="border-b border-zinc-800 py-6">
+            <section className="border-b border-line-subtle py-6">
               <div className="mb-4 flex items-center justify-between gap-4">
-                <h2 className="text-sm font-semibold text-zinc-200">基础信息</h2>
-                <label className="flex h-11 cursor-pointer items-center gap-2 text-sm text-zinc-400">
+                <h2 className="text-sm font-semibold text-foreground-secondary">基础信息</h2>
+                <label className="flex h-11 cursor-pointer items-center gap-2 text-sm text-foreground-muted">
                   <input
                     type="checkbox"
                     checked={source.draft}
@@ -708,8 +708,8 @@ export function BuildGuideEditor({
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field id="guide-slug" label="文件名" error={errors.slug}>
-                  <div className="flex items-center rounded-md border border-zinc-700 bg-zinc-950 focus-within:border-[#d1ac69]">
-                    <span className="pl-3 text-xs text-zinc-600">builds/</span>
+                  <div className="flex items-center rounded-md border border-line bg-surface-inset focus-within:border-[#d1ac69]">
+                    <span className="pl-3 text-xs text-foreground-faint">builds/</span>
                     <input
                       id="guide-slug"
                       value={slug}
@@ -718,9 +718,9 @@ export function BuildGuideEditor({
                         setErrors((current) => ({ ...current, slug: "" }));
                         setStatus({ kind: "idle" });
                       }}
-                      className="h-11 min-w-0 flex-1 bg-transparent px-1 text-sm text-zinc-100 outline-none"
+                      className="h-11 min-w-0 flex-1 bg-transparent px-1 text-sm text-foreground outline-none"
                     />
-                    <span className="pr-3 text-xs text-zinc-600">.mdx</span>
+                    <span className="pr-3 text-xs text-foreground-faint">.mdx</span>
                   </div>
                 </Field>
                 <Field id="guide-source" label="搭配来源" error={errors.source}>
@@ -770,11 +770,11 @@ export function BuildGuideEditor({
               </div>
             </section>
 
-            <section className="border-b border-zinc-800 py-6">
-              <h2 className="mb-4 text-sm font-semibold text-zinc-200">
+            <section className="border-b border-line-subtle py-6">
+              <h2 className="mb-4 text-sm font-semibold text-foreground-secondary">
                 武器与插件
               </h2>
-              <div className="divide-y divide-zinc-800 lg:grid lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+              <div className="divide-y divide-line-subtle lg:grid lg:grid-cols-2 lg:divide-x lg:divide-y-0">
                 <LoadoutEditor
                   catalog={catalog}
                   role="primary"
@@ -791,7 +791,7 @@ export function BuildGuideEditor({
                 />
               </div>
               {meleeWeapon && (
-                <div className="mt-4 flex items-center gap-3 border-t border-zinc-800 pt-4">
+                <div className="mt-4 flex items-center gap-3 border-t border-line-subtle pt-4">
                   <WeaponIcon weapon={meleeWeapon} />
                   <div className="min-w-0 flex-1">
                     <Field id="weapon-melee" label="近战武器">
@@ -813,7 +813,7 @@ export function BuildGuideEditor({
             </section>
 
             <section className="py-6">
-              <h2 className="mb-4 text-sm font-semibold text-zinc-200">S3 天赋</h2>
+              <h2 className="mb-4 text-sm font-semibold text-foreground-secondary">S3 天赋</h2>
               <div className="grid gap-2 sm:grid-cols-3">
                 {catalog.talentTrees.map((tree) => {
                   const selected = source.talent.tree === tree.id;
@@ -827,8 +827,8 @@ export function BuildGuideEditor({
                       }
                       className={`flex min-h-16 items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors ${BUTTON_FOCUS} ${
                         selected
-                          ? "border-[#d1ac69]/65 bg-[#d1ac69]/10 text-white"
-                          : "border-zinc-800 bg-zinc-900/40 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
+                          ? "border-[#d1ac69]/65 bg-[#d1ac69]/10 text-foreground-strong"
+                          : "border-line-subtle bg-surface-2/60 text-foreground-muted hover:border-line hover:text-foreground-secondary"
                       }`}
                     >
                       <Image
@@ -844,7 +844,7 @@ export function BuildGuideEditor({
                 })}
               </div>
               {selectedTree && (
-                <p className="mt-2 text-xs leading-5 text-zinc-500">
+                <p className="mt-2 text-xs leading-5 text-foreground-subtle">
                   {plainDescription(selectedTree.description)}
                 </p>
               )}
@@ -898,7 +898,7 @@ export function BuildGuideEditor({
                 </Field>
               </div>
               {selectedPassive && (
-                <p className="mt-2 text-xs leading-5 text-zinc-500">
+                <p className="mt-2 text-xs leading-5 text-foreground-subtle">
                   {plainDescription(selectedPassive.description)}
                 </p>
               )}
@@ -909,7 +909,7 @@ export function BuildGuideEditor({
                     (option) => option.value === source.talent.route[index],
                   );
                   return (
-                    <div key={stage.phase} className="min-w-0 border-t border-zinc-800 pt-3">
+                    <div key={stage.phase} className="min-w-0 border-t border-line-subtle pt-3">
                       <div className="mb-2 flex items-center gap-2">
                         {selected && (
                           <Image
@@ -920,7 +920,7 @@ export function BuildGuideEditor({
                             className="h-9 w-9 shrink-0 object-contain"
                           />
                         )}
-                        <span className="text-xs text-zinc-500">第 {index + 1} 阶段</span>
+                        <span className="text-xs text-foreground-subtle">第 {index + 1} 阶段</span>
                       </div>
                       <ImageSelect
                         label={`第 ${index + 1} 阶段路线`}
@@ -946,9 +946,9 @@ export function BuildGuideEditor({
             </section>
           </main>
 
-          <aside className="min-w-0 border-t border-zinc-800 py-6 xl:border-l xl:border-t-0 xl:pl-8">
+          <aside className="min-w-0 border-t border-line-subtle py-6 xl:border-l xl:border-t-0 xl:pl-8">
             <div className="xl:sticky xl:top-32">
-              <div className="mb-4 flex h-11 border-b border-zinc-800" role="tablist">
+              <div className="mb-4 flex h-11 border-b border-line-subtle" role="tablist">
                 <button
                   type="button"
                   role="tab"
@@ -957,7 +957,7 @@ export function BuildGuideEditor({
                   className={`flex-1 text-sm font-medium ${BUTTON_FOCUS} ${
                     tab === "content"
                       ? "border-b border-[#d1ac69] text-[#e2c38b]"
-                      : "text-zinc-500 hover:text-zinc-300"
+                      : "text-foreground-subtle hover:text-foreground-secondary"
                   }`}
                 >
                   正文
@@ -970,7 +970,7 @@ export function BuildGuideEditor({
                   className={`flex-1 text-sm font-medium ${BUTTON_FOCUS} ${
                     tab === "mdx"
                       ? "border-b border-[#d1ac69] text-[#e2c38b]"
-                      : "text-zinc-500 hover:text-zinc-300"
+                      : "text-foreground-subtle hover:text-foreground-secondary"
                   }`}
                 >
                   MDX
@@ -988,7 +988,7 @@ export function BuildGuideEditor({
                   className={`${TEXTAREA_CLASS} min-h-[34rem] font-mono`}
                 />
               ) : (
-                <pre className="max-h-[calc(100dvh-10rem)] min-h-[34rem] overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-5 text-zinc-400">
+                <pre className="max-h-[calc(100dvh-10rem)] min-h-[34rem] overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-line-subtle bg-surface-inset p-4 font-mono text-xs leading-5 text-foreground-muted">
                   {generatedMdx}
                 </pre>
               )}

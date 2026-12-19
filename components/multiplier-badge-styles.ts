@@ -1,7 +1,7 @@
 import type { MultiplierFactorId } from "@/lib/multiplier-data";
 
 const FACTOR_STYLES = {
-  base: "border-zinc-500/60 bg-zinc-500/10 text-zinc-200",
+  base: "border-line-active/60 bg-surface-3/60 text-foreground-secondary",
   "weakpoint-multiplier": "border-rose-400/50 bg-rose-400/10 text-rose-200",
   "game-mode": "border-sky-400/50 bg-sky-400/10 text-sky-200",
   "independent-amplification": "border-lime-400/50 bg-lime-400/10 text-lime-200",

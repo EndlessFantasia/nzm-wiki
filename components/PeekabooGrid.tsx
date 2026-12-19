@@ -34,7 +34,7 @@ export function PeekabooGrid() {
 
   return (
     <>
-      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2 p-4 rounded-lg border border-zinc-700">
+      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2 p-4 rounded-lg border border-line">
         {images.map((image, index) => (
           <div
             key={imageIds[index]}

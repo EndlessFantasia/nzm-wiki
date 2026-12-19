@@ -60,53 +60,53 @@ export function ElementStatusSummary() {
                 className="h-12 w-12 shrink-0 object-contain"
               />
               <div className="min-w-0">
-                <p className="m-0 text-base font-semibold text-zinc-100">
+                <p className="m-0 text-base font-semibold text-foreground">
                   {ELEMENT_STATUS_LABELS[element.id].status}
                 </p>
-                <p className="m-0 mt-1 text-xs text-zinc-400">
+                <p className="m-0 mt-1 text-xs text-foreground-muted">
                   {ELEMENT_STATUS_LABELS[element.id].element}异常
                 </p>
               </div>
             </div>
-            <p className="mt-3 text-sm leading-6 text-zinc-300">
+            <p className="mt-3 text-sm leading-6 text-foreground-secondary">
               {ELEMENT_STATUS_DESCRIPTIONS[element.id]}
             </p>
             <dl className="mt-3 space-y-1.5 text-xs leading-5">
               <div className="flex items-start justify-between gap-3">
-                <dt className="text-zinc-500">叠层上限</dt>
-                <dd className="m-0 text-right font-medium tabular-nums text-zinc-200">
+                <dt className="text-foreground-subtle">叠层上限</dt>
+                <dd className="m-0 text-right font-medium tabular-nums text-foreground-secondary">
                   {element.enemyStatus.stackLimit} 层
                 </dd>
               </div>
               <div className="flex items-start justify-between gap-3">
-                <dt className="text-zinc-500">持续 / 衰减</dt>
-                <dd className="m-0 text-right font-medium tabular-nums text-zinc-200">
+                <dt className="text-foreground-subtle">持续 / 衰减</dt>
+                <dd className="m-0 text-right font-medium tabular-nums text-foreground-secondary">
                   {getDurationRule(element)}
                 </dd>
               </div>
               {element.enemyStatus.period > 0 && (
                 <div className="flex items-start justify-between gap-3">
-                  <dt className="text-zinc-500">伤害结算</dt>
-                  <dd className="m-0 text-right font-medium tabular-nums text-zinc-200">
+                  <dt className="text-foreground-subtle">伤害结算</dt>
+                  <dd className="m-0 text-right font-medium tabular-nums text-foreground-secondary">
                     每 {formatSeconds(element.enemyStatus.period)}
                   </dd>
                 </div>
               )}
             </dl>
             <details className="mt-3 text-xs leading-5">
-              <summary className="flex min-h-11 w-fit cursor-pointer items-center text-zinc-500 hover:text-zinc-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
+              <summary className="flex min-h-11 w-fit cursor-pointer items-center text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
                 查看敌方 / 玩家配置对应关系
               </summary>
               <dl className="space-y-2 pb-1">
                 <div>
-                  <dt className="inline text-zinc-500">敌方配置：</dt>{" "}
-                  <dd className="inline break-words text-zinc-300">
+                  <dt className="inline text-foreground-subtle">敌方配置：</dt>{" "}
+                  <dd className="inline break-words text-foreground-secondary">
                     {element.enemyBuffNames.join("、") || "未配置"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="inline text-zinc-500">玩家配置：</dt>{" "}
-                  <dd className="inline break-words text-zinc-300">
+                  <dt className="inline text-foreground-subtle">玩家配置：</dt>{" "}
+                  <dd className="inline break-words text-foreground-secondary">
                     {element.playerBuffNames.join("、") || "未配置"}
                   </dd>
                 </div>

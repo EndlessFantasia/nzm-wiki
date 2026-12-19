@@ -18,7 +18,7 @@ export default function OverlimitPage() {
     <div className="mx-auto w-full max-w-7xl px-4 py-8">
       <h1 className="mb-5 text-3xl font-bold">超限图鉴</h1>
       <OverlimitVersionNavigation versions={getOverlimitVersions()} activePath="/overlimit" />
-      <p className="text-zinc-400">上一赛季超限已归档，正式版内容正在更新。预览内容仍可通过上方入口查看。</p>
+      <p className="text-foreground-muted">上一赛季超限已归档，正式版内容正在更新。预览内容仍可通过上方入口查看。</p>
     </div>
   );
   return (

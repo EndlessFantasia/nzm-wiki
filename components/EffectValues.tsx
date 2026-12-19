@@ -22,12 +22,12 @@ function CatalogEffect({ effect }: { effect: PerkEffectValue }) {
 
   return (
     <p className="break-words text-center text-[11px] font-medium leading-4 text-[#e2c38b] tabular-nums sm:text-xs">
-      <span className="text-zinc-300">{effect.label}</span>{" "}
+      <span className="text-foreground-secondary">{effect.label}</span>{" "}
       {stages.map((stage, index) => (
         <span key={`${stage.condition ?? "base"}:${stage.value}`}>
-          {index > 0 && <span className="px-1 text-zinc-600">·</span>}
+          {index > 0 && <span className="px-1 text-foreground-faint">·</span>}
           {index > 0 && stage.condition && (
-            <span className="text-zinc-400">{stage.condition} </span>
+            <span className="text-foreground-muted">{stage.condition} </span>
           )}
           <strong className="font-semibold">{stage.value}</strong>
         </span>
@@ -47,13 +47,13 @@ function DetailEffect({
   const matchingRelations = relations.filter(relation => relation.modifierTypeId === facetId);
 
   return (
-    <div className="detail-inset grid gap-3 rounded-lg border border-white/10 bg-black/10 px-3 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center">
-      <p className="text-sm font-medium text-zinc-200">{effect.label}</p>
+    <div className="detail-inset grid gap-3 rounded-lg border border-line-subtle bg-surface-inset/40 px-3 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center">
+      <p className="text-sm font-medium text-foreground-secondary">{effect.label}</p>
       <div className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5">
         {effect.stages.map((stage) => (
           <p
             key={`${stage.condition ?? "base"}:${stage.value}`}
-            className="detail-muted min-w-0 text-sm leading-6 text-zinc-400"
+            className="detail-muted min-w-0 text-sm leading-6 text-foreground-muted"
           >
             {stage.condition && <span>{stage.condition} </span>}
             <strong className="font-semibold text-[#e2c38b] tabular-nums">
@@ -114,8 +114,8 @@ export function EffectValuesPanel({
   if (effects.length === 0 && unmatchedRelations.length === 0 && !skillVariants?.length) return null;
 
   const layoutClass = flush
-    ? "border-t border-white/10 px-4 py-5 sm:px-6"
-    : "overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900/60 px-4 py-4 sm:px-5";
+    ? "border-t border-line-subtle px-4 py-5 sm:px-6"
+    : "overflow-hidden rounded-lg border border-line bg-surface-2 px-4 py-4 sm:px-5";
 
   return (
     <section
@@ -123,7 +123,7 @@ export function EffectValuesPanel({
       aria-label={title}
       className={`${flush ? "" : "detail-panel "}${layoutClass} ${className}`.trim()}
     >
-      <h2 className="detail-heading mb-3 text-sm font-medium text-zinc-400">{title}</h2>
+      <h2 className="detail-heading mb-3 text-sm font-medium text-foreground-muted">{title}</h2>
       <div className="space-y-2">
         {skillVariants?.map(({ reference, skill }) => (
           <dl key={reference.variant} aria-label={skill.name} className="grid grid-cols-3 gap-2 text-sm">
@@ -132,9 +132,9 @@ export function EffectValuesPanel({
               ["持续时间", skill.parameters.duration === undefined ? "未核验" : skill.parameters.duration === 0 ? "瞬时" : `${skill.parameters.duration}S${skill.durationIsBase ? "起" : ""}`],
               ["阻回", skill.parameters.blocking === undefined ? "未核验" : skill.parameters.blocking ? "是" : "否"],
             ].map(([label, value]) => (
-              <div key={label} className="flex min-w-0 items-center justify-between gap-1 whitespace-nowrap rounded border border-white/10 bg-black/10 px-2 py-2 text-xs sm:px-3 sm:text-sm">
-                <dt className="text-zinc-400">{label}</dt>
-                <dd className="text-zinc-100 tabular-nums">{value}</dd>
+              <div key={label} className="flex min-w-0 items-center justify-between gap-1 whitespace-nowrap rounded border border-line-subtle bg-surface-inset/40 px-2 py-2 text-xs sm:px-3 sm:text-sm">
+                <dt className="text-foreground-muted">{label}</dt>
+                <dd className="text-foreground tabular-nums">{value}</dd>
               </div>
             ))}
           </dl>

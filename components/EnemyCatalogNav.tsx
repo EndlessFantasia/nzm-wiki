@@ -18,7 +18,7 @@ export function EnemyCatalogNav({ active }: { active: EnemyCatalogSection }) {
           key={item.id}
           href={item.id === "shooting-range" ? item.href : withDifficulty(item.href)}
           aria-current={active === item.id ? "page" : undefined}
-          className={`min-h-11 rounded border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${active === item.id ? "border-zinc-400 bg-zinc-700 text-white" : "border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-white"}`}
+          className={`min-h-11 rounded border px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${active === item.id ? "border-line-active bg-surface-active text-foreground-strong" : "border-line text-foreground-muted hover:bg-surface-3 hover:text-foreground-strong"}`}
         >
           {item.title}
         </Link>

@@ -53,7 +53,7 @@ function formatBaseDamage(value: number): string {
 
 function Permission({ enabled, children }: { enabled: boolean; children: React.ReactNode }) {
   return (
-    <span className={enabled ? "text-zinc-100" : "text-zinc-500"}>
+    <span className={enabled ? "text-foreground" : "text-foreground-subtle"}>
       {children}
     </span>
   );
@@ -61,7 +61,7 @@ function Permission({ enabled, children }: { enabled: boolean; children: React.R
 
 function DamageFormula({ mode }: { mode: WeaponBaseDamageModeData }) {
   return (
-    <span className="font-mono text-sm tabular-nums text-zinc-100">
+    <span className="font-mono text-sm tabular-nums text-foreground">
       <span className="text-[color:var(--guide-accent)]">
         {String(mode.coefficient)}
       </span>{" "}
@@ -78,41 +78,41 @@ function DamageSourceRow({
   mode: WeaponBaseDamageModeData;
 }) {
   return (
-    <li className="grid min-w-0 gap-x-4 gap-y-3 border-b border-zinc-800 px-4 py-4 last:border-b-0 sm:grid-cols-2 lg:grid-cols-[minmax(14rem,1.5fr)_minmax(12rem,1.05fr)_minmax(6rem,0.55fr)_minmax(5rem,0.45fr)_minmax(5rem,0.45fr)_minmax(8rem,0.75fr)] lg:items-center lg:gap-y-0 lg:px-5 lg:py-3">
+    <li className="grid min-w-0 gap-x-4 gap-y-3 border-b border-line-subtle px-4 py-4 last:border-b-0 sm:grid-cols-2 lg:grid-cols-[minmax(14rem,1.5fr)_minmax(12rem,1.05fr)_minmax(6rem,0.55fr)_minmax(5rem,0.45fr)_minmax(5rem,0.45fr)_minmax(8rem,0.75fr)] lg:items-center lg:gap-y-0 lg:px-5 lg:py-3">
       <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-        <span className="mb-1 block text-xs text-zinc-500 lg:hidden">伤害来源</span>
+        <span className="mb-1 block text-xs text-foreground-subtle lg:hidden">伤害来源</span>
         <Link
           href={mode.href}
-          className="inline-block min-w-0 break-words text-sm font-semibold leading-5 text-zinc-100 transition-colors duration-200 hover:text-[color:var(--guide-accent)] focus-visible:outline-none focus-visible:text-[color:var(--guide-accent)] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none"
+          className="inline-block min-w-0 break-words text-sm font-semibold leading-5 text-foreground transition-colors duration-200 hover:text-[color:var(--guide-accent)] focus-visible:outline-none focus-visible:text-[color:var(--guide-accent)] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none"
         >
           {entry.displayName}
         </Link>
       </div>
 
       <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-        <span className="mb-1 block text-xs text-zinc-500 lg:hidden">白值计算</span>
+        <span className="mb-1 block text-xs text-foreground-subtle lg:hidden">白值计算</span>
         <DamageFormula mode={mode} />
       </div>
 
       <div className="min-w-0">
-        <span className="mb-1 block text-xs text-zinc-500 lg:hidden">类型</span>
-        <span className="text-sm text-zinc-200">{mode.sourceTypeLabel}</span>
+        <span className="mb-1 block text-xs text-foreground-subtle lg:hidden">类型</span>
+        <span className="text-sm text-foreground-secondary">{mode.sourceTypeLabel}</span>
       </div>
 
       <div className="min-w-0">
-        <span className="mb-1 block text-xs text-zinc-500 lg:hidden">元素</span>
-        <span className="text-sm text-zinc-200">{mode.element}</span>
+        <span className="mb-1 block text-xs text-foreground-subtle lg:hidden">元素</span>
+        <span className="text-sm text-foreground-secondary">{mode.element}</span>
       </div>
 
       <div className="min-w-0">
-        <span className="mb-1 block text-xs text-zinc-500 lg:hidden">暴击</span>
+        <span className="mb-1 block text-xs text-foreground-subtle lg:hidden">暴击</span>
         <Permission enabled={mode.enableCritical}>
           {mode.enableCritical ? "可暴击" : "不可暴击"}
         </Permission>
       </div>
 
       <div className="min-w-0">
-        <span className="mb-1 block text-xs text-zinc-500 lg:hidden">弱点</span>
+        <span className="mb-1 block text-xs text-foreground-subtle lg:hidden">弱点</span>
         <Permission enabled={mode.enableWeakness}>
           {mode.enableWeakness
             ? `可弱点 ${String(mode.weaknessMultiplier)}×`
@@ -159,31 +159,31 @@ export function BaseDamageDetail({
 
   return (
     <>
-      <div className="grid border-b border-zinc-800 lg:grid-cols-[minmax(0,1fr)_minmax(23rem,0.42fr)]">
-        <section className="border-b border-zinc-800 p-5 sm:p-6 lg:border-r lg:border-b-0 xl:px-5 xl:py-3">
+      <div className="grid border-b border-line-subtle lg:grid-cols-[minmax(0,1fr)_minmax(23rem,0.42fr)]">
+        <section className="border-b border-line-subtle p-5 sm:p-6 lg:border-r lg:border-b-0 xl:px-5 xl:py-3">
           <div className="xl:flex xl:items-baseline xl:gap-4">
-            <h3 className="flex shrink-0 items-center gap-3 text-base font-semibold text-zinc-100">
-              <Calculator aria-hidden="true" className="h-5 w-5 text-zinc-200" />
+            <h3 className="flex shrink-0 items-center gap-3 text-base font-semibold text-foreground">
+              <Calculator aria-hidden="true" className="h-5 w-5 text-foreground-secondary" />
               计算规则
             </h3>
-            <p className="mt-3 text-sm leading-7 text-[color:var(--guide-muted)] sm:text-base xl:mt-0 xl:text-sm xl:leading-6">
+            <p className="mt-3 text-sm leading-7 text-foreground-muted sm:text-base xl:mt-0 xl:text-sm xl:leading-6">
               单颗弹丸、单段攻击或单次原子结算的武器白值，乘以当前模式的基础攻击力，得到无增伤身体伤害。
             </p>
           </div>
-          <div className="mt-4 border-l-2 border-[color:var(--guide-accent)] bg-zinc-950/45 px-4 py-3 xl:mt-2 xl:flex xl:items-baseline xl:gap-4 xl:px-3 xl:py-2">
-            <p className="shrink-0 font-mono text-sm leading-6 text-zinc-100">
+          <div className="mt-4 border-l-2 border-[color:var(--guide-accent)] bg-surface-inset/50 px-4 py-3 xl:mt-2 xl:flex xl:items-baseline xl:gap-4 xl:px-3 xl:py-2">
+            <p className="shrink-0 font-mono text-sm leading-6 text-foreground">
               {BASE_DAMAGE_DATA.formula}
             </p>
-            <p className="mt-1 text-xs leading-5 text-zinc-400 xl:mt-0">
+            <p className="mt-1 text-xs leading-5 text-foreground-muted xl:mt-0">
               不包含弹丸数、多段次数、射速、距离衰减、暴击、弱点和其他增伤。
             </p>
           </div>
         </section>
 
         <section className="p-5 sm:p-6 xl:flex xl:items-center xl:gap-4 xl:px-4 xl:py-3">
-          <h3 className="shrink-0 text-base font-semibold text-zinc-100">游戏模式</h3>
+          <h3 className="shrink-0 text-base font-semibold text-foreground">游戏模式</h3>
           <div
-            className="mt-3 grid grid-cols-2 rounded-md border border-zinc-700 bg-zinc-900 p-1 xl:mt-0 xl:min-w-0 xl:flex-1"
+            className="mt-3 grid grid-cols-2 rounded-md border border-line bg-surface-2 p-1 xl:mt-0 xl:min-w-0 xl:flex-1"
             role="group"
             aria-label="选择基础伤害游戏模式"
           >
@@ -198,7 +198,7 @@ export function BaseDamageDetail({
                   className={`min-h-11 cursor-pointer touch-manipulation rounded border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                     active
                       ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
-                      : "border-transparent text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+                      : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
                   }`}
                 >
                   {item.label} · {item.baseAttack}
@@ -211,10 +211,10 @@ export function BaseDamageDetail({
 
       <section aria-labelledby="base-damage-index-heading" className="p-5 sm:p-6 xl:p-5">
         <div className="mb-4">
-          <h3 id="base-damage-index-heading" className="text-lg font-semibold text-zinc-100">
+          <h3 id="base-damage-index-heading" className="text-lg font-semibold text-foreground">
             武器白值索引
           </h3>
-          <p className="mt-1 text-sm leading-6 text-zinc-400">
+          <p className="mt-1 text-sm leading-6 text-foreground-muted">
             名称采用武器 MDX 中的伤害来源命名，数值由已提交的 Weapon Data Lock 解析。
             不收录近战武器；其他武器的近战来源仍按命中展示。
           </p>
@@ -222,30 +222,30 @@ export function BaseDamageDetail({
 
         <div className="mb-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_12rem_12rem]">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-zinc-400">搜索伤害来源</span>
+            <span className="mb-1.5 block text-xs font-medium text-foreground-muted">搜索伤害来源</span>
             <span className="relative block">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle"
               />
               <input
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="武器或来源名称"
-                className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-950/45 py-2 pr-3 pl-10 text-base text-zinc-100 outline-none transition-colors placeholder:text-zinc-500 focus:border-[color:var(--guide-accent)]"
+                className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 py-2 pr-3 pl-10 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)]"
               />
             </span>
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-zinc-400">伤害类型</span>
+            <span className="mb-1.5 block text-xs font-medium text-foreground-muted">伤害类型</span>
             <select
               value={channel}
               onChange={(event) =>
                 setChannel(event.target.value as "all" | WeaponBaseDamageChannel)
               }
-              className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-950/45 px-3 py-2 text-base text-zinc-200 outline-none transition-colors focus:border-[color:var(--guide-accent)]"
+              className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
             >
               {CHANNEL_OPTIONS.map((option) => (
                 <option key={option.id} value={option.id}>
@@ -256,11 +256,11 @@ export function BaseDamageDetail({
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-zinc-400">元素类型</span>
+            <span className="mb-1.5 block text-xs font-medium text-foreground-muted">元素类型</span>
             <select
               value={element}
               onChange={(event) => setElement(event.target.value as "all" | ElementType)}
-              className="min-h-11 w-full rounded-md border border-zinc-700 bg-zinc-950/45 px-3 py-2 text-base text-zinc-200 outline-none transition-colors focus:border-[color:var(--guide-accent)]"
+              className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
             >
               {ELEMENT_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -271,12 +271,12 @@ export function BaseDamageDetail({
           </label>
         </div>
 
-        <p aria-live="polite" className="mb-2 text-xs tabular-nums text-zinc-500">
+        <p aria-live="polite" className="mb-2 text-xs tabular-nums text-foreground-subtle">
           {visibleSources.length} 个结果
         </p>
 
-        <div className="overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900/55">
-          <div className="hidden grid-cols-[minmax(14rem,1.5fr)_minmax(12rem,1.05fr)_minmax(6rem,0.55fr)_minmax(5rem,0.45fr)_minmax(5rem,0.45fr)_minmax(8rem,0.75fr)] gap-4 border-b border-zinc-800 bg-zinc-950/45 px-5 py-2 text-xs font-semibold text-zinc-400 lg:grid">
+        <div className="overflow-hidden rounded-lg border border-line bg-surface-2/60">
+          <div className="hidden grid-cols-[minmax(14rem,1.5fr)_minmax(12rem,1.05fr)_minmax(6rem,0.55fr)_minmax(5rem,0.45fr)_minmax(5rem,0.45fr)_minmax(8rem,0.75fr)] gap-4 border-b border-line-subtle bg-surface-inset/50 px-5 py-2 text-xs font-semibold text-foreground-muted lg:grid">
             <span>伤害来源</span>
             <span>白值计算</span>
             <span>类型</span>
@@ -291,14 +291,14 @@ export function BaseDamageDetail({
               ))}
             </ul>
           ) : (
-            <p className="px-4 py-10 text-center text-sm text-zinc-400">
+            <p className="px-4 py-10 text-center text-sm text-foreground-muted">
               没有符合当前筛选条件的伤害来源
             </p>
           )}
         </div>
       </section>
 
-      <footer className="flex items-start justify-center gap-2 border-t border-zinc-800 px-5 py-4 text-center text-xs leading-5 text-zinc-400 sm:text-sm">
+      <footer className="flex items-start justify-center gap-2 border-t border-line-subtle px-5 py-4 text-center text-xs leading-5 text-foreground-muted sm:text-sm">
         <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
         <p>开发环境会与武器页面保持一致，同时包含标记为草稿的武器来源。</p>
       </footer>

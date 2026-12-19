@@ -61,9 +61,9 @@ export function HuntingSpeedrunTacticalPropCatalog() {
       {HUNTING_SPEEDRUN_TACTICAL_PROPS.map((prop) => (
         <article
           key={prop.id}
-          className="flex min-h-40 gap-4 rounded-lg border border-zinc-700 bg-zinc-900/70 p-4 sm:p-5"
+          className="flex min-h-40 gap-4 rounded-lg border border-line bg-surface-2/80 p-4 sm:p-5"
         >
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-zinc-600 bg-zinc-950">
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-line-strong bg-surface-inset">
             <Image
               src={getAssetPath(prop.icon)}
               alt=""
@@ -73,10 +73,10 @@ export function HuntingSpeedrunTacticalPropCatalog() {
             />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="text-lg font-semibold leading-7 text-zinc-100">
+            <h3 className="text-lg font-semibold leading-7 text-foreground">
               {prop.name}
             </h3>
-            <p className="mt-3 text-sm leading-6 text-zinc-300">
+            <p className="mt-3 text-sm leading-6 text-foreground-secondary">
               {prop.description}
             </p>
           </div>

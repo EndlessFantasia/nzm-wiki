@@ -40,8 +40,8 @@ function formatWeakpointMultiplier(entry: TriggerDamageEntry) {
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs leading-5 text-zinc-500">{label}</dt>
-      <dd className="mt-0.5 break-words text-sm leading-5 text-zinc-100 tabular-nums">
+      <dt className="text-xs leading-5 text-foreground-subtle">{label}</dt>
+      <dd className="mt-0.5 break-words text-sm leading-5 text-foreground tabular-nums">
         {value}
       </dd>
     </div>
@@ -83,15 +83,15 @@ function TriggerDamageEntryContent({
         }`}
       >
         {detail ? (
-          <h2 className="min-w-0 text-base font-semibold leading-6 text-zinc-100 xl:col-span-1 xl:text-sm">
+          <h2 className="min-w-0 text-base font-semibold leading-6 text-foreground xl:col-span-1 xl:text-sm">
             独立伤害数值
           </h2>
         ) : (
-          <h3 className="min-w-0 text-base font-semibold leading-6 text-zinc-100">
+          <h3 className="min-w-0 text-base font-semibold leading-6 text-foreground">
             {entry.href ? (
               <Link
                 href={entry.href}
-                className="break-words text-zinc-100 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:text-amber-300 focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="break-words text-foreground transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:text-amber-300 focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
                 {entry.name}
               </Link>
@@ -101,21 +101,21 @@ function TriggerDamageEntryContent({
           </h3>
         )}
         <p
-          className={`min-w-0 text-sm leading-6 text-zinc-300 ${detail ? "xl:col-span-3" : ""}`}
+          className={`min-w-0 text-sm leading-6 text-foreground-secondary ${detail ? "xl:col-span-3" : ""}`}
         >
           {entry.trigger}
         </p>
         <dl
-          className={`flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs leading-5 text-zinc-500 lg:justify-end ${detail ? "xl:col-span-3" : ""}`}
+          className={`flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs leading-5 text-foreground-subtle lg:justify-end ${detail ? "xl:col-span-3" : ""}`}
         >
           <div className="flex gap-1.5">
             <dt>冷却/间隔</dt>
-            <dd className="text-zinc-300">{entry.interval}</dd>
+            <dd className="text-foreground-secondary">{entry.interval}</dd>
           </div>
         </dl>
       </header>
 
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-zinc-800 pt-3 sm:grid-cols-4 xl:grid-cols-7 xl:gap-x-5">
+      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line-subtle pt-3 sm:grid-cols-4 xl:grid-cols-7 xl:gap-x-5">
         <Stat label="伤害类型" value={entry.damageType} />
         <Stat label="伤害数值" value={entry.damageValue} />
         <Stat label="破韧值" value={String(entry.toughness)} />
@@ -132,7 +132,7 @@ function TriggerDamageEntryContent({
       </dl>
 
       {entry.note && (
-        <p className="mt-3 border-l-2 border-zinc-600 pl-3 text-xs leading-5 text-zinc-400">
+        <p className="mt-3 border-l-2 border-line-strong pl-3 text-xs leading-5 text-foreground-muted">
           {entry.note}
         </p>
       )}
@@ -161,7 +161,7 @@ function PendingBadge({ reason }: { reason: string }) {
 
 function EntryName({ entry, group }: { entry: TriggerDamageEntry; group: TriggerDamageGroup }) {
   const linkClass =
-    "text-zinc-100 transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:text-amber-300 focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4";
+    "text-foreground transition-colors hover:text-amber-300 focus-visible:outline-none focus-visible:text-amber-300 focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4";
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-y-1">
       <h3 className="text-sm font-semibold leading-6">
@@ -170,7 +170,7 @@ function EntryName({ entry, group }: { entry: TriggerDamageEntry; group: Trigger
             {entry.name}
           </Link>
         ) : (
-          <span className="text-zinc-100">{entry.name}</span>
+          <span className="text-foreground">{entry.name}</span>
         )}
       </h3>
       {entry.pending && <PendingBadge reason={entry.pending} />}
@@ -190,7 +190,7 @@ function PermissionCell({ entry }: { entry: TriggerDamageEntry }) {
   const critical = formatPermission(entry.critical, "可暴击", "不可暴击");
   const weakpoint = formatPermission(entry.weakpoint, "可弱点", "不可弱点");
   const tone = (value: string, enabled: string) =>
-    value === enabled ? "text-zinc-100" : "text-zinc-500";
+    value === enabled ? "text-foreground" : "text-foreground-subtle";
   return (
     <span className="inline-flex flex-wrap gap-x-2">
       <span className={tone(critical, "可暴击")}>{critical === "可暴击" ? "暴击" : critical === "不可暴击" ? "无暴击" : critical}</span>
@@ -202,15 +202,15 @@ function PermissionCell({ entry }: { entry: TriggerDamageEntry }) {
 function MobileMeta({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <span className="inline-flex gap-1">
-      <span className="text-zinc-500">{label}</span>
-      <span className="text-zinc-300">{children}</span>
+      <span className="text-foreground-subtle">{label}</span>
+      <span className="text-foreground-secondary">{children}</span>
     </span>
   );
 }
 
 function TriggerDamageRow({ entry, group }: { entry: TriggerDamageEntry; group: TriggerDamageGroup }) {
   return (
-    <article className="border-t border-zinc-700/60 px-4 py-3 first:border-t-0 transition-colors hover:bg-zinc-800/30 md:px-5 md:py-2.5">
+    <article className="border-t border-line-subtle px-4 py-3 first:border-t-0 transition-colors hover:bg-surface-3/30 md:px-5 md:py-2.5">
       <div className={ROW_GRID}>
         <div className="flex items-start justify-between gap-3 md:block">
           <EntryName entry={entry} group={group} />
@@ -218,26 +218,26 @@ function TriggerDamageRow({ entry, group }: { entry: TriggerDamageEntry; group: 
             {entry.damageValue}
           </p>
         </div>
-        <p className="mt-0.5 text-sm leading-6 text-zinc-300 md:mt-0">{entry.trigger}</p>
-        <p className="hidden text-sm leading-6 text-zinc-300 md:block">{entry.interval}</p>
+        <p className="mt-0.5 text-sm leading-6 text-foreground-secondary md:mt-0">{entry.trigger}</p>
+        <p className="hidden text-sm leading-6 text-foreground-secondary md:block">{entry.interval}</p>
         <p className="hidden text-right text-sm font-semibold leading-6 text-[#e2c38b] tabular-nums md:block">
           {entry.damageValue}
         </p>
-        <p className="hidden text-sm leading-6 text-zinc-300 md:block">{entry.damageType}</p>
-        <div className="hidden text-sm leading-6 text-zinc-300 md:block">
+        <p className="hidden text-sm leading-6 text-foreground-secondary md:block">{entry.damageType}</p>
+        <div className="hidden text-sm leading-6 text-foreground-secondary md:block">
           <ElementValue element={entry.element} />
         </div>
         <div className="hidden text-xs leading-6 md:block">
           <PermissionCell entry={entry} />
         </div>
-        <p className="hidden text-right text-sm leading-6 text-zinc-400 tabular-nums md:block">
+        <p className="hidden text-right text-sm leading-6 text-foreground-muted tabular-nums md:block">
           {String(entry.toughness)}
         </p>
 
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-5 md:hidden">
           <MobileMeta label="间隔">{entry.interval}</MobileMeta>
           <MobileMeta label="类型">{entry.damageType}</MobileMeta>
-          <span className="text-zinc-300">
+          <span className="text-foreground-secondary">
             <ElementValue element={entry.element} />
           </span>
           <PermissionCell entry={entry} />
@@ -246,7 +246,7 @@ function TriggerDamageRow({ entry, group }: { entry: TriggerDamageEntry; group: 
       </div>
       {entry.note && (
         <div className={ROW_GRID}>
-          <p className="mt-1.5 text-xs leading-5 text-zinc-500 md:col-span-7 md:col-start-2 md:mt-1">
+          <p className="mt-1.5 text-xs leading-5 text-foreground-subtle md:col-span-7 md:col-start-2 md:mt-1">
             {entry.note}
           </p>
         </div>
@@ -261,10 +261,10 @@ export function TriggerDamageCatalog({ group }: { group: TriggerDamageGroup }) {
   const entries = TRIGGER_DAMAGE_GROUPS[group];
 
   return (
-    <div className="not-prose my-5 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900/35">
+    <div className="not-prose my-5 overflow-hidden rounded-xl border border-line bg-surface-2/50">
       <div
         aria-hidden="true"
-        className={`hidden bg-zinc-800/80 px-5 py-2 text-xs font-medium text-zinc-400 ${ROW_GRID}`}
+        className={`hidden bg-surface-3/80 px-5 py-2 text-xs font-medium text-foreground-muted ${ROW_GRID}`}
       >
         {HEADERS.map((header, index) => (
           <span key={header} className={index === 3 || index === 7 ? "text-right" : undefined}>
@@ -281,7 +281,7 @@ export function TriggerDamageCatalog({ group }: { group: TriggerDamageGroup }) {
 
 export function IndependentDamagePanel({ entry }: { entry: TriggerDamageEntry }) {
   return (
-    <section className="mt-4 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-900/60 px-4 py-4 sm:px-5">
+    <section className="mt-4 overflow-hidden rounded-lg border border-line bg-surface-2/60 px-4 py-4 sm:px-5">
       <TriggerDamageEntryContent entry={entry} detail />
     </section>
   );

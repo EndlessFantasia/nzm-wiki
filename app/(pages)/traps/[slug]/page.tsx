@@ -40,7 +40,7 @@ export default async function TrapDetailPage({
   if (!trap) {
     return (
       <div className="mx-auto max-w-3xl py-6 sm:p-10">
-        <p className="text-zinc-500">陷阱不存在</p>
+        <p className="text-foreground-subtle">陷阱不存在</p>
       </div>
     );
   }
