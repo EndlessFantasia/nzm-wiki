@@ -1,5 +1,5 @@
 import { isLegacyVault, readCredential, type Account } from "./local";
-import { mergeMatches, normalizeMatchMode, type Match } from "./model";
+import { mergeMatches, normalizeMatchMode, type Match, type MatchDetail } from "./model";
 import {
   failures, localSite, parseCredential, queryModes, queryPath, queryResult, workerOrigin,
   QueryError, type QueryRequest,
@@ -38,24 +38,23 @@ async function requestWorker(payload: QueryRequest, cancel: AbortSignal) {
   return result.data;
 }
 
-export async function queryAccount(account: Account, cancel: AbortSignal, match?: Match) {
+async function openSession(account: Account, cancel: AbortSignal) {
   if (!canQuery() || account.id === "demo" || !account.vault) throw new QueryError("invalid");
   if (isLegacyVault(account.vault)) throw new QueryError("vault");
-  if (match && !account.sync) throw new QueryError("invalid");
   cancel.throwIfAborted();
   const raw = await readCredential(account.vault, account.id).catch(() => { throw new QueryError("vault"); });
-  const { cookie, owner, region } = await sessionFor(account, raw);
+  const session = await sessionFor(account, raw);
   cancel.throwIfAborted();
+  return session;
+}
+
+export async function queryAccount(account: Account, cancel: AbortSignal) {
+  const { cookie, owner, region } = await openSession(account, cancel);
   // 只使用上次在线查询得到的截止房间，避免手工导入的一局阻断补全。
   const stop = { ...account.sync?.stop };
-  const result = await requestWorker(match
-    ? { action: "detail", cookie, roomId: match.roomId, season: Number(match.seasonId) || account.sync?.season || 4 }
-    : { action: "sync", cookie, stop }, cancel);
+  const result = await requestWorker({ action: "sync", cookie, stop }, cancel);
   cancel.throwIfAborted();
-  if (result.action === "detail") {
-    if (!match || match.roomId !== result.roomId || !account.sync) throw new QueryError("format");
-    return { matches: mergeMatches(account.matches, [{ ...match, detail: result.detail }]) };
-  }
+  if (result.action !== "sync") throw new QueryError("format");
   const incoming = result.matches.map(normalizeMatchMode);
   const matches = mergeMatches(account.matches, incoming);
   for (const mode of queryModes) {
@@ -65,5 +64,41 @@ export async function queryAccount(account: Account, cancel: AbortSignal, match?
   const sync = {
     owner, stop, season: result.season, stats: result.stats, at: Math.floor(Date.now() / 1000),
   };
-  return { matches, sync, region };
+  return { matches, sync, region, prefetch: result.prefetch };
+}
+
+export function needsTeamDetail(m: Match) {
+  return m.finished && m.mode === "HUNT" && !m.detail?.players;
+}
+
+export const BACKFILL_BATCH = 6;
+
+// 一轮只解密一次，逐局请求。单局没有详情时继续，登录失效、限流等错误则保留本轮已取得的结果。
+export async function queryDetails(account: Account, rows: Match[], cancel: AbortSignal) {
+  if (!account.sync || !rows.length || rows.length > BACKFILL_BATCH) throw new QueryError("invalid");
+  const { cookie } = await openSession(account, cancel);
+  const updates = new Map<string, MatchDetail>();
+  const missing: string[] = [];
+  let error = "";
+  for (const match of rows) {
+    cancel.throwIfAborted();
+    const seasonId = Number(match.seasonId);
+    const season = Number.isInteger(seasonId) && seasonId > 0 && seasonId <= 999 ? seasonId : account.sync.season;
+    try {
+      const result = await requestWorker({ action: "detail", cookie, roomId: match.roomId, season }, cancel);
+      cancel.throwIfAborted();
+      if (result.action !== "detail" || result.roomId !== match.roomId) throw new QueryError("format");
+      if (!match.detail || result.detail.players) updates.set(match.roomId, result.detail);
+      if (needsTeamDetail({ ...match, detail: result.detail })) missing.push(match.roomId);
+    } catch (err) {
+      cancel.throwIfAborted();
+      if (err instanceof QueryError && err.code === "unavailable") {
+        missing.push(match.roomId);
+        continue;
+      }
+      error = err instanceof QueryError ? err.message : "查询失败，请稍后重试。";
+      break;
+    }
+  }
+  return { updates, missing, error };
 }

@@ -12,6 +12,7 @@ import {
   serializeMatchesCsv, summarize, tierMultiplierText, type Catalog, type Match,
 } from "./model";
 import { scanMiniProgramCookieFromHar } from "./query";
+import { needsTeamDetail } from "./sync";
 
 const catalog: Catalog = {
   weapons: [{ id: "42", name: "幽冥毒皇", href: "/weapons/test", type: 6, skins: [], ranged: true }],
@@ -39,6 +40,28 @@ test("同账号的房间去重，重复导入列表时保留详情，其他账�
   assert.equal(merged.length, 2);
   assert.equal(merged[0].detail?.bossDamage, first.detail?.bossDamage);
   assert.equal(mergeMatches(second.matches, [listOnly])[0].detail, null);
+});
+
+test("旧版与新版详情可合并，按房间补全队员且重复导入不丢失评分", () => {
+  const detail = first.detail!;
+  const summary = { ...first, detail: { ...detail, players: undefined } };
+  const old = parseMatches(JSON.stringify([summary]))[0];
+  assert.equal(needsTeamDetail(old), true);
+  assert.equal(needsTeamDetail({ ...old, detail: null }), true);
+  for (const mode of ["MECHA", "TOWER", "TIME_HUNT", "UNKNOWN"] as const) {
+    assert.equal(needsTeamDetail({ ...old, mode }), false);
+  }
+  assert.equal(needsTeamDetail({ ...old, finished: false, result: "UNFINISHED" }), false);
+  const [full] = mergeMatches([old], [first, old, { ...first, detail: null }]);
+  assert.equal(needsTeamDetail(full), false);
+  assert.deepEqual(full.detail, detail);
+  const players = detail.players!;
+  const parseTeam = (rows: typeof players) => parseMatches(JSON.stringify([{ ...first, detail: { ...detail, players: rows } }]));
+  assert.throws(() => parseTeam(players.slice(1)));
+  assert.throws(() => parseTeam(players.map(p => ({ ...p, isSelf: true }))));
+  assert.throws(() => parseTeam(players.map(p => ({ ...p, bossDamage: p.bossDamage + 1 }))));
+  const [safe] = parseTeam(players.map(p => ({ ...p, nickname: "hidden", vOpenID: "private" })));
+  assert.deepEqual(safe.detail?.players, players);
 });
 
 test("中途退出不计胜负、MVP 或场均伤害，也不打断连胜", () => {
@@ -155,6 +178,10 @@ test("攻击力档位、综合分与赛季地图猎场积分按反重力口径�
   assert.equal(scores[0].tierPercent, 750);
   assert.equal(scores[1].tierPercent, 1500);
   assert.ok((scores[0].score ?? 0) > (scores[1].score ?? 0));
+  assert.deepEqual(computeCompositeScores([
+    { bossDamage: 1, coin: 0 }, { bossDamage: 0, coin: 4500 },
+  ]).map(s => s.score), [null, null]);
+  assert.equal(computeCompositeScores([{ bossDamage: 10, coin: 1 }])[0].score, 1);
 
   const huntWin = (room: string, mapId: number, subModeType: number): Match => ({
     ...first, roomId: room, mapId, mode: "HUNT", result: "WIN", finished: true, subModeType,

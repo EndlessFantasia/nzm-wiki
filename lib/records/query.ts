@@ -25,14 +25,6 @@ export const queryRequest = z.discriminatedUnion("action", [
   }),
 ]);
 export type QueryRequest = z.infer<typeof queryRequest>;
-export const queryResult = z.discriminatedUnion("action", [
-  z.object({
-    action: z.literal("sync"), season: count, stats: seasonStats.nullable(),
-    matches: z.array(entry).max(300),
-  }),
-  z.object({ action: z.literal("detail"), roomId, detail: matchDetail }),
-]);
-
 export const failures = {
   credential: "Cookie 格式不完整。请使用本人的 QQ 区或微信区小程序登录凭证。",
   expired: "登录状态已失效，请在账号管理中更新 Cookie。",
@@ -51,6 +43,19 @@ export const failures = {
 export class QueryError extends Error {
   constructor(readonly code: keyof typeof failures) { super(failures[code]); }
 }
+
+const prefetch = z.object({
+  missing: z.array(roomId).max(5),
+  error: z.enum(Object.keys(failures) as (keyof typeof failures)[]).optional(),
+});
+export type Prefetch = z.infer<typeof prefetch>;
+export const queryResult = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("sync"), season: count, stats: seasonStats.nullable(),
+    matches: z.array(entry).max(300), prefetch: prefetch.optional(),
+  }),
+  z.object({ action: z.literal("detail"), roomId, detail: matchDetail }),
+]);
 
 // 只接受单行小程序 Cookie。保留实际 appid 和会话字段，不补造或替换身份信息。
 export function parseCredential(raw: string) {

@@ -5,11 +5,11 @@ import {
 } from "lucide-react";
 import {
   amount, ATTACK_TIER_MIN_COIN, computeCompositeScores, dateTime, DAY, difficulty,
-  difficultyMatches, difficultyOptionsForMode, difficultyRaw, duration, findPreviousSameRun,
+  difficultyMatches, difficultyOptionsForMode, difficultyRaw, duration, economicConversion, findPreviousSameRun,
   mapArt, mapName, matchOutcomeLabel, matchTag, modes, percent, selfPerformanceOf,
-  summarize, type Match, type Mode,
+  summarize, tierMultiplierText, type CompositeScoreBreakdown, type Match, type MatchDetail, type Mode,
 } from "@/lib/records/model";
-import { canQuery } from "@/lib/records/sync";
+import { canQuery, needsTeamDetail } from "@/lib/records/sync";
 import { isLegacyVault } from "@/lib/records/local";
 import { Choice, Empty, Gear, Heading, Metrics, Picture, Segments, usePanel } from "./shared";
 import { QueryForm } from "./QueryForm";
@@ -175,7 +175,7 @@ const SORT_OPTIONS = ["最新优先", "积分最高", "Boss 伤害最高", "通�
 type SortKey = (typeof SORT_OPTIONS)[number];
 
 export function History() {
-  const { account, library, catalog, today } = usePanel();
+  const { account, library, catalog, today, details } = usePanel();
   const [modeLabel, setModeLabel] = useState("全部模式");
   const [mapFilter, setMapFilter] = useState("全部地图");
   const [diffFilter, setDiffFilter] = useState("全部难度");
@@ -240,7 +240,7 @@ export function History() {
   const pinned = useMemo(() => new Set(account.pinned), [account.pinned]);
   const favorites = useMemo(() => new Set(account.favorites), [account.favorites]);
 
-  const filtered = useMemo(() => {
+  const candidates = useMemo(() => {
     const q = query.trim().toLowerCase();
     const cutoff =
       dateFilter === "全部日期"
@@ -257,8 +257,6 @@ export function History() {
       if (resultFilter === "中途退出" && m.result !== "UNFINISHED") return false;
       if (resultFilter === "仅显示收藏" && !favorites.has(m.roomId)) return false;
       if (resultFilter === "仅显示置顶" && !pinned.has(m.roomId)) return false;
-      if (resultFilter === "带飞局" && matchTag(m) !== "带飞局") return false;
-      if (resultFilter === "实力局" && matchTag(m) !== "实力局") return false;
       if (resultFilter === "MVP" && !(m.finished && m.rank === 1)) return false;
 
       if (q) {
@@ -272,8 +270,8 @@ export function History() {
     });
   }, [modeSubset, mapFilter, diffFilter, dateFilter, resultFilter, query, today, favorites, pinned, weaponNameById]);
 
-  const sorted = useMemo(() => {
-    const copy = filtered.slice();
+  const ranked = useMemo(() => {
+    const copy = candidates.slice();
     copy.sort((a, b) => {
       const pinDiff = Number(pinned.has(b.roomId)) - Number(pinned.has(a.roomId));
       if (pinDiff !== 0) return pinDiff;
@@ -289,8 +287,23 @@ export function History() {
       return b.eventTimeUnix - a.eventTimeUnix || b.roomId.localeCompare(a.roomId);
     });
     return copy;
-  }, [filtered, pinned, sortBy]);
+  }, [candidates, pinned, sortBy]);
 
+  // 带飞局和实力局依赖详情。标签尚未算出时，也检查筛选范围内的当前页，避免空列表永远无法补查。
+  const tagFilter = resultFilter === "带飞局" || resultFilter === "实力局";
+  const filtered = useMemo(() => tagFilter ? candidates.filter(m => matchTag(m) === resultFilter) : candidates,
+    [tagFilter, candidates, resultFilter]);
+  const sorted = useMemo(() => tagFilter ? ranked.filter(m => matchTag(m) === resultFilter) : ranked,
+    [tagFilter, ranked, resultFilter]);
+  const visible = sorted.slice(0, limit);
+  const rooms = new Set(visible.map(m => m.roomId));
+  if (tagFilter) for (const m of ranked.slice(0, limit)) rooms.add(m.roomId);
+  const roomIds = [...rooms].join(",");
+  const { setVisible } = details;
+  useEffect(() => {
+    setVisible(roomIds);
+    return () => setVisible("");
+  }, [roomIds, setVisible]);
   const stats = useMemo(() => summarize(filtered), [filtered]);
   const hasActiveFilter =
     modeLabel !== "全部模式" ||
@@ -411,9 +424,17 @@ export function History() {
       </section>
 
       <section className="r-card r-stack">
+        {details.remaining > 0 ? (
+          <p className="r-note" role="status">正在补查猎场详情，剩余 {details.remaining} 场</p>
+        ) : (details.error || details.unavailable > 0) && (
+          <div className="r-wrap r-note" role="status">
+            <span>{details.error || `有 ${details.unavailable} 场暂未取得完整队伍数据。`}</span>
+            <button type="button" className="r-more" onClick={details.retry}>重试补查</button>
+          </div>
+        )}
         {sorted.length > 0 ? (
           <>
-            <MatchRows rows={sorted.slice(0, limit)} marks />
+            <MatchRows rows={visible} marks />
             {limit < sorted.length && (
               <button
                 type="button"
@@ -441,96 +462,82 @@ export function History() {
             {account.matches.length ? "当前筛选条件下没有匹配对局" : "本地还没有任何对局记录"}
           </Empty>
         )}
+        {tagFilter && limit >= sorted.length && limit < ranked.length && ranked.slice(limit).some(m => !m.detail && m.finished && m.mode === "HUNT") &&
+          canQuery() && account.sync && account.vault && (
+            <button type="button" className="r-btn r-block" onClick={() => setLimit(n => n + 20)}>
+              继续检查更早对局的标签
+            </button>
+          )}
       </section>
     </div>
   );
 }
 
-function TeamBossSection({ match }: { match: Match }) {
-  const { demo, account } = usePanel();
-  const d = match.detail!;
+function TeamBossSection({ detail: d, scores }: { detail: MatchDetail; scores: CompositeScoreBreakdown[] }) {
   const rest = Math.max(0, d.teamBossDamage - d.bossDamage - d.rivalBossDamage);
-
-  const demoRows = useMemo(() => {
-    if (!demo) return null;
-    const raw = [
-      { name: `${account.name}（我）`, isSelf: true, bossDamage: d.bossDamage, coin: d.coin },
-      { name: "夜航", isSelf: false, bossDamage: d.rivalBossDamage, coin: Math.round(d.coin * 0.96) },
-      { name: "微光", isSelf: false, bossDamage: Math.round(rest * 0.62), coin: Math.round(d.coin * 0.88) },
-      { name: "临风", isSelf: false, bossDamage: Math.floor(rest * 0.38), coin: Math.round(d.coin * 0.82) },
-    ];
-    const scores = computeCompositeScores(raw.map((r) => ({ bossDamage: r.bossDamage, coin: r.coin })));
-    return raw
-      .map((r, i) => ({ ...r, composite: scores[i].score }))
-      .sort((a, b) => b.bossDamage - a.bossDamage);
-  }, [demo, account.name, d.bossDamage, d.rivalBossDamage, d.coin, rest]);
-
-  const realRows = useMemo(() => {
-    const list: { name: string; bossDamage: number; isSelf: boolean }[] = [
-      { name: `${account.name}（我）`, bossDamage: d.bossDamage, isSelf: true },
-    ];
-    if (d.playerCount === 2 && d.rivalBossDamage > 0) {
-      list.push({ name: "同队队友", bossDamage: d.rivalBossDamage, isSelf: false });
-    } else if (d.playerCount > 1) {
-      if (d.rivalBossDamage > 0) {
-        list.push({ name: "队内最高队友", bossDamage: d.rivalBossDamage, isSelf: false });
-      }
-      if (rest > 0) {
-        list.push({ name: `其余 ${Math.max(1, d.playerCount - 2)} 名队友合计`, bossDamage: rest, isSelf: false });
-      }
-    }
-    return list.sort((a, b) => b.bossDamage - a.bossDamage);
-  }, [account.name, d.bossDamage, d.playerCount, d.rivalBossDamage, rest]);
-
+  const summary = [
+    { name: "本人", damage: d.bossDamage },
+    ...(d.rivalBossDamage > 0 ? [{ name: "最高队友", damage: d.rivalBossDamage }] : []),
+    ...(rest > 0 ? [{ name: "其余队友合计", damage: rest }] : []),
+  ];
   return (
     <div className="r-stack-sm">
-      <Heading icon={Shield} title="队伍 Boss 伤害分布">
-        <span className="r-note">
-          {d.playerCount} 人小队 · 合计 {amount(d.teamBossDamage)}
-        </span>
+      <Heading icon={Shield} title={d.players ? "全队综合评分" : "队伍 Boss 伤害分布"}>
+        <span className="r-note">{d.playerCount} 人小队 · 合计 {amount(d.teamBossDamage)}</span>
       </Heading>
-      {demoRows
-        ? demoRows.map((row) => (
+      {d.players ? (
+        <div className="r-team">
+          <div className="r-team-row r-team-header">
+            <span>官方排名</span>
+            <span>Boss 伤害 / 占比</span>
+            <span>金币</span>
+            <span>综合分</span>
+          </div>
+          {d.players.map((player, i) => {
+            const s = scores[i];
+            const score = s.score?.toFixed(2) ?? "—";
+            const share = percent(s.bossDamage, s.teamBossDamage);
+            return (
+              <details key={i} data-self={player.isSelf || undefined}>
+                <summary className="r-team-row">
+                  <span>
+                    <small>{player.rank > 0 ? `#${player.rank}` : "—"}</small>
+                    {player.isSelf ? "本人" : `队友 ${i + 1}`}
+                  </span>
+                  <span className="r-team-damage">
+                    <span>{amount(s.bossDamage)}</span>
+                    <small>{share}</small>
+                    <span className="r-meter"><i style={{ width: `${s.damageShare * 100}%` }} /></span>
+                  </span>
+                  <span>{amount(s.coin)}</span>
+                  <b>{score}<ChevronRight size={13} /></b>
+                </summary>
+                <div className="r-formula-box">
+                  <span>金币 {amount(s.coin, false)} · 攻击力档位 {s.tierPercent}% · 经济转化 {economicConversion(s.bossDamage, s.coin)}</span>
+                  <span>伤害占比 P = {amount(s.bossDamage, false)} ÷ {amount(s.teamBossDamage, false)} = {share}</span>
+                  <span>档位修正效率 E = {amount(s.bossDamage, false)} ÷ {tierMultiplierText(s.tierPercent)} ≈ {amount(Math.round(s.efficiency), false)}</span>
+                  <span>全队最高效率 {amount(Math.round(s.maxEfficiency), false)}</span>
+                  <strong>{s.score === null ? "缺少有效的 Boss 伤害或金币，本局不计分。" : `综合分 √(P × E ÷ 全队最高效率) = ${score}`}</strong>
+                </div>
+              </details>
+            );
+          })}
+          <small>按官方名次排列，点击队员查看算式。</small>
+        </div>
+      ) : (
+        <>
+          {summary.map(row => (
             <div className="r-damage" key={row.name}>
-              <span style={{ color: row.isSelf ? "var(--r-accent)" : undefined, fontWeight: row.isSelf ? 650 : 500 }}>
-                {row.name}
-                {row.composite !== null && (
-                  <small className="r-mono">综合分 {row.composite.toFixed(2)}</small>
-                )}
-              </span>
-              <div className="r-meter" data-tone={row.isSelf ? undefined : "win"}>
-                <i
-                  style={{
-                    width: percent(row.bossDamage, d.teamBossDamage),
-                    background: row.isSelf ? "var(--r-accent)" : "rgba(255,255,255,0.34)",
-                  }}
-                />
-              </div>
-              <b className="r-mono">{amount(row.bossDamage)}</b>
-              <small className="r-mono">{percent(row.bossDamage, d.teamBossDamage)}</small>
-            </div>
-          ))
-        : realRows.map((row) => (
-            <div className="r-damage" key={row.name}>
-              <span style={{ color: row.isSelf ? "var(--r-accent)" : undefined, fontWeight: row.isSelf ? 650 : 500 }}>
-                {row.name}
-              </span>
+              <span>{row.name}</span>
               <div className="r-meter">
-                <i
-                  style={{
-                    width: percent(row.bossDamage, d.teamBossDamage),
-                    background: row.isSelf ? "var(--r-accent)" : "rgba(255,255,255,0.3)",
-                  }}
-                />
+                <i style={{ width: percent(row.damage, d.teamBossDamage), background: row.name === "本人" ? undefined : "var(--r-muted)" }} />
               </div>
-              <b className="r-mono">{amount(row.bossDamage)}</b>
-              <small className="r-mono">{percent(row.bossDamage, d.teamBossDamage)}</small>
+              <b>{amount(row.damage)}</b>
+              <small>{percent(row.damage, d.teamBossDamage)}</small>
             </div>
           ))}
-      {!demo && (
-        <p className="r-note">
-          导出记录不含队友名单和金币，队友伤害按全队与最高队友的差值推算。
-        </p>
+          <p className="r-note">本局只有伤害汇总，缺少队员明细，暂时无法计算综合分。</p>
+        </>
       )}
     </div>
   );
@@ -542,6 +549,9 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
   const [showFormula, setShowFormula] = useState(false);
 
   const d = m.detail;
+  const canLoad = canQuery() && !demo && account.vault && !isLegacyVault(account.vault) && account.sync;
+  const scores = useMemo(() => computeCompositeScores(d?.players ?? []), [d?.players]);
+  const self = scores[d?.players?.findIndex(p => p.isSelf) ?? -1];
   const weapons = d?.weaponIds?.split("|").filter(Boolean) ?? [];
   const plugins = d?.pluginIds?.split("|").filter(Boolean) ?? [];
   const showExtra = m.mode !== "TOWER" && m.mode !== "TIME_HUNT" && m.mode !== "MECHA";
@@ -656,7 +666,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
         />
 
         {!d ? (
-          canQuery() && !demo && account.vault && !isLegacyVault(account.vault) && account.sync ? (
+          canLoad ? (
             <QueryForm match={m} />
           ) : (
             <Empty action={canQuery() && !demo && <a href="#accounts" className="r-btn">前往账号管理</a>}>
@@ -697,7 +707,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
                 />
 
                 <Metrics
-                  columns={3}
+                  columns={self ? 4 : 3}
                   items={[
                     { label: "攻击力档位 L", value: `${perf.tierPercent}%`, sub: `${perf.tierMultiplier} 倍` },
                     {
@@ -706,6 +716,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
                       sub: "Boss 伤害 ÷ L",
                     },
                     { label: "经济转化", value: perf.conversion, sub: "Boss 伤害 ÷ 金币" },
+                    ...(self ? [{ label: "本人综合分", value: self.score?.toFixed(2) ?? "—", tone: "accent" as const }] : []),
                   ]}
                 />
 
@@ -737,7 +748,10 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
                     <div className="r-formula-step">
                       <b>4.</b>
                       <span>
-                        反重力综合分公式为 S = √(P × E ÷ max E)，取值 0~1；导出 JSON 不含队友金币，因此真实导出仅展示本人档位与效率，不编造全队最高 E。
+                        综合分 S = √(P × E ÷ 全队最高效率)，取值 0 到 1。
+                        {self
+                          ? `本局全队最高效率为 ${amount(Math.round(self.maxEfficiency), false)}，本人综合分 ${self.score?.toFixed(2) ?? "—"}。`
+                          : "补齐队员明细后可计算综合分。"}
                       </span>
                     </div>
                   </div>
@@ -745,7 +759,8 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
               </div>
             )}
 
-            {showExtra && d.teamBossDamage > 0 && <TeamBossSection match={m} />}
+            {showExtra && (d.players || d.teamBossDamage > 0) && <TeamBossSection detail={d} scores={scores} />}
+            {canLoad && needsTeamDetail(m) && <QueryForm match={m} />}
 
             {d.partitionCount > 0 && (
               <div className="r-stack-sm">

@@ -5,6 +5,7 @@ import { ArrowLeft, ChevronRight, Inbox, Swords, type LucideIcon } from "lucide-
 import { getAssetPath } from "@/lib/path";
 import type { Catalog, Equipment, Match } from "@/lib/records/model";
 import type { Account, Library } from "@/lib/records/local";
+import type { DetailQueue } from "./useDetailQueue";
 
 export const tabs = {
   overview: "概览",
@@ -35,6 +36,7 @@ type PanelState = {
   catalog: Catalog;
   today: number;
   syncing: boolean;
+  details: DetailQueue;
   refresh: () => void;
   openMatch: (m: Match) => void;
   save: (next: Library, notice?: string) => Promise<boolean>;

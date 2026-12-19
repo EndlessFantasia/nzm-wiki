@@ -4,11 +4,22 @@ import { LC_MAPS } from "@/lib/lc-maps";
 // 反重力 Android 的 MatchExportEntry。只接收战绩字段，整包备份中的账号凭证不属于此协议。
 const number = z.number().int().nonnegative();
 const ids = z.string().max(500).regex(/^\d+(\|\d+)*$/).nullish();
+const teamPlayer = z.object({
+  isSelf: z.boolean(), rank: number, bossDamage: number, coin: number,
+});
 export const matchDetail = z.object({
   playerCount: number, isRogueMatch: z.boolean(), coin: number, bossDamage: number,
   mobDamage: number, teamBossDamage: number, rivalBossDamage: number,
   partitionCount: number, partitionTotalSec: number,
   weaponIds: ids, weaponQualities: ids, pluginIds: ids, pluginQualities: ids,
+  // 旧缓存和 Android 导出只有汇总。不能用部分队员推算全队最高效率。
+  players: z.array(teamPlayer).min(1).max(64).optional(),
+}).refine(d => {
+  if (!d.players) return true;
+  const self = d.players.filter(p => p.isSelf);
+  return d.players.length === d.playerCount && self.length === 1 &&
+    self[0].coin === d.coin && self[0].bossDamage === d.bossDamage &&
+    d.players.reduce((sum, p) => sum + p.bossDamage, 0) === d.teamBossDamage;
 });
 export const roomId = z.string().min(1).max(128).regex(/^[\w.:-]+$/);
 export const entry = z.object({
@@ -287,7 +298,9 @@ export function mergeMatches(old: Match[], rows: Match[]) {
   const byId = new Map(old.map(m => [m.roomId, normalizeMatchMode(m)]));
   for (const raw of rows) {
     const m = normalizeMatchMode(raw);
-    byId.set(m.roomId, { ...m, detail: m.detail ?? byId.get(m.roomId)?.detail ?? null });
+    const cached = byId.get(m.roomId)?.detail;
+    const detail = cached?.players && !m.detail?.players ? cached : m.detail ?? cached ?? null;
+    byId.set(m.roomId, { ...m, detail });
   }
   return [...byId.values()].sort((a, b) => b.eventTimeUnix - a.eventTimeUnix || b.roomId.localeCompare(a.roomId));
 }

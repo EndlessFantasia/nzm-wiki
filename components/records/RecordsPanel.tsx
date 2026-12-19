@@ -12,6 +12,7 @@ import { QueryError } from "@/lib/records/query";
 import { PanelContext, sections, Subpage, tabs, type Section, type TabKey } from "./shared";
 import { Daily, Overview, Weekly } from "./Reports";
 import { History, MatchDialog } from "./Matches";
+import { useDetailQueue } from "./useDetailQueue";
 import { MapCatalog, Plan } from "./Play";
 import { About, Accounts, Data, Settings, Theme, Welcome } from "./Settings";
 import "./records.css";
@@ -83,7 +84,8 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const refresh = () => setRefreshId((value) => value + 1);
 
   const db = useRef<IDBDatabase | null>(null);
-  const busy = useRef(false);
+  const writes = useRef(Promise.resolve());
+  const lastSaved = useRef<Library | undefined>(undefined);
   const menuRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -152,24 +154,31 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     return () => clearTimeout(timer);
   }, [message]);
 
-  async function save(next: Library, notice = "") {
-    if (!db.current || busy.current) return false;
-    busy.current = true;
-    try {
-      setLibrary(await writeLibrary(db.current, next));
-      setError("");
-      setMessage(notice);
-      return true;
-    } catch (reason) {
-      setError(
-        reason instanceof StaleLibraryError
-          ? "其他标签页已修改战绩面板，本次修改未写入。请刷新后重试。"
-          : "写入本地数据库失败，修改未保存。请检查站点存储权限和剩余空间。",
-      );
-      return false;
-    } finally {
-      busy.current = false;
-    }
+  // 同一标签页内串行写入。收藏和后台补查可能同时完成，排到时再把各自的字段合并到最新档案。
+  function save(next: Library | ((current: Library) => Library | undefined), notice = "") {
+    const task = writes.current.then(async () => {
+      const current = lastSaved.current ?? library;
+      if (!db.current || !current) return false;
+      try {
+        const value = typeof next === "function" ? next(current) : next;
+        if (!value) return false;
+        const saved = await writeLibrary(db.current, value);
+        lastSaved.current = saved;
+        setLibrary(saved);
+        setError("");
+        if (notice) setMessage(notice);
+        return true;
+      } catch (reason) {
+        setError(
+          reason instanceof StaleLibraryError
+            ? "其他标签页已修改战绩面板，本次修改未写入。请刷新后重试。"
+            : "写入本地数据库失败，修改未保存。请检查站点存储权限和剩余空间。",
+        );
+        return false;
+      }
+    });
+    writes.current = task.then(() => undefined);
+    return task;
   }
 
   const account = library?.accounts.find((a) => a.id === library.active) ?? library?.accounts[0];
@@ -177,15 +186,31 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const legacy = isLegacyVault(account?.vault);
   const autoSync = queryEnabled && account?.id !== "demo" && !!account?.vault && !legacy;
 
+  function update(change: Partial<Account>, notice?: string, source?: Account) {
+    return save(current => {
+      const active = current.accounts.find(a => a.id === current.active);
+      if (!active || active.id !== account?.id) return;
+      if (source && (active.id !== source.id || active.vault !== source.vault ||
+        active.region !== source.region || active.matches !== source.matches || active.sync !== source.sync)) return;
+      return {
+        ...current,
+        accounts: current.accounts.map(a => a === active ? { ...a, ...change } : a),
+      };
+    }, notice);
+  }
+
+  const currentMatch = match && account?.matches.find(m => m.roomId === match.roomId);
+  const details = useDetailQueue(
+    account, autoSync && !syncing, syncError, page === "history", currentMatch,
+    (matches, source) => update({ matches }, "", source),
+  );
+
   // 网络请求期间可能发生收藏、导入、清空或账号切换。只把结果写到仍匹配的最新档案。
-  const finishSync = useEffectEvent(async (source: Account, change: Partial<Account>) => {
-    if (!library || !account || account.id !== source.id || account.vault !== source.vault ||
-      account.region !== source.region || account.matches !== source.matches) return;
-    const added = (change.matches?.length ?? 0) - source.matches.length;
-    await save({
-      ...library,
-      accounts: library.accounts.map(a => a.id === source.id ? { ...a, ...change } : a),
-    }, added > 0 ? `已同步，新增 ${added} 场` : "战绩已更新");
+  const finishSync = useEffectEvent(async (source: Account, result: Awaited<ReturnType<typeof queryAccount>>) => {
+    const { prefetch, ...change } = result;
+    const added = change.matches.length - source.matches.length;
+    const saved = await update(change, added > 0 ? `已同步，新增 ${added} 场` : "战绩已更新", source);
+    if (saved) details.start(change.sync, prefetch);
   });
 
   const startSync = useEffectEvent(async (signal: AbortSignal) => {
@@ -228,17 +253,11 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
         catalog,
         today,
         syncing,
+        details,
         refresh,
         openMatch: setMatch,
         save,
-        update: (change, notice) =>
-          save(
-            {
-              ...library,
-              accounts: library.accounts.map((a) => (a.id === account.id ? { ...a, ...change } : a)),
-            },
-            notice,
-          ),
+        update,
       }}
     >
       <div className="records" data-accent={library.prefs.accent} data-dense={library.prefs.dense}>
@@ -301,7 +320,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
                         aria-current={active ? "true" : undefined}
                         onClick={async () => {
                           setMenuOpen(false);
-                          if (!active) await save({ ...library, active: item.id }, `已切换至 ${item.name}`);
+                          if (!active) await save(current => ({ ...current, active: item.id }), `已切换至 ${item.name}`);
                         }}
                       >
                         <span className="r-account-avatar" aria-hidden="true">
@@ -396,10 +415,13 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           </div>
         </footer>
 
-        {match && (
+        {currentMatch && (
           <MatchDialog
-            match={account.matches.find((m) => m.roomId === match.roomId) ?? match}
-            close={() => setMatch(undefined)}
+            match={currentMatch}
+            close={() => {
+              details.cancel?.();
+              setMatch(undefined);
+            }}
           />
         )}
       </div>

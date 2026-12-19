@@ -557,7 +557,7 @@ export function Data() {
           ]}
         />
         <p style={{ fontSize: 13 }}>
-          导出的 JSON 与反重力 Android 版 <code className="r-mono">MatchExportEntry</code> 协议完全兼容，不含 Cookie、账号备注或个人计划，可安全用于跨浏览器迁移或备份。
+          JSON 可用于跨浏览器备份，包含已缓存的匿名队员名次、伤害与金币，不含 Cookie、账号备注或个人计划。
         </p>
         <div className="r-wrap">
           <button type="button" className="r-btn" disabled={!rows.length} onClick={() => downloadMatches(rows, false)}>
@@ -744,7 +744,7 @@ export function Welcome() {
       </p>
       {canQuery() ? (
         <p>
-          在「账号与凭证」添加本人账号并加密保存 Cookie。保存、打开面板或切换到该账号时自动同步，单局详情可按需补查。移除凭证后仍能查看本地战绩。
+          在「账号与凭证」添加本人账号并加密保存 Cookie。保存、打开面板或切换账号时自动同步。浏览历史战绩时会分批补查已结束的猎场对局，包括只有伤害汇总的旧记录。移除凭证后仍能查看本地战绩。
         </p>
       ) : (
         <p>
@@ -787,6 +787,10 @@ export function About() {
         <div className="r-formula-step">
           <b>攻击力档位：</b>
           <span>根据本局金币查 29 档攻击力表（400 金币 25% 至 322,700 金币 1500%），档位修正效率 E = Boss 伤害 ÷ 档位倍数。</span>
+        </div>
+        <div className="r-formula-step">
+          <b>全队综合分</b>
+          <span>取本人 Boss 伤害占比与相对效率的乘积，再开平方。相对效率为个人 E 除以全队最高 E。点开任一队员可查看算式，伤害或金币为零时显示“—”。</span>
         </div>
         <div className="r-formula-step">
           <b>今日机甲战：</b>
