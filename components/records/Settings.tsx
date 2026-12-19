@@ -14,6 +14,7 @@ import {
 import { Choice, Heading, Metrics, More, Picture, Toggle, usePanel } from "./shared";
 import { QueryForm } from "./QueryForm";
 import { ArchiveSettings, DisplaySettings, SyncSettings } from "./ArchiveSettings";
+import { OfficialAvatar } from "./ExtrasViews";
 
 function Confirm({ label, text, run }: { label: string; text: string; run: () => Promise<boolean> }) {
   const [ask, setAsk] = useState(false);
@@ -262,9 +263,12 @@ export function Accounts() {
                   if (!active) void save({ ...library, active: a.id }, `已切换至 ${a.name}`);
                 }}
               >
-                <span className="r-account-avatar" style={{ width: 32, height: 32, borderRadius: 9 }}>
-                  {a.name.slice(0, 1)}
-                </span>
+                <OfficialAvatar
+                  url={a.extras?.profile?.avatarUrl}
+                  label={a.extras?.profile?.nickname || a.name}
+                  size={32}
+                  radius={9}
+                />
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <b style={{ display: "block", fontSize: 14, color: active ? "var(--r-accent)" : undefined }}>
                     {a.name}

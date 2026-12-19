@@ -3,16 +3,16 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import {
   Check, ChevronDown, Database, FileChartColumn, History as HistoryIcon,
-  Import, Layers3, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
+  Import, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
 } from "lucide-react";
 import { dayNumber, type Catalog, type Match } from "@/lib/records/model";
-import { defaults, isLegacyVault, makeDemo, openLibrary, readLibrary, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
-import { canQuery, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial } from "@/lib/records/sync";
+import { account as createAccount, isLegacyVault, openLibrary, readLibrary, sealCredential, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
+import { canQuery, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial, sessionFor } from "@/lib/records/sync";
 import { retainMatches } from "@/lib/records/archive";
 import { mergeOfficialStats } from "@/lib/records/official";
 import type { AccountExtras } from "@/lib/records/extras";
 import { QueryError } from "@/lib/records/query";
-import { PanelContext, sections, Subpage, tabs, type ExtrasLoadState, type Section, type TabKey } from "./shared";
+import { Choice, Heading, PanelContext, sections, Subpage, tabs, type ExtrasLoadState, type Section, type TabKey } from "./shared";
 import { Daily, Overview, Weekly } from "./Reports";
 import { ActivityList, DropLog, OfficialAvatar } from "./ExtrasViews";
 import { History, MatchDialog } from "./Matches";
@@ -43,7 +43,6 @@ const tabIcons: Record<TabKey, typeof LayoutDashboard> = {
   history: HistoryIcon,
   maps: MapIcon,
   day: FileChartColumn,
-  plan: Layers3,
   settings: Settings2,
 };
 
@@ -75,6 +74,79 @@ function currentPage(): Section {
   return Object.hasOwn(sections, hash) ? (hash as Section) : "overview";
 }
 
+function AccountSetup({
+  library,
+  save,
+}: {
+  library: Library;
+  save: (next: Library | ((current: Library) => Library | undefined), notice?: string) => Promise<boolean>;
+}) {
+  const [name, setName] = useState("");
+  const [region, setRegion] = useState("QQ 区");
+  const [cookie, setCookie] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const online = canQuery();
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const alias = name.trim();
+    const raw = cookie.trim();
+    if (!alias) return setStatus("请先填写账号备注。");
+    if (online && !raw) return setStatus("本机在线查询需要填写 Cookie。");
+    setBusy(true);
+    setStatus("");
+    try {
+      const next = createAccount(crypto.randomUUID(), alias, region);
+      if (raw) {
+        const session = online ? await sessionFor(next, raw) : { cookie: raw };
+        next.vault = await sealCredential(session.cookie, next.id);
+      }
+      const ok = await save({ ...library, accounts: [...library.accounts, next], active: next.id }, "已登录并进入战绩面板");
+      if (!ok) setStatus("本地档案保存失败，请检查浏览器存储权限后重试。");
+    } catch (error) {
+      setStatus(error instanceof QueryError ? error.message : "登录信息保存失败，请检查 Cookie 内容。");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="records" data-accent="amber" data-theme="dark">
+      <section className="r-card r-stack" style={{ maxWidth: 720, margin: "64px auto" }}>
+        <Heading icon={UsersRound} title="登录战绩面板" />
+        <p className="r-note">首次打开时直接登录自己的账号。凭证只会在当前浏览器本地加密保存，不创建演示账号。</p>
+        <form className="r-stack-sm" autoComplete="off" onSubmit={(event) => void submit(event)}>
+          <input
+            aria-label="账号备注"
+            type="text"
+            maxLength={24}
+            placeholder="账号备注，例如 QQ 大号"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+          />
+          <Choice label="区服" value={region} options={["QQ 区", "微信区", "其他区服"]} onChange={setRegion} />
+          {online && (
+            <input
+              aria-label="Cookie"
+              type="password"
+              required
+              maxLength={16384}
+              placeholder="粘贴完整小程序 Cookie"
+              value={cookie}
+              onChange={(event) => setCookie(event.target.value)}
+            />
+          )}
+          <button type="submit" className="r-primary" disabled={busy}>
+            {busy ? "登录中…" : online ? "加密保存并进入面板" : "创建本地档案"}
+          </button>
+        </form>
+        {status && <p className="r-alert" role="alert">{status}</p>}
+      </section>
+    </div>
+  );
+}
+
 export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const page = useSyncExternalStore(watchHash, currentPage, () => "overview" as const);
   const parent = parents[page] ?? null;
@@ -84,6 +156,8 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const [today, setToday] = useState(0);
   const [match, setMatch] = useState<Match>();
   const [error, setError] = useState("");
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
+  const [storageRetry, setStorageRetry] = useState(0);
   const [message, setMessage] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
@@ -112,20 +186,23 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   useEffect(() => {
     let disposed = false;
     const now = Math.floor(Date.now() / 1000);
-    const demo = makeDemo(catalog, now);
     async function load() {
       try {
         const connection = await openLibrary();
         if (disposed) return connection.close();
         db.current = connection;
-        const result = await readLibrary(connection, demo);
-        if (!disposed) setLibrary(result);
+        const result = await readLibrary(connection);
+        if (!disposed) {
+          setStorageUnavailable(false);
+          setLibrary(result);
+        }
       } catch {
         if (disposed) return;
         db.current?.close();
         db.current = null;
         setError("无法访问浏览器本地数据库，当前只可预览。请允许此站点存储数据后刷新。");
-        setLibrary({ accounts: [demo], prefs: defaults, active: demo.id });
+        setStorageUnavailable(true);
+        setLibrary(undefined);
       }
       if (!disposed) setToday(dayNumber(now));
     }
@@ -143,7 +220,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
       db.current?.close();
       db.current = null;
     };
-  }, [catalog]);
+  }, [catalog, storageRetry]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -384,7 +461,27 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     return () => controller.abort();
   }, [dropsReq]);
 
-  if (!library || !account) return <div className="r-loading" role="status">正在读取本地战绩档案…</div>;
+  if (storageUnavailable) {
+    return (
+      <div className="records" data-accent="amber" data-theme="dark">
+        <section className="r-card r-stack" style={{ maxWidth: 720, margin: "64px auto" }}>
+          <h2>本地战绩存储暂时不可用</h2>
+          <p className="r-note">账号数据没有被自动删除。请关闭其他同一地址的战绩面板标签页，确认浏览器允许此站点使用本地存储后重试。不要清除站点数据。</p>
+          <div className="r-wrap">
+            <button type="button" className="r-primary" onClick={() => {
+              setError("");
+              setStorageUnavailable(false);
+              setStorageRetry(value => value + 1);
+            }}>重试读取本地档案</button>
+            <span className="r-note">当前地址：{typeof window === "undefined" ? "" : window.location.origin}</span>
+          </div>
+          {error && <p className="r-alert" role="alert">{error}</p>}
+        </section>
+      </div>
+    );
+  }
+  if (!library) return <div className="r-loading" role="status">正在读取本地战绩档案…</div>;
+  if (!account) return <AccountSetup library={library} save={save} />;
 
   const demo = account.id === "demo";
   const hideAccount = library.prefs.hideAccount;

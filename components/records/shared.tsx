@@ -12,12 +12,12 @@ export const tabs = {
   history: "历史战绩",
   maps: "地图分布",
   day: "每日简报",
-  plan: "配装计划",
   settings: "设置",
 } as const;
 
 export const sections = {
   ...tabs,
+  plan: "配装计划",
   week: "战绩周报",
   drops: "掉落记录",
   activities: "活动日历",

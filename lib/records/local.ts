@@ -181,15 +181,16 @@ export function normalizeAccountMatches(account: Account): Account {
   return changed ? { ...account, matches } : account;
 }
 
-export async function readLibrary(db: IDBDatabase, demo: Account): Promise<Library> {
+export async function readLibrary(db: IDBDatabase): Promise<Library> {
   const saved = await new Promise<Library | undefined>((resolve, reject) => {
     const request = db.transaction("profiles").objectStore("profiles").get("library");
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
-  if (!saved) return { accounts: [demo], active: demo.id, prefs: defaults };
-  return { ...saved, prefs: { ...defaults, ...saved.prefs }, accounts: saved.accounts.map(a =>
-    a.id === demo.id ? { ...demo, favorites: a.favorites, pinned: a.pinned, plans: a.plans } : normalizeAccountMatches(a)) };
+  if (!saved) return { accounts: [], active: "", prefs: defaults };
+  const accounts = saved.accounts.filter(a => a.id !== "demo").map(normalizeAccountMatches);
+  const active = accounts.some(a => a.id === saved.active) ? saved.active : accounts[0]?.id ?? "";
+  return { ...saved, prefs: { ...defaults, ...saved.prefs }, accounts, active };
 }
 
 export class StaleLibraryError extends Error {}
@@ -201,7 +202,10 @@ export function writeLibrary(db: IDBDatabase, library: Library): Promise<Library
     const store = tx.objectStore("profiles");
     const version = store.get("revision");
     const next = { ...library, revision: (library.revision ?? 0) + 1 };
-    tx.oncomplete = () => resolve(next);
+    const accounts = next.accounts.filter(a => a.id !== "demo");
+    const active = accounts.some(a => a.id === next.active) ? next.active : accounts[0]?.id ?? "";
+    const persisted = { ...next, accounts, active };
+    tx.oncomplete = () => resolve(persisted);
     tx.onabort = () => reject(tx.error);
     version.onsuccess = () => {
       if (version.result !== library.revision) {
@@ -210,9 +214,7 @@ export function writeLibrary(db: IDBDatabase, library: Library): Promise<Library
         return;
       }
       store.put(next.revision, "revision");
-      store.put({
-        ...next, accounts: next.accounts.map(a => a.id === "demo" ? { ...a, matches: [], extras: undefined } : a),
-      }, "library");
+      store.put(persisted, "library");
     };
   });
 }

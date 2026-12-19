@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CalendarClock, Check, Clock3, Gem, Gift, Lock, Package, RefreshCw, X,
+  CalendarClock, Check, Clock3, Gem, Gift, Lock, Package, RefreshCw, UserRound, X,
 } from "lucide-react";
 import {
   activityPeriodText, activityStatus, chestRefillSecondsLeft, FIRST_WIN_CHEST_LIMIT,
@@ -48,14 +48,19 @@ export function OfficialAvatar({
   size?: number;
   radius?: number;
 }) {
-  const initial = (label || "逆").slice(0, 1);
   return (
     <span
       className="r-account-avatar"
       style={{ width: size, height: size, borderRadius: radius, fontSize: Math.max(11, Math.round(size * 0.42)) }}
       aria-hidden="true"
+      title={label}
     >
-      <RemoteImage src={url} alt="" className="r-avatar-img" fallback={initial} />
+      <RemoteImage
+        src={url}
+        alt=""
+        className="r-avatar-img"
+        fallback={<UserRound size={Math.max(14, Math.round(size * 0.58))} strokeWidth={1.7} />}
+      />
     </span>
   );
 }
