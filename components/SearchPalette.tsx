@@ -31,6 +31,7 @@ const DEFAULT_ENTRIES = [
   { title: "灯塔保卫战图鉴", path: "/lighthouse", category: "导航" },
   { title: "原点图鉴", path: "/origin", category: "导航" },
   { title: "生存战图鉴", path: "/survival", category: "导航" },
+  { title: "战绩面板", path: "/records", category: "导航" },
   { title: "赛季天赋", path: "/season-talents", category: "导航" },
   { title: "游戏乘区", path: "/multiplier", category: "导航" },
   { title: "搭配攻略", path: "/builds", category: "导航" },

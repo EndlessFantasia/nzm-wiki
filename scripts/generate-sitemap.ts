@@ -137,6 +137,7 @@ function generateSitemap() {
     { url: "/season-talents" },
     ...LEGACY_TALENT_CATALOG.map(talent => ({ url: legacyTalentHref(talent.season, talent.id) })),
     { url: "/builds" },
+    { url: "/records" },
     { url: "/guides/season-talents/s3/iron-fist" },
     { url: "/guides/season-talents/s2/invisibility" },
     { url: "/guides/season-talents/s2/inferno-arm" },

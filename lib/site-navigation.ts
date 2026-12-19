@@ -11,6 +11,7 @@ export type SiteNavItemId =
   | "lighthouse"
   | "origin"
   | "survival"
+  | "records"
   | "season-talents"
   | "builds"
   | "multiplier"
@@ -68,6 +69,7 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
       { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse" },
       { id: "origin", label: "原点图鉴", href: "/origin" },
       { id: "survival", label: "生存战图鉴", href: "/survival" },
+      { id: "records", label: "战绩面板", href: "/records" },
     ],
   },
   {
@@ -209,6 +211,7 @@ export function resolveSiteNavigation({
   if (isPath(normalizedPathname, "/survival")) {
     return resolveItem("survival");
   }
+  if (normalizedPathname === "/records") return resolveItem("records");
 
   if (isPath(normalizedPathname, "/lighthouse")) {
     return resolveItem("lighthouse");

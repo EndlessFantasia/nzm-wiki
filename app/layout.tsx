@@ -67,11 +67,11 @@ export default function RootLayout({
             }),
           }}
         />
-        <script
+        {process.env.NODE_ENV === "production" && <script
           defer
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "179c48561851407d96f802690e2f1514"}'
-        />
+        />}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

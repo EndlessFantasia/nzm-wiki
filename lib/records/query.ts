@@ -1,0 +1,76 @@
+import { z } from "zod";
+import { entry, matchDetail, roomId } from "./model";
+
+export const workerOrigin = "http://127.0.0.1:8787";
+export const queryPath = "/records/query";
+export function localSite(origin: string) {
+  return /^http:\/\/(127\.0\.0\.1|localhost):310[01]$/.test(origin);
+}
+
+export const modeNames = { HUNT: "猎场", TOWER: "塔防", TIME_HUNT: "时空追猎" };
+export type QueryMode = keyof typeof modeNames;
+export const queryModes = Object.keys(modeNames) as QueryMode[];
+const count = z.number().int().nonnegative();
+const seasonStats = z.object({
+  hunt: count, tower: count, timeHunt: count, mecha: count, seconds: count,
+});
+export type SeasonStats = z.infer<typeof seasonStats>;
+export const queryRequest = z.discriminatedUnion("action", [
+  z.strictObject({
+    action: z.literal("sync"), cookie: z.string().max(16384),
+    stop: z.partialRecord(z.enum(queryModes), roomId),
+  }),
+  z.strictObject({
+    action: z.literal("detail"), cookie: z.string().max(16384), roomId, season: count.min(1).max(999),
+  }),
+]);
+export type QueryRequest = z.infer<typeof queryRequest>;
+export const queryResult = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("sync"), season: count, stats: seasonStats.nullable(),
+    matches: z.array(entry).max(300),
+  }),
+  z.object({ action: z.literal("detail"), roomId, detail: matchDetail }),
+]);
+
+export const failures = {
+  credential: "Cookie 格式不完整。请使用本人的 QQ 区或微信区小程序登录凭证。",
+  expired: "腾讯未接受此登录状态。请在账号管理中移除旧凭证，重新保存有效 Cookie。",
+  rejected: "腾讯接口拒绝了请求，请检查凭证来源和有效期，或稍后重试。",
+  limited: "请求过于频繁，请稍后重试。",
+  unavailable: "腾讯暂未提供这局的个人详情。",
+  format: "战绩接口返回的数据格式异常，未修改本地战绩。",
+  upstream: "本机 Worker 无法连接腾讯战绩接口，请稍后重试。",
+  timeout: "查询超时，已保留本地战绩。请稍后重试。",
+  invalid: "本地请求无效，请刷新页面后重试。",
+  offline: "无法连接本机 Worker，请确认 wrangler dev 正在 127.0.0.1:8787 运行。",
+  password: "解锁失败，请检查本地密码。",
+  region: "凭证和账号区服不一致，请检查当前账号的区服。",
+  owner: "凭证与此前同步的账号不一致，请切换或新建本地账号。",
+};
+export class QueryError extends Error {
+  constructor(readonly code: keyof typeof failures) { super(failures[code]); }
+}
+
+// 只接受单行小程序 Cookie。保留实际 appid 和会话字段，不补造或替换身份信息。
+export function parseCredential(raw: string) {
+  const cookie = raw.trim().replace(/^cookie:\s*/i, "");
+  if (!cookie || cookie.length > 16384 || /[^\x20-\x7e]/.test(cookie)) throw new QueryError("credential");
+  const fields = new Map<string, string>();
+  for (const pair of cookie.split(";")) {
+    if (!pair.trim()) continue;
+    const index = pair.indexOf("=");
+    const key = pair.slice(0, index).trim().toLowerCase();
+    if (index <= 0 || !/^[\w.-]+$/.test(key) || fields.has(key)) throw new QueryError("credential");
+    fields.set(key, pair.slice(index + 1).trim());
+  }
+  const openid = fields.get("openid");
+  const type = fields.get("acctype");
+  const wx = type === "mini" || (!type && fields.get("appid")?.startsWith("wx"));
+  if (!openid || (wx
+    ? !["ieg_ams_session_token", "ieg_ams_token", "ieg_ams_token_v2"].some(k => fields.get(k))
+    : type !== "qc" || !fields.get("appid") || !fields.get("access_token"))) {
+    throw new QueryError("credential");
+  }
+  return { cookie, openid, region: wx ? "微信区" : "QQ 区" };
+}
