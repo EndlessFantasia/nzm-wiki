@@ -166,19 +166,22 @@ function MapMasteryCard({
             />
             {totalDrops > 0 && (
               <div className="r-between r-map-drop-foot">
-                <span>
-                  核心收集{" "}
-                  <b className="r-mono" style={{ color: graduated ? "var(--r-win)" : "var(--r-accent)" }}>
-                    {ownedDrops} / {totalDrops}
-                  </b>
+                <span className="r-row" style={{ gap: 6, color: "#d5d9e2" }}>
+                  <span>
+                    核心收集{" "}
+                    <b className="r-mono" style={{ color: graduated ? "var(--r-win)" : "var(--r-accent)" }}>
+                      {ownedDrops} / {totalDrops}
+                    </b>
+                  </span>
+                  {graduated && <span className="r-badge" data-tone="win">已毕业</span>}
                 </span>
-                <span>{graduated ? "已毕业" : `还差 ${totalDrops - ownedDrops} 件`}</span>
+                {!graduated && <span>还差 {totalDrops - ownedDrops} 件</span>}
               </div>
             )}
           </>
         ) : (
           <div className="r-stack-sm" style={{ gap: 6 }}>
-            {entry.matches.length === 0 && entry.byDifficulty.length === 0 && (
+            {entry.matches.length === 0 && (
               <p className="r-note" style={{ textAlign: "center", paddingBlock: 32 }}>
                 暂无本地对局详情
               </p>
@@ -209,21 +212,6 @@ function MapMasteryCard({
                 </span>
               </button>
             ))}
-            {entry.byDifficulty.length > 0 && (
-              <div className="r-map-diff-list">
-                {entry.byDifficulty.map((item) => (
-                  <div className="r-item" key={item.name} style={{ padding: "5px 2px", fontSize: 12 }}>
-                    <span style={{ minWidth: 46, fontWeight: 600 }}>{item.name}</span>
-                    <small className="r-mono">
-                      {item.wins} 胜 {item.losses} 负 · 最快 {item.fastest}
-                    </small>
-                    <span className="r-mono" style={{ color: "var(--r-accent)" }}>
-                      均分 {amount(item.avgScore, library.prefs.compactScores)}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         )}
       </div>

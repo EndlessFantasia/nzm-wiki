@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  CalendarClock, Check, Clock3, Gem, Gift, Lock, Package, RefreshCw, UserRound, X,
+  CalendarClock, Check, Clock3, Gem, Gift, Package, RefreshCw, UserRound, X,
 } from "lucide-react";
 import {
   activityPeriodText, activityStatus, chestRefillSecondsLeft, FIRST_WIN_CHEST_LIMIT,
@@ -410,24 +410,19 @@ export function MapDropsGrid({
             key={`${item.itemId}-${item.name}`}
             className="r-drop-cell"
             data-owned={item.owned || undefined}
-            data-quality={item.quality}
             title={`${item.name}（${item.owned ? "已解锁" : "未解锁"}）`}
           >
+            {item.owned && (
+              <span className="r-drop-mark" aria-label="已解锁">
+                <Check size={10} strokeWidth={2.75} />
+              </span>
+            )}
             <div className="r-drop-icon">
               <RemoteImage
                 src={item.icon}
                 alt={item.name}
                 fallback={<Package size={18} style={{ color: "var(--r-muted)" }} />}
               />
-              {item.owned ? (
-                <span className="r-drop-mark" data-owned="true" aria-label="已解锁">
-                  <Check size={10} />
-                </span>
-              ) : (
-                <span className="r-drop-mark" aria-label="未解锁">
-                  <Lock size={10} />
-                </span>
-              )}
             </div>
             <span className="r-drop-name">{item.name}</span>
           </div>
