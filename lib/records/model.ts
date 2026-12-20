@@ -92,7 +92,22 @@ const maps: Record<number, string> = {
   424: "月海火线", 1000: "风暴峡谷", 1001: "风暴峡谷", 1002: "凯旋之地",
 };
 
-const MAP_ART_BY_NAME = new Map<string, string>();
+const EXTRA_MAP_ART: readonly (readonly [string, string])[] = [
+  ["空间站", "/webp/images/records/maps/T_Bg_Loading_40.webp"],
+  ["20号星港", "/webp/images/records/maps/T_Bg_Loading_22.webp"],
+  ["联盟大厦", "/webp/images/records/maps/T_Bg_Loading_18.webp"],
+  ["蔷薇庄园", "/webp/images/records/maps/T_Bg_Loading_50.webp"],
+  ["失落游轮", "/webp/images/records/maps/T_Bg_Loading_62.webp"],
+  ["银河战舰", "/webp/images/records/maps/T_Bg_Loading_70.webp"],
+  ["根除变异", "/webp/images/records/maps/T_Bg_Loading_10.webp"],
+  ["夺回资料", "/webp/images/records/maps/T_Bg_Loading_20.webp"],
+  ["猎杀南十字", "/webp/images/records/maps/T_Bg_Loading_08.webp"],
+  ["月海火线", "/webp/images/records/maps/T_Bg_Loading_68.webp"],
+  ["风暴峡谷", "/webp/images/records/maps/T_Bg_Loading_51.webp"],
+  ["凯旋之地", "/webp/images/records/maps/T_Bg_Loading_52.webp"],
+];
+
+const MAP_ART_BY_NAME = new Map<string, string>(EXTRA_MAP_ART);
 for (const item of LC_MAPS) {
   MAP_ART_BY_NAME.set(item.name, item.image);
   for (const alias of item.aliases ?? []) {
