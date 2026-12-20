@@ -34,6 +34,20 @@ const CORE_CONTRIBUTORS = [
     githubUser: "qiekn",
   },
   {
+    name: "Perpetual-Memories",
+    platform: "github" as const,
+    url: "https://github.com/Perpetual-Memories",
+    description: "反重力数据面板 Android 版，战绩接口与数据结构参考",
+    githubUser: "Perpetual-Memories",
+  },
+  {
+    name: "HaMan412",
+    platform: "github" as const,
+    url: "https://github.com/HaMan412",
+    description: "反重力数据面板，战绩查询与数据面板实现参考",
+    githubUser: "HaMan412",
+  },
+  {
     name: "长夜白",
     platform: "bilibili" as const,
     url: "https://space.bilibili.com/37696843",
