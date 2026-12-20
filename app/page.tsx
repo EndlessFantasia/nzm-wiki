@@ -42,9 +42,9 @@ const NAV_ITEMS = [
     title: "超限图鉴",
   },
   {
-    href: "/builds",
-    icon: "/icons/home/builds.png",
-    title: "攻略搭配",
+    href: "/records",
+    icon: "/icons/home/records.png",
+    title: "战绩面板",
   },
 ];
 
