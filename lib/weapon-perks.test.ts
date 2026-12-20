@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getAllPerks } from "@/lib/perks";
-import { getWeaponExclusivePerks } from "./weapon-perks";
+import {
+  getWeaponExclusivePerks,
+  resolveWeaponExclusivePerkChannel,
+} from "./weapon-perks";
 import type { Perk } from "@/types";
 
 function perk(name: string, overrides: Partial<Perk> = {}): Perk {
@@ -75,4 +78,14 @@ test("current catalog resolves a known exclusive and never returns general perks
   const result = [...online, ...offline];
   assert.ok(result.some(({ name }) => name === "冷焰爆破"));
   assert.ok(result.every(({ weaponNames }) => weaponNames?.includes("层流冷焰")));
+
+  const polar = getWeaponExclusivePerks(getAllPerks(), "极地夜曲");
+  assert.deepEqual(polar.online.map(({ name }) => name), ["寒霜协同", "寒霜之怒"]);
+});
+
+test("resolves weapon exclusive perk channel without treating undefined === undefined as preview", () => {
+  assert.equal(resolveWeaponExclusivePerkChannel(undefined, undefined), "current");
+  assert.equal(resolveWeaponExclusivePerkChannel("S4.5", undefined), "current");
+  assert.equal(resolveWeaponExclusivePerkChannel(undefined, "S5 前瞻"), "current");
+  assert.equal(resolveWeaponExclusivePerkChannel("S5 前瞻", "S5 前瞻"), "preview");
 });

@@ -20,6 +20,7 @@ import { mdxOptions } from "@/lib/mdx-options";
 import { getAllPerks } from "@/lib/perks";
 import { getActivePreview } from "@/lib/content-preview";
 import { getPerkPreviewCatalog } from "@/lib/perk-preview";
+import { resolveWeaponExclusivePerkChannel } from "@/lib/weapon-perks";
 import {
   getResolvedWeaponBySlug,
   getResolvedWeaponDocument,
@@ -91,12 +92,16 @@ export default async function WeaponDetailPage({
       ? PAGE_WIDTH_CLASSES[pageWidth]
       : "max-w-3xl";
   const customStyle = customWidth ? { maxWidth: pageWidth } : undefined;
+  const perkChannel = resolveWeaponExclusivePerkChannel(
+    document.weapon.raw.mdx.tag,
+    getActivePreview()?.label,
+  );
   const exclusivePerks = (
     <>
       <WeaponExclusivePerks
         weaponName={document.weapon.title}
-        channel={document.weapon.raw.mdx.tag === getActivePreview()?.label ? "preview" : "current"}
-        perks={document.weapon.raw.mdx.tag === getActivePreview()?.label ? getPerkPreviewCatalog()?.entries.map(entry => entry.perk) ?? [] : getAllPerks()}
+        channel={perkChannel}
+        perks={perkChannel === "preview" ? getPerkPreviewCatalog()?.entries.map(entry => entry.perk) ?? [] : getAllPerks()}
       />
       {/* <WeaponSkins skins={getWeaponSkins(weapon.slug)} /> */}
     </>

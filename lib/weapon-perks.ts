@@ -2,6 +2,15 @@ import { getPerkConfiguredAvailability } from "@/lib/perk-release";
 import { isPreviewSeason } from "@/lib/content-preview";
 import type { Perk } from "@/types";
 
+export function resolveWeaponExclusivePerkChannel(
+  weaponTag: unknown,
+  activePreviewLabel: string | undefined,
+): "current" | "preview" {
+  return typeof weaponTag === "string" && activePreviewLabel !== undefined && weaponTag === activePreviewLabel
+    ? "preview"
+    : "current";
+}
+
 export function getWeaponExclusivePerks(
   perks: readonly Perk[],
   weaponName: string,
