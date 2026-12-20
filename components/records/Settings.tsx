@@ -14,7 +14,7 @@ import {
 } from "@/lib/records/model";
 import { Choice, Heading, Metrics, More, Picture, Toggle, usePanel } from "./shared";
 import { QueryForm } from "./QueryForm";
-import { ArchiveSettings, DisplaySettings, SyncSettings } from "./ArchiveSettings";
+import { ArchiveSettings, DisplaySettings, ScoreUnitSettings, SyncSettings } from "./ArchiveSettings";
 import { OfficialAvatar } from "./ExtrasViews";
 
 function Confirm({ label, text, run }: { label: string; text: string; run: () => Promise<boolean> }) {
@@ -690,7 +690,7 @@ export function Settings() {
     <div className="r-halves">
       <section className="r-card r-stack-sm">
         <Heading icon={Palette} title="外观与显示偏好" />
-        <div className="r-stack-sm" style={{ paddingBottom: 8 }}>
+        <div className="r-stack-sm" style={{ paddingBottom: 4 }}>
           <small>强调色主题</small>
           <div className="r-wrap">
             {(Object.keys(ACCENT_LABELS) as (keyof typeof ACCENT_LABELS)[]).map((accent) => (
@@ -708,20 +708,23 @@ export function Settings() {
             ))}
           </div>
         </div>
-        <DisplaySettings />
-        <div>
+        <div className="r-setting-list">
+          <DisplaySettings />
           <Toggle
             label="紧凑对局列表"
             hint="压缩列表行距与缩略图高度，单屏显示更多战绩"
             checked={prefs.dense}
             toggle={() => toggle("dense")}
           />
-          <Toggle
-            label="简写积分单位"
-            hint="将百万/千万积分显示为「万 / 亿」，关闭则显示完整千分位"
-            checked={prefs.compactScores}
-            toggle={() => toggle("compactScores")}
-          />
+          <div className="r-setting-unit-block">
+            <Toggle
+              label="简写积分单位"
+              hint="将百万/千万积分显示为「万 / 亿」，关闭则显示完整千分位"
+              checked={prefs.compactScores}
+              toggle={() => toggle("compactScores")}
+            />
+            <ScoreUnitSettings />
+          </div>
           <Toggle
             label="隐藏概览账号昵称"
             hint="截图或分享战绩时隐藏账号备注"
@@ -796,12 +799,15 @@ export function Theme() {
           </button>
         ))}
       </div>
-      <DisplaySettings />
-      <Toggle
-        label="紧凑显示对局列表"
-        checked={prefs.dense}
-        toggle={() => setPrefs({ dense: !prefs.dense })}
-      />
+      <div className="r-setting-list">
+        <DisplaySettings />
+        <Toggle
+          label="紧凑显示对局列表"
+          checked={prefs.dense}
+          toggle={() => setPrefs({ dense: !prefs.dense })}
+        />
+        <ScoreUnitSettings />
+      </div>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Archive as ArchiveIcon, Clock3, Download, Upload } from "lucide-react";
+import { Archive as ArchiveIcon, ChevronRight, Clock3, Download, Upload } from "lucide-react";
 import { createArchive, parseArchive, restoreArchive, type Archive } from "@/lib/records/archive";
 import { dateTime } from "@/lib/records/model";
 import type { Preferences } from "@/lib/records/local";
@@ -73,27 +73,46 @@ const themes = { dark: "深色", light: "浅色", black: "纯黑", system: "跟�
 const units = { overview: "概览近五场", history: "历史战绩", detail: "对局详情" } as const;
 export function DisplaySettings() {
   const { library: { prefs }, setPrefs } = usePanel();
-  return <div className="r-stack-sm">
-    <div className="r-between">面板主题
+  return <div className="r-setting-group">
+    <div className="r-setting-row">
+      <span>面板主题</span>
       <Choice label="面板主题" value={themes[prefs.theme]} options={Object.values(themes)}
         onChange={v => void setPrefs({ theme: (Object.keys(themes) as Preferences["theme"][]).find(k => themes[k] === v) })} />
     </div>
-    <div className="r-between">界面缩放
+    <div className="r-setting-row">
+      <span>界面缩放</span>
       <Choice label="界面缩放" value={`${prefs.scale}%`} options={["85%", "90%", "100%", "110%", "115%", "125%"]}
         onChange={v => void setPrefs({ scale: parseInt(v) })} />
     </div>
-    <details className="r-formula-box">
-      <summary>分页面设置积分单位</summary>
+  </div>;
+}
+
+export function ScoreUnitSettings() {
+  const { library: { prefs }, setPrefs } = usePanel();
+  const customCount = (Object.keys(units) as (keyof typeof units)[]).filter(
+    key => prefs.scoreUnits[key] !== undefined,
+  ).length;
+  return <details className="r-fold">
+    <summary>
+      <span className="r-fold-label">
+        <ChevronRight size={14} className="r-fold-caret" />
+        分页面设置积分单位
+      </span>
+      <small className="r-fold-meta">
+        {customCount > 0 ? `已自定义 ${customCount} 项` : "全部跟随全局"}
+      </small>
+    </summary>
+    <div className="r-fold-body">
       {(Object.keys(units) as (keyof typeof units)[]).map(key =>
-        <div key={key} className="r-between">
-          {units[key]}
+        <div key={key} className="r-setting-row">
+          <span>{units[key]}</span>
           <Choice label={`${units[key]}积分单位`} value={prefs.scoreUnits[key] === undefined ? "跟随全局" : prefs.scoreUnits[key] ? "万 / 亿" : "完整积分"}
             options={["跟随全局", "万 / 亿", "完整积分"]} onChange={v => void setPrefs({
               scoreUnits: { ...prefs.scoreUnits, [key]: v === "跟随全局" ? undefined : v === "万 / 亿" },
             })} />
         </div>)}
-    </details>
-  </div>;
+    </div>
+  </details>;
 }
 
 export function SyncSettings() {

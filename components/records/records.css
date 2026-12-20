@@ -45,6 +45,7 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 
+  &[data-accent="amber"], & [data-accent="amber"] { --r-accent: #e5b567; }
   &[data-accent="mint"], & [data-accent="mint"] { --r-accent: #56d8c0; }
   &[data-accent="blue"], & [data-accent="blue"] { --r-accent: #72b4ff; }
   &[data-accent="pink"], & [data-accent="pink"] { --r-accent: #f594b7; }
@@ -72,11 +73,12 @@
     --r-win: light-dark(#08744f, #34d399);
     --r-loss: light-dark(#be333e, #f87171);
     --r-accent: light-dark(#965810, #e5b567);
-    &[data-accent="mint"] { --r-accent: light-dark(#007765, #56d8c0); }
-    &[data-accent="blue"] { --r-accent: light-dark(#1561a6, #72b4ff); }
-    &[data-accent="pink"] { --r-accent: light-dark(#ac3062, #f594b7); }
-    &[data-accent="violet"] { --r-accent: light-dark(#7342bb, #b79bff); }
-    &[data-accent="coral"] { --r-accent: light-dark(#b34724, #ff9778); }
+    &[data-accent="amber"], & [data-accent="amber"] { --r-accent: light-dark(#965810, #e5b567); }
+    &[data-accent="mint"], & [data-accent="mint"] { --r-accent: light-dark(#007765, #56d8c0); }
+    &[data-accent="blue"], & [data-accent="blue"] { --r-accent: light-dark(#1561a6, #72b4ff); }
+    &[data-accent="pink"], & [data-accent="pink"] { --r-accent: light-dark(#ac3062, #f594b7); }
+    &[data-accent="violet"], & [data-accent="violet"] { --r-accent: light-dark(#7342bb, #b79bff); }
+    &[data-accent="coral"], & [data-accent="coral"] { --r-accent: light-dark(#b34724, #ff9778); }
     background: var(--r-inset);
     border-radius: 16px;
     padding: clamp(6px, 1.3vw, 18px);
@@ -1943,12 +1945,111 @@
   }
 
   /* ---------------- 设置行与开关 ---------------- */
+  & .r-setting-list {
+    display: flex;
+    flex-direction: column;
+  }
+  & .r-setting-group {
+    display: flex;
+    flex-direction: column;
+  }
+  & .r-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--r-text);
+  }
+  & .r-setting-row .r-select {
+    min-width: 112px;
+    flex: none;
+  }
+  & .r-setting-row .r-select-trigger {
+    min-height: 34px;
+    padding: 5px 9px 5px 11px;
+    font-size: 13px;
+  }
+  & .r-setting-group > .r-setting-row + .r-setting-row,
+  & .r-setting-list > * + * {
+    border-top: 1px solid var(--r-line);
+  }
+  & .r-setting-unit-block {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 10px;
+  }
+  & .r-setting-unit-block > .r-toggle {
+    padding-bottom: 8px;
+  }
+  & .r-fold {
+    display: block;
+    border-radius: 9px;
+    background: var(--r-inset);
+    border: 1px solid var(--r-line);
+    transition: border-color 150ms ease;
+  }
+  & .r-fold:hover,
+  & .r-fold[open] {
+    border-color: var(--r-line-strong);
+  }
+  & .r-fold > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    font-weight: 550;
+    color: var(--r-text-2);
+    user-select: none;
+  }
+  & .r-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  & .r-fold > summary:hover {
+    color: var(--r-text);
+  }
+  & .r-fold-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  & .r-fold-caret {
+    color: var(--r-muted);
+    transition: transform 160ms ease, color 160ms ease;
+  }
+  & .r-fold[open] .r-fold-caret {
+    transform: rotate(90deg);
+    color: var(--r-accent);
+  }
+  & .r-fold-meta {
+    display: inline;
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--r-muted);
+  }
+  & .r-fold-body {
+    padding: 2px 11px 6px;
+    border-top: 1px solid var(--r-line);
+  }
+  & .r-fold-body > .r-setting-row {
+    padding: 7px 0;
+    font-size: 12.5px;
+    color: var(--r-text-2);
+  }
+  & .r-fold-body > .r-setting-row + .r-setting-row {
+    border-top: 1px solid var(--r-line);
+  }
   & .r-item, & .r-toggle {
     display: flex;
     align-items: center;
     width: 100%;
-    gap: 10px;
-    padding: 13px 4px;
+    gap: 12px;
+    padding: 12px 0;
     text-align: left;
     background: transparent;
     border: 0;
@@ -1961,14 +2062,17 @@
     border-top: 1px solid var(--r-line);
   }
   & .r-item > :last-child, & .r-toggle i { margin-left: auto; flex: none; }
-  & a.r-item:hover, & button.r-item:hover, & .r-toggle:hover { color: var(--r-accent); }
+  & a.r-item:hover, & button.r-item:hover { color: var(--r-accent); }
   & .r-toggle i {
-    width: 40px;
+    width: 38px;
     height: 22px;
     border-radius: 99px;
     padding: 3px;
-    background: #3a3d46;
+    background: color-mix(in srgb, var(--r-text) 16%, transparent);
     transition: background-color 160ms ease;
+  }
+  & .r-toggle:hover i {
+    background: color-mix(in srgb, var(--r-text) 24%, transparent);
   }
   & .r-toggle i::after {
     content: "";
@@ -1976,15 +2080,29 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #e5e7eb;
-    transition: transform 160ms ease;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  & .r-toggle[aria-checked="true"] i { background: var(--r-accent); }
-  & .r-toggle[aria-checked="true"] i::after { transform: translateX(18px); background: #141310; }
-  & .r-swatch i { width: 12px; height: 12px; border-radius: 50%; background: var(--r-accent); }
+  & .r-toggle[aria-checked="true"] i,
+  & .r-toggle[aria-checked="true"]:hover i {
+    background: var(--r-accent);
+  }
+  & .r-toggle[aria-checked="true"] i::after {
+    transform: translateX(16px);
+  }
+  & .r-swatch {
+    min-height: 32px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background: var(--r-inset);
+    border-color: var(--r-line);
+  }
+  & .r-swatch i { width: 10px; height: 10px; border-radius: 50%; background: var(--r-accent); }
   & .r-swatch[aria-pressed="true"] {
-    border-color: var(--r-accent);
-    background: var(--r-accent-soft);
+    border-color: color-mix(in srgb, var(--r-accent) 48%, transparent);
+    background: color-mix(in srgb, var(--r-accent) 13%, transparent);
     color: var(--r-accent);
   }
 
