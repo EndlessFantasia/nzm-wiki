@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { OfficialWeek } from "./OfficialWeek";
 import {
-  ArrowDownUp, CalendarDays, CalendarRange, ChartColumn, ChevronLeft,
-  ChevronRight, Clock3, Import, Layers3, MapPinned,
-  RefreshCw, Swords, Trophy,
+  Activity, ArrowDownUp, CalendarDays, CalendarRange, ChartColumn, ChevronLeft,
+  ChevronRight, Clock3, History as HistoryIcon, Import, MapPinned,
+  RefreshCw, Trophy,
 } from "lucide-react";
 import {
   amount, buildDailyBriefing, clockTime, countable, dayLabel, dayNumber, recentHuntStats,
@@ -15,7 +15,6 @@ import { canQuery } from "@/lib/records/sync";
 import { isLegacyVault } from "@/lib/records/local";
 import { Empty, Gear, Heading, Metrics, More, Picture, Segments, usePanel } from "./shared";
 import { MatchRows } from "./Matches";
-import { PlanPreview } from "./Play";
 import { ActivitiesCard, FirstWinChestTile, OfficialAvatar, RecentDropsCard } from "./ExtrasViews";
 
 const MODE_COLORS: Record<Mode, string> = {
@@ -392,7 +391,7 @@ export function Overview() {
           <OverviewHero />
 
           <section className="r-card">
-            <Heading icon={Swords} title="近五场猎场">
+            <Heading icon={Activity} title="近五场猎场">
               <span className="r-note">
                 {recentStats.details} / {recentStats.total} 场有详情
               </span>
@@ -457,7 +456,7 @@ export function Overview() {
           </section>
 
           <section className="r-card">
-            <Heading icon={Swords} title="最近对局">
+            <Heading icon={HistoryIcon} title="最近对局">
               <More to="history">全部战绩</More>
             </Heading>
             <MatchRows rows={recentFeed} />
@@ -530,13 +529,6 @@ export function Overview() {
             ) : (
               <p className="r-note">暂无地图记录</p>
             )}
-          </section>
-
-          <section className="r-card">
-            <Heading icon={Layers3} title="配装计划">
-              <More to="plan">管理</More>
-            </Heading>
-            <PlanPreview />
           </section>
         </aside>
       </div>
@@ -723,7 +715,7 @@ export function Daily() {
           </div>
 
           <section className="r-card">
-            <Heading icon={Swords} title="对局时间线">
+            <Heading icon={HistoryIcon} title="对局时间线">
               <div className="r-row">
                 <button
                   type="button"

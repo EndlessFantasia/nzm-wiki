@@ -2022,21 +2022,6 @@
     align-items: baseline;
   }
   & .r-formula-step b { color: var(--r-accent); flex: none; }
-
-  /* 底部信息栏 */
-  & .r-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 22px;
-    padding: 14px 4px 24px;
-    border-top: 1px solid var(--r-line);
-    color: var(--r-muted);
-    font-size: 12px;
-  }
-  & .r-foot a:hover { color: var(--r-text); }
 }
 
 body:has(.r-dialog[open]) { overflow: hidden; }

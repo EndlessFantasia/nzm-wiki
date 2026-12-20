@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Check, CheckCheck, Circle, ExternalLink, Gem, Layers3, MapPinned, Plus, RotateCcw,
-  Search, Swords, Trash2,
+  Check, CheckCheck, Circle, ExternalLink, Gem, Layers3, ListChecks, MapPinned, Plus, RotateCcw,
+  Search, Trash2,
 } from "lucide-react";
 import {
   amount, buildSeasonMapDistribution, candidates, dateTime, difficulty, duration,
@@ -648,7 +648,7 @@ export function Plan() {
 
         return (
           <section className="r-card r-stack-sm" key={p.weapon}>
-            <Heading icon={Swords} title={weapon?.name ?? p.weapon}>
+            <Heading icon={ListChecks} title={weapon?.name ?? p.weapon}>
               <div className="r-wrap">
                 <span className="r-badge r-mono" data-tone={allDone ? "win" : "accent"}>
                   {weaponDone} / {filled} 已获得

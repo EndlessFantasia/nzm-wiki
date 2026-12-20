@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDownUp, Bookmark, Calculator, ChevronRight, Crosshair, Info, Pin, RotateCcw,
-  Search, Shield, SlidersHorizontal, Swords, X,
+  ArrowDownUp, Bookmark, Calculator, ChevronRight, Info, Layers3, Pin, RotateCcw,
+  Search, Shield, SlidersHorizontal, Timer, X,
 } from "lucide-react";
 import {
   amount, ATTACK_TIER_MIN_COIN, computeCompositeScores, dateTime, DAY, difficulty,
@@ -782,7 +782,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
 
             {d.partitionCount > 0 && (
               <div className="r-stack-sm">
-                <Heading icon={Crosshair} title="区域用时">
+                <Heading icon={Timer} title="区域用时">
                   <span className="r-note">
                     {d.partitionCount} 个区域 · 合计 {duration(d.partitionTotalSec)}
                   </span>
@@ -804,7 +804,7 @@ export function MatchDialog({ match: m, close }: { match: Match; close: () => vo
             )}
 
             <div className="r-stack-sm">
-              <Heading icon={Swords} title="本局配装" />
+              <Heading icon={Layers3} title="本局配装" />
               {d.loadout ? <WeaponGroups loadout={d.loadout} /> : <>
               {weapons.length > 0 && (
                 <div className="r-wrap">

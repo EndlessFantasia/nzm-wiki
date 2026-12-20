@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Check, ChevronDown, ChevronRight, Inbox, Swords, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronRight, ImageOff, Inbox, type LucideIcon } from "lucide-react";
 import { getAssetPath } from "@/lib/path";
 import type { Catalog, Equipment, Match } from "@/lib/records/model";
 import type { Account, Library } from "@/lib/records/local";
@@ -348,7 +348,7 @@ export function Picture({
   return path ? (
     <Image src={getAssetPath(path)} alt="" fill sizes={sizes} priority={priority} />
   ) : (
-    <Swords aria-hidden size={20} />
+    <ImageOff aria-hidden size={20} />
   );
 }
 

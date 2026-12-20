@@ -757,22 +757,6 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           <Page />
         </div>
 
-        <footer className="r-foot">
-          <span className="r-row">
-            <ShieldCheck size={14} />
-            Cookie 仅保存在当前浏览器 · 战绩可云端同步 · 北京时间
-          </span>
-          <div className="r-row">
-            <a href="#week">战绩周报</a>
-            <span aria-hidden="true">·</span>
-            <a href="#activities">活动日历</a>
-            <span aria-hidden="true">·</span>
-            <a href="#welcome">使用指南</a>
-            <span aria-hidden="true">·</span>
-            <a href="#about">关于与致谢</a>
-          </div>
-        </footer>
-
         {currentMatch && (
           <MatchDialog
             match={currentMatch}
