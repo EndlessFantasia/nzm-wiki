@@ -118,17 +118,21 @@ export function ScoreUnitSettings() {
 export function SyncSettings() {
   const { library: { prefs }, setPrefs, paused, togglePause } = usePanel();
   const [months, setMonths] = useState(prefs.retentionMonths);
-  return <section className="r-card r-stack">
+  return <section className="r-card r-stack-sm">
     <Heading icon={Clock3} title="同步与本地保留" />
-    <Toggle label="临时暂停联网" hint="暂停自动同步和详情补查，刷新页面后恢复" checked={paused} toggle={togglePause} />
-    <div className="r-between">自动刷新
-      <Choice label="自动刷新" value={prefs.refreshMinutes ? `${prefs.refreshMinutes} 分钟` : "仅打开或切换时"}
-        options={["仅打开或切换时", "5 分钟", "10 分钟", "15 分钟", "30 分钟", "60 分钟"]}
-        onChange={v => void setPrefs({ refreshMinutes: parseInt(v) || 0 })} />
-    </div>
-    <div className="r-between">战绩保留
-      <Choice label="战绩保留" value={months ? `${months} 个月` : "永久"}
-        options={["永久", "3 个月", "6 个月", "9 个月"]} onChange={v => setMonths(parseInt(v) || 0)} />
+    <div className="r-setting-list">
+      <Toggle label="临时暂停联网" hint="暂停自动同步和详情补查，刷新页面后恢复" checked={paused} toggle={togglePause} />
+      <div className="r-setting-row">
+        <span>自动刷新</span>
+        <Choice label="自动刷新" value={prefs.refreshMinutes ? `${prefs.refreshMinutes} 分钟` : "仅打开或切换时"}
+          options={["仅打开或切换时", "5 分钟", "10 分钟", "15 分钟", "30 分钟", "60 分钟"]}
+          onChange={v => void setPrefs({ refreshMinutes: parseInt(v) || 0 })} />
+      </div>
+      <div className="r-setting-row">
+        <span>战绩保留</span>
+        <Choice label="战绩保留" value={months ? `${months} 个月` : "永久"}
+          options={["永久", "3 个月", "6 个月", "9 个月"]} onChange={v => setMonths(parseInt(v) || 0)} />
+      </div>
     </div>
     <small>页面可见时定时刷新。各账号在下次同步成功时清理超期战绩，保留收藏、置顶和日期未知的对局。</small>
     {months !== prefs.retentionMonths && <div className="r-wrap">

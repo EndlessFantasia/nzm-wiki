@@ -21,6 +21,7 @@ export function productionSite(origin: string) {
 export const workerOrigin = configuredWorkerOrigin || (
   typeof window !== "undefined" && localSite(window.location.origin) ? localWorkerOrigin : cloudWorkerOrigin
 );
+const isLocalWorker = workerOrigin === localWorkerOrigin;
 
 export const modeNames = { HUNT: "猎场", TOWER: "塔防", TIME_HUNT: "时空追猎" };
 export type QueryMode = keyof typeof modeNames;
@@ -71,10 +72,14 @@ export const failures = {
   limited: "请求过于频繁，请稍后重试。",
   unavailable: "腾讯暂未提供这局的个人详情。",
   format: "战绩接口返回的数据格式异常，未修改本地战绩。",
-  upstream: "本机 Worker 无法连接腾讯战绩接口，请稍后重试。",
+  upstream: isLocalWorker
+    ? "本机 Worker 无法连接腾讯战绩接口，请稍后重试。"
+    : "战绩同步服务暂时无法连接腾讯接口，请稍后重试。",
   timeout: "查询超时，已保留本地战绩。请稍后重试。",
   invalid: "本地请求无效，请刷新页面后重试。",
-  offline: "无法连接本机 Worker，请确认 wrangler dev 正在 127.0.0.1:8787 运行。",
+  offline: isLocalWorker
+    ? "无法连接本机 Worker，请确认 wrangler dev 正在 127.0.0.1:8787 运行。"
+    : "无法连接战绩同步服务，请检查网络或稍后重试。",
   vault: "无法读取本地加密凭证，请在账号管理中重新保存 Cookie。",
   region: "凭证和账号区服不一致，请检查当前账号的区服。",
   owner: "凭证与此前同步的账号不一致，请切换或新建本地账号。",

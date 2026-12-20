@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import {
-  Check, ChevronDown, Database, FileChartColumn, History as HistoryIcon,
+  Check, ChevronDown, Database, Eye, EyeOff, FileChartColumn, History as HistoryIcon,
   Import, LayoutDashboard, Map as MapIcon, RefreshCw, Settings2, ShieldCheck, UsersRound,
 } from "lucide-react";
 import { dateTime, dayNumber, type Catalog, type Match } from "@/lib/records/model";
@@ -13,7 +13,7 @@ import { retainMatches } from "@/lib/records/archive";
 import { mergeOfficialStats } from "@/lib/records/official";
 import type { AccountExtras } from "@/lib/records/extras";
 import { QueryError } from "@/lib/records/query";
-import { Choice, Heading, PanelContext, sections, Subpage, tabs, type ExtrasLoadState, type Section, type TabKey } from "./shared";
+import { PanelContext, sections, Segments, Subpage, tabs, type ExtrasLoadState, type Section, type TabKey } from "./shared";
 import { Daily, Overview, Weekly } from "./Reports";
 import { ActivityList, DropLog, OfficialAvatar } from "./ExtrasViews";
 import { History, MatchDialog } from "./Matches";
@@ -75,6 +75,8 @@ function currentPage(): Section {
   return Object.hasOwn(sections, hash) ? (hash as Section) : "overview";
 }
 
+const SETUP_REGIONS = ["QQ 区", "微信区", "其他区服"] as const;
+
 function AccountSetup({
   library,
   save,
@@ -85,6 +87,7 @@ function AccountSetup({
   const [name, setName] = useState("");
   const [region, setRegion] = useState("QQ 区");
   const [cookie, setCookie] = useState("");
+  const [showCookie, setShowCookie] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const online = canQuery();
@@ -94,7 +97,7 @@ function AccountSetup({
     const alias = name.trim();
     const raw = cookie.trim();
     if (!alias) return setStatus("请先填写账号备注。");
-    if (online && !raw) return setStatus("本机在线查询需要填写 Cookie。");
+    if (online && !raw) return setStatus("在线同步需要填写小程序 Cookie。");
     setBusy(true);
     setStatus("");
     try {
@@ -113,36 +116,68 @@ function AccountSetup({
   }
 
   return (
-    <div className="records" data-accent="amber" data-theme="dark">
-      <section className="r-card r-stack" style={{ maxWidth: 720, margin: "64px auto" }}>
-        <Heading icon={UsersRound} title="登录战绩面板" />
-        <p className="r-note">首次打开时直接登录自己的账号。凭证只会在当前浏览器本地加密保存，不创建演示账号。</p>
-        <form className="r-stack-sm" autoComplete="off" onSubmit={(event) => void submit(event)}>
-          <input
-            aria-label="账号备注"
-            type="text"
-            maxLength={24}
-            placeholder="账号备注，例如 QQ 大号"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-          <Choice label="区服" value={region} options={["QQ 区", "微信区", "其他区服"]} onChange={setRegion} />
-          {online && (
+    <div className="records r-auth-stage" data-accent="amber" data-theme="dark">
+      <section className="r-auth-card" aria-label="登录战绩面板">
+        <header className="r-auth-head">
+          <h1>登录战绩面板</h1>
+          <p>{online ? "绑定小程序 Cookie 同步个人战绩与地图收集品" : "创建本地档案以导入和管理个人战绩"}</p>
+        </header>
+
+        <form className="r-auth-form" autoComplete="off" onSubmit={(event) => void submit(event)}>
+          <div className="r-auth-field">
+            <span className="r-auth-label">游戏区服</span>
+            <div className="r-auth-segments">
+              <Segments label="选择游戏区服" items={SETUP_REGIONS} value={region} set={setRegion} />
+            </div>
+          </div>
+
+          <div className="r-auth-field">
+            <label htmlFor="r-setup-name" className="r-auth-label">账号备注</label>
             <input
-              aria-label="Cookie"
-              type="password"
-              required
-              maxLength={16384}
-              placeholder="粘贴完整小程序 Cookie"
-              value={cookie}
-              onChange={(event) => setCookie(event.target.value)}
+              id="r-setup-name"
+              type="text"
+              maxLength={24}
+              placeholder="例如：QQ 大号"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
             />
+          </div>
+
+          {online && (
+            <div className="r-auth-field">
+              <label htmlFor="r-setup-cookie" className="r-auth-label">小程序 Cookie</label>
+              <div className="r-auth-secret">
+                <input
+                  id="r-setup-cookie"
+                  type={showCookie ? "text" : "password"}
+                  required
+                  maxLength={16384}
+                  placeholder="粘贴完整小程序 Cookie"
+                  value={cookie}
+                  onChange={(event) => setCookie(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className="r-auth-eye"
+                  aria-label={showCookie ? "隐藏 Cookie" : "显示 Cookie"}
+                  onClick={() => setShowCookie((v) => !v)}
+                >
+                  {showCookie ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
+              </div>
+            </div>
           )}
-          <button type="submit" className="r-primary" disabled={busy}>
-            {busy ? "登录中…" : online ? "加密保存并进入面板" : "创建本地档案"}
+
+          {status && <p className="r-alert r-auth-alert" role="alert">{status}</p>}
+
+          <button type="submit" className="r-primary r-auth-submit" disabled={busy}>
+            {busy ? "正在验证并登录…" : online ? "进入战绩面板" : "创建本地档案"}
           </button>
         </form>
-        {status && <p className="r-alert" role="alert">{status}</p>}
+
+        <footer className="r-auth-foot">
+          凭证仅在当前浏览器本地加密存储，不上传至第三方。
+        </footer>
       </section>
     </div>
   );

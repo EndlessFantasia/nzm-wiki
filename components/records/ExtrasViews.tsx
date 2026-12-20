@@ -72,7 +72,7 @@ function chestStatusMeta(count: number | null) {
     return {
       tone: "unfinished" as const,
       label: "未同步",
-      description: "尚未获取今日首胜次数，本机同步后自动更新。",
+      description: "尚未获取今日首胜次数，在线同步后自动更新。",
     };
   }
   if (count >= FIRST_WIN_CHEST_LIMIT) {
@@ -322,7 +322,7 @@ export function ActivitiesCard() {
         </div>
       ) : (
         <p className="r-note">
-          {demo || online ? "暂无进行中或即将开始的活动。" : "本机同步后自动拉取官方活动日历。"}
+          {demo || online ? "暂无进行中或即将开始的活动。" : "在线同步后自动拉取官方活动日历。"}
         </p>
       )}
 
@@ -375,7 +375,7 @@ export function ActivityList() {
               ) : undefined
             }
           >
-            {demo || online ? "当前暂无进行中或即将开始的活动" : "活动日历需要本机同步后才会拉取"}
+            {demo || online ? "当前暂无进行中或即将开始的活动" : "活动日历需要在线同步后才会拉取"}
           </Empty>
         )}
       </section>
@@ -442,7 +442,7 @@ export function MapDropsGrid({
               ? "该地图暂无官方收集品数据。"
               : online
                 ? "尚未加载收集品数据。"
-                : "本机同步后可查看地图收集品解锁进度。"}
+                : "在线同步后可查看地图收集品解锁进度。"}
       </p>
       {online && !loading && (
         <button type="button" className="r-ghost" onClick={onRefresh}>
@@ -637,7 +637,7 @@ export function DropLog() {
               ? "正在拉取本赛季金品掉落记录…"
               : loaded || demo
                 ? "当前赛季暂未记录到金品掉落"
-                : "本机同步后可查看本赛季金品掉落记录"}
+                : "在线同步后可查看本赛季金品掉落记录"}
           </Empty>
         )}
       </section>

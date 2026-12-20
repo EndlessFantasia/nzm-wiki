@@ -10,7 +10,7 @@ export function QueryForm({ match }: { match?: Match }) {
     <section className="r-card r-card-accent r-stack-sm">
       <Heading icon={RefreshCw} title={match ? match.detail ? "补查全队评分" : "补查本局详情" : "自动同步战绩"}>
         <span className="r-badge" data-tone="accent">
-          {account.sync ? `上次同步 ${dateTime(account.sync.at)}` : "本机 Worker"}
+          {account.sync ? `上次同步 ${dateTime(account.sync.at)}` : "在线同步"}
         </span>
       </Heading>
       {!match && (

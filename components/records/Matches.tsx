@@ -481,12 +481,17 @@ function TeamSection({ match, detail: d, scores, showExtra }: {
   if (!showExtra) return d.players ? (
     <div className="r-stack-sm">
       <Heading icon={Shield} title="全队战斗数据">{button}</Heading>
-      {d.players.map((p, i) => <details key={i} className="r-formula-box">
+      {d.players.map((p, i) => <details key={i} className="r-fold">
         <summary>
-          {p.rank ? `#${p.rank} · ` : ""}
-          <PlayerName person={roster?.[i]} fallback={p.isSelf ? "本人" : `队友 ${i + 1}`} />
+          <span className="r-fold-label">
+            <ChevronRight size={14} className="r-fold-caret" />
+            {p.rank ? `#${p.rank} · ` : ""}
+            <PlayerName person={roster?.[i]} fallback={p.isSelf ? "本人" : `队友 ${i + 1}`} />
+          </span>
         </summary>
-        <PlayerBattle player={p} seconds={match.durationSec} />
+        <div className="r-fold-body r-stack-sm" style={{ paddingBlock: 10 }}>
+          <PlayerBattle player={p} seconds={match.durationSec} />
+        </div>
       </details>)}
     </div>
   ) : null;

@@ -372,7 +372,7 @@ export function Accounts() {
                 {account.name} · {account.region}
                 <small style={{ marginTop: 4 }}>
                   {account.sync
-                    ? `最近本机同步：${dateTime(account.sync.at)}（S${account.sync.season}）`
+                    ? `最近在线同步：${dateTime(account.sync.at)}（S${account.sync.season}）`
                     : account.importedAt
                       ? `最近文件导入：${dateTime(account.importedAt)}`
                       : "尚未导入或同步任何战绩"}
@@ -764,7 +764,7 @@ export function Settings() {
         <Option href="#welcome">
           <span>
             使用指南
-            <small>数据合并规则、隐私边界与本机同步说明</small>
+            <small>数据合并规则、隐私边界与在线同步说明</small>
           </span>
         </Option>
         <Option href="#about">
