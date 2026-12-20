@@ -1,12 +1,13 @@
 import { useRef, useState, type DragEvent, type ReactNode } from "react";
 import {
-  BookOpen, Check, ChevronRight, CircleHelp, Database, Download, ExternalLink,
+  BookOpen, Check, ChevronRight, CircleHelp, Cloud, Database, Download, ExternalLink,
   FileJson, FolderOpen, KeyRound, Palette, Plus, Settings2, ShieldCheck, Trash2,
   Upload, UsersRound,
 } from "lucide-react";
 import { account as newAccount, isLegacyVault, readLegacyCredential, sealCredential } from "@/lib/records/local";
+import { cloudAccountPatch, cloudSyncEnabled } from "@/lib/records/cloud-sync";
 import { QueryError, scanMiniProgramCookieFromHar } from "@/lib/records/query";
-import { canQuery, sessionFor } from "@/lib/records/sync";
+import { canQuery, pushCloudAccount, sessionFor } from "@/lib/records/sync";
 import {
   dateTime, dayLabel, dayNumber, exportFileName, mergeMatches, parseMatchesWithInfo,
   serializeMatchesCsv, type Match,
@@ -85,6 +86,7 @@ function LocalCredential() {
   const [busy, setBusy] = useState(false);
   const secretRef = useRef<HTMLInputElement>(null);
   const vault = account.vault;
+  const cloudEnabled = cloudSyncEnabled(account);
 
   async function handleHarFile(file: File) {
     setStatus("");
@@ -126,7 +128,7 @@ function LocalCredential() {
       <p style={{ fontSize: 13 }}>
         Cookie 由当前浏览器生成的密钥加密保存在本机，不随战绩导出。
         {canQuery()
-          ? "保存后立即同步，之后打开面板会自动刷新。查询时由 Worker 临时转发 Cookie 至腾讯，Cookie 不会写入云端。"
+          ? `${cloudEnabled ? "保存后会查询最新战绩并上传云端。" : "保存后会查询最新战绩并更新本机。"} 查询时由 Worker 临时转发 Cookie 至腾讯，Cookie 不会写入云端。`
           : "未保存 Cookie 时仅查看本地档案，不会发起在线查询。"}
       </p>
       <p className="r-note">能使用此浏览器个人资料的人也能查询战绩。请只在自己的设备上保存。</p>
@@ -228,6 +230,57 @@ function LocalCredential() {
             return update({ vault: undefined }, "本地凭证已移除");
           }}
         />
+      )}
+    </section>
+  );
+}
+
+function CloudSyncSettings() {
+  const { account, update } = usePanel();
+  const [busy, setBusy] = useState(false);
+  const enabled = cloudSyncEnabled(account);
+  const legacy = isLegacyVault(account.vault);
+  const available = canQuery() && !!account.vault && !legacy;
+
+  async function toggle() {
+    if (!available) return;
+    setBusy(true);
+    const cloud = enabled
+      ? {
+          enabled: false,
+          revision: account.cloud?.revision ?? 0,
+          updatedAt: account.cloud?.updatedAt ?? null,
+          dismissedAt: Math.floor(Date.now() / 1000),
+        }
+      : {
+          enabled: true,
+          revision: account.cloud?.revision ?? 0,
+          updatedAt: account.cloud?.updatedAt ?? null,
+        };
+    await update({ cloud }, enabled ? "已关闭云端战绩同步" : "已开启云端战绩同步");
+    setBusy(false);
+  }
+
+  return (
+    <section className="r-card r-stack-sm">
+      <Heading icon={Cloud} title="云端战绩同步">
+        <span className="r-badge" data-tone={enabled ? "win" : "unfinished"}>
+          {enabled ? "已开启" : "本地优先"}
+        </span>
+      </Heading>
+      <p style={{ fontSize: 13 }}>
+        {enabled
+          ? "已开启后，登录会合并云端战绩，刷新或导入战绩后会自动上传。Cookie 和本地密钥始终只保存在当前浏览器。"
+          : "默认只保存在当前浏览器。检测到同一账号在多个设备使用时，面板会提醒你开启同步。"}
+      </p>
+      {available ? (
+        <button type="button" className={enabled ? "r-btn" : "r-primary"} disabled={busy} onClick={() => void toggle()}>
+          {busy ? "保存中…" : enabled ? "关闭云端同步" : "开启云端同步"}
+        </button>
+      ) : (
+        <p className="r-note">
+          {!canQuery() ? "当前站点只支持本地导入，无法连接在线查询。" : legacy ? "请先迁移旧版凭证，再管理云端同步。" : "保存 Cookie 后即可管理云端同步。"}
+        </p>
       )}
     </section>
   );
@@ -342,11 +395,12 @@ export function Accounts() {
 
       <aside className="r-stack">
         {!demo && <LocalCredential />}
+        {!demo && <CloudSyncSettings />}
 
         <section className="r-card r-stack-sm">
           <Heading icon={Plus} title="新建本地账号" />
           {demo && canQuery() && (
-            <p style={{ fontSize: 13 }}>创建独立账号并加密保存本人小程序 Cookie 后，即可开启在线查询与云端战绩同步。</p>
+            <p style={{ fontSize: 13 }}>创建独立账号并加密保存本人小程序 Cookie 后，即可开启在线查询，检测到多设备后再选择云端战绩同步。</p>
           )}
           <NameFields name={name} region={region} setName={setName} setRegion={setRegion} />
           <button
@@ -447,6 +501,20 @@ export function Data() {
         `导入完成，新增 ${added} 场（共 ${merged.length} 场）`,
       )
     ) {
+      if (!demo && cloudSyncEnabled(next) && canQuery() && next.vault && !isLegacyVault(next.vault)) {
+        try {
+          const pushed = await pushCloudAccount(next, AbortSignal.timeout(60000));
+          if (!await update(cloudAccountPatch(pushed.account), "", next)) {
+            setError("本机已完成导入，但云端状态写回失败。刷新后会再次尝试同步。");
+            setPending(null);
+            return;
+          }
+        } catch (error) {
+          setError(`本机已完成导入，但云端同步失败。${error instanceof QueryError ? error.message : "稍后刷新重试。"}`);
+          setPending(null);
+          return;
+        }
+      }
       setPending(null);
       window.location.hash = "overview";
     }
@@ -466,7 +534,7 @@ export function Data() {
       <section className="r-card r-stack">
         <Heading icon={FolderOpen} title="导入历史战绩" />
         <p style={{ fontSize: 13 }}>
-          同时兼容两种导出格式，浏览器本地解析、零上传：
+          同时兼容两种导出格式，浏览器本地解析，默认不上传：
           <br />
           1. <b>反重力 Android 版</b>：「设置 → 导出历史战绩为纯文本格式（JSON）」（含单局 Boss 伤害与配装详情）。
           <br />
@@ -751,11 +819,11 @@ export function Welcome() {
         打开「导入与导出」，选择反重力 Android 版导出的 JSON 或 PC 端 <code>nzm_matches.json</code> 即可导入。重复导入时按房间号合并，已有的单局详情不会被空值覆盖。
       </p>
       <p>
-        每个账号独立保存战绩、置顶、收藏和配装计划。Cookie 和密钥只存在当前浏览器，战绩会在登录后从云端合并，并在刷新后自动上传。清除站点数据或换浏览器前仍可导出 JSON 作为额外备份。
+        每个账号独立保存战绩、置顶、收藏和配装计划。默认只保存在当前浏览器，检测到同一账号在多个设备使用时会提醒开启云同步。开启后，登录会合并云端战绩，刷新或导入战绩后自动上传。Cookie 和密钥只存在当前浏览器。清除站点数据或换浏览器前仍可导出 JSON 作为额外备份。
       </p>
       {canQuery() ? (
         <p>
-          在「账号与凭证」添加本人账号并加密保存 Cookie。保存、打开面板或切换账号时自动同步。浏览历史战绩时会分批补查已结束的猎场对局，包括只有伤害汇总的旧记录。移除凭证后仍能查看本地战绩。
+          在「账号与凭证」添加本人账号并加密保存 Cookie。保存后会自动查询最新战绩。检测到多设备后可在提示或账号设置中开启云同步。浏览历史战绩时会分批补查已结束的猎场对局，包括只有伤害汇总的旧记录。移除凭证后仍能查看本地战绩。
         </p>
       ) : (
         <p>

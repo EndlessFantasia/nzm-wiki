@@ -2,7 +2,8 @@ import { isLegacyVault, readCredential, type Account } from "./local";
 import { mergeMatches, normalizeMatchMode, roomId, type Match, type MatchDetail } from "./model";
 import { mergeLocalDrops, upcomingActivities, type AccountExtras } from "./extras";
 import {
-  cloudPullResponse, cloudPushResponse, cloudSnapshotOf, mergeCloudAccount,
+  browserDeviceId, cloudPullResponse, cloudPushResponse, cloudSnapshotOf, cloudStatusPath,
+  cloudStatusResponse, cloudSyncEnabled, mergeCloudAccount,
   type CloudMeta,
 } from "./cloud-sync";
 import {
@@ -85,6 +86,7 @@ async function openSession(account: Account, cancel: AbortSignal) {
 }
 
 export async function pullCloudAccount(account: Account, cancel: AbortSignal) {
+  if (!cloudSyncEnabled(account)) return { account, changed: false, error: null };
   const { cookie } = await openSession(account, cancel);
   try {
     const remote = await requestCloud(cloudPullPath, { cookie }, cloudPullResponse, cancel);
@@ -105,7 +107,28 @@ export async function pullCloudAccount(account: Account, cancel: AbortSignal) {
   }
 }
 
+export async function checkCloudDevices(account: Account, cancel: AbortSignal) {
+  const { cookie } = await openSession(account, cancel);
+  try {
+    return {
+      ...(await requestCloud(
+        cloudStatusPath, { cookie, deviceId: browserDeviceId() }, cloudStatusResponse, cancel,
+      )),
+      error: null,
+    };
+  } catch (error) {
+    cancel.throwIfAborted();
+    return {
+      action: "status" as const,
+      deviceCount: 1,
+      hasCloudData: false,
+      error: error instanceof QueryError ? error : new QueryError("cloud"),
+    };
+  }
+}
+
 export async function pushCloudAccount(account: Account, cancel: AbortSignal) {
+  if (!cloudSyncEnabled(account)) throw new QueryError("cloud");
   const { cookie } = await openSession(account, cancel);
   let payload;
   try {
@@ -118,7 +141,10 @@ export async function pushCloudAccount(account: Account, cancel: AbortSignal) {
     const remote = await requestCloud(
       cloudPushPath, { cookie, baseRevision: revision, payload: snapshot }, cloudPushResponse, cancel,
     );
-    return { ...base, cloud: { revision: remote.revision, updatedAt: remote.updatedAt } };
+    return {
+      ...base,
+      cloud: { ...base.cloud, revision: remote.revision, updatedAt: remote.updatedAt },
+    };
   };
   try {
     return { account: await push(account, payload, baseRevision), recovered: false };

@@ -3,7 +3,7 @@ import test from "node:test";
 import { cloudSnapshotOf, mergeCloudAccount, type CloudSyncSnapshot } from "./cloud-sync";
 import { account, sealCredential, type Account } from "./local";
 import { entry } from "./model";
-import { pushCloudAccount } from "./sync";
+import { pullCloudAccount, pushCloudAccount } from "./sync";
 
 function match(roomId: string, score: number) {
   return entry.parse({
@@ -47,10 +47,20 @@ test("云端快照按房间合并战绩并保留本地账号身份", () => {
   assert.deepEqual(merged.cloud, { revision: 3, updatedAt: 100 });
 });
 
+test("本地优先账号不会发起云端拉取", async () => {
+  const value = profile();
+  value.cloud = { enabled: false, revision: 0, updatedAt: null };
+  const result = await pullCloudAccount(value, AbortSignal.timeout(1000));
+  assert.equal(result.changed, false);
+  assert.equal(result.error, null);
+  assert.equal(result.account, value);
+});
+
 test("云端版本冲突会合并远端新增对局后重试，并保留合并结果", async t => {
   const value = profile();
   const cookie = "acctype=qc; appid=fixture; openid=cloud-test; access_token=fake";
   value.vault = await sealCredential(cookie, value.id);
+  value.cloud = { enabled: true, revision: 0, updatedAt: null };
   Object.defineProperty(globalThis, "window", {
     value: { location: { origin: "http://127.0.0.1:3100" } }, configurable: true,
   });
@@ -77,5 +87,5 @@ test("云端版本冲突会合并远端新增对局后重试，并保留合并�
   const result = await pushCloudAccount(value, AbortSignal.timeout(1000));
   assert.equal(result.recovered, true);
   assert.deepEqual(result.account.matches.map(item => item.roomId).sort(), ["local", "remote"]);
-  assert.deepEqual(result.account.cloud, { revision: 5, updatedAt: 101 });
+  assert.deepEqual(result.account.cloud, { enabled: true, revision: 5, updatedAt: 101 });
 });

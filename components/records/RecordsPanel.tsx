@@ -7,8 +7,8 @@ import {
 } from "lucide-react";
 import { dateTime, dayNumber, type Catalog, type Match } from "@/lib/records/model";
 import { account as createAccount, isLegacyVault, openLibrary, readLibrary, sealCredential, StaleLibraryError, writeLibrary, type Account, type Library } from "@/lib/records/local";
-import { cloudAccountPatch } from "@/lib/records/cloud-sync";
-import { canQuery, pullCloudAccount, pushCloudAccount, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial, sessionFor } from "@/lib/records/sync";
+import { cloudAccountPatch, cloudSyncEnabled } from "@/lib/records/cloud-sync";
+import { canQuery, checkCloudDevices, pullCloudAccount, pushCloudAccount, queryAccount, queryCollections, queryDashboard, queryGoldenDrops, queryOfficial, sessionFor } from "@/lib/records/sync";
 import { retainMatches } from "@/lib/records/archive";
 import { mergeOfficialStats } from "@/lib/records/official";
 import type { AccountExtras } from "@/lib/records/extras";
@@ -164,6 +164,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const [syncing, setSyncing] = useState(false);
   const [syncError, setSyncError] = useState("");
   const [cloudError, setCloudError] = useState("");
+  const [cloudPrompt, setCloudPrompt] = useState(false);
   const [paused, setPaused] = useState(false);
   const [officialError, setOfficialError] = useState("");
   const [extrasState, setExtrasState] = useState<ExtrasLoadState>({
@@ -184,6 +185,8 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
   const lastSaved = useRef<Library | undefined>(undefined);
   const menuRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
+  const deviceChecks = useRef(new Map<string, number>());
+  const cloudPromptAccount = useRef("");
 
   useEffect(() => {
     let disposed = false;
@@ -324,6 +327,29 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     });
   }
 
+  async function enableCloudSync() {
+    if (!account) return;
+    const current = savedAccount(account.id) ?? account;
+    const cloud = {
+      enabled: true,
+      revision: current.cloud?.revision ?? 0,
+      updatedAt: current.cloud?.updatedAt ?? null,
+    };
+    if (await update({ cloud }, "已开启云端战绩同步")) setCloudPrompt(false);
+  }
+
+  async function dismissCloudPrompt() {
+    if (!account) return;
+    const current = savedAccount(account.id) ?? account;
+    const cloud = {
+      enabled: false,
+      revision: current.cloud?.revision ?? 0,
+      updatedAt: current.cloud?.updatedAt ?? null,
+      dismissedAt: Math.floor(Date.now() / 1000),
+    };
+    if (await update({ cloud }, "已保持本地优先")) setCloudPrompt(false);
+  }
+
   const currentMatch = match && account?.matches.find(m => m.roomId === match.roomId);
   const details = useDetailQueue(
     account, autoSync && !syncing, syncError, page === "history", currentMatch,
@@ -337,7 +363,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     const saved = await update(change, added > 0 ? `已同步，新增 ${added} 场` : "战绩已更新", source);
     if (!saved || signal.aborted) return;
     const latest = savedAccount(source.id);
-    if (latest) {
+    if (latest && cloudSyncEnabled(latest)) {
       try {
         const pushed = await pushCloudAccount(latest, AbortSignal.any([signal, AbortSignal.timeout(60000)]));
         if (signal.aborted) return;
@@ -359,14 +385,34 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
     setOfficialError("");
     setSyncing(autoSync);
     if (!account || !autoSync) return;
+    if (cloudPromptAccount.current !== account.id) {
+      cloudPromptAccount.current = account.id;
+      setCloudPrompt(false);
+    }
     try {
-      const pulled = await pullCloudAccount(account, signal);
-      if (pulled.error) setCloudError(pulled.error.message);
-      if (pulled.changed) {
-        const saved = await update(cloudAccountPatch(pulled.account), "", account);
-        if (!saved) return;
+      const now = Math.floor(Date.now() / 1000);
+      const checkedAt = deviceChecks.current.get(account.id) ?? 0;
+      if (now - checkedAt >= 600) {
+        const status = await checkCloudDevices(account, signal);
+        if (!status.error) {
+          deviceChecks.current.set(account.id, now);
+          const dismissedAt = account.cloud?.dismissedAt ?? 0;
+          if (status.deviceCount >= 2 && !cloudSyncEnabled(account) &&
+              (!dismissedAt || now - dismissedAt >= 7 * 86400)) {
+            setCloudPrompt(true);
+          }
+        }
       }
-      const target = savedAccount(account.id) ?? pulled.account;
+      let target = savedAccount(account.id) ?? account;
+      if (cloudSyncEnabled(target)) {
+        const pulled = await pullCloudAccount(target, signal);
+        if (pulled.error) setCloudError(pulled.error.message);
+        if (pulled.changed) {
+          const saved = await update(cloudAccountPatch(pulled.account), "", target);
+          if (!saved) return;
+          target = savedAccount(account.id) ?? pulled.account;
+        }
+      }
       const change = await queryAccount(target, signal);
       if (!signal.aborted) await finishSync(target, change, signal);
     } catch (err) {
@@ -385,7 +431,7 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [account?.id, account?.vault, refreshId, paused]);
+  }, [account?.id, account?.vault, account?.cloud?.enabled, refreshId, paused]);
 
   const minutes = library?.prefs.refreshMinutes;
   useEffect(() => {
@@ -676,6 +722,11 @@ export default function RecordsPanel({ catalog }: { catalog: Catalog }) {
           <span>{syncError}</span>
           <button type="button" className="r-more" disabled={syncing} onClick={refresh}>重试</button>
           {page !== "accounts" && <a className="r-more" href="#accounts">账号管理</a>}
+        </div>}
+        {autoSync && cloudPrompt && !cloudSyncEnabled(account) && <div className="r-banner r-wrap" role="status">
+          <span>检测到同一账号正在多个设备使用。开启云同步后，战绩会在设备间保持一致。</span>
+          <button type="button" className="r-primary" onClick={() => void enableCloudSync()}>开启云同步</button>
+          <button type="button" className="r-btn" onClick={() => void dismissCloudPrompt()}>暂不</button>
         </div>}
         {autoSync && cloudError && !syncError && <div className="r-alert r-wrap" role="status">
           <span>{cloudError}</span>

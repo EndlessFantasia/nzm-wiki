@@ -58,7 +58,37 @@ export const cloudPushResponse = z.object({
 });
 export type CloudPushResponse = z.infer<typeof cloudPushResponse>;
 
+export const cloudStatusResponse = z.object({
+  action: z.literal("status"),
+  deviceCount: nonNegative.max(100),
+  hasCloudData: z.boolean(),
+});
+export type CloudStatusResponse = z.infer<typeof cloudStatusResponse>;
+
+export const cloudStatusPath = "/records/sync/status";
+
 export type CloudMeta = { revision: number; updatedAt: number | null };
+
+export function cloudSyncEnabled(account: Pick<Account, "cloud">) {
+  // 没有 enabled 字段的旧档案来自旧版自动云同步，继续保持开启。
+  return !!account.cloud && account.cloud.enabled !== false;
+}
+
+let temporaryDeviceId = "";
+export function browserDeviceId() {
+  if (typeof window === "undefined") return "";
+  const key = "nzm-wiki:cloud-device-id";
+  try {
+    const saved = window.localStorage.getItem(key);
+    if (saved && /^[A-Za-z0-9_-]{16,128}$/.test(saved)) return saved;
+    const created = crypto.randomUUID();
+    window.localStorage.setItem(key, created);
+    return created;
+  } catch {
+    if (!temporaryDeviceId) temporaryDeviceId = crypto.randomUUID();
+    return temporaryDeviceId;
+  }
+}
 
 export function cloudSnapshotOf(account: Account): CloudSyncSnapshot {
   return cloudSyncSnapshot.parse({
@@ -122,6 +152,10 @@ export function mergeCloudAccount(account: Account, snapshot: CloudSyncSnapshot,
     official,
     weeks: mergeWeeks(account.weeks, snapshot.weeks),
     extras,
-    cloud,
+    cloud: {
+      ...cloud,
+      ...(account.cloud?.enabled !== undefined ? { enabled: account.cloud.enabled } : {}),
+      ...(account.cloud?.dismissedAt ? { dismissedAt: account.cloud.dismissedAt } : {}),
+    },
   };
 }
