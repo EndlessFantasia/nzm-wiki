@@ -35,7 +35,10 @@
   --r-strong-bg: rgba(167, 139, 250, 0.14);
   --r-strong-border: rgba(167, 139, 250, 0.34);
   --r-gap: 16px;
-  --r-radius: 14px;
+  --r-radius: var(--site-radius-panel, 12px);
+  --r-radius-card: var(--site-radius-card, 8px);
+  --r-radius-control: var(--site-radius-control, 6px);
+  --r-radius-badge: var(--site-radius-badge, 4px);
 
   container: records / inline-size;
   color: var(--r-text);
@@ -80,7 +83,7 @@
     &[data-accent="violet"], & [data-accent="violet"] { --r-accent: light-dark(#7342bb, #b79bff); }
     &[data-accent="coral"], & [data-accent="coral"] { --r-accent: light-dark(#b34724, #ff9778); }
     background: var(--r-inset);
-    border-radius: 16px;
+    border-radius: var(--r-radius);
     padding: clamp(6px, 1.3vw, 18px);
   }
   &:not([data-theme="dark"]) :is(.r-dialog, .r-dialog-head, .r-popover, .r-select-menu) {
@@ -101,7 +104,7 @@
   }
   & .r-week-part, & .r-area-list > div {
     min-width: 0;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     padding: 12px;
   }
@@ -248,7 +251,7 @@
     gap: 8px;
     min-height: 38px;
     padding: 5px 11px 5px 7px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-surface);
     border: 1px solid var(--r-line);
     color: var(--r-text);
@@ -262,7 +265,7 @@
   & .r-account-avatar {
     width: 24px;
     height: 24px;
-    border-radius: 7px;
+    border-radius: var(--r-radius-control);
     display: grid;
     place-items: center;
     background: var(--r-accent-soft);
@@ -283,7 +286,7 @@
     font-weight: 650;
     color: var(--r-accent);
     padding: 1px 6px;
-    border-radius: 5px;
+    border-radius: var(--r-radius-badge);
     background: var(--r-accent-soft);
     border: 1px solid var(--r-accent-border);
     white-space: nowrap;
@@ -298,7 +301,7 @@
     font-size: 11px;
     color: var(--r-muted);
     padding: 1px 6px;
-    border-radius: 5px;
+    border-radius: var(--r-radius-badge);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
   }
@@ -309,7 +312,7 @@
     z-index: 45;
     width: min(296px, calc(100vw - 32px));
     padding: 8px;
-    border-radius: 13px;
+    border-radius: var(--r-radius);
     background: #1a1c20;
     border: 1px solid var(--r-line-strong);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
@@ -330,7 +333,7 @@
     gap: 10px;
     width: 100%;
     padding: 8px 10px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border: 1px solid transparent;
     background: transparent;
     color: var(--r-text-2);
@@ -362,7 +365,7 @@
     gap: 4px;
     padding: 5px;
     margin-bottom: 18px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     background: var(--r-surface);
     border: 1px solid var(--r-line);
     overflow-x: auto;
@@ -377,7 +380,7 @@
     gap: 7px;
     min-height: 38px;
     padding: 0 14px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border: 1px solid transparent;
     color: var(--r-muted);
     font-size: 13.5px;
@@ -409,7 +412,7 @@
     gap: 6px;
     min-height: 34px;
     padding: 0 10px 0 8px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border: 1px solid var(--r-line);
     background: var(--r-surface);
     color: var(--r-text-2);
@@ -468,7 +471,7 @@
     flex: none;
     min-height: 36px;
     padding: 0 13px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-control);
     font-size: 13px;
     font-weight: 550;
     line-height: 1.4;
@@ -519,7 +522,7 @@
     width: 34px;
     min-height: 34px;
     padding: 0;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border-color: transparent;
     background: transparent;
     color: var(--r-muted);
@@ -542,7 +545,7 @@
     flex-wrap: wrap;
     gap: 4px;
     padding: 4px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     max-width: 100%;
@@ -550,7 +553,7 @@
   & .r-segments button {
     min-height: 30px;
     padding: 0 11px;
-    border-radius: 7px;
+    border-radius: var(--r-radius-control);
     border: 1px solid transparent;
     background: transparent;
     color: var(--r-muted);
@@ -574,7 +577,7 @@
     gap: 5px;
     min-height: 32px;
     padding: 0 11px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border: 1px solid var(--r-line);
     background: var(--r-inset);
     color: var(--r-text-2);
@@ -597,7 +600,7 @@
     max-width: 100%;
     min-height: 38px;
     padding: 6px 11px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-control);
     background: var(--r-inset);
     border: 1px solid var(--r-line-strong);
     color: var(--r-text);
@@ -622,7 +625,7 @@
     width: 100%;
     min-height: 38px;
     padding: 6px 10px 6px 12px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-control);
     background: var(--r-inset);
     border: 1px solid var(--r-line-strong);
     color: var(--r-text);
@@ -665,7 +668,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 5px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     background: #1a1c20;
     border: 1px solid var(--r-line-strong);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52);
@@ -691,7 +694,7 @@
     width: 100%;
     min-height: 34px;
     padding: 6px 10px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border: 1px solid transparent;
     background: transparent;
     color: var(--r-text-2);
@@ -735,7 +738,7 @@
     flex-wrap: wrap;
     padding: 10px 14px;
     margin-bottom: 16px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     font-size: 13px;
     border: 1px solid var(--r-accent-border);
     background: var(--r-accent-soft);
@@ -744,7 +747,7 @@
   & .r-alert {
     padding: 10px 14px;
     margin-bottom: 14px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     font-size: 13px;
     border: 1px solid var(--r-loss-border);
     background: var(--r-loss-bg);
@@ -761,7 +764,7 @@
     gap: 8px;
     max-width: min(92vw, 440px);
     padding: 11px 18px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     background: #23262d;
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: #fff;
@@ -805,7 +808,7 @@
   }
   & .r-hero-kpi {
     padding: 11px 13px;
-    border-radius: 11px;
+    border-radius: var(--r-radius-card);
     background: rgba(14, 15, 19, 0.58);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(8px);
@@ -876,7 +879,7 @@
     align-items: center;
     gap: 5px;
     padding: 5px 4px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     border: 1px solid transparent;
     color: #c7cbd4;
   }
@@ -963,7 +966,7 @@
     flex-direction: column;
     gap: 3px;
     padding: 8px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     color: var(--r-text);
@@ -982,7 +985,7 @@
   & .r-recent-drop-art {
     position: relative;
     height: 52px;
-    border-radius: 7px;
+    border-radius: var(--r-radius-control);
     background: var(--r-surface-2);
     display: grid;
     place-items: center;
@@ -1029,7 +1032,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 14px 16px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
   }
@@ -1055,7 +1058,7 @@
     gap: 10px;
     flex-wrap: wrap;
     padding: 12px 14px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     font-size: 12.5px;
@@ -1079,7 +1082,7 @@
     gap: 10px;
     width: 100%;
     padding: 10px 12px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     color: var(--r-text);
@@ -1118,7 +1121,7 @@
     justify-content: center;
     gap: 3px;
     padding: 5px 6px 4px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-card);
     background: rgba(18, 19, 22, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.10);
     backdrop-filter: blur(6px);
@@ -1192,7 +1195,7 @@
     flex-direction: column;
     gap: 5px;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     min-width: 0;
@@ -1206,7 +1209,7 @@
   & .r-droplog-art {
     position: relative;
     height: 84px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-card);
     background: var(--r-surface-2);
     display: grid;
     place-items: center;
@@ -1248,7 +1251,7 @@
   }
   & .r-metric {
     padding: 12px 13px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     min-width: 0;
@@ -1286,7 +1289,7 @@
     flex-direction: column;
     gap: 5px;
     padding: 8px 10px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     text-align: left;
@@ -1311,7 +1314,7 @@
     align-items: center;
     gap: 4px;
     padding: 1px 7px;
-    border-radius: 6px;
+    border-radius: var(--r-radius-badge);
     font-size: 11px;
     font-weight: 600;
     line-height: 1.55;
@@ -1363,7 +1366,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    border-radius: 11px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     padding-right: 8px;
@@ -1403,7 +1406,7 @@
   & .r-thumb {
     width: 76px;
     height: 46px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-card);
     overflow: hidden;
     position: relative;
     flex: none;
@@ -1515,7 +1518,7 @@
     --r-surface-2: rgba(255, 255, 255, 0.08);
     position: relative;
     isolation: isolate;
-    border-radius: 14px;
+    border-radius: var(--r-radius);
     overflow: hidden;
     border: 1px solid var(--r-line-strong);
     background: linear-gradient(135deg, #1d222c, #283040);
@@ -1576,7 +1579,7 @@
   }
   & .r-map-top .r-segments {
     padding: 3px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     background: rgba(10, 11, 14, 0.64);
     border-color: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(6px);
@@ -1585,7 +1588,7 @@
   & .r-map-top .r-segments button {
     min-height: 24px;
     padding: 0 9px;
-    border-radius: 5px;
+    border-radius: var(--r-radius-badge);
     font-size: 12px;
   }
   & .r-map-body {
@@ -1626,7 +1629,7 @@
     grid-auto-columns: minmax(0, 1fr);
     gap: 2px;
     padding: 7px 6px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-card);
     background: rgba(8, 10, 14, 0.54);
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(6px);
@@ -1660,7 +1663,7 @@
   & .r-map-match-row {
     width: 100%;
     padding: 6px 9px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     color: var(--r-text);
@@ -1720,7 +1723,7 @@
     align-items: center;
     gap: 14px;
     padding: 11px 10px;
-    border-radius: 9px;
+    border-radius: var(--r-radius-card);
     text-align: right;
     font-size: 13px;
   }
@@ -1783,7 +1786,7 @@
     align-items: center;
     gap: 2px;
     padding: 8px 4px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     color: var(--r-text-2);
@@ -1812,7 +1815,7 @@
     gap: 10px;
     width: 100%;
     padding: 0 10px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     border: 0;
     background: transparent;
     color: inherit;
@@ -1853,7 +1856,7 @@
   & .r-tl-art {
     width: 60px;
     height: 36px;
-    border-radius: 7px;
+    border-radius: var(--r-radius-control);
     overflow: hidden;
     position: relative;
     display: grid;
@@ -1872,7 +1875,7 @@
     gap: 8px;
     min-height: 40px;
     padding: 4px 11px 4px 5px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     color: var(--r-text);
@@ -1887,7 +1890,7 @@
   & .r-gear-icon {
     width: 34px;
     height: 34px;
-    border-radius: 7px;
+    border-radius: var(--r-radius-control);
     position: relative;
     overflow: hidden;
     display: grid;
@@ -1902,7 +1905,7 @@
     place-items: center;
     width: 100%;
     height: 112px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), transparent 72%), var(--r-inset);
     border: 1px solid var(--r-line);
     overflow: hidden;
@@ -1918,7 +1921,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 10px;
-    border-radius: 10px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
   }
@@ -1931,7 +1934,7 @@
   & .r-socket {
     width: 38px;
     height: 38px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-card);
     position: relative;
     overflow: hidden;
     display: grid;
@@ -1986,7 +1989,7 @@
   }
   & .r-fold {
     display: block;
-    border-radius: 9px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-line);
     transition: border-color 150ms ease;
@@ -2094,7 +2097,7 @@
   & .r-swatch {
     min-height: 32px;
     padding: 0 11px;
-    border-radius: 8px;
+    border-radius: var(--r-radius-control);
     font-size: 12.5px;
     background: var(--r-inset);
     border-color: var(--r-line);
@@ -2116,7 +2119,7 @@
     position: relative;
     min-height: 164px;
     padding: 24px;
-    border-radius: 12px;
+    border-radius: var(--r-radius);
     border: 1.5px dashed rgba(255, 255, 255, 0.22);
     background: var(--r-inset);
     color: var(--r-accent);
@@ -2159,7 +2162,7 @@
     width: 100%;
     max-width: 432px;
     padding: 26px 26px 20px;
-    border-radius: 16px;
+    border-radius: var(--r-radius);
     background: var(--r-surface);
     border: 1px solid var(--r-line-strong);
     display: flex;
@@ -2222,7 +2225,7 @@
     right: 6px;
     width: 28px;
     height: 28px;
-    border-radius: 6px;
+    border-radius: var(--r-radius-control);
     display: grid;
     place-items: center;
     color: var(--r-muted);
@@ -2256,7 +2259,7 @@
     margin: auto;
     width: min(760px, 94vw / var(--r-scale, 1));
     max-height: calc(90dvh / var(--r-scale, 1));
-    border-radius: 18px;
+    border-radius: var(--r-radius);
     color: var(--r-text);
     padding: 0;
     background: #17181c;
@@ -2306,7 +2309,7 @@
   & .r-detail-banner h3 { margin: 0; font-size: 24px; font-weight: 750; color: #fff; line-height: 1.25; }
   & .r-formula-box {
     padding: 14px 16px;
-    border-radius: 11px;
+    border-radius: var(--r-radius-card);
     background: var(--r-inset);
     border: 1px solid var(--r-accent-border);
     display: flex;
@@ -2386,7 +2389,7 @@ body:has(.r-dialog[open]) { overflow: hidden; }
 }
 @container records (width < 560px) {
   .records { --r-gap: 12px; }
-  .records .r-card, .records .r-hero { padding: 14px 15px; border-radius: 12px; }
+  .records .r-card, .records .r-hero { padding: 14px 15px; border-radius: var(--r-radius); }
   .records .r-brand h1 { font-size: 18px; }
   .records .r-account-region, .records .r-account-level { display: none; }
   .records .r-map-card { min-height: 226px; }
