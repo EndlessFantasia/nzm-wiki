@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Check, CheckCheck, Circle, ExternalLink, Gem, Layers3, ListChecks, MapPinned, Plus, RotateCcw,
+  Check, CheckCheck, Circle, ExternalLink, Gem, Layers3, ListChecks, MapPinned, Plus,
   Search, Trash2,
 } from "lucide-react";
 import {
@@ -25,14 +25,20 @@ function MapMasteryCard({
   entry,
   difficultyColumns,
   showHuntScore,
+  flipped,
+  backTab,
+  onFlipChange,
+  onBackTabChange,
 }: {
   entry: MapEntryStat;
   difficultyColumns: readonly string[];
   showHuntScore: boolean;
+  flipped: boolean;
+  backTab: string;
+  onFlipChange: (next: boolean) => void;
+  onBackTabChange: (tab: string) => void;
 }) {
   const { account, openMatch, library, online, extrasState, refreshCollections } = usePanel();
-  const [flipped, setFlipped] = useState(false);
-  const [backTab, setBackTab] = useState("难度统计");
 
   const countByDiff = useMemo(() => {
     const map = new Map<string, number>();
@@ -52,15 +58,23 @@ function MapMasteryCard({
   const canFlip = hasMatches || totalDrops > 0 || online;
 
   function openBack() {
-    setBackTab(totalDrops > 0 ? "收集品" : "难度统计");
-    setFlipped(true);
+    onBackTabChange(totalDrops > 0 ? "收集品" : "难度统计");
+    onFlipChange(true);
+  }
+
+  function closeBack() {
+    onFlipChange(false);
   }
 
   return (
-    <article className="r-map-card" data-empty={(!hasMatches && totalDrops === 0) || undefined}>
+    <article
+      className="r-map-card"
+      data-empty={(!hasMatches && totalDrops === 0) || undefined}
+      data-flipped={flipped || undefined}
+    >
+      {art && <Picture path={art} sizes="(max-width: 760px) 100vw, 540px" />}
       {!flipped ? (
-        <div className="r-map-front">
-          {art && <Picture path={art} sizes="(max-width: 760px) 100vw, 540px" />}
+        <div key="front" className="r-map-front">
 
           <div className="r-map-head">
             <div>
@@ -148,92 +162,110 @@ function MapMasteryCard({
           </div>
         </div>
       ) : (
-        <div className="r-map-back">
+        <div key="back" className="r-map-back">
           <div className="r-between">
-            <div className="r-wrap">
-              <strong style={{ fontSize: 15 }}>{entry.name}</strong>
-              {totalDrops > 0 && (
-                <span className="r-badge r-mono" data-tone={graduated ? "win" : "accent"}>
-                  收集 {ownedDrops} / {totalDrops}
+            <h4 className="r-map-back-title">{entry.name}</h4>
+            <Segments label="地图明细视角" items={["收集品", "难度统计", "近期对局"]} value={backTab} set={onBackTabChange} />
+          </div>
+
+          <div className="r-map-back-body">
+            {backTab === "收集品" ? (
+              <MapDropsGrid
+                drops={drops}
+                loaded={Boolean(account.extras?.collectionsLoaded)}
+                loading={extrasState.collectionsLoading}
+                error={extrasState.collectionsError}
+                online={online}
+                onRefresh={refreshCollections}
+              />
+            ) : backTab === "难度统计" ? (
+              <div>
+                {server && <p className="r-note">官方通关 {server.clears} 次 · {Object.entries(server.counts).map(([k, n]) => `${k} ${n}`).join(" / ") || "暂无难度明细"}</p>}
+                <small>{entry.total ? "本地胜负与用时" : "本地暂无对局明细"}</small>
+                {entry.byDifficulty.map((item) => (
+                  <div className="r-item" key={item.name} style={{ padding: "8px 2px" }}>
+                    <span style={{ minWidth: 56, fontWeight: 600 }}>{item.name}</span>
+                    <small className="r-mono">
+                      {item.wins} 胜 {item.losses} 负 · 最快 {item.fastest}
+                    </small>
+                    <span className="r-mono" style={{ fontSize: 12.5, color: "var(--r-accent)" }}>
+                      均分 {amount(item.avgScore, library.prefs.compactScores)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="r-stack-sm" style={{ gap: 6 }}>
+                {!entry.matches.length && <small>暂无本地记录</small>}
+                {entry.matches.slice(0, 3).map((m) => (
+                  <button
+                    type="button"
+                    key={m.roomId}
+                    onClick={() => openMatch(m)}
+                    className="r-between"
+                    style={{
+                      width: "100%",
+                      padding: "8px 10px",
+                      borderRadius: 9,
+                      background: "var(--r-inset)",
+                      border: "1px solid var(--r-line)",
+                      color: "var(--r-text)",
+                      textAlign: "left",
+                    }}
+                  >
+                    <span>
+                      <b style={{ fontSize: 13 }}>{difficulty(m)}</b>
+                      <small className="r-mono">
+                        {dateTime(m.eventTimeUnix)} · {duration(m.durationSec)}
+                      </small>
+                    </span>
+                    <span className="r-row">
+                      <span
+                        className="r-badge"
+                        data-tone={m.result === "WIN" ? "win" : m.result === "LOSS" ? "loss" : "unfinished"}
+                      >
+                        {matchOutcomeLabel(m)}
+                      </span>
+                      <span className="r-mono" style={{ fontSize: 12.5 }}>
+                        {amount(m.score, library.prefs.compactScores)}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="r-between r-map-back-foot">
+            <span className="r-row" style={{ gap: 6, color: "#d5d9e2" }}>
+              {totalDrops > 0 ? (
+                <>
+                  <span>
+                    核心收集{" "}
+                    <b className="r-mono" style={{ color: graduated ? "var(--r-win)" : "var(--r-accent)" }}>
+                      {ownedDrops} / {totalDrops}
+                    </b>
+                  </span>
+                  {graduated && <span className="r-badge" data-tone="win">已毕业</span>}
+                  {server?.clears ? (
+                    <span style={{ color: "#a7acb8" }}>· {server.clears} 通关</span>
+                  ) : (
+                    entry.total > 0 && <span style={{ color: "#a7acb8" }}>· {entry.total} 场</span>
+                  )}
+                </>
+              ) : (
+                <span>
+                  本地 {entry.total} 场 · 通关率{" "}
+                  <b className="r-mono" style={{ color: highRate ? "var(--r-win)" : "var(--r-accent)" }}>
+                    {entry.winRateText}
+                  </b>
                 </span>
               )}
-              <span className="r-badge">
-                {entry.total} 场 · {entry.winRateText}
-              </span>
-            </div>
-            <button type="button" className="r-ghost" onClick={() => setFlipped(false)}>
-              <RotateCcw size={13} />
+            </span>
+            <button type="button" className="r-more" onClick={closeBack}>
               返回封面
             </button>
           </div>
-
-          <Segments label="地图明细视角" items={["收集品", "难度统计", "近期对局"]} value={backTab} set={setBackTab} />
-
-          {backTab === "收集品" ? (
-            <MapDropsGrid
-              drops={drops}
-              loaded={Boolean(account.extras?.collectionsLoaded)}
-              loading={extrasState.collectionsLoading}
-              error={extrasState.collectionsError}
-              online={online}
-              onRefresh={refreshCollections}
-            />
-          ) : backTab === "难度统计" ? (
-            <div>
-              {server && <p className="r-note">官方通关 {server.clears} 次 · {Object.entries(server.counts).map(([k, n]) => `${k} ${n}`).join(" / ") || "暂无难度明细"}</p>}
-              <small>{entry.total ? "本地胜负与用时" : "本地暂无对局明细"}</small>
-              {entry.byDifficulty.map((item) => (
-                <div className="r-item" key={item.name} style={{ padding: "8px 2px" }}>
-                  <span style={{ minWidth: 56, fontWeight: 600 }}>{item.name}</span>
-                  <small className="r-mono">
-                    {item.wins} 胜 {item.losses} 负 · 最快 {item.fastest}
-                  </small>
-                  <span className="r-mono" style={{ fontSize: 12.5, color: "var(--r-accent)" }}>
-                    均分 {amount(item.avgScore, library.prefs.compactScores)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="r-stack-sm" style={{ gap: 6 }}>
-              {!entry.matches.length && <small>暂无本地记录</small>}
-              {entry.matches.slice(0, 3).map((m) => (
-                <button
-                  type="button"
-                  key={m.roomId}
-                  onClick={() => openMatch(m)}
-                  className="r-between"
-                  style={{
-                    width: "100%",
-                    padding: "8px 10px",
-                    borderRadius: 9,
-                    background: "var(--r-inset)",
-                    border: "1px solid var(--r-line)",
-                    color: "var(--r-text)",
-                    textAlign: "left",
-                  }}
-                >
-                  <span>
-                    <b style={{ fontSize: 13 }}>{difficulty(m)}</b>
-                    <small className="r-mono">
-                      {dateTime(m.eventTimeUnix)} · {duration(m.durationSec)}
-                    </small>
-                  </span>
-                  <span className="r-row">
-                    <span
-                      className="r-badge"
-                      data-tone={m.result === "WIN" ? "win" : m.result === "LOSS" ? "loss" : "unfinished"}
-                    >
-                      {matchOutcomeLabel(m)}
-                    </span>
-                    <span className="r-mono" style={{ fontSize: 12.5 }}>
-                      {amount(m.score, library.prefs.compactScores)}
-                    </span>
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       )}
     </article>
@@ -243,7 +275,15 @@ function MapMasteryCard({
 export function MapCatalog() {
   const { account, library, setPrefs, officialError } = usePanel();
   const [modeLabel, setModeLabel] = useState("僵尸猎场");
-  const [hideZero, setHideZero] = useState(false);
+  const [showAllDrops, setShowAllDrops] = useState(false);
+  const [flipOverrides, setFlipOverrides] = useState<Record<number, boolean>>({});
+  const [tabOverrides, setTabOverrides] = useState<Record<number, string>>({});
+
+  function toggleAllDrops() {
+    setShowAllDrops((v) => !v);
+    setFlipOverrides({});
+    setTabOverrides({});
+  }
 
   const modeKey = MAP_MODES.find((item) => item.label === modeLabel)?.key ?? "HUNT";
   const selectedSeasons = library.prefs.mapSeasons[modeKey] ?? null;
@@ -256,8 +296,8 @@ export function MapCatalog() {
   const seasonDefs = seasonDefsForMode(modeKey);
 
   const baseDistribution = useMemo(
-    () => buildSeasonMapDistribution(modeKey, account.matches, seasonDefs.length ? selectedSeasons : null, hideZero, account.official?.maps),
-    [modeKey, account.matches, account.official, seasonDefs.length, selectedSeasons, hideZero],
+    () => buildSeasonMapDistribution(modeKey, account.matches, seasonDefs.length ? selectedSeasons : null, false, account.official?.maps),
+    [modeKey, account.matches, account.official, seasonDefs.length, selectedSeasons],
   );
   const { difficultyColumns } = baseDistribution;
   const sections = useMemo(
@@ -287,7 +327,6 @@ export function MapCatalog() {
   );
   const maps = sections.flatMap(section => section.entries);
   const totalHuntScore = maps.reduce((sum, entry) => sum + entry.huntScore, 0);
-  const officialCount = maps.filter(e => e.official).length;
   const clears = maps.reduce((sum, e) => sum + (e.official?.clears ?? e.wins), 0);
 
   function toggleSeason(key: string) {
@@ -354,19 +393,19 @@ export function MapCatalog() {
             <button
               type="button"
               className="r-chip"
+              aria-pressed={showAllDrops}
+              onClick={toggleAllDrops}
+            >
+              收集视图
+            </button>
+            <button
+              type="button"
+              className="r-chip"
               aria-pressed={hideCompleted}
               onClick={() => void setPrefs({ hideCompletedMaps: !hideCompleted })}
             >
               仅看未毕业
               {graduatedCount > 0 && <span className="r-mono">({graduatedCount})</span>}
-            </button>
-            <button
-              type="button"
-              className="r-chip"
-              aria-pressed={hideZero}
-              onClick={() => setHideZero((v) => !v)}
-            >
-              {hideZero ? "已隐藏 0 场地图" : "隐藏 0 场地图"}
             </button>
           </div>
         </div>
@@ -392,7 +431,7 @@ export function MapCatalog() {
             { label: "本地时长", value: duration(stats.seconds), sub: `MVP ${stats.mvp} 次` },
           ]}
         />
-        <p className="r-note">{officialCount ? `${officialCount} 张图使用官方累计通关次数，未返回的地图按本地记录计算。${account.official ? dateTime(account.official.at) : ""}` : "当前按本地战绩统计。"} {officialError}</p>
+        {officialError && <p className="r-note">{officialError}</p>}
       </section>
 
       {sections.length > 0 ? (
@@ -405,14 +444,25 @@ export function MapCatalog() {
               </div>
             )}
             <div className="r-map-grid">
-              {section.entries.map((entry) => (
-                <MapMasteryCard
-                  key={entry.mapId}
-                  entry={entry}
-                  difficultyColumns={difficultyColumns}
-                  showHuntScore={modeKey === "HUNT"}
-                />
-              ))}
+              {section.entries.map((entry) => {
+                const defaultTab = (collections?.[String(entry.mapId)]?.length ?? 0) > 0 ? "收集品" : "难度统计";
+                return (
+                  <MapMasteryCard
+                    key={entry.mapId}
+                    entry={entry}
+                    difficultyColumns={difficultyColumns}
+                    showHuntScore={modeKey === "HUNT"}
+                    flipped={flipOverrides[entry.mapId] ?? showAllDrops}
+                    backTab={tabOverrides[entry.mapId] ?? (showAllDrops ? "收集品" : defaultTab)}
+                    onFlipChange={(next) =>
+                      setFlipOverrides((prev) => ({ ...prev, [entry.mapId]: next }))
+                    }
+                    onBackTabChange={(tab) =>
+                      setTabOverrides((prev) => ({ ...prev, [entry.mapId]: tab }))
+                    }
+                  />
+                );
+              })}
             </div>
           </section>
         ))
