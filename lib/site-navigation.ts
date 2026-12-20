@@ -8,8 +8,8 @@ export type SiteNavItemId =
   | "enemies"
   | "tower-defense"
   | "overlimit"
-  | "lighthouse"
   | "origin"
+  | "lighthouse"
   | "survival"
   | "records"
   | "season-talents"
@@ -46,6 +46,15 @@ export const SITE_NAVIGATION_CHANGE_EVENT =
 
 const activePreview = getActivePreview();
 
+export const SITE_NAV_FEATURED_ITEMS: readonly SiteNavItem[] = [
+  ...(currentReleasePage
+    ? [{ id: "release" as const, label: currentReleasePage.label, href: currentReleasePage.href }]
+    : []),
+  ...(activePreview
+    ? [{ id: "preview" as const, label: activePreview.label, href: "/preview" }]
+    : []),
+];
+
 export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
   {
     id: "catalogs",
@@ -66,8 +75,8 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
         href: "/tower-defense",
       },
       { id: "overlimit", label: "超限图鉴", href: "/overlimit" },
-      { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse" },
       { id: "origin", label: "原点图鉴", href: "/origin" },
+      { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse" },
       { id: "survival", label: "生存战图鉴", href: "/survival" },
     ],
   },
@@ -75,10 +84,6 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
     id: "guides",
     label: "攻略资料",
     items: [
-      ...(currentReleasePage ? [{ id: "release" as const, label: currentReleasePage.label, href: currentReleasePage.href }] : []),
-      ...(activePreview
-        ? [{ id: "preview" as const, label: activePreview.label, href: "/preview" }]
-        : []),
       {
         id: "multiplier",
         label: "游戏乘区",
@@ -103,7 +108,7 @@ export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
   },
   {
     id: "tools",
-    label: "玩家工具",
+    label: "工具",
     items: [{ id: "records", label: "战绩面板", href: "/records" }],
   },
 ];
@@ -140,6 +145,15 @@ function isPath(pathname: string, root: string): boolean {
 }
 
 function resolveItem(id: SiteNavItemId): ResolvedSiteNavigation {
+  const featured = SITE_NAV_FEATURED_ITEMS.find((candidate) => candidate.id === id);
+  if (featured) {
+    return {
+      activeItemId: id,
+      sectionLabel: null,
+      itemLabel: featured.label,
+    };
+  }
+
   const section = SITE_NAV_SECTIONS.find((candidate) =>
     candidate.items.some((item) => item.id === id),
   );
