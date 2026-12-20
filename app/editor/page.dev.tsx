@@ -27,7 +27,7 @@ export default function EditorPage() {
             href="/editor/builds"
             className="group flex min-h-20 items-center gap-4 border-b border-line-subtle px-2 py-4 text-left transition-colors hover:border-[#d1ac69]/45 hover:bg-surface-2/60 focus-visible:underline focus-visible:decoration-[#d1ac69] focus-visible:decoration-2 focus-visible:underline-offset-4 focus-visible:outline-none sm:px-4"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-[#d1ac69]/10 text-[#d1ac69]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-[#d1ac69]/10 text-[#d1ac69]">
               <BookOpenText className="h-6 w-6" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">

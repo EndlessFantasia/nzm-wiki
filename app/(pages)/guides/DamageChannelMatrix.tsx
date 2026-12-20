@@ -114,7 +114,7 @@ function ChannelDetail({ channel }: { channel: ModifierType }) {
     <aside
       aria-live="polite"
       aria-label={`${channel.label}详情`}
-      className="overflow-hidden rounded-lg border border-line-strong bg-surface-2"
+      className="overflow-hidden rounded-card border border-line-strong bg-surface-2"
     >
       <header className="border-b border-line px-4 py-3">
         <div className="flex items-start justify-between gap-4">
@@ -140,7 +140,7 @@ function ChannelDetail({ channel }: { channel: ModifierType }) {
             {channel.attributeFields.map((field) => (
               <div
                 key={field}
-                className="rounded-md border border-line bg-surface-3/50 px-2.5 py-2 font-mono text-[11px] leading-5 text-foreground-secondary"
+                className="rounded-control border border-line bg-surface-3/50 px-2.5 py-2 font-mono text-[11px] leading-5 text-foreground-secondary"
               >
                 <AttributeFieldName name={field} />
               </div>
@@ -172,7 +172,7 @@ function DesktopMatrix({
   onSelectChannel: (channelId: string) => void;
 }) {
   return (
-    <div className="hidden overflow-x-auto rounded-lg border border-line-strong lg:block">
+    <div className="hidden overflow-x-auto rounded-card border border-line-strong lg:block">
       <table className="w-full min-w-[820px] table-fixed border-collapse text-sm">
         <caption className="sr-only">增幅通道对各类伤害的适用范围</caption>
         <colgroup>
@@ -259,7 +259,7 @@ function MobileMatrix({
         return (
           <li
             key={channel.id}
-            className={`overflow-hidden rounded-lg border ${
+            className={`overflow-hidden rounded-card border ${
               selected
                 ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)]"
                 : "border-line bg-surface-1"
@@ -381,7 +381,7 @@ export function DamageChannelMatrix() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => selectGroup(id)}
-                className={`min-h-11 cursor-pointer touch-manipulation rounded-md border px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-9 xl:py-1.5 ${
+                className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-9 xl:py-1.5 ${
                   active
                     ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                     : "border-line bg-surface-2/80 text-foreground-secondary hover:border-line-active hover:text-foreground"

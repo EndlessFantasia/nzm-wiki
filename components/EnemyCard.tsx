@@ -77,7 +77,7 @@ export function EnemyCard({ enemy }: { enemy: Enemy }) {
       className="group block no-underline"
     >
       <div
-        className={`not-prose relative flex h-32 w-full overflow-hidden rounded border ${style.border} ${style.bg} transition-all duration-300 ${style.hoverBorder} ${style.hoverBg} ${style.hoverShadow}`}
+        className={`not-prose relative flex h-32 w-full overflow-hidden rounded-card border ${style.border} ${style.bg} transition-all duration-300 ${style.hoverBorder} ${style.hoverBg} ${style.hoverShadow}`}
       >
         {/* 左侧图片区域 */}
         <div className={`w-32 shrink-0 border-r ${style.divider} bg-surface-inset/50`}>
@@ -114,7 +114,7 @@ export function EnemyCard({ enemy }: { enemy: Enemy }) {
             {mapLabel && (
               <span
                 title={mapLabel}
-                className={`max-w-24 shrink truncate self-center rounded border border-[#d1ac69]/20 bg-[#d1ac69]/10 px-1.5 py-0.5 text-[10px] ${style.text} opacity-70`}
+                className={`max-w-24 shrink truncate self-center rounded-badge border border-[#d1ac69]/20 bg-[#d1ac69]/10 px-1.5 py-0.5 text-[10px] ${style.text} opacity-70`}
               >
                 {mapLabel}
               </span>
@@ -201,7 +201,7 @@ export function EnemyDetailCard({ enemy }: { enemy: Enemy }) {
 
   return (
     <div
-      className={`not-prose relative overflow-hidden rounded-lg border ${style.border} ${style.bg} p-6 shadow-sm`}
+      className={`not-prose relative overflow-hidden rounded-panel border ${style.border} ${style.bg} p-6 shadow-sm`}
     >
       <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start">
         <div className="flex-1 space-y-4">
@@ -262,7 +262,7 @@ export function EnemyDetailCard({ enemy }: { enemy: Enemy }) {
         {/* 右侧图片区 */}
         <div className="flex shrink-0 justify-center self-start sm:justify-end sm:self-start">
           <div
-            className={`relative h-48 w-48 shrink-0 overflow-hidden rounded border ${style.divider} bg-surface-inset/50 sm:h-56 sm:w-56`}
+            className={`relative h-48 w-48 shrink-0 overflow-hidden rounded-card border ${style.divider} bg-surface-inset/50 sm:h-56 sm:w-56`}
           >
             <EnemyImage
               imageName={enemy.slug}

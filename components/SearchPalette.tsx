@@ -219,7 +219,7 @@ export function SearchPalette() {
       <div
         role="dialog"
         aria-label="搜索资料"
-        className="palette-panel relative flex max-h-[85dvh] w-full min-w-0 max-w-xl flex-col overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl sm:max-h-[76dvh]"
+        className="palette-panel relative flex max-h-[85dvh] w-full min-w-0 max-w-xl flex-col overflow-hidden rounded-panel border border-line bg-surface-2 shadow-2xl sm:max-h-[76dvh]"
       >
         <div className="flex shrink-0 items-center gap-2 border-b border-line-subtle px-3 py-2 sm:gap-3 sm:px-4">
           <Search aria-hidden="true" className="size-5 shrink-0 text-foreground-muted" />
@@ -243,7 +243,7 @@ export function SearchPalette() {
             <button
               aria-label="清空输入"
               onClick={() => { changeQuery(""); inputRef.current?.focus(); }}
-              className="flex size-8 shrink-0 items-center justify-center rounded text-foreground-muted outline-none hover:text-foreground-strong focus-visible:bg-surface-active"
+              className="flex size-8 shrink-0 items-center justify-center rounded-control text-foreground-muted outline-none hover:text-foreground-strong focus-visible:bg-surface-active"
             >
               <X className="size-4" />
             </button>
@@ -251,7 +251,7 @@ export function SearchPalette() {
           <button
             aria-label="关闭搜索"
             onClick={() => setIsOpen(false)}
-            className="shrink-0 rounded px-2 py-1.5 text-sm text-foreground-muted outline-none hover:text-foreground-strong focus-visible:underline sm:bg-surface-3 sm:text-xs"
+            className="shrink-0 rounded-control px-2 py-1.5 text-sm text-foreground-muted outline-none hover:text-foreground-strong focus-visible:underline sm:bg-surface-3 sm:text-xs"
           >
             <span className="sm:hidden">取消</span>
             <span className="hidden sm:inline">Esc</span>
@@ -270,7 +270,7 @@ export function SearchPalette() {
                   resetSelection();
                   inputRef.current?.focus();
                 }}
-                className="max-w-[55vw] appearance-none rounded-md border border-line bg-surface-3 py-2 pr-8 pl-3 text-foreground-secondary outline-none hover:border-line-active focus-visible:underline"
+                className="max-w-[55vw] appearance-none rounded-control border border-line bg-surface-3 py-2 pr-8 pl-3 text-foreground-secondary outline-none hover:border-line-active focus-visible:underline"
               >
                 <option value="">全部分类 ({matches.length})</option>
                 {Array.from(counts, ([name, count]) => (
@@ -299,7 +299,7 @@ export function SearchPalette() {
                   <button
                     key={value}
                     onClick={() => { changeQuery(value); inputRef.current?.focus(); }}
-                    className="max-w-full truncate rounded-md bg-surface-3 px-3 py-2 text-xs text-foreground-secondary outline-none hover:bg-surface-hover focus-visible:underline"
+                    className="max-w-full truncate rounded-control bg-surface-3 px-3 py-2 text-xs text-foreground-secondary outline-none hover:bg-surface-hover focus-visible:underline"
                   >
                     {value}
                   </button>
@@ -340,7 +340,7 @@ export function SearchPalette() {
                   tabIndex={-1}
                   data-index={i}
                   onClick={() => navigateTo(item)}
-                  className={`flex w-full min-w-0 items-center gap-2 rounded-lg px-2.5 py-3 text-left text-sm outline-none transition-colors focus-visible:underline sm:px-3 ${
+                  className={`flex w-full min-w-0 items-center gap-2 rounded-control px-2.5 py-3 text-left text-sm outline-none transition-colors focus-visible:underline sm:px-3 ${
                     i === selectedIndex
                       ? "bg-surface-3 text-foreground-strong"
                       : "text-foreground-secondary hover:bg-surface-3/60 hover:text-foreground-strong"
@@ -365,7 +365,7 @@ export function SearchPalette() {
           {limit < results.length && (
             <button
               onClick={() => setLimit(limit + PAGE_SIZE)}
-              className="w-full rounded-lg py-3 text-sm text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:underline"
+              className="w-full rounded-control py-3 text-sm text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:underline"
             >
               显示更多（{limit} / {results.length}）
             </button>

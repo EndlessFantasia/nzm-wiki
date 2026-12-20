@@ -125,7 +125,7 @@ function BondDisplay({
               return (
                 <span
                   key={bond}
-                  className="inline-flex min-h-7 items-center gap-1 rounded border px-2 py-1 text-xs font-medium"
+                  className="inline-flex min-h-7 items-center gap-1 rounded-badge border px-2 py-1 text-xs font-medium"
                   style={getOverlimitBondSurfaceStyle(bond)}
                 >
                   <OverlimitBondIcon name={bond} />
@@ -151,7 +151,7 @@ function BondDisplay({
               return (
                 <div
                   key={bond}
-                  className={`flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1 rounded border px-1.5 py-2 text-center transition-[opacity,transform] duration-200 motion-reduce:transition-none ${compact ? "lg:px-0.5" : ""} ${
+                  className={`flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1 rounded-badge border px-1.5 py-2 text-center transition-[opacity,transform] duration-200 motion-reduce:transition-none ${compact ? "lg:px-0.5" : ""} ${
                     active
                       ? "shadow-sm"
                       : "border-zinc-800 text-zinc-500"
@@ -203,7 +203,7 @@ function BondSearchButton({
       onClick={() => onSearchBonds(map.activeBonds)}
       aria-label={`检索${map.name}的上架羁绊`}
       title={`检索${map.name}的上架羁绊`}
-      className={`z-20 flex h-7 min-w-16 shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-1 rounded border border-zinc-600 bg-zinc-950/80 px-2 text-zinc-200 shadow-sm backdrop-blur-sm transition-[right,color,background-color,border-color] duration-300 ease-out motion-reduce:transition-none before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] hover:border-zinc-400 hover:bg-zinc-800 hover:text-white outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+      className={`z-20 flex h-7 min-w-16 shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-1 rounded-control border border-zinc-600 bg-zinc-950/80 px-2 text-zinc-200 shadow-sm backdrop-blur-sm transition-[right,color,background-color,border-color] duration-300 ease-out motion-reduce:transition-none before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] hover:border-zinc-400 hover:bg-zinc-800 hover:text-white outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
         variant === "schedule"
           ? "absolute right-2 top-4 md:right-[calc(50%+0.5rem)]"
           : "absolute right-2 top-2"
@@ -227,7 +227,7 @@ function CurrentMapCard({
   onSearchBonds: (activeBonds: OverlimitBondName[]) => void;
 }) {
   return (
-    <article className="relative isolate overflow-hidden rounded-lg border border-line bg-zinc-900 p-4">
+    <article className="relative isolate overflow-hidden rounded-card border border-line bg-zinc-900 p-4">
       <MapBackdrop
         mapName={map.name}
         variant="current"
@@ -249,7 +249,7 @@ function CurrentMapCard({
 function PeriodStatus({ state }: { state: RotationPeriodState }) {
   return (
     <span
-      className={`inline-flex min-h-6 items-center rounded border px-2 py-0.5 text-xs font-medium ${
+      className={`inline-flex min-h-6 items-center rounded-badge border px-2 py-0.5 text-xs font-medium ${
         state === "current"
           ? "border-emerald-700/60 bg-emerald-950/50 text-emerald-300"
           : state === "past"
@@ -282,7 +282,7 @@ function SchedulePeriod({
   return (
     <section
       aria-labelledby={titleId}
-      className={`overflow-hidden rounded-lg border ${
+      className={`overflow-hidden rounded-card border ${
         state === "current"
           ? "border-emerald-800/80 bg-emerald-950/10"
           : "border-line-subtle bg-surface-2/50"
@@ -367,7 +367,7 @@ export function OverlimitMapRotation({
             </h2>
           </div>
           {timing.featuredPeriod && (
-            <p className="flex min-h-8 items-center gap-2 rounded border border-line bg-surface-2 px-3 py-1 text-sm text-foreground-secondary">
+            <p className="flex min-h-8 items-center gap-2 rounded-badge border border-line bg-surface-2 px-3 py-1 text-sm text-foreground-secondary">
               <Clock3 aria-hidden="true" className="h-4 w-4 text-foreground-subtle" />
               <span className="tabular-nums">
                 {formatRotationPeriod(timing.featuredPeriod)}
@@ -379,7 +379,7 @@ export function OverlimitMapRotation({
         {timing.phase === "loading" ? (
           <div
             aria-busy="true"
-            className="flex min-h-28 items-center justify-center rounded-lg border border-line-subtle bg-surface-2/50 text-sm text-foreground-subtle"
+            className="flex min-h-28 items-center justify-center rounded-card border border-line-subtle bg-surface-2/50 text-sm text-foreground-subtle"
           >
             正在识别当前档期
           </div>
@@ -396,7 +396,7 @@ export function OverlimitMapRotation({
             ))}
           </div>
         ) : (
-          <div className="flex min-h-28 items-center justify-center rounded-lg border border-line-subtle bg-surface-2/50 text-sm text-foreground-subtle">
+          <div className="flex min-h-28 items-center justify-center rounded-card border border-line-subtle bg-surface-2/50 text-sm text-foreground-subtle">
             本赛季排期已全部结束
           </div>
         )}
@@ -416,7 +416,7 @@ export function OverlimitMapRotation({
             aria-checked={showDetails}
             aria-expanded={showDetails}
             onClick={() => setShowDetails((visible) => !visible)}
-            className="group flex min-h-11 cursor-pointer touch-manipulation items-center gap-3 rounded-lg px-2.5 text-sm text-foreground-secondary transition-colors hover:bg-surface-3/70 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="group flex min-h-11 cursor-pointer touch-manipulation items-center gap-3 rounded-control px-2.5 text-sm text-foreground-secondary transition-colors hover:bg-surface-3/70 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             <span>显示详细轮换</span>
             <span

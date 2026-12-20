@@ -270,7 +270,7 @@ export function DamageSourcesOverview() {
   return (
     <section
       aria-labelledby="damage-source-module-heading"
-      className="overflow-hidden rounded-xl border border-line-strong bg-surface-2 shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
+      className="overflow-hidden rounded-panel border border-line-strong bg-surface-2 shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
     >
       <header className="border-b border-line bg-surface-1 px-4 py-3 sm:px-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -279,7 +279,7 @@ export function DamageSourcesOverview() {
               <h2 id="damage-source-module-heading" className="text-xl font-bold text-foreground">
                 伤害类型与增伤覆盖
               </h2>
-              <span className="rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200">
+              <span className="rounded-badge border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-200">
                 样式预览
               </span>
             </div>
@@ -305,10 +305,10 @@ export function DamageSourcesOverview() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="搜索插件或增伤效果"
-              className="min-h-11 w-full rounded-lg border border-line bg-surface-2 py-2 pl-10 pr-3 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)] md:min-h-10"
+              className="min-h-11 w-full rounded-control border border-line bg-surface-2 py-2 pl-10 pr-3 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)] md:min-h-10"
             />
           </label>
-          <div className="grid grid-cols-4 gap-1 rounded-lg border border-line bg-surface-2 p-1" role="group" aria-label="筛选条目类型">
+          <div className="grid grid-cols-4 gap-1 rounded-card border border-line bg-surface-2 p-1" role="group" aria-label="筛选条目类型">
             {([
               ["all", "全部"],
               ["plugin", "插件"],
@@ -322,7 +322,7 @@ export function DamageSourcesOverview() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setKindFilter(id)}
-                  className={`min-h-9 cursor-pointer rounded-md px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                  className={`min-h-9 cursor-pointer rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                     active
                       ? "bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)] shadow-[inset_0_0_0_1px_rgba(230,182,86,0.4)]"
                       : "text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -353,7 +353,7 @@ export function DamageSourcesOverview() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedTypeId(type.id)}
-                        className={`flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:w-full ${
+                        className={`flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-control border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:w-full ${
                           active
                             ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                             : "border-line bg-surface-2/80 text-foreground-secondary hover:border-line-active hover:bg-surface-3"
@@ -380,7 +380,7 @@ export function DamageSourcesOverview() {
               </div>
               <p className="mt-1 text-sm leading-5 text-foreground-muted">{selectedType.summary}</p>
             </div>
-            <dl className="grid grid-cols-2 divide-x divide-line overflow-hidden rounded-lg border border-line bg-surface-inset/50 text-center">
+            <dl className="grid grid-cols-2 divide-x divide-line overflow-hidden rounded-card border border-line bg-surface-inset/50 text-center">
               <div className="px-4 py-2">
                 <dt className="text-[10px] font-semibold text-foreground-subtle">当前条目</dt>
                 <dd className="mt-0.5 font-mono text-sm font-bold text-foreground">{visibleRows.length}</dd>
@@ -453,12 +453,12 @@ export function DamageSourcesOverview() {
             {visibleRows.map((row) => (
               <article
                 key={row.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-lg border border-line bg-surface-2/60 px-3 py-3"
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-card border border-line bg-surface-2/60 px-3 py-3"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h4 className="font-semibold text-foreground">{row.label}</h4>
-                    <span className="rounded-md border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-foreground-muted">{KIND_LABELS[row.kind]}</span>
+                    <span className="rounded-badge border border-line bg-surface-2 px-1.5 py-0.5 text-[10px] text-foreground-muted">{KIND_LABELS[row.kind]}</span>
                   </div>
                   <p className="mt-1 break-words font-mono text-[11px] leading-5 text-foreground-subtle">{row.entry}</p>
                 </div>

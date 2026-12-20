@@ -113,7 +113,7 @@ function Summary({ catalog }: { catalog: OverlimitLevelCatalogData }) {
   const mixedPoolProbabilities = getMixedPoolProbabilities(catalog);
 
   return (
-    <dl className="grid grid-cols-2 overflow-hidden rounded-lg border border-line bg-surface-2 lg:grid-cols-[28%_repeat(4,minmax(0,1fr))]">
+    <dl className="grid grid-cols-2 overflow-hidden rounded-card border border-line bg-surface-2 lg:grid-cols-[28%_repeat(4,minmax(0,1fr))]">
       <div className="col-span-2 border-b border-line p-4 lg:col-span-1 lg:border-b-0 lg:border-r">
         <dt className="text-xs font-medium text-foreground-subtle">必定进入四插池等级</dt>
         <dd className="mt-2 text-base font-semibold tabular-nums text-foreground">
@@ -174,7 +174,7 @@ function DesktopLevelTable({
   const guaranteedLevels = new Set(catalog.slot4.guaranteedLevels);
 
   return (
-    <div className="relative hidden rounded-lg border border-line md:block">
+    <div className="relative hidden rounded-card border border-line md:block">
       <table
         aria-describedby="level-probability-note"
         className="w-full table-fixed border-collapse text-sm"
@@ -239,7 +239,7 @@ function DesktopLevelTable({
                   {guaranteed ? (
                     <span className="inline-flex items-center justify-center gap-2 font-semibold text-[#e2c58d]">
                       100%
-                      <span className="rounded border border-[#d1ac69]/40 bg-[#d1ac69]/10 px-1.5 py-0.5 text-xs">
+                      <span className="rounded-badge border border-[#d1ac69]/40 bg-[#d1ac69]/10 px-1.5 py-0.5 text-xs">
                         必定
                       </span>
                     </span>
@@ -286,7 +286,7 @@ function MobileLevelList({
   const guaranteedLevels = new Set(catalog.slot4.guaranteedLevels);
 
   return (
-    <ol className="overflow-hidden rounded-lg border border-line md:hidden">
+    <ol className="overflow-hidden rounded-card border border-line md:hidden">
       {levels.map((level) => {
         const probabilities = getQualityProbabilities(level);
         const guaranteed = guaranteedLevels.has(level.level);
@@ -301,7 +301,7 @@ function MobileLevelList({
                 等级 {level.level}
               </h3>
               {guaranteed && (
-                <span className="rounded border border-[#d1ac69]/40 bg-[#d1ac69]/10 px-2 py-1 text-xs font-semibold text-[#e2c58d]">
+                <span className="rounded-badge border border-[#d1ac69]/40 bg-[#d1ac69]/10 px-2 py-1 text-xs font-semibold text-[#e2c58d]">
                   必定 4 插
                 </span>
               )}
@@ -363,7 +363,7 @@ function RerollCostTable({ costs }: { costs: OverlimitRerollCost[] }) {
         </h3>
         <p className="mt-1 text-sm text-foreground-subtle">连续相同费用按次数区间合并展示。</p>
       </div>
-      <div className="overflow-hidden rounded-lg border border-line">
+      <div className="overflow-hidden rounded-card border border-line">
         <table className="w-full text-sm">
           <caption className="sr-only">超限猎场各次重抽所需费用</caption>
           <thead className="bg-surface-3/80">

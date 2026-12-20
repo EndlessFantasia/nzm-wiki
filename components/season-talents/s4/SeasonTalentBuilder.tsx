@@ -302,7 +302,7 @@ function MutualPairCards({
       <span
         key={pair.id}
         aria-hidden="true"
-        className={`pointer-events-none absolute z-[5] h-[clamp(5rem,10.5vh,6.75rem)] w-[clamp(10rem,14vw,13.75rem)] -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#06131d] shadow-[0_8px_24px_rgba(0,0,0,.4)] ${
+        className={`pointer-events-none absolute z-[5] h-[clamp(5rem,10.5vh,6.75rem)] w-[clamp(10rem,14vw,13.75rem)] -translate-x-1/2 -translate-y-1/2 rounded-card border bg-[#06131d] shadow-[0_8px_24px_rgba(0,0,0,.4)] ${
           active
             ? "border-[color:var(--s4-accent)]"
             : "border-cyan-100/30"
@@ -593,7 +593,7 @@ export function S4SeasonTalentBuilder({
                       {[2, 3, 4, 5, 6].map((phase) => (
                         <div
                           key={phase}
-                          className="relative grid min-h-[5rem] items-center gap-2 rounded-lg border border-slate-700/35 bg-[#06131d]/45 px-1 py-1"
+                          className="relative grid min-h-[5rem] items-center gap-2 rounded-card border border-slate-700/35 bg-[#06131d]/45 px-1 py-1"
                           style={{ gridTemplateColumns: `repeat(${section.columns}, minmax(0, 1fr))` }}
                         >
                           <span className="absolute left-1 top-1 text-[0.6rem] text-slate-600">

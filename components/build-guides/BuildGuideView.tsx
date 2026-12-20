@@ -57,7 +57,7 @@ function PerkIcon({
   ) : (
     <span
       aria-hidden="true"
-      className={`flex ${className} shrink-0 items-center justify-center rounded border border-line bg-surface-inset/50 text-foreground-subtle`}
+      className={`flex ${className} shrink-0 items-center justify-center rounded-badge border border-line bg-surface-inset/50 text-foreground-subtle`}
     >
       ?
     </span>
@@ -167,22 +167,22 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
     <ul className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:max-w-none">
       {guides.map((guide) => (
         <li key={guide.slug}>
-          <article className="group relative flex min-h-full flex-col rounded-lg border border-line bg-surface-2/60 p-4 transition-colors duration-200 hover:border-[#d1ac69]/70 hover:bg-surface-2 motion-reduce:transition-none sm:p-5 lg:[zoom:0.66] 2xl:[zoom:0.9]">
+          <article className="group relative flex min-h-full flex-col rounded-card border border-line bg-surface-2/60 p-4 transition-colors duration-200 hover:border-[#d1ac69]/70 hover:bg-surface-2 motion-reduce:transition-none sm:p-5 lg:[zoom:0.66] 2xl:[zoom:0.9]">
             <Link
               href={`/builds/${encodeURIComponent(guide.slug)}`}
               aria-labelledby={`build-guide-title-${guide.slug}`}
-              className="peer absolute inset-0 z-0 cursor-pointer touch-manipulation rounded-lg focus-visible:outline-none"
+              className="peer absolute inset-0 z-0 cursor-pointer touch-manipulation rounded-card focus-visible:outline-none"
             />
             <div className="pointer-events-none relative z-10 flex items-start justify-between gap-4 peer-focus-visible:[&_h2]:underline peer-focus-visible:[&_h2]:decoration-2 peer-focus-visible:[&_h2]:underline-offset-4">
               <div className="min-w-0">
                 <div className="mb-2 flex flex-wrap gap-1.5">
-                  <span className="rounded border border-[#d1ac69]/35 bg-[#d1ac69]/10 px-2 py-0.5 text-xs font-semibold text-[#e2c38b]">
+                  <span className="rounded-badge border border-[#d1ac69]/35 bg-[#d1ac69]/10 px-2 py-0.5 text-xs font-semibold text-[#e2c38b]">
                     S3
                   </span>
                   {guide.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded border border-line bg-surface-3/80 px-2 py-0.5 text-xs text-foreground-muted"
+                      className="rounded-badge border border-line bg-surface-3/80 px-2 py-0.5 text-xs text-foreground-muted"
                     >
                       {tag}
                     </span>
@@ -312,7 +312,7 @@ function PerkGrid({
           <li key={slot}>
             <Link
               href={perk.href}
-              className="group flex min-h-16 cursor-pointer touch-manipulation items-center gap-2 rounded-lg border border-line/80 bg-surface-2/60 px-2.5 py-2 transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-surface-2 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none sm:gap-3 sm:px-3"
+              className="group flex min-h-16 cursor-pointer touch-manipulation items-center gap-2 rounded-card border border-line/80 bg-surface-2/60 px-2.5 py-2 transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-surface-2 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none sm:gap-3 sm:px-3"
             >
               <PerkIcon perk={perk} />
               <span className="min-w-0">
@@ -373,11 +373,11 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
             搭配攻略
           </Link>
           <span aria-hidden="true" className="text-foreground-faint">/</span>
-          <span className="rounded border border-[#d1ac69]/35 bg-[#d1ac69]/10 px-2 py-0.5 font-semibold text-[#e2c38b]">
+          <span className="rounded-badge border border-[#d1ac69]/35 bg-[#d1ac69]/10 px-2 py-0.5 font-semibold text-[#e2c38b]">
             S3
           </span>
           {guide.draft && (
-            <span className="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-amber-300">
+            <span className="rounded-badge border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-amber-300">
               草稿示例
             </span>
           )}
@@ -389,7 +389,7 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
             {guide.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded border border-line bg-surface-2/80 px-2.5 py-1 text-xs text-foreground-muted"
+                className="rounded-badge border border-line bg-surface-2/80 px-2.5 py-1 text-xs text-foreground-muted"
               >
                 {tag}
               </span>
@@ -448,7 +448,7 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm text-foreground-subtle">通用路线</span>
-            <code className="rounded border border-[#d1ac69]/45 bg-[#d1ac69]/10 px-3 py-1.5 text-lg font-bold tabular-nums text-[#e2c38b]">
+            <code className="rounded-badge border border-[#d1ac69]/45 bg-[#d1ac69]/10 px-3 py-1.5 text-lg font-bold tabular-nums text-[#e2c38b]">
               {guide.talent.route}
             </code>
           </div>
@@ -507,10 +507,10 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
             <li key={node.id}>
               <Link
                 href={node.href}
-                className="group flex min-h-full cursor-pointer touch-manipulation flex-col rounded-lg border border-line bg-surface-2/60 p-3 text-left transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-surface-2 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none"
+                className="group flex min-h-full cursor-pointer touch-manipulation flex-col rounded-card border border-line bg-surface-2/60 p-3 text-left transition-colors duration-200 hover:border-[#d1ac69]/60 hover:bg-surface-2 focus-visible:outline-none focus-visible:[&_strong]:underline focus-visible:[&_strong]:decoration-2 focus-visible:[&_strong]:underline-offset-4 motion-reduce:transition-none"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-line bg-surface-inset/50 text-xs font-bold text-[#e2c38b]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-badge border border-line bg-surface-inset/50 text-xs font-bold text-[#e2c38b]">
                     {index + 1}
                   </span>
                   <Image

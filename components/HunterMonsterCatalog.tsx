@@ -20,7 +20,7 @@ const focus = "focus-visible:outline-none focus-visible:underline focus-visible:
 const kindColor = { normal: "text-foreground-secondary border-line-strong", captain: "text-amber-200 border-amber-300/30", elite: "text-purple-200 border-purple-300/30" };
 
 function MonsterPortrait({ monster, large = false }: { monster: HunterMonster; large?: boolean }) {
-  return <div className={`relative shrink-0 overflow-hidden rounded-lg border border-line-subtle bg-[radial-gradient(ellipse_at_center,rgba(209,172,105,0.12),transparent_75%)] ${large ? "h-32 w-32 sm:h-44 sm:w-44" : "h-16 w-16"}`}>
+  return <div className={`relative shrink-0 overflow-hidden rounded-card border border-line-subtle bg-[radial-gradient(ellipse_at_center,rgba(209,172,105,0.12),transparent_75%)] ${large ? "h-32 w-32 sm:h-44 sm:w-44" : "h-16 w-16"}`}>
     {monster.image ? <Image src={getAssetPath(monster.image)} alt={monster.title} fill sizes={large ? "176px" : "64px"} className="object-contain p-1" /> : <ScanFace className="m-auto h-full w-8 text-foreground-faint" aria-hidden="true" />}
   </div>;
 }
@@ -40,7 +40,7 @@ function RegionHealth({ rows, difficulty, ready }: { rows: MonsterAppearance[]; 
 }
 
 function FilterButton({ selected, children, onClick }: { selected: boolean; children: React.ReactNode; onClick: () => void }) {
-  return <button type="button" aria-pressed={selected} onClick={onClick} className={`min-h-11 cursor-pointer touch-manipulation rounded border px-3 py-2 text-sm font-medium transition-colors ${focus} ${selected ? "border-[#d1ac69]/70 bg-[#d1ac69]/15 text-[#e1c58f]" : "border-line bg-surface-3 text-foreground-secondary hover:border-line-active hover:bg-surface-active hover:text-foreground-strong"}`}>{children}</button>;
+  return <button type="button" aria-pressed={selected} onClick={onClick} className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm font-medium transition-colors ${focus} ${selected ? "border-[#d1ac69]/70 bg-[#d1ac69]/15 text-[#e1c58f]" : "border-line bg-surface-3 text-foreground-secondary hover:border-line-active hover:bg-surface-active hover:text-foreground-strong"}`}>{children}</button>;
 }
 
 function useMonsterFilters(monsters: HunterMonster[]) {
@@ -81,13 +81,13 @@ export function HunterMonsterCatalog({ monsters }: { monsters: HunterMonster[] }
   return <div>
     <h1 className="mb-6 text-3xl font-bold text-foreground-strong">敌人图鉴</h1>
     <EnemyCatalogNav active="monsters" />
-    <section aria-label="猎场怪物筛选" className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
+    <section aria-label="猎场怪物筛选" className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
       <div role="search" className="relative max-w-xl">
         <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
         <label htmlFor="monster-search" className="sr-only">搜索猎场怪物</label>
-        <input id="monster-search" type="search" placeholder="搜索怪物、地图或区域" value={query} onChange={event => update("q", event.target.value)} className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus-visible:border-line-strong" />
+        <input id="monster-search" type="search" placeholder="搜索怪物、地图或区域" value={query} onChange={event => update("q", event.target.value)} className="min-h-11 w-full rounded-control border border-line-subtle bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle hover:border-line focus:border-line-active" />
         {query && (
-          <button type="button" onClick={() => update("q", "")} aria-label="清空搜索" title="清空搜索" className={`absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong ${focus}`}>
+          <button type="button" onClick={() => update("q", "")} aria-label="清空搜索" title="清空搜索" className={`absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong ${focus}`}>
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
         )}
@@ -122,7 +122,7 @@ export function HunterMonsterCatalog({ monsters }: { monsters: HunterMonster[] }
     </section>
     <p role="status" className="mb-4 text-sm text-foreground-muted">按地图查看各关卡怪物血量<span className="mx-2 text-foreground-faint">/</span>{ready ? BOSS_DIFFICULTIES.find(d => d.value === difficulty)?.label : "加载中"}</p>
     <div className="space-y-6">
-      {ready && groups.map((group, index) => <details key={`${group.name}/${map}/${difficulty}/${query}/${kind}/${area}`} open={!!map || index === 0 || !!query} className="group/map overflow-hidden rounded-lg border border-line bg-surface-2">
+      {ready && groups.map((group, index) => <details key={`${group.name}/${map}/${difficulty}/${query}/${kind}/${area}`} open={!!map || index === 0 || !!query} className="group/map overflow-hidden rounded-panel border border-line bg-surface-2">
         <summary className={`relative flex min-h-28 cursor-pointer list-none items-center justify-between gap-4 overflow-hidden px-5 py-6 [&::-webkit-details-marker]:hidden ${focus}`}>
           <Image src={getAssetPath(group.image)} alt="" fill sizes="1200px" className="object-cover object-center" />
           <span className="absolute inset-0 bg-linear-to-r from-zinc-950/95 via-zinc-950/65 to-zinc-950/40" />
@@ -139,7 +139,7 @@ export function HunterMonsterCatalog({ monsters }: { monsters: HunterMonster[] }
             </div>
             {section.number === null && <p className="mb-4 text-xs leading-5 text-foreground-subtle">已确认属于该地图，具体出现关卡尚待核实。</p>}
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {section.entries.map(({ monster, row }) => <CatalogLink key={monster.monster_id} href={detailHref(monster.slug, group.name, section.area)} className={`flex min-w-0 items-center gap-3 rounded-lg border border-line-subtle bg-surface-inset/40 p-3 transition-colors hover:border-line-strong hover:bg-surface-3/60 ${focus}`}>
+              {section.entries.map(({ monster, row }) => <CatalogLink key={monster.monster_id} href={detailHref(monster.slug, group.name, section.area)} className={`flex min-w-0 items-center gap-3 rounded-card border border-line-subtle bg-surface-inset/40 p-3 transition-colors hover:border-line-strong hover:bg-surface-3/60 ${focus}`}>
                 <MonsterPortrait monster={monster} />
                 <span className="min-w-0 flex-1"><span className="block text-sm font-medium text-foreground">{monster.title}</span><span className="mt-1 block text-xs text-foreground-subtle">{MONSTER_KINDS[monster.kind]}</span><span className={`mt-2 block text-base font-semibold tabular-nums ${row.health[difficulty] === undefined ? "text-foreground-subtle" : "text-[#efd59f]"}`}><span className="mr-2 text-xs font-normal text-foreground-subtle">血量</span>{row.health[difficulty]?.toLocaleString("zh-CN") ?? "待核实"}</span></span>
               </CatalogLink>)}
@@ -149,7 +149,7 @@ export function HunterMonsterCatalog({ monsters }: { monsters: HunterMonster[] }
         </div>
       </details>)}
     </div>
-    {ready && !groups.length && <p className="rounded-lg border border-dashed border-line py-14 text-center text-foreground-muted">没有匹配的怪物，请调整搜索或筛选条件。</p>}
+    {ready && !groups.length && <p className="rounded-card border border-dashed border-line py-14 text-center text-foreground-muted">没有匹配的怪物，请调整搜索或筛选条件。</p>}
     <p className="mt-6 text-xs leading-6 text-foreground-subtle">血量为当前收录配置的推算值，不含额外战斗效果。「待核实」表示该难度的数值尚未确认，不代表怪物不出现。</p>
   </div>;
 }
@@ -161,8 +161,8 @@ export function HunterMonsterDetail({ monster, children }: { monster: HunterMons
   const rows = monster.appearances.filter(row => !map || row.map === map);
   return <div>
     <Link href={withDifficulty(`/enemies/lc/monsters?${params}`)} className={`mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-foreground-muted hover:text-foreground-strong ${focus}`}><ArrowLeft aria-hidden="true" className="h-4 w-4" />返回猎场怪物</Link>
-    <header className="mb-8 flex flex-wrap items-center gap-5"><MonsterPortrait monster={monster} large /><div className="min-w-0 flex-1"><span className={`inline-block rounded border px-2 py-1 text-xs ${kindColor[monster.kind]}`}>{MONSTER_KINDS[monster.kind]}</span><h1 className="mt-3 text-3xl font-bold text-foreground-strong">{monster.title}</h1><p className="mt-3 max-w-2xl text-sm leading-7 text-foreground-muted">{monster.description}</p></div></header>
-    <section aria-label="血量与分布" className="max-w-3xl rounded-lg border border-line bg-surface-2 p-4 sm:p-6"><h2 className="mb-5 text-xl font-semibold text-foreground-strong">血量与分布</h2><div className="mb-6 flex flex-wrap items-end justify-between gap-5"><div className="flex flex-wrap gap-2">{maps.length > 1 && <FilterButton selected={!map} onClick={() => update("map", "")}>全部地图</FilterButton>}{maps.map(name => <FilterButton key={name} selected={map === name || maps.length === 1} onClick={() => update("map", name)}>{name}</FilterButton>)}</div><BossDifficultyControl label="选择怪物血量难度" /></div><RegionHealth rows={rows} difficulty={difficulty} ready={ready} /><p className="mt-4 text-xs leading-6 text-foreground-subtle">配置推算值，不含额外战斗效果。待核实不代表不出现。</p></section>
+    <header className="mb-8 flex flex-wrap items-center gap-5"><MonsterPortrait monster={monster} large /><div className="min-w-0 flex-1"><span className={`inline-block rounded-badge border px-2 py-1 text-xs ${kindColor[monster.kind]}`}>{MONSTER_KINDS[monster.kind]}</span><h1 className="mt-3 text-3xl font-bold text-foreground-strong">{monster.title}</h1><p className="mt-3 max-w-2xl text-sm leading-7 text-foreground-muted">{monster.description}</p></div></header>
+    <section aria-label="血量与分布" className="max-w-3xl rounded-panel border border-line bg-surface-2 p-4 sm:p-6"><h2 className="mb-5 text-xl font-semibold text-foreground-strong">血量与分布</h2><div className="mb-6 flex flex-wrap items-end justify-between gap-5"><div className="flex flex-wrap gap-2">{maps.length > 1 && <FilterButton selected={!map} onClick={() => update("map", "")}>全部地图</FilterButton>}{maps.map(name => <FilterButton key={name} selected={map === name || maps.length === 1} onClick={() => update("map", name)}>{name}</FilterButton>)}</div><BossDifficultyControl label="选择怪物血量难度" /></div><RegionHealth rows={rows} difficulty={difficulty} ready={ready} /><p className="mt-4 text-xs leading-6 text-foreground-subtle">配置推算值，不含额外战斗效果。待核实不代表不出现。</p></section>
     <div className="prose prose-invert mt-8 max-w-3xl text-sm text-foreground-muted">{children}</div>
   </div>;
 }

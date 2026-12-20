@@ -31,7 +31,7 @@ export async function BossDetailPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-5xl">
         <section
           aria-labelledby="boss-title"
-          className="relative isolate overflow-hidden rounded-lg border border-line bg-zinc-900"
+          className="relative isolate overflow-hidden rounded-panel border border-line bg-zinc-900"
         >
           {mapImage && (
             <FadeInImage
@@ -51,14 +51,14 @@ export async function BossDetailPage({ slug }: { slug: string }) {
           <div className="relative z-10 grid min-h-[420px] gap-6 px-4 py-6 sm:px-6 md:grid-cols-[minmax(0,1fr)_320px] md:items-center md:gap-10 md:px-10 md:py-10">
             <div className="order-2 min-w-0 md:order-1">
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-[#d1ac69]/45 bg-zinc-950/70 px-2.5 py-1 text-sm font-medium text-[#e1c58f] backdrop-blur-sm">
+                <span className="inline-flex min-h-8 items-center gap-1.5 rounded-badge border border-[#d1ac69]/45 bg-zinc-950/70 px-2.5 py-1 text-sm font-medium text-[#e1c58f] backdrop-blur-sm">
                   <Skull aria-hidden="true" className="h-4 w-4" />
                   Boss 首领
                 </span>
                 {maps.map((map) => (
                   <span
                     key={map}
-                    className="inline-flex min-h-8 items-center gap-1.5 rounded border border-zinc-600 bg-zinc-950/70 px-2.5 py-1 text-sm text-zinc-300 backdrop-blur-sm"
+                    className="inline-flex min-h-8 items-center gap-1.5 rounded-badge border border-zinc-600 bg-zinc-950/70 px-2.5 py-1 text-sm text-zinc-300 backdrop-blur-sm"
                   >
                     <MapPinned aria-hidden="true" className="h-4 w-4" />
                     {map}
@@ -85,7 +85,7 @@ export async function BossDetailPage({ slug }: { slug: string }) {
             </div>
 
             <div className="order-1 flex justify-center md:order-2 md:justify-end">
-              <div className="relative aspect-square w-full max-w-72 overflow-hidden rounded-lg border border-zinc-600 bg-zinc-950/75 shadow-2xl shadow-black/40">
+              <div className="relative aspect-square w-full max-w-72 overflow-hidden rounded-card border border-zinc-600 bg-zinc-950/75 shadow-2xl shadow-black/40">
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(209,172,105,0.2),_transparent_70%)]"

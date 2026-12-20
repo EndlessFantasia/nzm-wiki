@@ -206,7 +206,7 @@ function StatusEffectTechnicalDetails({
         {entry.variants.map((variant, index) => (
           <section
             key={`${variant.rowName}-${index}`}
-            className="min-w-0 rounded border border-line-subtle bg-surface-inset/60 p-3"
+            className="min-w-0 rounded-card border border-line-subtle bg-surface-inset/60 p-3"
           >
             <div className="grid min-w-0 gap-x-6 gap-y-1 md:grid-cols-[minmax(12rem,1fr)_minmax(0,2fr)]">
               <p className="m-0 min-w-0 break-all text-foreground-secondary">
@@ -253,7 +253,7 @@ function RelatedContentList({ items }: { items: StatusEffectRelatedContent[] }) 
   const renderItems = (values: StatusEffectRelatedContent[]) => (
     <ul className="m-0 grid list-none gap-2 p-0 md:grid-cols-2">
       {values.map((item) => (
-        <li key={`${item.id}:${item.href}`} className="min-w-0 rounded border border-line-subtle bg-surface-inset/50 p-3">
+        <li key={`${item.id}:${item.href}`} className="min-w-0 rounded-card border border-line-subtle bg-surface-inset/50 p-3">
           <div className="flex min-w-0 items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="m-0 text-[11px] font-medium text-foreground-subtle">
@@ -267,7 +267,7 @@ function RelatedContentList({ items }: { items: StatusEffectRelatedContent[] }) 
                 <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               </Link>
             </div>
-            <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] ${
+            <span className={`shrink-0 rounded-badge border px-1.5 py-0.5 text-[10px] ${
               item.relation === "confirmed-source"
                 ? "border-emerald-800 bg-emerald-950/50 text-emerald-300"
                 : "border-line bg-surface-2 text-foreground-muted"
@@ -345,10 +345,10 @@ function StatusEffectRow({
               alt=""
               width={40}
               height={40}
-              className="h-10 w-10 shrink-0 rounded border border-line bg-surface-inset object-contain"
+              className="h-10 w-10 shrink-0 rounded-badge border border-line bg-surface-inset object-contain"
             />
           ) : (
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-line-subtle bg-surface-inset text-foreground-faint">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-badge border border-line-subtle bg-surface-inset text-foreground-faint">
               <CircleDashed aria-hidden="true" size={19} />
             </div>
           )}
@@ -360,13 +360,13 @@ function StatusEffectRow({
               {entry.name}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1">
-              <span className="rounded border border-cyan-900/80 bg-cyan-950/30 px-1.5 py-0.5 text-[11px] text-cyan-300">
+              <span className="rounded-badge border border-cyan-900/80 bg-cyan-950/30 px-1.5 py-0.5 text-[11px] text-cyan-300">
                 {entry.group.label}
               </span>
               {entry.polarities.map((polarity) => (
                 <span
                   key={polarity}
-                  className={`rounded border px-1.5 py-0.5 text-[11px] ${
+                  className={`rounded-badge border px-1.5 py-0.5 text-[11px] ${
                     polarity === "positive"
                       ? "border-emerald-800 bg-emerald-950/40 text-emerald-300"
                       : "border-rose-800 bg-rose-950/40 text-rose-300"
@@ -389,7 +389,7 @@ function StatusEffectRow({
                 <Link
                   key={relation.modifierTypeId}
                   href={relation.href}
-                  className={`rounded border px-2 py-1 text-[11px] font-medium transition-colors duration-200 hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${getMultiplierFactorStyle(relation.factorId)}`}
+                  className={`rounded-badge border px-2 py-1 text-[11px] font-medium transition-colors duration-200 hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${getMultiplierFactorStyle(relation.factorId)}`}
                 >
                   {relation.displayLabel}
                 </Link>
@@ -399,11 +399,11 @@ function StatusEffectRow({
         </div>
 
         <dl className="grid grid-cols-2 gap-1.5 text-xs lg:contents">
-          <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:col-start-4">
+          <div className="rounded-card bg-surface-inset/60 px-2 py-1.5 lg:col-start-4">
             <dt className="text-foreground-subtle">持续</dt>
             <dd className="m-0 mt-1 text-foreground-secondary">{formatDurationSet(entry.variants)}</dd>
           </div>
-          <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:col-start-5">
+          <div className="rounded-card bg-surface-inset/60 px-2 py-1.5 lg:col-start-5">
             <dt className="text-foreground-subtle">最多叠加</dt>
             <dd className="m-0 mt-1 text-foreground-secondary">{formatStackSet(entry.variants)}</dd>
           </div>
@@ -422,7 +422,7 @@ function StatusEffectRow({
         </summary>
         <div className="pb-1 pt-1">
           {otherDescriptions.length > 0 && (
-            <div className="mb-3 rounded border border-line-subtle bg-surface-inset/50 p-3 text-xs leading-5 text-foreground-muted">
+            <div className="mb-3 rounded-card border border-line-subtle bg-surface-inset/50 p-3 text-xs leading-5 text-foreground-muted">
               <p className="m-0 mb-1 font-medium text-foreground-secondary">其他配置描述</p>
               {otherDescriptions.slice(0, 6).map((description) => (
                 <p key={description} className="m-0 break-words">{description}</p>
@@ -588,11 +588,11 @@ export function StatusEffectCatalogClient({
 
   return (
     <div className="not-prose my-6 min-w-0">
-      <div className="rounded-lg border border-line-subtle bg-surface-2/70 p-3 sm:p-4">
+      <div className="rounded-panel border border-line-subtle bg-surface-2/70 p-3 sm:p-4">
         <div className="grid gap-3 lg:grid-cols-[minmax(15rem,0.8fr)_minmax(18rem,1.4fr)] lg:items-end">
           <fieldset className="min-w-0">
             <legend className="mb-1.5 text-xs font-medium text-foreground-muted">查看方式</legend>
-            <div className="grid grid-cols-2 gap-1 rounded border border-line-subtle bg-surface-inset p-1">
+            <div className="grid grid-cols-2 gap-1 rounded-card border border-line-subtle bg-surface-inset p-1">
               {([
                 ["practical", "玩家视图", "按战斗用途整理"],
                 ["config", "完整配置", "查看全部内部记录"],
@@ -607,7 +607,7 @@ export function StatusEffectCatalogClient({
                       updateCatalogQuery({ view: value });
                       resetVisible(value === "practical" ? PRACTICAL_PAGE_SIZE : CONFIG_PAGE_SIZE);
                     }}
-                    className={`min-h-11 rounded border px-3 py-1 text-left focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                    className={`min-h-11 rounded-control border px-3 py-1 text-left focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? "border-cyan-700 bg-cyan-950/50 text-foreground-strong"
                         : "border-transparent text-foreground-muted hover:bg-surface-2 hover:text-foreground"
@@ -637,7 +637,7 @@ export function StatusEffectCatalogClient({
                   resetVisible();
                 }}
                 placeholder="例如：易伤、武器伤害、插件名、S3 天赋或 BuffID"
-                className="h-11 w-full rounded border border-line bg-surface-inset py-2 pl-9 pr-11 text-sm text-foreground placeholder:text-foreground-faint focus-visible:border-line-active focus-visible:outline-none"
+                className="h-11 w-full rounded-control border border-line-subtle bg-surface-inset py-2 pl-9 pr-11 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-subtle hover:border-line focus:border-line-active"
               />
               {search && (
                 <button
@@ -662,7 +662,7 @@ export function StatusEffectCatalogClient({
               type="button"
               aria-pressed={group === "all"}
               onClick={() => setFilter("group", null)}
-              className={`min-h-11 rounded border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+              className={`min-h-11 rounded-control border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                 group === "all"
                   ? "border-cyan-700 bg-cyan-950/50 text-cyan-100"
                   : "border-line-subtle bg-surface-inset/50 text-foreground-muted hover:border-line-strong hover:text-foreground-secondary"
@@ -680,7 +680,7 @@ export function StatusEffectCatalogClient({
                   aria-pressed={selected}
                   title={item.description}
                   onClick={() => setFilter("group", item.id)}
-                  className={`min-h-11 rounded border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                  className={`min-h-11 rounded-control border px-3 py-2 text-left text-xs focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                     selected
                       ? "border-cyan-700 bg-cyan-950/50 text-cyan-100"
                       : "border-line-subtle bg-surface-inset/50 text-foreground-muted hover:border-line-strong hover:text-foreground-secondary"
@@ -694,7 +694,7 @@ export function StatusEffectCatalogClient({
           </div>
         </div>
 
-        <details className="mt-3 rounded border border-line-subtle bg-surface-inset/30 px-3">
+        <details className="mt-3 rounded-card border border-line-subtle bg-surface-inset/30 px-3">
           <summary className="flex min-h-11 cursor-pointer select-none items-center gap-2 text-xs font-medium text-foreground-muted hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
             <SlidersHorizontal aria-hidden="true" className="h-4 w-4" />
             更多筛选{activeAdvancedFilters > 0 ? ` · 已选 ${activeAdvancedFilters} 项` : ""}
@@ -709,7 +709,7 @@ export function StatusEffectCatalogClient({
               <select
                 value={polarity}
                 onChange={(event) => setFilter("polarity", event.target.value)}
-                className="h-11 w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
+                className="h-11 w-full rounded-control border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
               >
                 <option value="all">全部</option>
                 {availablePolarities.map((value) => (
@@ -723,7 +723,7 @@ export function StatusEffectCatalogClient({
               <select
                 value={related}
                 onChange={(event) => setFilter("source", event.target.value)}
-                className="h-11 w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
+                className="h-11 w-full rounded-control border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
               >
                 <option value="all">全部</option>
                 <option value="confirmed">有确认施加来源</option>
@@ -740,7 +740,7 @@ export function StatusEffectCatalogClient({
                 <select
                   value={category}
                   onChange={(event) => setFilter("category", event.target.value)}
-                  className="h-11 w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground-secondary focus-visible:border-line-active focus-visible:outline-none"
+                  className="h-11 w-full rounded-control border border-line-subtle bg-surface-inset px-3 text-sm text-foreground-secondary outline-none transition-colors hover:border-line focus:border-line-active"
                 >
                   <option value="all">全部分类</option>
                   {categories.map((value) => (
@@ -759,7 +759,7 @@ export function StatusEffectCatalogClient({
         </div>
 
         {linkedBuffId && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded border border-cyan-900/70 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-200">
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-card border border-cyan-900/70 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-200">
             <span>已定位 BuffID {linkedBuffId}</span>
             <button
               type="button"
@@ -776,7 +776,7 @@ export function StatusEffectCatalogClient({
       </div>
 
       {visibleEntries.length > 0 ? (
-        <div className="mt-3 divide-y divide-line-subtle overflow-hidden rounded-lg border border-line-subtle bg-surface-2/50">
+        <div className="mt-3 divide-y divide-line-subtle overflow-hidden rounded-panel border border-line-subtle bg-surface-2/50">
           {visibleEntries.map((entry) => (
             <StatusEffectRow
               key={entry.buffId}
@@ -788,14 +788,14 @@ export function StatusEffectCatalogClient({
           ))}
         </div>
       ) : (
-        <div className="mt-3 rounded-lg border border-dashed border-line px-4 py-12 text-center">
+        <div className="mt-3 rounded-panel border border-dashed border-line px-4 py-12 text-center">
           <Filter aria-hidden="true" className="mx-auto h-6 w-6 text-foreground-faint" />
           <p className="m-0 mt-3 text-sm text-foreground-muted">没有符合当前条件的状态</p>
           <p className="m-0 mt-1 text-xs text-foreground-faint">可以换一个关键词，或清空用途与高级筛选。</p>
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-4 min-h-11 rounded border border-line bg-surface-2 px-4 text-sm font-medium text-foreground-secondary hover:border-line-active hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="mt-4 min-h-11 rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-foreground-secondary hover:border-line-active hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             重置筛选
           </button>
@@ -806,7 +806,7 @@ export function StatusEffectCatalogClient({
         <button
           type="button"
           onClick={() => setVisibleCount((count) => count + pageSize)}
-          className="mt-4 min-h-11 w-full rounded border border-line bg-surface-2 px-4 text-sm font-medium text-foreground-secondary hover:border-line-active hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+          className="mt-4 min-h-11 w-full rounded-control border border-line bg-surface-2 px-4 text-sm font-medium text-foreground-secondary hover:border-line-active hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
         >
           继续加载（剩余 {filteredEntries.length - visibleEntries.length} 项）
         </button>

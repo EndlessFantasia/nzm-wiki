@@ -140,7 +140,7 @@ function TalentInfo({ talent }: { talent: SeasonTalentCard }) {
 
       <HoverPreviewPanel open={isOpen} anchorRef={anchorRef} id={tooltipId}>
             <div className="flex items-center gap-3 border-b border-line-subtle bg-surface-3/40 px-4 py-3">
-              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-[#d1ac69]/30 bg-black/30">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-badge border border-[#d1ac69]/30 bg-black/30">
                 <Image
                   src={getAssetPath(talent.icon)}
                   alt=""
@@ -177,7 +177,7 @@ function TalentInfo({ talent }: { talent: SeasonTalentCard }) {
                   isWeaponType(weapon) ? (
                     <span
                       key={weapon}
-                      className="inline-flex items-center gap-1.5 rounded border border-line bg-surface-3/60 px-2 py-1 text-xs text-foreground-secondary"
+                      className="inline-flex items-center gap-1.5 rounded-badge border border-line bg-surface-3/60 px-2 py-1 text-xs text-foreground-secondary"
                     >
                       <SpriteIcon
                         sprite={WEAPON_TYPE_SPRITES[weapon]}
@@ -189,7 +189,7 @@ function TalentInfo({ talent }: { talent: SeasonTalentCard }) {
                   ) : (
                     <span
                       key={weapon}
-                      className="inline-flex items-center gap-1.5 rounded border border-[#d1ac69]/25 bg-[#d1ac69]/10 px-2.5 py-1.5 text-xs font-medium text-[#e2c38b]"
+                      className="inline-flex items-center gap-1.5 rounded-badge border border-[#d1ac69]/25 bg-[#d1ac69]/10 px-2.5 py-1.5 text-xs font-medium text-[#e2c38b]"
                     >
                       <Crosshair aria-hidden="true" className="h-3.5 w-3.5" />
                       {weapon}

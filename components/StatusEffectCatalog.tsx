@@ -49,7 +49,7 @@ export function ElementStatusSummary() {
       {elements.map((element) => (
         <article
           key={element.id}
-          className={`min-w-0 rounded-lg border p-4 ${ELEMENT_STYLES[element.id]}`}
+          className={`min-w-0 rounded-card border p-4 ${ELEMENT_STYLES[element.id]}`}
         >
             <div className="flex items-center gap-3">
               <Image

@@ -119,7 +119,7 @@ function OverlimitCardItem({
     <div className="catalog-card relative min-w-0">
       <OverlimitHoverPreview card={card} href={`${basePath}/${card.id}`}>
         <article
-          className={`catalog-card-frame flex h-full min-h-[290px] flex-col overflow-hidden rounded-lg border-2 ${qualityStyle.border} ${qualityStyle.bg} sm:min-h-[344px]`}
+          className={`catalog-card-frame flex h-full min-h-[290px] flex-col overflow-hidden rounded-card border-2 ${qualityStyle.border} ${qualityStyle.bg} sm:min-h-[344px]`}
         >
         <span className="sr-only">品质：{qualityStyle.label}</span>
         <div aria-hidden="true" className={`h-1 w-full ${qualityStyle.bar}`} />
@@ -130,7 +130,7 @@ function OverlimitCardItem({
           {factorLabels.length > 0 && (
             <div aria-hidden="true" className={`invisible float-right ml-1 grid ${factorLabels.length > 1 ? "pr-2" : ""}`}>
               {factorLabels.map(label => (
-                <span key={label} className="col-start-1 row-start-1 min-h-6 whitespace-nowrap rounded border px-2 py-0.5 text-[11px] font-medium leading-4">
+                <span key={label} className="col-start-1 row-start-1 min-h-6 whitespace-nowrap rounded-badge border px-2 py-0.5 text-[11px] font-medium leading-4">
                   {label}
                 </span>
               ))}
@@ -427,7 +427,7 @@ export default function OverlimitPageClient({
               type="button"
               aria-pressed={active}
               onClick={() => void selectModule(module.id)}
-              className={`min-h-11 touch-manipulation rounded border px-4 py-2 text-base font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+              className={`min-h-11 touch-manipulation rounded-control border px-4 py-2 text-base font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                 active
                   ? "border-line-active bg-surface-active text-foreground-strong"
                   : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -447,7 +447,7 @@ export default function OverlimitPageClient({
             className="outline-none"
           >
         <h2 className="sr-only">卡片图鉴</h2>
-        <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
+        <div className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
           <div role="search" className="relative mb-6 max-w-xl">
             <label htmlFor="overlimit-search" className="sr-only">
               搜索卡片
@@ -462,7 +462,7 @@ export default function OverlimitPageClient({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="搜索卡片名称、效果或词条"
-              className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus-visible:border-line-strong focus-visible:underline"
+              className="min-h-11 w-full rounded-control border border-line-subtle bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle hover:border-line focus:border-line-active"
             />
             {query && (
               <button
@@ -470,7 +470,7 @@ export default function OverlimitPageClient({
                 onClick={() => setQuery("")}
                 aria-label="清空搜索"
                 title="清空搜索"
-                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
                 <X aria-hidden="true" className="h-4 w-4" /><span className="sr-only">清空搜索</span>
               </button>
@@ -492,7 +492,7 @@ export default function OverlimitPageClient({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => qualityState.toggle(quality)}
-                    className={`flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded border px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                    className={`flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-control border px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? style.selected
                         : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -522,7 +522,7 @@ export default function OverlimitPageClient({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => slotState.toggle(slot)}
-                    className={`flex min-h-11 touch-manipulation items-center justify-center rounded border px-3 py-2 text-sm font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                    className={`flex min-h-11 touch-manipulation items-center justify-center rounded-control border px-3 py-2 text-sm font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? "border-line-active bg-surface-active text-foreground-strong"
                         : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -538,7 +538,7 @@ export default function OverlimitPageClient({
                   type="button"
                   aria-pressed={selectedSlots.has("unknown")}
                   onClick={() => slotState.toggle("unknown")}
-                  className={`flex min-h-11 touch-manipulation items-center justify-center whitespace-nowrap rounded border px-1.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                  className={`flex min-h-11 touch-manipulation items-center justify-center whitespace-nowrap rounded-control border px-1.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                     selectedSlots.has("unknown")
                       ? "border-line-active bg-surface-active text-foreground-strong"
                       : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -560,7 +560,7 @@ export default function OverlimitPageClient({
               ] as const).map(option => (
                 <button key={option.id} type="button" aria-pressed={cardOrigin === option.id}
                   onClick={() => setCardOrigin(option.id)}
-                  className={`flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${cardOrigin === option.id
+                  className={`flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded-control border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${cardOrigin === option.id
                     ? "border-line-active bg-surface-active text-foreground-strong"
                     : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"}`}>
                   {option.label}<span className="text-xs tabular-nums opacity-70">{option.count}</span>
@@ -583,7 +583,7 @@ export default function OverlimitPageClient({
                     aria-label={`抽取权重 ${weight}`}
                     aria-pressed={selected}
                     onClick={() => weightState.toggle(weight)}
-                    className={`flex min-h-10 touch-manipulation items-center justify-center rounded border px-1 py-1.5 text-xs font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                    className={`flex min-h-10 touch-manipulation items-center justify-center rounded-control border px-1 py-1.5 text-xs font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? "border-line-active bg-surface-active text-foreground-strong"
                         : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -621,7 +621,7 @@ export default function OverlimitPageClient({
                         ? getOverlimitBondSurfaceStyle(tag.name)
                         : { color: getOverlimitBondForegroundColor(tag.name) }
                     }
-                    className={`flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                    className={`flex min-h-11 touch-manipulation items-center justify-center gap-1.5 rounded-control border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                       selected
                         ? "shadow-sm"
                         : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -648,7 +648,7 @@ export default function OverlimitPageClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="flex min-h-11 items-center gap-1.5 rounded px-3 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="flex min-h-11 items-center gap-1.5 rounded-control px-3 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
                 <RotateCcw aria-hidden="true" className="h-4 w-4" />
                 <span>重置筛选</span>

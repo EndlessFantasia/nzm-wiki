@@ -36,7 +36,7 @@ function TrapImage({ name, size = 128, className }: { name: string; size?: numbe
 export function TrapCard({ trap }: { trap: Trap }) {
   return (
     <CatalogLink href={`/traps/${encodeURIComponent(trap.slug)}`} className="catalog-card block">
-      <div className="catalog-card-frame rounded-lg border-2 border-line bg-surface-2 p-4 hover:border-line-strong">
+      <div className="catalog-card-frame rounded-card border-2 border-line bg-surface-2 p-4 hover:border-line-strong">
         <div className="flex justify-center mb-3">
           <TrapImage name={trap.title} />
         </div>
@@ -72,7 +72,7 @@ export function TrapDetailCard({ trap }: { trap: Trap }) {
   const visibleStats = stats.filter((s) => !isEmpty(s.value));
 
   return (
-    <div className="rounded-lg border-2 border-line bg-surface-2 p-6">
+    <div className="rounded-panel border-2 border-line bg-surface-2 p-6">
       {/* 头部：左侧信息 + 右侧图片 */}
       <div className="flex flex-col-reverse sm:flex-row gap-4 sm:gap-6">
         {/* 左侧信息 */}

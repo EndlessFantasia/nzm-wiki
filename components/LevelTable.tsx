@@ -28,7 +28,7 @@ const LEVEL_COLORS: Record<number, string> = {
 
 export function LevelTable({ headers, data }: LevelTableProps) {
   return (
-    <div className="not-prose my-4 overflow-x-auto rounded-xl border border-line">
+    <div className="not-prose my-4 overflow-x-auto rounded-card border border-line">
       <table className="w-full min-w-max text-sm">
         <colgroup>
           <col className="w-6" />

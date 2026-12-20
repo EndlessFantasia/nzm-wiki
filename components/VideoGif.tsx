@@ -23,7 +23,7 @@ export function VideoGif({ src, alt, width }: VideoGifProps) {
       playsInline
       aria-label={alt}
       width={width}
-      className="rounded-lg border border-zinc-700/50"
+      className="rounded-card border border-zinc-700/50"
     />
   );
 }

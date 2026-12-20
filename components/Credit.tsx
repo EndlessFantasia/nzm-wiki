@@ -45,11 +45,11 @@ export function Credit({ platform = "link", author, url, title }: CreditProps) {
   const iconPath = PLATFORM_ICONS[platform];
 
   return (
-    <div className="detail-panel not-prose my-4 rounded-xl border border-line bg-surface-2 p-4 backdrop-blur-sm">
+    <div className="detail-panel not-prose my-4 rounded-panel border border-line bg-surface-2 p-4 backdrop-blur-sm">
       <div className="flex items-center gap-3">
         {/* 图标 */}
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-lg bg-surface-3 ${PLATFORM_COLORS[platform] || "text-foreground-muted"}`}
+          className={`flex h-10 w-10 items-center justify-center rounded-card bg-surface-3 ${PLATFORM_COLORS[platform] || "text-foreground-muted"}`}
         >
           {iconPath ? (
             <Image

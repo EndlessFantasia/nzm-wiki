@@ -36,7 +36,7 @@ function Card({ name, slug, icon, type, effect }: BuffCardProps) {
   return (
     <Link
       href={`/cards/${slug}`}
-      className={`group block relative overflow-hidden rounded-lg border-2 ${styles.border} ${styles.hoverBorder} ${styles.bg} transition-all hover:scale-105 hover:shadow-lg hover:shadow-black/20 no-underline`}
+      className={`group block relative overflow-hidden rounded-card border-2 ${styles.border} ${styles.hoverBorder} ${styles.bg} transition-all hover:scale-105 hover:shadow-lg hover:shadow-black/20 no-underline`}
       style={{ width: "var(--card-width, 240px)", aspectRatio: "960/1266" }}
     >
       <Image
@@ -186,9 +186,9 @@ export function BuffDetail({
       : "border-rose-400/40 bg-rose-400/10 text-rose-200";
 
   return (
-    <section className="not-prose grid max-w-5xl overflow-hidden rounded-lg border border-line bg-surface-2 md:grid-cols-[280px_minmax(0,1fr)]">
+    <section className="not-prose grid max-w-5xl overflow-hidden rounded-panel border border-line bg-surface-2 md:grid-cols-[280px_minmax(0,1fr)]">
       <div className="flex items-center justify-center border-b border-line bg-surface-inset/55 p-5 md:border-r md:border-b-0">
-        <div className="relative aspect-[960/1266] w-full max-w-60 overflow-hidden rounded-md shadow-xl shadow-black/30">
+        <div className="relative aspect-[960/1266] w-full max-w-60 overflow-hidden rounded-card shadow-xl shadow-black/30">
           <Image
             src={getAssetPath(icon)}
             alt={name}
@@ -199,7 +199,7 @@ export function BuffDetail({
         </div>
       </div>
       <div className="min-w-0 p-5 sm:p-7">
-        <span className={`inline-flex rounded border px-2.5 py-1 text-sm font-medium ${badgeStyle}`}>
+        <span className={`inline-flex rounded-badge border px-2.5 py-1 text-sm font-medium ${badgeStyle}`}>
           {typeLabel}
         </span>
         <h2 className="mt-4 text-2xl font-bold text-foreground-strong">{name}</h2>

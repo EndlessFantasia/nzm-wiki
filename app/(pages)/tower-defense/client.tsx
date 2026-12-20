@@ -61,7 +61,7 @@ export default function TowerDefensePageClient({
               type="button"
               aria-pressed={active}
               onClick={() => selectModule(module.id)}
-              className={`min-h-11 touch-manipulation rounded border px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active ${
+              className={`min-h-11 touch-manipulation rounded-control border px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active ${
                 active
                   ? "border-line-active bg-surface-active text-foreground-strong"
                   : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-active hover:text-foreground-strong"

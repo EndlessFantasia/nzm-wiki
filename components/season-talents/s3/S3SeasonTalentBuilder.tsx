@@ -626,7 +626,7 @@ export function S3SeasonTalentBuilder({ talentId }: { talentId: S3TalentId }) {
                   {[2, 3, 4, 5, 6].map((phase) => (
                     <div
                       key={phase}
-                      className="relative grid min-h-[6rem] items-center gap-1 rounded-lg border border-slate-700/35 bg-[#06131d]/55 px-1 py-1"
+                      className="relative grid min-h-[6rem] items-center gap-1 rounded-card border border-slate-700/35 bg-[#06131d]/55 px-1 py-1"
                       style={{ gridTemplateColumns: `repeat(${section.columns}, minmax(0, 1fr))` }}
                     >
                       <span className="absolute left-1 top-1 text-[0.6rem] text-slate-600">

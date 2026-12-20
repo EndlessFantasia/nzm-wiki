@@ -17,7 +17,7 @@ export function OverlimitCardDetail({ card, sourceSeason, sourceMode, showSource
 
   return (
     <article
-      className={`overflow-hidden rounded-lg border-2 ${qualityStyle.border} ${qualityStyle.bg}`}
+      className={`overflow-hidden rounded-panel border-2 ${qualityStyle.border} ${qualityStyle.bg}`}
     >
       <div aria-hidden="true" className={`h-1 w-full ${qualityStyle.bar}`} />
       <header className="flex items-start gap-4 p-4 sm:items-center sm:gap-6 sm:p-6">
@@ -34,11 +34,11 @@ export function OverlimitCardDetail({ card, sourceSeason, sourceMode, showSource
           <h1 className="text-xl font-bold text-foreground-strong sm:text-2xl">{card.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex min-h-8 items-center rounded border border-current/25 bg-black/10 px-2.5 py-1 text-sm font-medium ${qualityStyle.text}`}
+              className={`inline-flex min-h-8 items-center rounded-badge border border-current/25 bg-black/10 px-2.5 py-1 text-sm font-medium ${qualityStyle.text}`}
             >
               {qualityStyle.label}
             </span>
-            {card.slot !== undefined && <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-line bg-surface-inset/35 px-2.5 py-1 text-sm text-foreground-secondary">
+            {card.slot !== undefined && <span className="inline-flex min-h-8 items-center gap-1.5 rounded-badge border border-line bg-surface-inset/35 px-2.5 py-1 text-sm text-foreground-secondary">
               <Layers3 aria-hidden="true" className="h-4 w-4 text-foreground-subtle" />
               {OVERLIMIT_SLOT_LABELS[card.slot]}
             </span>}

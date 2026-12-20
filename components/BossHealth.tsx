@@ -25,7 +25,7 @@ export function BossCardHealth({ boss }: { boss: Boss }) {
       } ${
         ready
           ? "font-mono text-[#e1c58f]"
-          : "h-5 w-20 animate-pulse rounded bg-surface-active"
+          : "h-5 w-20 animate-pulse rounded-badge bg-surface-active"
       }`}
     >
       {ready ? mode === "origin"
@@ -59,11 +59,11 @@ export function BossDetailHealth({ boss }: { boss: Boss }) {
         }`}
       >
         {!ready ? (
-          <div className="min-h-20 animate-pulse rounded border border-zinc-600/80 bg-zinc-950/65 px-4 py-3" />
+          <div className="min-h-20 animate-pulse rounded-card border border-zinc-600/80 bg-zinc-950/65 px-4 py-3" />
         ) : mode === "origin" && !health ? (
-          <div className="min-h-20 rounded border border-zinc-600/80 bg-zinc-950/65 px-4 py-3 text-zinc-300">该难度原点猎场未收录此首领</div>
+          <div className="min-h-20 rounded-card border border-zinc-600/80 bg-zinc-950/65 px-4 py-3 text-zinc-300">该难度原点猎场未收录此首领</div>
         ) : health === "unsupported" ? (
-          <div className="min-h-20 rounded border border-zinc-600/80 bg-zinc-950/65 px-4 py-3 backdrop-blur-sm">
+          <div className="min-h-20 rounded-card border border-zinc-600/80 bg-zinc-950/65 px-4 py-3 backdrop-blur-sm">
             <dt className="text-sm text-zinc-400">血量</dt>
             <dd className="mt-1 text-base font-medium text-zinc-300">
               超限不适用
@@ -73,7 +73,7 @@ export function BossDetailHealth({ boss }: { boss: Boss }) {
           Array.from({ length: phaseCount }, (_, index) => (
             <div
               key={index}
-              className="min-h-20 rounded border border-zinc-600/80 bg-zinc-950/65 px-4 py-3 backdrop-blur-sm"
+              className="min-h-20 rounded-card border border-zinc-600/80 bg-zinc-950/65 px-4 py-3 backdrop-blur-sm"
             >
               <dt className="text-sm text-zinc-400">
                 {phaseCount === 2

@@ -53,7 +53,7 @@ function NavCard({ href, icon, title, index }: NavCardProps) {
     <Link
       href={href}
       style={{ "--i": index } as React.CSSProperties}
-      className="home-nav-card group flex flex-col items-center justify-center rounded-xl border border-zinc-600/90 bg-zinc-800/50 px-4 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-zinc-400/80 hover:bg-zinc-700/50 focus-visible:border-zinc-300 focus-visible:outline-none active:scale-[0.98]"
+      className="home-nav-card group flex flex-col items-center justify-center rounded-card border border-zinc-600/90 bg-zinc-800/50 px-4 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:scale-[1.02] hover:border-zinc-400/80 hover:bg-zinc-700/50 focus-visible:border-zinc-300 focus-visible:outline-none active:scale-[0.98]"
     >
       <span className="home-nav-icon relative z-10 text-zinc-400 transition-colors group-hover:text-white">
         <span
@@ -114,9 +114,9 @@ export default function Home() {
         {preview && (
           <Link
             href={preview.href}
-            className="home-preview group flex min-h-11 w-full max-w-md shrink-0 items-center gap-3 rounded-xl border px-4 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none"
+            className="home-preview group flex min-h-11 w-full max-w-md shrink-0 items-center gap-3 rounded-card border px-4 py-2.5 text-sm transition-colors duration-200 focus-visible:outline-none"
           >
-            <span className="shrink-0 rounded border border-amber-400/50 px-1.5 py-0.5 text-[11px] leading-none text-amber-300">
+            <span className="shrink-0 rounded-badge border border-amber-400/50 px-1.5 py-0.5 text-[11px] leading-none text-amber-300">
               {preview.label}
             </span>
             <span className="home-preview-label min-w-0 flex-1 truncate text-zinc-100">
@@ -127,7 +127,7 @@ export default function Home() {
         )}
 
         {/* 社区维护信息 */}
-        <section className="home-community w-full max-w-md shrink-0 rounded-xl border border-zinc-700/90 bg-zinc-900/60 px-4 py-3">
+        <section className="home-community w-full max-w-md shrink-0 rounded-panel border border-zinc-700/90 bg-zinc-900/60 px-4 py-3">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-3">
               <GitBranch aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-zinc-400" />
@@ -182,17 +182,17 @@ export default function Home() {
         </section>
 
         {/* 快捷键提示 */}
-        <div className="home-shortcuts hidden items-center justify-center gap-4 rounded-xl border border-zinc-700/80 bg-zinc-900/60 px-5 py-2.5 text-xs text-zinc-400 sm:flex">
+        <div className="home-shortcuts hidden items-center justify-center gap-4 rounded-card border border-zinc-700/80 bg-zinc-900/60 px-5 py-2.5 text-xs text-zinc-400 sm:flex">
           <span className="flex items-center gap-2">
             <Search aria-hidden="true" className="h-4 w-4" />
             <span>搜索资料</span>
-            <kbd className="rounded border border-zinc-600 bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-300">Ctrl P</kbd>
+            <kbd className="rounded-badge border border-zinc-600 bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-300">Ctrl P</kbd>
           </span>
           <span aria-hidden="true" className="h-5 w-px bg-zinc-700" />
           <span className="flex items-center gap-2">
             <Terminal aria-hidden="true" className="h-4 w-4" />
             <span>命令面板</span>
-            <kbd className="rounded border border-zinc-600 bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-300">Ctrl Shift P</kbd>
+            <kbd className="rounded-badge border border-zinc-600 bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-300">Ctrl Shift P</kbd>
           </span>
         </div>
         <IcpFilingNotice />

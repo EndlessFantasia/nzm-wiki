@@ -218,7 +218,7 @@ function ExampleCard({
 
   if (!href) {
     return (
-      <div className="flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface-inset/50 px-2.5 py-1 text-sm font-medium text-foreground xl:min-h-8 xl:py-0.5 xl:text-xs">
+      <div className="flex min-h-11 items-center gap-2 rounded-card border border-line bg-surface-inset/50 px-2.5 py-1 text-sm font-medium text-foreground xl:min-h-8 xl:py-0.5 xl:text-xs">
         {content}
       </div>
     );
@@ -227,7 +227,7 @@ function ExampleCard({
   return (
     <Link
       href={href}
-      className="flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-lg border border-line bg-surface-inset/50 px-2.5 py-1 text-sm font-medium text-foreground transition-colors duration-200 hover:border-line-active hover:bg-surface-3/80 hover:text-[color:var(--guide-accent)] focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:py-0.5 xl:text-xs"
+      className="flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-card border border-line bg-surface-inset/50 px-2.5 py-1 text-sm font-medium text-foreground transition-colors duration-200 hover:border-line-active hover:bg-surface-3/80 hover:text-[color:var(--guide-accent)] focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:py-0.5 xl:text-xs"
     >
       {content}
     </Link>
@@ -337,7 +337,7 @@ function WeakpointRules({ detail }: { detail: WeakpointMultiplierData }) {
         弱点倍率由伤害来源的数值配置决定，命中有效弱点时按对应倍率参与伤害结算。
       </p>
 
-      <div className="rounded-lg border border-line bg-surface-inset/50 p-4 text-sm leading-6 text-foreground-secondary xl:p-3">
+      <div className="rounded-card border border-line bg-surface-inset/50 p-4 text-sm leading-6 text-foreground-secondary xl:p-3">
         <h4 className="mb-2 font-semibold text-foreground xl:mb-1">
           倍率公式
         </h4>
@@ -427,7 +427,7 @@ function FactorDetail({ detail }: { detail: FactorDetailData }) {
             {detail.summary}
           </p>
 
-          <div className="rounded-lg border border-line bg-surface-inset/50 p-4 text-sm leading-6 text-foreground-secondary xl:p-3">
+          <div className="rounded-card border border-line bg-surface-inset/50 p-4 text-sm leading-6 text-foreground-secondary xl:p-3">
             <h4 className="mb-2 font-semibold text-foreground xl:mb-1">
               {detail.rulesHeading}
             </h4>
@@ -468,7 +468,7 @@ function FactorDetail({ detail }: { detail: FactorDetailData }) {
               ))}
             </ul>
           ) : (
-            <p className="rounded-lg border border-dashed border-line bg-surface-inset/30 px-3 py-4 text-center text-sm text-foreground-muted">
+            <p className="rounded-card border border-dashed border-line bg-surface-inset/30 px-3 py-4 text-center text-sm text-foreground-muted">
               暂未收录典型案例
             </p>
           )}
@@ -477,7 +477,7 @@ function FactorDetail({ detail }: { detail: FactorDetailData }) {
         <section className="border-b border-line-subtle p-5 sm:p-6 md:border-r md:border-b-0 xl:p-4">
           <SectionHeading icon={Users}>增伤对象</SectionHeading>
           {selectionOptions.length === 0 && (
-            <div className="rounded-lg border border-line bg-surface-inset/50 px-3 py-2 text-sm leading-6 text-foreground">
+            <div className="rounded-card border border-line bg-surface-inset/50 px-3 py-2 text-sm leading-6 text-foreground">
               {detail.target}
             </div>
           )}
@@ -496,7 +496,7 @@ function FactorDetail({ detail }: { detail: FactorDetailData }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleSelection(id)}
-                    className={`min-h-11 cursor-pointer touch-manipulation rounded-md border px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:py-1 ${
+                    className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:py-1 ${
                       active
                         ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                         : "border-line bg-surface-inset/50 text-foreground hover:border-line-active hover:bg-surface-3/80"
@@ -534,7 +534,7 @@ function FactorDetail({ detail }: { detail: FactorDetailData }) {
                 return (
                   <div
                     key={name}
-                    className="min-h-11 rounded-lg border border-line bg-surface-inset/50 px-3 py-2 text-left font-mono text-xs leading-5 text-foreground-secondary xl:min-h-8 xl:px-2 xl:py-1.5"
+                    className="min-h-11 rounded-control border border-line bg-surface-inset/50 px-3 py-2 text-left font-mono text-xs leading-5 text-foreground-secondary xl:min-h-8 xl:px-2 xl:py-1.5"
                   >
                     {content}
                   </div>
@@ -549,7 +549,7 @@ function FactorDetail({ detail }: { detail: FactorDetailData }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggleSelection(selection.id)}
-                  className={`min-h-11 w-full cursor-pointer touch-manipulation rounded-lg border px-3 py-2 text-left font-mono text-xs leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:px-2 xl:py-1.5 ${
+                  className={`min-h-11 w-full cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-left font-mono text-xs leading-5 transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:px-2 xl:py-1.5 ${
                     active
                       ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                       : "border-line bg-surface-inset/50 text-foreground-secondary hover:border-line-active hover:bg-surface-3/80"
@@ -638,7 +638,7 @@ function DesktopFormula({ selectedFactorId, onSelectFactor }: FormulaProps) {
                   aria-expanded={selected}
                   aria-controls={DETAIL_PANEL_ID}
                   onClick={() => onSelectFactor(factor.id)}
-                  className={`flex h-12 w-full cursor-pointer touch-manipulation items-center justify-center rounded-[10px] border px-3 text-center text-sm font-semibold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.035)] transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+                  className={`flex h-12 w-full cursor-pointer touch-manipulation items-center justify-center rounded-card border px-3 text-center text-sm font-semibold tracking-wide shadow-[inset_0_1px_0_rgba(255,255,255,0.035)] transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                     selected
                       ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                       : "border-line bg-surface-inset/50 text-foreground-secondary hover:border-line-active hover:bg-surface-3/80"
@@ -714,7 +714,7 @@ function CompactFormula({ selectedFactorId, onSelectFactor }: FormulaProps) {
               aria-expanded={selected}
               aria-controls={DETAIL_PANEL_ID}
               onClick={() => onSelectFactor(factor.id)}
-              className={`inline-flex min-h-11 cursor-pointer touch-manipulation items-center rounded-lg border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+              className={`inline-flex min-h-11 cursor-pointer touch-manipulation items-center rounded-card border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                 selected
                   ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                   : "border-line bg-surface-inset/50 text-foreground-secondary hover:border-line-active hover:bg-surface-3/80"
@@ -814,7 +814,7 @@ export function MultiplierOverview({
     <div className="text-foreground">
       <nav
         aria-label="游戏乘区分篇"
-        className="mx-auto mb-5 grid max-w-2xl grid-cols-3 rounded-lg border border-line bg-surface-2/80 p-1 xl:mb-3"
+        className="mx-auto mb-5 grid max-w-2xl grid-cols-3 rounded-card border border-line bg-surface-2/80 p-1 xl:mb-3"
       >
         {MULTIPLIER_PARTS.map((item) => {
           const active = activePart === item.id;
@@ -825,7 +825,7 @@ export function MultiplierOverview({
               type="button"
               aria-pressed={active}
               onClick={() => selectPart(item.id)}
-              className={`min-h-11 cursor-pointer touch-manipulation rounded-md border px-3 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+              className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                 active
                   ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                   : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -871,7 +871,7 @@ export function MultiplierOverview({
 
         <article
           id={DETAIL_PANEL_ID}
-          className="mt-5 overflow-hidden rounded-lg border border-line bg-surface-2/60 xl:mt-3"
+          className="mt-5 overflow-hidden rounded-panel border border-line bg-surface-2/60 xl:mt-3"
         >
           <header className="border-b border-line-subtle px-5 py-4 sm:px-6 xl:py-2.5">
             <h2
@@ -895,7 +895,7 @@ export function MultiplierOverview({
                     该乘区为多个可叠加的稀释类增伤来源，与其他乘区相乘，最终影响结算伤害。
                   </p>
 
-                  <div className="rounded-lg border border-line bg-surface-inset/50 p-4 text-sm leading-6 text-foreground-secondary xl:p-3">
+                  <div className="rounded-card border border-line bg-surface-inset/50 p-4 text-sm leading-6 text-foreground-secondary xl:p-3">
                     <h4 className="mb-2 font-semibold text-foreground xl:mb-1">乘区关系</h4>
                     <p className="font-mono text-xs leading-6 text-foreground-secondary sm:text-sm xl:text-xs xl:leading-5">
                       最终伤害 = 基础伤害 × 其他乘区 × 大稀释乘区
@@ -945,7 +945,7 @@ export function MultiplierOverview({
                           type="button"
                           aria-pressed={active}
                           onClick={() => toggleFilter(id)}
-                          className={`min-h-11 cursor-pointer touch-manipulation rounded-md border px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:py-1 ${
+                          className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:py-1 ${
                             active
                               ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                               : "border-line bg-surface-inset/50 text-foreground hover:border-line-active hover:bg-surface-3/80"
@@ -970,7 +970,7 @@ export function MultiplierOverview({
                           type="button"
                           aria-pressed={active}
                           onClick={() => toggleFilter(id)}
-                          className={`min-h-11 w-full cursor-pointer touch-manipulation rounded-lg border px-3 py-2 text-left font-mono text-xs leading-4 transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:px-2 xl:py-1 ${
+                          className={`min-h-11 w-full cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-left font-mono text-xs leading-4 transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none xl:min-h-8 xl:px-2 xl:py-1 ${
                             active
                               ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                               : "border-line bg-surface-inset/50 text-foreground-secondary hover:border-line-active hover:bg-surface-3/80"

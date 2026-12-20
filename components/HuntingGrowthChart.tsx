@@ -59,7 +59,7 @@ function ChartTooltip({ active, payload, costLabel, bonusLabel, color }: Tooltip
   if (!isPoint(point)) return null;
 
   return (
-    <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm shadow-lg">
+    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-sm shadow-lg">
       <p className="text-foreground-muted">
         等级 <span className="text-foreground-secondary tabular-nums">{point.level}</span>
       </p>

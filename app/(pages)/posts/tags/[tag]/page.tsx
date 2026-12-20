@@ -63,7 +63,7 @@ export default async function TagPage({
       <Link
         key={i}
         href={`/posts/tags/${encodeURIComponent(t)}`}
-        className={`px-2 py-0.5 text-xs rounded transition-colors ${
+        className={`px-2 py-0.5 text-xs rounded-badge transition-colors ${
           t === decodedTag
             ? "bg-blue-600 text-white"
             : "bg-surface-3 text-foreground-secondary hover:bg-surface-hover"

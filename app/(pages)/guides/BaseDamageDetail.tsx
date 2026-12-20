@@ -183,7 +183,7 @@ export function BaseDamageDetail({
         <section className="p-5 sm:p-6 xl:flex xl:items-center xl:gap-4 xl:px-4 xl:py-3">
           <h3 className="shrink-0 text-base font-semibold text-foreground">游戏模式</h3>
           <div
-            className="mt-3 grid grid-cols-2 rounded-md border border-line bg-surface-2 p-1 xl:mt-0 xl:min-w-0 xl:flex-1"
+            className="mt-3 grid grid-cols-2 rounded-card border border-line bg-surface-2 p-1 xl:mt-0 xl:min-w-0 xl:flex-1"
             role="group"
             aria-label="选择基础伤害游戏模式"
           >
@@ -195,7 +195,7 @@ export function BaseDamageDetail({
                   type="button"
                   aria-pressed={active}
                   onClick={() => selectMode(item.id)}
-                  className={`min-h-11 cursor-pointer touch-manipulation rounded border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+                  className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                     active
                       ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                       : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -233,7 +233,7 @@ export function BaseDamageDetail({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="武器或来源名称"
-                className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 py-2 pr-3 pl-10 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)]"
+                className="min-h-11 w-full rounded-control border border-line bg-surface-inset/50 py-2 pr-3 pl-10 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)]"
               />
             </span>
           </label>
@@ -245,7 +245,7 @@ export function BaseDamageDetail({
               onChange={(event) =>
                 setChannel(event.target.value as "all" | WeaponBaseDamageChannel)
               }
-              className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
+              className="min-h-11 w-full rounded-control border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
             >
               {CHANNEL_OPTIONS.map((option) => (
                 <option key={option.id} value={option.id}>
@@ -260,7 +260,7 @@ export function BaseDamageDetail({
             <select
               value={element}
               onChange={(event) => setElement(event.target.value as "all" | ElementType)}
-              className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
+              className="min-h-11 w-full rounded-control border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
             >
               {ELEMENT_OPTIONS.map((option) => (
                 <option key={option} value={option}>
@@ -275,7 +275,7 @@ export function BaseDamageDetail({
           {visibleSources.length} 个结果
         </p>
 
-        <div className="overflow-hidden rounded-lg border border-line bg-surface-2/60">
+        <div className="overflow-hidden rounded-card border border-line bg-surface-2/60">
           <div className="hidden grid-cols-[minmax(14rem,1.5fr)_minmax(12rem,1.05fr)_minmax(6rem,0.55fr)_minmax(5rem,0.45fr)_minmax(5rem,0.45fr)_minmax(8rem,0.75fr)] gap-4 border-b border-line-subtle bg-surface-inset/50 px-5 py-2 text-xs font-semibold text-foreground-muted lg:grid">
             <span>伤害来源</span>
             <span>白值计算</span>

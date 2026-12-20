@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
 }
 
 const linkClass = "text-amber-300 hover:underline focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4";
-const tileClass = "rounded-lg border border-line-subtle bg-surface-2/50 transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4";
+const tileClass = "rounded-card border border-line-subtle bg-surface-2/50 transition-colors hover:border-line-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4";
 
 function SectionHeader({ id, title, href, action }: { id: string; title: string; href?: string; action?: string }) {
   return <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
@@ -24,7 +24,7 @@ function SectionHeader({ id, title, href, action }: { id: string; title: string;
 }
 
 function ChangeChip({ children, tone }: { children: ReactNode; tone: "new" | "changed" }) {
-  return <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[11px] leading-none ${tone === "new" ? "border-amber-400/40 text-amber-300" : "border-sky-400/40 text-sky-300"}`}>{children}</span>;
+  return <span className={`shrink-0 rounded-badge border px-1.5 py-0.5 text-[11px] leading-none ${tone === "new" ? "border-amber-400/40 text-amber-300" : "border-sky-400/40 text-sky-300"}`}>{children}</span>;
 }
 
 const balanceStages = [
@@ -88,7 +88,7 @@ export default function ReleasePreviewPage() {
       </p>
     </section>
 
-    <section aria-labelledby="talents" className="rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-5 sm:p-7">
+    <section aria-labelledby="talents" className="rounded-panel border border-amber-400/20 bg-amber-400/[0.04] p-5 sm:p-7">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <Image src={getAssetPath(preview.talent.tree.icon)} alt="" width={80} height={80} className="h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20" />
@@ -106,11 +106,11 @@ export default function ReleasePreviewPage() {
     <section className="space-y-5">
       <SectionHeader id="perks" title="新增与调整的插件" href="/perks" action="打开插件图鉴" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[1, 2, 3, 4].map(slot => <div key={slot} className="rounded-xl border border-line-subtle bg-surface-2/50 p-3">
+        {[1, 2, 3, 4].map(slot => <div key={slot} className="rounded-panel border border-line-subtle bg-surface-2/50 p-3">
           <h3 className="px-1 pb-2 text-xs text-foreground-muted">{slot} 号位</h3>
           <ul className="space-y-1">
             {perks.filter(entry => entry.perk.slot === slot).map(({ perk, change }) => <li key={perk.slug}>
-              <Link href={`/perks/${perk.slug}`} className="flex min-h-11 items-center gap-3 rounded-md px-1 py-1 transition-colors hover:bg-surface-3/50 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4">
+              <Link href={`/perks/${perk.slug}`} className="flex min-h-11 items-center gap-3 rounded-control px-1 py-1 transition-colors hover:bg-surface-3/50 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4">
                 {perk.icon && <Image src={getAssetPath(`/webp/icons/perks/${perk.icon}.webp`)} alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" />}
                 <span className="min-w-0 flex-1 truncate text-sm text-foreground-secondary">{perk.name}</span>
                 {perk.collectModItem === 1 ? <ChangeChip tone={change}>{change === "new" ? "新增" : "调整"}</ChangeChip>
@@ -125,7 +125,7 @@ export default function ReleasePreviewPage() {
     <section className="space-y-5">
       <SectionHeader id="lighthouse" title="灯塔保卫战" href="/lighthouse" action="打开灯塔保卫战图鉴" />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="rounded-xl border border-line-subtle bg-surface-2/50 p-4">
+        <div className="rounded-panel border border-line-subtle bg-surface-2/50 p-4">
           <h3 className="text-xs text-foreground-muted">新羁绊</h3>
           <ul className="mt-3 grid grid-cols-2 gap-3">
             {newBonds.map(bond => <li key={bond.name}>
@@ -139,13 +139,13 @@ export default function ReleasePreviewPage() {
             </li>)}
           </ul>
         </div>
-        <div className="rounded-xl border border-line-subtle bg-surface-2/50 p-4">
+        <div className="rounded-panel border border-line-subtle bg-surface-2/50 p-4">
           <h3 className="text-xs text-foreground-muted">新卡片</h3>
           <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {newCards.map(card => {
               const quality = OVERLIMIT_QUALITY_STYLES[card.quality] ?? OVERLIMIT_QUALITY_STYLES[4];
               return <li key={card.id}>
-                <Link href={`/lighthouse/${card.id}`} title={card.name} className={`flex flex-col items-center gap-1 rounded-lg border p-2 transition-colors hover:bg-surface-3/50 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${quality.border} ${quality.bg}`}>
+                <Link href={`/lighthouse/${card.id}`} title={card.name} className={`flex flex-col items-center gap-1 rounded-card border p-2 transition-colors hover:bg-surface-3/50 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${quality.border} ${quality.bg}`}>
                   <Image src={getAssetPath(card.icon)} alt="" width={56} height={56} className="h-12 w-12 object-contain" />
                   <span className="w-full truncate text-center text-xs text-foreground-secondary">{card.name}</span>
                 </Link>
@@ -159,7 +159,7 @@ export default function ReleasePreviewPage() {
     <section className="space-y-5">
       <SectionHeader id="weapons" title="新武器" />
       <div className="grid gap-4 md:grid-cols-2">
-        {preview.weapons.map(weapon => <article key={weapon.slug} className="flex items-center gap-4 rounded-xl border border-line-subtle bg-surface-2/50 p-4 only:col-span-full sm:gap-6 sm:p-5">
+        {preview.weapons.map(weapon => <article key={weapon.slug} className="flex items-center gap-4 rounded-card border border-line-subtle bg-surface-2/50 p-4 only:col-span-full sm:gap-6 sm:p-5">
           <Image src={getAssetPath(`/icons/weapons/normal/${weapon.slug}.png`)} alt={weapon.name} width={240} height={120} className="h-20 w-1/3 max-w-32 shrink-0 object-contain sm:h-24 sm:w-48 sm:max-w-none" />
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-foreground-strong">{weapon.name}</h3>
@@ -176,7 +176,7 @@ export default function ReleasePreviewPage() {
         加减值对比 S4.5 与 S4 正式服配置，↑ ↓ 表示相对上一阶段的升降。— 表示无对应配置或当时未开放。
         光暗冥河、纯白之光在 S4 已有配置，当时未开放收集。换弹间隔取默认开火模式的基础配置。
       </p>
-      <div className="overflow-hidden rounded-xl border border-line-subtle">
+      <div className="overflow-hidden rounded-card border border-line-subtle">
         <table aria-describedby="balance-note" className="block w-full text-sm md:table">
           <thead className="hidden bg-surface-2/80 text-left text-xs text-foreground-muted md:table-header-group">
             <tr>

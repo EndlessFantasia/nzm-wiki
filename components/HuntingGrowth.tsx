@@ -44,7 +44,7 @@ function FactorBar({ bonusLabel, factorId }: { bonusLabel: string; factorId: Mul
       <Link
         href={resolveMultiplierFactorHref(factorId, { view: "providers" })}
         prefetch={false}
-        className={`inline-flex min-h-7 touch-manipulation items-center gap-1 rounded border px-2 py-1 text-xs font-semibold transition-[filter] hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${getMultiplierFactorStyle(factorId)}`}
+        className={`inline-flex min-h-7 touch-manipulation items-center gap-1 rounded-badge border px-2 py-1 text-xs font-semibold transition-[filter] hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${getMultiplierFactorStyle(factorId)}`}
       >
         <Layers3 aria-hidden="true" className="h-3.5 w-3.5" />
         {factorLabel}
@@ -110,7 +110,7 @@ function GrowthTable({
               <td className="whitespace-nowrap px-2.5 py-2 text-foreground-secondary sm:px-5">
                 {row.level}
                 {beyondShop && (
-                  <span className="ml-1.5 rounded border border-amber-400/40 px-1 py-px text-[11px] text-amber-200/90 sm:ml-2 sm:px-1.5">
+                  <span className="ml-1.5 rounded-badge border border-amber-400/40 px-1 py-px text-[11px] text-amber-200/90 sm:ml-2 sm:px-1.5">
                     非商店
                   </span>
                 )}
@@ -148,7 +148,7 @@ export function HuntingGrowth({ kind }: { kind: HuntingGrowthKind }) {
   const hasBeyondShop = absoluteMax.level > shopMax.level;
 
   return (
-    <section id={`growth-${kind}`} className="not-prose my-5 scroll-mt-20 overflow-hidden rounded-xl border border-line bg-surface-2/50">
+    <section id={`growth-${kind}`} className="not-prose my-5 scroll-mt-20 overflow-hidden rounded-panel border border-line bg-surface-2/50">
       {meta.factorId && <FactorBar bonusLabel={meta.bonusLabel} factorId={meta.factorId} />}
       <dl className="grid grid-cols-2 divide-line-subtle border-b border-line-subtle sm:grid-cols-4 sm:divide-x">
         <Stat

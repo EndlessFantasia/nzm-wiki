@@ -5,7 +5,7 @@ import { getAssetPath } from "@/lib/path";
 // 外层容器
 export function WeaponSkill({ children }: { children: React.ReactNode }) {
   return (
-    <div className="not-prose flex flex-col px-8 py-2 bg-surface-2 rounded-xl border border-line-subtle shadow-lg my-6">
+    <div className="not-prose flex flex-col px-8 py-2 bg-surface-2 rounded-panel border border-line-subtle shadow-lg my-6">
       {children}
     </div>
   );
@@ -56,7 +56,7 @@ function SkillMeta({
       {items.map((item) => (
         <span
           key={item.label}
-          className="text-[12px] px-2 py-0.5 rounded-sm font-bold tracking-wider flex items-center justify-center bg-surface-3 text-foreground-secondary"
+          className="text-[12px] px-2 py-0.5 rounded-badge font-bold tracking-wider flex items-center justify-center bg-surface-3 text-foreground-secondary"
         >
           {item.label} <span className="text-foreground-secondary">{item.value}</span>
         </span>
@@ -102,7 +102,7 @@ function BaseSkillItem({
           {/* 技能标签 */}
           {tag && (
             <span
-              className={`text-[12px] px-2 py-0.5 rounded-sm font-bold tracking-wider flex items-center justify-center ${tagColor}`}
+              className={`text-[12px] px-2 py-0.5 rounded-badge font-bold tracking-wider flex items-center justify-center ${tagColor}`}
             >
               {tag}
             </span>

@@ -43,10 +43,10 @@ export async function CardDetailPage({ slug }: { slug: string }) {
       <div className="mx-auto max-w-6xl">
         <section
           aria-labelledby="card-title"
-          className="grid overflow-hidden rounded-lg border border-line bg-surface-2 lg:grid-cols-[430px_minmax(0,1fr)]"
+          className="grid overflow-hidden rounded-panel border border-line bg-surface-2 lg:grid-cols-[430px_minmax(0,1fr)]"
         >
           <div className="flex items-center justify-center border-b border-line bg-surface-inset/55 p-5 sm:p-7 lg:border-r lg:border-b-0">
-            <div className="relative aspect-[960/1266] w-full max-w-[320px] overflow-hidden rounded-md shadow-2xl shadow-black/35 lg:max-w-[360px]">
+            <div className="relative aspect-[960/1266] w-full max-w-[320px] overflow-hidden rounded-card shadow-2xl shadow-black/35 lg:max-w-[360px]">
               <Image
                 src={getAssetPath(icon)}
                 alt={title}
@@ -61,13 +61,13 @@ export async function CardDetailPage({ slug }: { slug: string }) {
           <div className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10">
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex min-h-8 items-center gap-1.5 rounded border px-2.5 py-1 text-sm font-medium ${typeDetails.className}`}
+                className={`inline-flex min-h-8 items-center gap-1.5 rounded-badge border px-2.5 py-1 text-sm font-medium ${typeDetails.className}`}
               >
                 <TypeIcon aria-hidden="true" className="h-4 w-4" />
                 {typeDetails.label}
               </span>
               {tag && (
-                <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-line-strong bg-surface-3/70 px-2.5 py-1 text-sm text-foreground-secondary">
+                <span className="inline-flex min-h-8 items-center gap-1.5 rounded-badge border border-line-strong bg-surface-3/70 px-2.5 py-1 text-sm text-foreground-secondary">
                   <Tag aria-hidden="true" className="h-4 w-4" />
                   {tag}
                 </span>

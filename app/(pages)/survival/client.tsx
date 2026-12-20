@@ -24,7 +24,7 @@ const HOVER = "(hover: hover) and (pointer: fine) and (min-width: 1024px)";
 const BASE_ATTACK = 500;
 const ELEMENT_ICONS = new Map<string, string>(ELEMENT_TYPES.map((element) => [element.type, element.iconSrc]));
 const DAMAGE_COLUMNS = "@lg:grid @lg:grid-cols-[minmax(0,1fr)_5.5rem_4.5rem_3.5rem_4rem_5.5rem] @lg:items-center @lg:gap-x-3";
-const cardBase = "flex h-full w-full min-w-0 touch-manipulation rounded-lg border border-line bg-surface-2 text-left transition-colors outline-none hover:border-line-strong hover:bg-surface-3 focus-visible:[&_.card-name]:underline focus-visible:[&_.card-name]:decoration-2 focus-visible:[&_.card-name]:underline-offset-4";
+const cardBase = "flex h-full w-full min-w-0 touch-manipulation rounded-card border border-line bg-surface-2 text-left transition-colors outline-none hover:border-line-strong hover:bg-surface-3 focus-visible:[&_.card-name]:underline focus-visible:[&_.card-name]:decoration-2 focus-visible:[&_.card-name]:underline-offset-4";
 
 function parseHash(hash: string): Entry | null {
   const match = /^#(skill|passive|special)-(\d+)$/.exec(hash);
@@ -39,7 +39,7 @@ function Icon({ src, size }: { src: string; size: number }) {
 function Tags({ tags }: { tags: SurvivalTag[] }) {
   if (!tags.length) return null;
   return <span className="flex flex-wrap gap-1">
-    {tags.map((tag) => <span key={tag.text} className="rounded border px-1.5 py-px text-xs leading-4"
+    {tags.map((tag) => <span key={tag.text} className="rounded-badge border px-1.5 py-px text-xs leading-4"
       style={{ color: tag.color, borderColor: `${tag.color}59`, backgroundColor: `${tag.color}14` }}>
       {tag.text}
     </span>)}
@@ -81,7 +81,7 @@ function RefItem({ icon, name, note, onClick }: { icon: string; name: string; no
       {note && <span className="block break-words text-xs leading-5 text-foreground-muted">{note}</span>}
     </span>
   </>;
-  const shape = "flex w-full items-center gap-3 rounded border border-line bg-surface-3/50 px-3 py-2 text-left";
+  const shape = "flex w-full items-center gap-3 rounded-control border border-line bg-surface-3/50 px-3 py-2 text-left";
   if (!onClick) return <div className={shape}>{body}</div>;
   return <button type="button" onClick={onClick}
     className={`${shape} min-h-11 touch-manipulation outline-none transition-colors hover:border-line-strong hover:bg-surface-hover/80 focus-visible:[&_.ref-name]:underline focus-visible:[&_.ref-name]:underline-offset-4`}>
@@ -116,8 +116,8 @@ function DamageRow({ source, compact }: { source: SurvivalDamageSource; compact:
     <div className="flex items-baseline justify-between gap-3">
       <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium leading-6 text-foreground-strong">
         {source.label}
-        {source.scope === "ultimate" && <span className="rounded border border-amber-400/40 px-1 py-px text-[11px] font-normal leading-4 text-amber-200/90">终极</span>}
-        {compact && source.pending && <span className="rounded border border-line-strong px-1 py-px text-[11px] font-normal leading-4 text-foreground-muted">待核验</span>}
+        {source.scope === "ultimate" && <span className="rounded-badge border border-amber-400/40 px-1 py-px text-[11px] font-normal leading-4 text-amber-200/90">终极</span>}
+        {compact && source.pending && <span className="rounded-badge border border-line-strong px-1 py-px text-[11px] font-normal leading-4 text-foreground-muted">待核验</span>}
       </span>
       <span className="shrink-0 text-sm font-semibold leading-6 text-[#e2c38b] tabular-nums @lg:hidden" title={coefficient}>{damage}</span>
     </div>

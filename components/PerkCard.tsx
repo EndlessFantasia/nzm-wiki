@@ -44,7 +44,7 @@ export function PerkDetailCard({
 
   return (
     <section
-      className={`overflow-hidden rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg}`}
+      className={`overflow-hidden rounded-panel border-2 ${rarityStyle.border} ${rarityStyle.bg}`}
     >
       <div className="flex items-start gap-4 p-4 sm:items-center sm:gap-6 sm:p-6">
         {icon ? (
@@ -56,20 +56,20 @@ export function PerkDetailCard({
             className="h-20 w-20 shrink-0 object-contain sm:h-24 sm:w-24"
           />
         ) : (
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-line bg-surface-inset/50 text-foreground-subtle sm:h-24 sm:w-24">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-card border border-line bg-surface-inset/50 text-foreground-subtle sm:h-24 sm:w-24">
             ?
           </div>
         )}
         <div className="min-w-0 flex-1">
           <h1 className="text-xl font-bold text-foreground-strong sm:text-2xl">{name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-            <span className="inline-flex min-h-8 items-center gap-1.5 rounded border border-line bg-surface-inset/35 px-2.5 py-1 text-foreground-secondary">
+            <span className="inline-flex min-h-8 items-center gap-1.5 rounded-badge border border-line bg-surface-inset/35 px-2.5 py-1 text-foreground-secondary">
               <Layers3 aria-hidden="true" className="h-4 w-4 text-foreground-subtle" />
               {SLOT_LABELS[slot]}
             </span>
             {rarity && (
               <span
-                className={`inline-flex min-h-8 items-center rounded border border-current/25 bg-surface-inset/25 px-2.5 py-1 font-medium ${rarityStyle.text}`}
+                className={`inline-flex min-h-8 items-center rounded-badge border border-current/25 bg-surface-inset/25 px-2.5 py-1 font-medium ${rarityStyle.text}`}
               >
                 {rarity}
               </span>
@@ -95,7 +95,7 @@ export function PerkDetailCard({
         </h2>
         <div>
           {appliesToAllWeapons ? (
-            <span className="inline-flex min-h-9 items-center gap-2 rounded border border-[#d1ac69]/30 bg-[#d1ac69]/10 px-3 py-1.5 text-sm font-medium text-[#e2c38b]">
+            <span className="inline-flex min-h-9 items-center gap-2 rounded-badge border border-[#d1ac69]/30 bg-[#d1ac69]/10 px-3 py-1.5 text-sm font-medium text-[#e2c38b]">
               <Crosshair aria-hidden="true" className="h-4 w-4" />
               全部武器类型
             </span>
@@ -106,7 +106,7 @@ export function PerkDetailCard({
                   {applicableWeaponTypes.map((type) => (
                     <span
                       key={type}
-                      className="inline-flex min-h-9 items-center gap-2 rounded border border-[#d1ac69]/40 bg-surface-inset/35 px-3 py-1.5 text-sm text-foreground-secondary"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-badge border border-[#d1ac69]/40 bg-surface-inset/35 px-3 py-1.5 text-sm text-foreground-secondary"
                     >
                       <SpriteIcon
                         sprite={WEAPON_TYPE_SPRITES[type]}
@@ -117,7 +117,7 @@ export function PerkDetailCard({
                     </span>
                   ))}
                   {hasUnknownWeaponTypes && (
-                    <span className="inline-flex min-h-9 items-center rounded border border-[#d1ac69]/40 bg-surface-inset/35 px-3 py-1.5 text-sm text-foreground-muted">
+                    <span className="inline-flex min-h-9 items-center rounded-badge border border-[#d1ac69]/40 bg-surface-inset/35 px-3 py-1.5 text-sm text-foreground-muted">
                       其他武器类型
                     </span>
                   )}
@@ -129,7 +129,7 @@ export function PerkDetailCard({
                   {exclusiveWeaponNames.map((weaponName) => (
                     <span
                       key={weaponName}
-                      className="inline-flex min-h-9 items-center gap-2 rounded border border-[#d1ac69]/25 bg-[#d1ac69]/8 px-3 py-1.5 text-sm font-medium text-[#e2c38b]"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-badge border border-[#d1ac69]/25 bg-[#d1ac69]/8 px-3 py-1.5 text-sm font-medium text-[#e2c38b]"
                     >
                       <Crosshair aria-hidden="true" className="h-4 w-4" />
                       {weaponName}

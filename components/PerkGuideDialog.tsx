@@ -27,12 +27,12 @@ export function PerkGuideDialog({ currentLabel, previewLabel, version }: {
 
   return (
     <dialog ref={dialog} aria-labelledby={titleId}
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-xl border border-line bg-surface-2 p-0 text-foreground-secondary shadow-2xl backdrop:bg-black/65">
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-panel border border-line bg-surface-2 p-0 text-foreground-secondary shadow-2xl backdrop:bg-black/65">
       <div className="p-5 sm:p-6">
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 id={titleId} className="text-xl font-semibold text-foreground-strong">插件图鉴更新了</h2>
           <button type="button" aria-label="关闭使用提示" onClick={() => dialog.current?.close()}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded text-foreground-muted hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong focus-visible:outline-none">
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-foreground-muted hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong focus-visible:outline-none">
             <X size={20} aria-hidden="true" />
           </button>
         </div>
@@ -49,7 +49,7 @@ export function PerkGuideDialog({ currentLabel, previewLabel, version }: {
             }} />
             不再提醒
           </label>
-          <button className="min-h-11 rounded-lg border border-line-active bg-surface-active px-6 text-sm font-medium text-foreground-strong hover:bg-surface-hover focus-visible:underline focus-visible:outline-none">知道了</button>
+          <button className="min-h-11 rounded-control border border-line-active bg-surface-active px-6 text-sm font-medium text-foreground-strong hover:bg-surface-hover focus-visible:underline focus-visible:outline-none">知道了</button>
         </form>
       </div>
     </dialog>

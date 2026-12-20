@@ -50,7 +50,7 @@ export function FilterCheckbox({
 
   return (
     <label
-      className={`flex min-h-11 touch-manipulation cursor-pointer items-center ${alignClass} rounded border px-3 py-2 transition-[color,background-color,border-color,box-shadow] duration-200 ${
+      className={`flex min-h-11 touch-manipulation cursor-pointer items-center ${alignClass} rounded-control border px-3 py-2 transition-[color,background-color,border-color,box-shadow] duration-200 ${
         highlighted && checked
           ? "border-cyan-300 bg-[linear-gradient(180deg,rgba(14,165,233,0.72)_0%,rgba(2,132,199,0.58)_52%,rgba(30,64,175,0.72)_100%)] shadow-[0_0_8px_rgba(34,211,238,0.75),0_0_22px_rgba(59,130,246,0.38)]"
           : highlighted

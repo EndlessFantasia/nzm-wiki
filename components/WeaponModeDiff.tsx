@@ -113,7 +113,7 @@ export function WeaponModeDiff({
       <h2 className="detail-heading mb-3 text-lg font-semibold text-foreground-strong">
         猎场 / 塔防数值差异
       </h2>
-      <div className="detail-panel detail-table overflow-x-auto rounded-xl border border-line">
+      <div className="detail-panel detail-table overflow-x-auto rounded-panel border border-line">
         <table className="w-full min-w-[34rem] text-sm">
           <thead className="bg-surface-3/80 text-foreground-secondary">
             <tr>

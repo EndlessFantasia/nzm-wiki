@@ -92,7 +92,7 @@ export default async function TDWeaponDetailPage({
       <WeaponAttenuationChart />
       <MultiplierProviderPanel
         source={{ type: "weapon", slug: weapon.slug }}
-        className="detail-panel not-prose mt-4 rounded-xl border border-line bg-surface-2"
+        className="detail-panel not-prose mt-4 rounded-panel border border-line bg-surface-2"
       />
       {hasWeaponModeDiff && lcWeapon ? (
         <WeaponModeDiffTable lcWeapon={lcWeapon} tdWeapon={document.weapon} />
@@ -131,7 +131,7 @@ export default async function TDWeaponDetailPage({
         {!hasWeaponSkill && (
           <MultiplierProviderPanel
             source={{ type: "weapon", slug: weapon.slug }}
-            className="detail-panel mt-4 rounded-xl border border-line bg-surface-2"
+            className="detail-panel mt-4 rounded-panel border border-line bg-surface-2"
           />
         )}
         {document.content.trim() && (

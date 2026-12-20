@@ -174,7 +174,7 @@ function SiteNavigation({
         href={href}
         aria-current={active ? "page" : undefined}
         onClick={onNavigate}
-        className={`relative flex min-h-11 touch-manipulation items-center rounded-md px-4 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+        className={`relative flex min-h-11 touch-manipulation items-center rounded-control px-4 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
           featured ? "lg:min-h-9" : "lg:min-h-10"
         } ${
           active
@@ -385,7 +385,7 @@ function MobileNavigationDialog({
             onClick={onClose}
             aria-label="关闭导航"
             title="关闭导航"
-            className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
+            className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
@@ -436,7 +436,7 @@ function SiteHeader({
                   router.back();
                 }
               }}
-              className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline lg:hidden"
+              className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-control text-foreground-secondary transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline lg:hidden"
             >
               <ArrowLeft aria-hidden="true" className="h-5 w-5" />
             </Link>
@@ -465,11 +465,11 @@ function SiteHeader({
             onClick={() => triggerShortcut("p")}
             aria-label="搜索资料"
             title="搜索 (Ctrl+P)"
-            className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md px-2 text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline lg:px-3"
+            className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control px-2 text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline lg:px-3"
           >
             <Search aria-hidden="true" className="h-4 w-4" />
             <span className="hidden text-sm lg:inline">搜索</span>
-            <kbd className="hidden rounded border border-line bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-subtle lg:inline">
+            <kbd className="hidden rounded-badge border border-line bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-subtle lg:inline">
               Ctrl+P
             </kbd>
           </button>
@@ -478,7 +478,7 @@ function SiteHeader({
             onClick={() => triggerShortcut("p", true)}
             aria-label="命令面板"
             title="命令面板 (Ctrl+Shift+P)"
-            className="desktop-compact-hidden flex h-11 w-11 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
+            className="desktop-compact-hidden flex h-11 w-11 items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
           >
             <Command aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -488,7 +488,7 @@ function SiteHeader({
             rel="noopener noreferrer"
             aria-label="GitHub"
             title="GitHub"
-            className="desktop-compact-hidden flex h-11 w-11 items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
+            className="desktop-compact-hidden flex h-11 w-11 items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline"
           >
             <Github aria-hidden="true" className="h-4 w-4" />
           </a>
@@ -501,7 +501,7 @@ function SiteHeader({
             aria-expanded={drawerOpen}
             aria-label="打开导航"
             title="导航"
-            className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline lg:hidden"
+            className="flex h-11 w-11 touch-manipulation items-center justify-center rounded-control text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline lg:hidden"
           >
             <Menu aria-hidden="true" className="h-5 w-5" />
           </button>

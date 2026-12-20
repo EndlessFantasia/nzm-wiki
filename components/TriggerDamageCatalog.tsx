@@ -152,7 +152,7 @@ function PendingBadge({ reason }: { reason: string }) {
   return (
     <span
       title={reason}
-      className="ml-1.5 inline-flex shrink-0 items-center rounded border border-amber-400/40 px-1 py-px text-[11px] font-normal leading-4 text-amber-200/90"
+      className="ml-1.5 inline-flex shrink-0 items-center rounded-badge border border-amber-400/40 px-1 py-px text-[11px] font-normal leading-4 text-amber-200/90"
     >
       待核验
     </span>
@@ -177,7 +177,7 @@ function EntryName({ entry, group }: { entry: TriggerDamageEntry; group: Trigger
       {group === "current" && entry.overlimitId && (
         <Link
           href={`/overlimit/${entry.overlimitId}`}
-          className="ml-1.5 inline-flex items-center rounded border border-sky-400/40 px-1 py-px text-[11px] leading-4 text-sky-200/90 transition-[filter] hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+          className="ml-1.5 inline-flex items-center rounded-badge border border-sky-400/40 px-1 py-px text-[11px] leading-4 text-sky-200/90 transition-[filter] hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
         >
           超限同效
         </Link>
@@ -261,7 +261,7 @@ export function TriggerDamageCatalog({ group }: { group: TriggerDamageGroup }) {
   const entries = TRIGGER_DAMAGE_GROUPS[group];
 
   return (
-    <div className="not-prose my-5 overflow-hidden rounded-xl border border-line bg-surface-2/50">
+    <div className="not-prose my-5 overflow-hidden rounded-panel border border-line bg-surface-2/50">
       <div
         aria-hidden="true"
         className={`hidden bg-surface-3/80 px-5 py-2 text-xs font-medium text-foreground-muted ${ROW_GRID}`}
@@ -281,7 +281,7 @@ export function TriggerDamageCatalog({ group }: { group: TriggerDamageGroup }) {
 
 export function IndependentDamagePanel({ entry }: { entry: TriggerDamageEntry }) {
   return (
-    <section className="mt-4 overflow-hidden rounded-lg border border-line bg-surface-2/60 px-4 py-4 sm:px-5">
+    <section className="mt-4 overflow-hidden rounded-panel border border-line bg-surface-2/60 px-4 py-4 sm:px-5">
       <TriggerDamageEntryContent entry={entry} detail />
     </section>
   );

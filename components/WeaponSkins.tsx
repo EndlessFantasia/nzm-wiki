@@ -51,7 +51,7 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
         }}
         className="group block w-full text-left focus-visible:outline-none"
       >
-        <span className="detail-panel flex flex-col overflow-hidden rounded-lg border transition-colors group-hover:border-line-strong group-hover:bg-surface-3">
+        <span className="detail-panel flex flex-col overflow-hidden rounded-card border transition-colors group-hover:border-line-strong group-hover:bg-surface-3">
           <span className="relative block aspect-[8/3] w-full">
             <FadeInImage
               src={getAssetPath(getWeaponSkinIcon(skin))}
@@ -88,7 +88,7 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
           {skin.tags.map((tag) => (
             <span
               key={tag.name}
-              className="inline-flex items-center rounded border border-[#d1ac69]/25 bg-[#d1ac69]/10 px-2 py-0.5 text-xs font-medium text-[#e2c38b]"
+              className="inline-flex items-center rounded-badge border border-[#d1ac69]/25 bg-[#d1ac69]/10 px-2 py-0.5 text-xs font-medium text-[#e2c38b]"
             >
               {tag.name}
             </span>
@@ -101,7 +101,7 @@ function WeaponSkinCard({ skin, onOpen }: { skin: WeaponSkin; onOpen: () => void
                 {skin.access.map((access) => (
                   <span
                     key={access}
-                    className="inline-flex items-center rounded border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-secondary"
+                    className="inline-flex items-center rounded-badge border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-secondary"
                   >
                     {access}
                   </span>

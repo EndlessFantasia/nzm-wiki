@@ -31,7 +31,7 @@ export function OverlimitHoverPreview({
       <CatalogLink
         ref={anchorRef}
         href={href}
-        className="group block h-full rounded-lg outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
+        className="group block h-full rounded-card outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
         aria-describedby={isOpen ? tooltipId : undefined}
         onMouseEnter={() => {
           if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {

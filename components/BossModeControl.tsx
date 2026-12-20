@@ -9,14 +9,14 @@ export function BossModeControl({ className = "" }: { className?: string }) {
   return (
     <div className={className}>
       <h2 className="mb-3 text-base font-semibold text-foreground-secondary">猎场模式</h2>
-      <div aria-label="选择猎场模式" className="inline-grid grid-cols-3 rounded border border-line bg-surface-inset p-1">
+      <div aria-label="选择猎场模式" className="inline-grid grid-cols-3 rounded-control border border-line bg-surface-inset p-1">
         {(["classic", "overlimit", "origin"] as const).map((option) => (
           <button
             key={option}
             type="button"
             aria-pressed={mode === option}
             onClick={() => setMode(option)}
-            className={`min-h-11 touch-manipulation rounded px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${mode === option ? "bg-[#d1ac69]/20 text-[#efd59f]" : "text-foreground-muted hover:bg-surface-3 hover:text-foreground-strong"}`}
+            className={`min-h-11 touch-manipulation rounded-control px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${mode === option ? "bg-[#d1ac69]/20 text-[#efd59f]" : "text-foreground-muted hover:bg-surface-3 hover:text-foreground-strong"}`}
           >
             {option === "classic" ? "常规猎场" : option === "overlimit" ? "超限猎场" : "原点猎场"}
           </button>
@@ -37,7 +37,7 @@ export function BossRoomControl() {
         id="origin-room"
         value={roomIndex ?? ""}
         onChange={(event) => setRoomIndex(event.target.value === "" ? null : Number(event.target.value))}
-        className="min-h-11 max-w-full rounded border border-line bg-surface-inset px-3 text-sm text-foreground focus-visible:border-[#d1ac69] focus-visible:outline-none"
+        className="min-h-11 max-w-full rounded-control border border-line bg-surface-inset px-3 text-sm text-foreground focus-visible:border-[#d1ac69] focus-visible:outline-none"
       >
         <option value="">{difficulty === "inferno" || difficulty === "torment" ? "按线路阶段" : "基础血量"}</option>
         {rooms.map((factor, index) => <option key={index} value={index}>房间 {index} · ×{Math.round(factor * 10) / 10}</option>)}

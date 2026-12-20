@@ -141,7 +141,7 @@ function AssetIcon({
     return (
       <div
         aria-hidden="true"
-        className={`flex shrink-0 items-center justify-center rounded border border-line bg-surface-inset text-foreground-faint ${className}`}
+        className={`flex shrink-0 items-center justify-center rounded-badge border border-line bg-surface-inset text-foreground-faint ${className}`}
         style={{ width: size, height: size }}
       >
         <CircleDashed className="h-5 w-5" />
@@ -154,7 +154,7 @@ function AssetIcon({
       alt={alt}
       width={size}
       height={size}
-      className={`shrink-0 rounded border border-line bg-surface-inset object-contain ${className}`}
+      className={`shrink-0 rounded-badge border border-line bg-surface-inset object-contain ${className}`}
     />
   );
 }
@@ -182,7 +182,7 @@ function DamageRow({ damage }: { damage: SummonDamageView }) {
       </div>
 
       <div className="grid grid-cols-2 gap-1.5 lg:block">
-        <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:bg-transparent lg:p-0">
+        <div className="rounded-card bg-surface-inset/60 px-2 py-1.5 lg:bg-transparent lg:p-0">
           <span className="text-[11px] text-foreground-subtle lg:hidden">单次白值</span>
           <p className="m-0 text-base font-semibold leading-5 tabular-nums text-foreground">
             {formatBaseDamage(damage.baseDamage)}
@@ -193,7 +193,7 @@ function DamageRow({ damage }: { damage: SummonDamageView }) {
             </p>
           )}
         </div>
-        <div className="rounded bg-surface-inset/60 px-2 py-1.5 lg:hidden">
+        <div className="rounded-card bg-surface-inset/60 px-2 py-1.5 lg:hidden">
           <span className="text-[11px] text-foreground-subtle">节奏</span>
           <p className="m-0 text-xs font-medium leading-5 text-foreground-secondary">{rateText}</p>
           {shotIntervalText && (
@@ -249,7 +249,7 @@ function DamageSection({ entry }: { entry: SummonCatalogEntryView }) {
       <h3 id={`damage-title-${entry.id}`} className="m-0 mb-2 text-sm font-semibold text-foreground">
         伤害与攻击节奏
       </h3>
-      <div className="overflow-hidden rounded-md border border-line-subtle bg-surface-2/50">
+      <div className="overflow-hidden rounded-card border border-line-subtle bg-surface-2/50">
         <div className="hidden grid-cols-[minmax(8.5rem,1.15fr)_minmax(7rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(7.5rem,0.8fr)_minmax(18rem,2fr)] gap-3 bg-surface-inset/70 px-4 py-2 text-[11px] font-medium text-foreground-subtle lg:grid">
           <span>伤害</span>
           <span>单次白值</span>
@@ -278,7 +278,7 @@ function MechanicCard({
   return (
     <article
       id={`summon-${entryId}-${mechanic.id}`}
-      className="scroll-mt-24 rounded-md border border-line-subtle bg-surface-inset/40 p-3 target:border-cyan-700/70 target:bg-cyan-950/15"
+      className="scroll-mt-24 rounded-card border border-line-subtle bg-surface-inset/40 p-3 target:border-cyan-700/70 target:bg-cyan-950/15"
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2.5">
@@ -297,7 +297,7 @@ function MechanicCard({
             href={mechanic.link.href}
             title={mechanic.link.label}
             aria-label={mechanic.link.label}
-            className="relative inline-flex min-h-8 shrink-0 items-center gap-1 rounded border border-line bg-surface-2 px-2 text-[11px] text-foreground-secondary after:absolute after:-inset-2 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+            className="relative inline-flex min-h-8 shrink-0 items-center gap-1 rounded-control border border-line bg-surface-2 px-2 text-[11px] text-foreground-secondary after:absolute after:-inset-2 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
           >
             详情
             <ChevronRight aria-hidden="true" className="h-3 w-3" />
@@ -312,7 +312,7 @@ function MechanicCard({
           {mechanic.facts && mechanic.facts.length > 0 && (
             <dl className="grid grid-cols-2 gap-1.5 pb-2 sm:grid-cols-4">
               {mechanic.facts.map((fact) => (
-                <div key={`${fact.label}:${fact.value}`} className="rounded bg-surface-2/80 px-2 py-1.5">
+                <div key={`${fact.label}:${fact.value}`} className="rounded-card bg-surface-2/80 px-2 py-1.5">
                   <dt className="text-[10px] leading-4 text-foreground-subtle">{fact.label}</dt>
                   <dd className="m-0 text-xs font-medium leading-5 text-foreground-secondary">{fact.value}</dd>
                   {fact.note && <p className="m-0 text-[10px] leading-4 text-foreground-faint">{fact.note}</p>}
@@ -336,7 +336,7 @@ function BuffCard({ buff }: { buff: SummonBuffView }) {
   return (
     <Link
       href={buff.href}
-      className="group relative flex min-w-0 gap-2.5 rounded-md border border-line-subtle bg-surface-inset/40 p-2.5 hover:border-cyan-800 hover:bg-cyan-950/10 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+      className="group relative flex min-w-0 gap-2.5 rounded-card border border-line-subtle bg-surface-inset/40 p-2.5 hover:border-cyan-800 hover:bg-cyan-950/10 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
     >
       <AssetIcon src={buff.icon} alt="" size={36} className="h-9 w-9" />
       <div className="min-w-0 flex-1">
@@ -351,7 +351,7 @@ function BuffCard({ buff }: { buff: SummonBuffView }) {
           {buff.multiplierRelations.map((relation) => (
             <span
               key={`${buff.buffId}:${relation.modifierTypeId}`}
-              className={`rounded border px-1.5 py-0.5 text-[10px] ${getMultiplierFactorStyle(relation.factorId)}`}
+              className={`rounded-badge border px-1.5 py-0.5 text-[10px] ${getMultiplierFactorStyle(relation.factorId)}`}
             >
               {relation.factorLabel}
             </span>
@@ -364,7 +364,7 @@ function BuffCard({ buff }: { buff: SummonBuffView }) {
 
 function PerkCard({ perk }: { perk: SummonPerkView }) {
   return (
-    <article className="group flex min-w-0 gap-2.5 rounded-md border border-line-subtle bg-surface-inset/40 p-2.5 hover:border-violet-800 hover:bg-violet-950/10 lg:h-full">
+    <article className="group flex min-w-0 gap-2.5 rounded-card border border-line-subtle bg-surface-inset/40 p-2.5 hover:border-violet-800 hover:bg-violet-950/10 lg:h-full">
       <AssetIcon src={perk.icon} alt="" size={36} className="h-9 w-9" />
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-start justify-between gap-2">
@@ -430,7 +430,7 @@ function RelatedSection({ entry }: { entry: SummonCatalogEntryView }) {
           <h3 className="m-0 mb-2 text-sm font-semibold text-foreground">
             S3 天赋链
           </h3>
-          <details className="rounded-md border border-line-subtle bg-surface-inset/40 px-3">
+          <details className="rounded-card border border-line-subtle bg-surface-inset/40 px-3">
             <summary className="flex min-h-10 cursor-pointer select-none items-center justify-between gap-2 text-xs font-medium text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
               查看 {entry.talents.length} 个已发布节点
               <span className="text-[10px] text-foreground-faint">S3</span>
@@ -467,7 +467,7 @@ function SummonEntry({
   return (
     <article
       id={`summon-${entry.id}`}
-      className={`scroll-mt-24 overflow-hidden rounded-lg border bg-surface-2/50 transition-colors duration-200 target:border-cyan-600/70 target:bg-cyan-950/10 motion-reduce:transition-none ${
+      className={`scroll-mt-24 overflow-hidden rounded-panel border bg-surface-2/50 transition-colors duration-200 target:border-cyan-600/70 target:bg-cyan-950/10 motion-reduce:transition-none ${
         linked ? "border-cyan-700/70 bg-cyan-950/10" : "border-line-subtle"
       }`}
     >
@@ -477,7 +477,7 @@ function SummonEntry({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <h2 className="m-0 text-base font-bold leading-6 text-foreground-strong sm:text-lg">{entry.name}</h2>
-              <span className={`rounded border px-2 py-0.5 text-[11px] ${KIND_STYLES[entry.kind]}`}>
+              <span className={`rounded-badge border px-2 py-0.5 text-[11px] ${KIND_STYLES[entry.kind]}`}>
                 {entry.kindLabel}
               </span>
             </div>
@@ -487,7 +487,7 @@ function SummonEntry({
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <Link
             href={entry.source.href}
-            className="relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded border border-line bg-surface-2 px-3 text-xs font-medium text-foreground-secondary after:absolute after:-inset-1 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9"
+            className="relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border border-line bg-surface-2 px-3 text-xs font-medium text-foreground-secondary after:absolute after:-inset-1 after:content-[''] hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9"
           >
             {entry.source.label}
             <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
@@ -497,7 +497,7 @@ function SummonEntry({
             onClick={onToggle}
             aria-expanded={expanded}
             aria-controls={`summon-details-${entry.id}`}
-            className={`inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9 motion-reduce:transition-none ${
+            className={`inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-control border px-3 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9 motion-reduce:transition-none ${
               expanded
                 ? "border-line bg-surface-2 text-foreground-secondary hover:border-cyan-700 hover:text-cyan-200"
                 : "border-cyan-500/75 bg-cyan-950/80 text-cyan-100 hover:border-cyan-400 hover:bg-cyan-900/60"
@@ -525,7 +525,7 @@ function SummonEntry({
       >
         <div className="min-h-0 overflow-hidden">
           <div className={`p-3 transition-transform duration-300 sm:p-4 motion-reduce:transform-none motion-reduce:transition-none ${expanded ? "translate-y-0" : "-translate-y-1"}`}>
-        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line-subtle bg-surface-3 sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line-subtle bg-surface-3 sm:grid-cols-3 lg:grid-cols-6">
           {facts.map(({ label, value }) => (
             <div key={label} className="min-w-0 bg-surface-inset/80 px-2.5 py-2">
               <dt className="text-[10px] leading-4 text-foreground-faint">{label}</dt>
@@ -566,7 +566,7 @@ function SummonEntry({
 
 function SharedSystems({ catalog }: { catalog: SummonCatalogView }) {
   return (
-    <section id="summon-shared-systems" aria-label="召唤流搭配" className="scroll-mt-24 rounded-lg border border-line-subtle bg-surface-2/50 p-3 sm:p-4">
+    <section id="summon-shared-systems" aria-label="召唤流搭配" className="scroll-mt-24 rounded-panel border border-line-subtle bg-surface-2/50 p-3 sm:p-4">
       <div className="grid min-w-0 gap-4 lg:grid-cols-2 lg:items-stretch">
         <div className="grid min-w-0 gap-4">
           <div className="grid gap-2">
@@ -587,7 +587,7 @@ function SharedSystems({ catalog }: { catalog: SummonCatalogView }) {
               {catalog.sharedBuffs.map((buff) => <BuffCard key={`${buff.target}:${buff.buffId}`} buff={buff} />)}
             </div>
             {catalog.sharedTalents.length > 0 && (
-              <details className="mt-2 rounded-md border border-line-subtle bg-surface-inset/40 px-3">
+              <details className="mt-2 rounded-card border border-line-subtle bg-surface-inset/40 px-3">
                 <summary className="flex min-h-10 cursor-pointer select-none items-center justify-between gap-2 text-xs font-medium text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
                   相关 S3 联动
                 </summary>
@@ -694,7 +694,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
     <div className="not-prose my-6 min-w-0 text-foreground-secondary">
       <nav
         aria-label="按召唤物筛选"
-        className="flex min-w-0 flex-col gap-2 rounded-lg border border-line-subtle bg-surface-inset/60 p-2 sm:flex-row sm:items-center"
+        className="flex min-w-0 flex-col gap-2 rounded-panel border border-line-subtle bg-surface-inset/60 p-2 sm:flex-row sm:items-center"
       >
         <div className="flex shrink-0 items-center px-1">
           <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground-secondary">
@@ -722,7 +722,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
                     section: null,
                   }, "");
                 }}
-                className={`inline-flex min-h-10 shrink-0 touch-manipulation items-center gap-2 rounded border px-2.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+                className={`inline-flex min-h-10 shrink-0 touch-manipulation items-center gap-2 rounded-control border px-2.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                   selected
                     ? "border-cyan-600 bg-cyan-950/45 text-cyan-200"
                     : "border-line-subtle bg-surface-inset/60 text-foreground-muted hover:border-line hover:text-foreground-secondary"
@@ -736,7 +736,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
         </div>
       </nav>
 
-      <section aria-label="筛选召唤物" className="mt-3 rounded-lg border border-line-subtle bg-surface-inset/60 p-2.5 sm:p-3">
+      <section aria-label="筛选召唤物" className="mt-3 rounded-panel border border-line-subtle bg-surface-inset/60 p-2.5 sm:p-3">
         <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <label className="relative min-w-0 flex-1">
             <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
@@ -745,7 +745,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
               value={search}
               onChange={(event) => updateQuery({ sq: event.target.value, summon: null, section: null }, "")}
               placeholder="搜名称、射速、技能、Buff、插件或乘区…"
-              className="h-11 w-full rounded border border-line bg-surface-2 pl-9 pr-9 text-sm text-foreground placeholder:text-foreground-faint focus:border-cyan-700 focus:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:h-9"
+              className="h-11 w-full rounded-control border border-line-subtle bg-surface-2 pl-9 pr-9 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-subtle hover:border-line focus:border-cyan-700 lg:h-9"
             />
             {search && (
               <button
@@ -764,7 +764,7 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
                 key={option.value}
                 type="button"
                 onClick={() => updateQuery({ "summon-kind": option.value, summon: null, section: null }, "")}
-                className={`min-h-10 shrink-0 rounded border px-3 text-xs font-medium focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9 ${
+                className={`min-h-10 shrink-0 rounded-control border px-3 text-xs font-medium focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 lg:min-h-9 ${
                   kind === option.value
                     ? "border-cyan-600 bg-cyan-950/45 text-cyan-200"
                     : "border-line-subtle bg-surface-2 text-foreground-subtle hover:border-line hover:text-foreground-secondary"
@@ -791,13 +791,13 @@ export function SummonCompendiumClient({ catalog }: { catalog: SummonCatalogView
           />
         ))}
         {visibleEntries.length === 0 && (
-          <div className="flex min-h-40 flex-col items-center justify-center rounded-lg border border-dashed border-line-subtle bg-surface-inset/50 px-4 text-center">
+          <div className="flex min-h-40 flex-col items-center justify-center rounded-panel border border-dashed border-line-subtle bg-surface-inset/50 px-4 text-center">
             <Search aria-hidden="true" className="h-6 w-6 text-foreground-faint" />
             <p className="m-0 mt-2 text-sm font-medium text-foreground-secondary">没有匹配的召唤物</p>
             <button
               type="button"
               onClick={() => updateQuery({ sq: null, "summon-kind": null, "summon-filter": null, summon: null, section: null }, "")}
-              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded border border-line bg-surface-2 px-3 text-xs text-foreground-secondary hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-control border border-line bg-surface-2 px-3 text-xs text-foreground-secondary hover:border-cyan-700 hover:text-cyan-300 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
             >
               <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
               重置筛选

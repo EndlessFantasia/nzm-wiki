@@ -185,13 +185,13 @@ export default function WeaponsClient({
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <button
             onClick={toggleMode}
-            className="min-h-11 flex-1 rounded-lg border border-line-strong bg-surface-3 px-3 py-2 text-sm text-foreground-secondary transition-colors hover:bg-surface-active sm:flex-none"
+            className="min-h-11 flex-1 rounded-control border border-line-strong bg-surface-3 px-3 py-2 text-sm text-foreground-secondary transition-colors hover:bg-surface-active sm:flex-none"
           >
             {isTD ? "猎场模式" : "塔防模式"}
           </button>
           <button
             onClick={() => setShowDetails(!showDetails)}
-            className="min-h-11 flex-1 rounded-lg border border-line-strong bg-surface-3 px-3 py-2 text-sm text-foreground-secondary transition-colors hover:bg-surface-active sm:flex-none"
+            className="min-h-11 flex-1 rounded-control border border-line-strong bg-surface-3 px-3 py-2 text-sm text-foreground-secondary transition-colors hover:bg-surface-active sm:flex-none"
           >
             {showDetails ? "简洁模式" : "详细模式"}
           </button>
@@ -199,7 +199,7 @@ export default function WeaponsClient({
       </div>
 
       {/* 筛选区域 */}
-      <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
+      <div className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
         <FilterSection
           title="稀有度"
           items={RARITY_OPTIONS.map((item) => ({

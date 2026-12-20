@@ -28,7 +28,7 @@ function TooltipButton({ onClick, tooltip, children, className = "", tooltipPosi
       >
         {children}
       </button>
-      <div className={`absolute left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-zinc-200 bg-zinc-900 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none ${tooltipClass}`}>
+      <div className={`absolute left-1/2 -translate-x-1/2 px-2 py-1 text-xs text-zinc-200 bg-zinc-900 rounded-badge whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none ${tooltipClass}`}>
         {tooltip}
       </div>
     </div>
@@ -169,7 +169,7 @@ export function ImageViewer({ images, initialIndex = 0, onClose: onClosed }: Ima
     document.body.removeChild(link);
   }, [currentImage]);
 
-  const btnClass = "rounded p-1.5 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors";
+  const btnClass = "rounded-control p-1.5 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors";
 
   return createPortal(
     <div
@@ -187,7 +187,7 @@ export function ImageViewer({ images, initialIndex = 0, onClose: onClosed }: Ima
           onClick={onClose}
           tooltip="关闭 (Esc)"
           tooltipPosition="bottom"
-          className="rounded-lg bg-zinc-800 p-2 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors"
+          className="rounded-control bg-zinc-800 p-2 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors"
         >
           <X className="h-5 w-5" />
         </TooltipButton>
@@ -220,7 +220,7 @@ export function ImageViewer({ images, initialIndex = 0, onClose: onClosed }: Ima
             <TooltipButton
               onClick={handlePrev}
               tooltip="上一张 (A / ←)"
-              className="rounded-lg bg-zinc-800/80 p-3 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors"
+              className="rounded-control bg-zinc-800/80 p-3 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors"
             >
               <ChevronLeft className="h-6 w-6" />
             </TooltipButton>
@@ -229,7 +229,7 @@ export function ImageViewer({ images, initialIndex = 0, onClose: onClosed }: Ima
             <TooltipButton
               onClick={handleNext}
               tooltip="下一张 (D / →)"
-              className="rounded-lg bg-zinc-800/80 p-3 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors"
+              className="rounded-control bg-zinc-800/80 p-3 text-zinc-400 hover:bg-zinc-700 hover:text-white transition-colors"
             >
               <ChevronRight className="h-6 w-6" />
             </TooltipButton>
@@ -238,7 +238,7 @@ export function ImageViewer({ images, initialIndex = 0, onClose: onClosed }: Ima
       )}
 
       {/* Bottom toolbar */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-lg bg-zinc-800 px-2 py-1.5 shadow-lg">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-card bg-zinc-800 px-2 py-1.5 shadow-lg">
         {/* Navigation arrows */}
         <TooltipButton onClick={handlePrev} tooltip="上一张 (A / ←)" className={btnClass}>
           <ChevronLeft className="h-5 w-5" />
@@ -256,7 +256,7 @@ export function ImageViewer({ images, initialIndex = 0, onClose: onClosed }: Ima
         <TooltipButton
           onClick={handleReset}
           tooltip="1=100%, 2=200%"
-          className="min-w-[60px] rounded px-2 py-1 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors"
+          className="min-w-[60px] rounded-control px-2 py-1 text-sm text-zinc-300 hover:bg-zinc-700 hover:text-white transition-colors"
         >
           {scale}%
         </TooltipButton>

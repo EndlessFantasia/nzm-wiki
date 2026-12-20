@@ -233,7 +233,7 @@ export function DamageCalculator() {
   };
 
   return (
-    <div className="not-prose rounded-lg border border-line bg-surface-2 p-4 sm:p-5">
+    <div className="not-prose rounded-panel border border-line bg-surface-2 p-4 sm:p-5">
       {/* 武器选择 */}
       {weapons.length > 0 && (
         <div className="mb-3">
@@ -364,7 +364,7 @@ export function DamageCalculator() {
             editingPerkLabel ? (
               <input
                 type="text"
-                className="w-20 rounded border border-line-strong bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-secondary outline-none focus:border-line-active"
+                className="w-20 rounded-control border border-line-strong bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-secondary outline-none focus:border-line-active"
                 value={perkLabel}
                 onChange={(e) => setPerkLabel(e.target.value)}
                 onBlur={() => setEditingPerkLabel(false)}
@@ -396,7 +396,7 @@ export function DamageCalculator() {
             {editingSectionName ? (
               <input
                 type="text"
-                className="w-20 rounded border border-line-strong bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-secondary outline-none focus:border-line-active"
+                className="w-20 rounded-control border border-line-strong bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-secondary outline-none focus:border-line-active"
                 value={extraSectionName}
                 onChange={(e) => setExtraSectionName(e.target.value)}
                 onBlur={() => setEditingSectionName(false)}
@@ -419,7 +419,7 @@ export function DamageCalculator() {
               <div className="w-24 shrink-0">
                 <input
                   type="text"
-                  className="w-full rounded-md border border-line-strong bg-surface-3 px-2.5 py-1.5 text-sm text-foreground outline-none transition-colors focus:border-line-active"
+                  className="w-full rounded-control border border-line-strong bg-surface-3 px-2.5 py-1.5 text-sm text-foreground outline-none transition-colors focus:border-line-active"
                   value={e.name}
                   onChange={(ev) => updateExtra(e.id, "name", ev.target.value)}
                   placeholder="名称"
@@ -435,7 +435,7 @@ export function DamageCalculator() {
               </div>
               <button
                 type="button"
-                className="mb-0.5 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-md border border-line-strong bg-surface-3 text-sm text-foreground-muted transition-colors hover:border-red-500/50 hover:bg-red-950/30 hover:text-red-400"
+                className="mb-0.5 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-control border border-line-strong bg-surface-3 text-sm text-foreground-muted transition-colors hover:border-red-500/50 hover:bg-red-950/30 hover:text-red-400"
                 onClick={() => removeExtra(e.id)}
               >
                 ×
@@ -447,7 +447,7 @@ export function DamageCalculator() {
 
       <button
         type="button"
-        className="mt-3 rounded-md border border-dashed border-line-strong bg-surface-3/50 px-3 py-1.5 text-xs text-foreground-muted transition-colors hover:border-line-active hover:text-foreground-secondary"
+        className="mt-3 rounded-control border border-dashed border-line-strong bg-surface-3/50 px-3 py-1.5 text-xs text-foreground-muted transition-colors hover:border-line-active hover:text-foreground-secondary"
         onClick={addExtra}
       >
         + 添加乘区
@@ -458,25 +458,25 @@ export function DamageCalculator() {
 
       {/* 输出 */}
       <div className="grid grid-cols-4 gap-3">
-        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+        <div className="rounded-card border border-line-subtle bg-surface-3/50 px-3 py-2.5">
           <div className="text-[11px] text-foreground-subtle">普通命中</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
             {Math.round(dmgNormal).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+        <div className="rounded-card border border-line-subtle bg-surface-3/50 px-3 py-2.5">
           <div className="text-[11px] text-foreground-subtle">弱点命中</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-yellow-400">
             {Math.round(dmgWeakpoint).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+        <div className="rounded-card border border-line-subtle bg-surface-3/50 px-3 py-2.5">
           <div className="text-[11px] text-foreground-subtle">普通暴击</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-orange-400">
             {Math.round(dmgCrit).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+        <div className="rounded-card border border-line-subtle bg-surface-3/50 px-3 py-2.5">
           <div className="text-[11px] text-foreground-subtle">弱点暴击</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-red-400">
             {Math.round(dmgWeakpointCrit).toLocaleString()}
@@ -485,13 +485,13 @@ export function DamageCalculator() {
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+        <div className="rounded-card border border-line-subtle bg-surface-3/50 px-3 py-2.5">
           <div className="text-[11px] text-foreground-subtle">DPS (不换弹)</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
             {Math.round(dpsNoReload).toLocaleString()}
           </div>
         </div>
-        <div className="rounded-md border border-line-subtle bg-surface-3/50 px-3 py-2.5">
+        <div className="rounded-card border border-line-subtle bg-surface-3/50 px-3 py-2.5">
           <div className="text-[11px] text-foreground-subtle">DPS (含换弹)</div>
           <div className="mt-1 text-lg font-semibold tabular-nums text-foreground">
             {Math.round(dpsWithReload).toLocaleString()}
@@ -542,7 +542,7 @@ function InputField({
         <div className="relative flex-1">
           <input
             type="number"
-            className="w-full appearance-none rounded-md border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
+            className="w-full appearance-none rounded-control border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
             value={display}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
@@ -559,7 +559,7 @@ function InputField({
             </span>
           )}
         </div>
-        <div className="flex shrink-0 flex-col overflow-hidden rounded border border-line-strong">
+        <div className="flex shrink-0 flex-col overflow-hidden rounded-control border border-line-strong">
           <button
             type="button"
             className="flex h-[14px] w-5 items-center justify-center bg-surface-3 text-[10px] leading-none text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground-secondary active:bg-surface-active"
@@ -610,7 +610,7 @@ function CritModeToggle({
         />
         暴击
       </span>
-      <span className="inline-flex overflow-hidden rounded border border-line-strong text-[10px] leading-none">
+      <span className="inline-flex overflow-hidden rounded-control border border-line-strong text-[10px] leading-none">
         <button
           type="button"
           className={`px-1.5 py-0.5 transition-colors ${
@@ -718,7 +718,7 @@ function WeaponSelect({
       <input
         ref={inputRef}
         type="text"
-        className="w-full rounded-md border border-line-strong bg-surface-3 px-3 py-1.5 text-sm text-foreground outline-none transition-colors focus:border-line-active"
+        className="w-full rounded-control border border-line-strong bg-surface-3 px-3 py-1.5 text-sm text-foreground outline-none transition-colors focus:border-line-active"
         placeholder={selected ?? "搜索武器名称或拼音缩写"}
         value={query}
         onChange={(e) => {
@@ -732,7 +732,7 @@ function WeaponSelect({
       {open && filtered.length > 0 && (
         <div
           ref={listRef}
-          className="absolute z-10 mt-1 max-h-52 w-full overflow-y-auto rounded-md border border-line-strong bg-surface-3 py-1 shadow-lg"
+          className="absolute z-10 mt-1 max-h-52 w-full overflow-y-auto rounded-card border border-line-strong bg-surface-3 py-1 shadow-lg"
         >
           {filtered.map((w, i) => {
             const rarityColor =
@@ -802,7 +802,7 @@ function ExprField({
       <div className="relative">
         <input
           type="text"
-          className={`w-full rounded-md border bg-surface-3 px-3 py-1.5 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active ${
+          className={`w-full rounded-control border bg-surface-3 px-3 py-1.5 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active ${
             invalid ? "border-red-500/60" : "border-line-strong"
           }`}
           value={value}

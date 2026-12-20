@@ -39,8 +39,8 @@ const rowPx = 84;
 const nodePx = 58;
 const nodeStyle = { width: 56, height: nodePx };
 // 连线从节点底边直通下一节点，名称垫底色压在线上
-const nodeName = "w-auto! whitespace-nowrap rounded-sm bg-[#15171a] px-1";
-const chip = "inline-flex min-h-[26px] items-center gap-1.5 rounded border px-2 py-1 text-xs leading-4";
+const nodeName = "w-auto! whitespace-nowrap rounded-badge bg-[#15171a] px-1";
+const chip = "inline-flex min-h-[26px] items-center gap-1.5 rounded-badge border px-2 py-1 text-xs leading-4";
 const chipLink = `${chip} border-line bg-surface-3/60 text-foreground-secondary transition-colors hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong`;
 
 function branchTheme(branchId: OriginTalentBranchId): CSSProperties {
@@ -275,7 +275,7 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
             const first = catalog.talents.find((talent) => talent.branchId === branch.id);
             if (first) setSelectedId(first.id);
           }}
-          className={`min-h-11 touch-manipulation rounded border px-2 text-sm font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${active
+          className={`min-h-11 touch-manipulation rounded-control border px-2 text-sm font-semibold transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${active
             ? "border-[color:var(--talent-accent)] bg-[color:var(--talent-accent-soft)] text-[color:var(--talent-accent)]"
             : "border-line bg-surface-3 text-foreground-secondary hover:bg-surface-hover hover:text-foreground-strong"}`}>
           {branch.name}
@@ -289,7 +289,7 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
             const talents = catalog.talents.filter((talent) => talent.branchId === branch.id);
             const branchTotals = getOriginTalentTotals(talents, levels);
             return <div key={branch.id} aria-label={`${branch.name}天赋树`} style={branchTheme(branch.id)}
-              className={`min-w-0 rounded-lg border border-line border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-1 pb-3 ${activeBranch === branch.id ? "block" : "hidden lg:block"}`}>
+              className={`min-w-0 rounded-card border border-line border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-1 pb-3 ${activeBranch === branch.id ? "block" : "hidden lg:block"}`}>
               <div className="flex items-baseline justify-between gap-2 px-2 pb-1 pt-2">
                 <h2 className="text-sm font-semibold text-[color:var(--talent-accent)]">{branch.name}</h2>
                 <span className="text-xs tabular-nums text-foreground-muted">{branchTotals.level}/{branchTotals.maxLevel} 级 · 材料 {branchTotals.cost}</span>
@@ -300,7 +300,7 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
           })}
         </div>
         {ultimate && <div style={branchTheme(4)}
-          className="mt-3 flex items-center gap-4 rounded-lg border border-line border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-4 py-2.5 sm:px-6">
+          className="mt-3 flex items-center gap-4 rounded-card border border-line border-t-[color:var(--talent-accent)] bg-[linear-gradient(160deg,var(--talent-accent-soft),transparent_45%)] px-4 py-2.5 sm:px-6">
           <TalentNode anchorId={`talent-${ultimate.id}`} className="scroll-mt-24" nameClassName="hidden!" node={ultimate} selected={selected?.id === ultimate.id}
             level={levels[ultimate.id] ?? 0} unlocked={isOriginTalentUnlocked(ultimate, levels)} style={{ ...nodeStyle, margin: 0 }}
             onSelect={() => selectTalent(ultimate, true)} onIncrease={() => increase(ultimate)} />
@@ -314,7 +314,7 @@ export default function OriginTalentsClient({ catalog, unlockedRunes, showOperat
       </TalentWorkspace>
     </div>
     <dialog ref={dialogRef} onClose={() => { setDialogOpen(false); document.getElementById(`talent-${selected?.id}`)?.focus(); }}
-      aria-label="天赋详情" className="m-auto max-h-[85dvh] w-[min(92vw,420px)] max-w-none overflow-y-auto rounded-lg border border-line-strong bg-surface-inset p-0 text-foreground-strong shadow-2xl backdrop:bg-black/70">
+      aria-label="天赋详情" className="m-auto max-h-[85dvh] w-[min(92vw,420px)] max-w-none overflow-y-auto rounded-panel border border-line-strong bg-surface-inset p-0 text-foreground-strong shadow-2xl backdrop:bg-black/70">
       {dialogOpen && details(() => setDialogOpen(false))}
     </dialog>
   </section>;

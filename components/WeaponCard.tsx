@@ -508,7 +508,7 @@ function SimpleCard({ weapon }: { weapon: WeaponCatalogEntry }) {
         href={`/weapons${weapon.table === "td" ? "/td" : ""}/${encodeURIComponent(weapon.slug)}`}
       >
         <div
-          className={`catalog-card-frame rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg} p-3`}
+          className={`catalog-card-frame rounded-card border-2 ${rarityStyle.border} ${rarityStyle.bg} p-3`}
         >
         {elementIcon && (
           <div className="absolute right-2 top-2 z-10">
@@ -565,7 +565,7 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
         className="catalog-card block"
       >
         <div
-          className={`catalog-card-frame flex h-[408px] w-full min-w-0 flex-col rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg} p-5`}
+          className={`catalog-card-frame flex h-[408px] w-full min-w-0 flex-col rounded-card border-2 ${rarityStyle.border} ${rarityStyle.bg} p-5`}
         >
           <h3 className="text-xl font-semibold text-foreground-strong">{weapon.title}</h3>
           <div className="mt-1 text-sm text-foreground-muted">{weapon.useType}</div>
@@ -584,7 +584,7 @@ function DetailedCard({ weapon }: { weapon: WeaponCatalogEntry }) {
         href={`/weapons${weapon.table === "td" ? "/td" : ""}/${encodeURIComponent(weapon.slug)}`}
       >
         <div
-          className={`catalog-card-frame w-full min-w-0 rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg} p-5`}
+          className={`catalog-card-frame w-full min-w-0 rounded-card border-2 ${rarityStyle.border} ${rarityStyle.bg} p-5`}
         >
         {elementIcon && (
           <div className="absolute right-4 top-4 z-10">
@@ -980,7 +980,7 @@ function ImportToCalculatorButton({ payload }: { payload: CalculatorImport | und
       onClick={() => importToCalculator(payload)}
       title="导入计算器"
       aria-label={`将${payload.source}导入计算器`}
-      className="ml-1.5 hidden h-4 w-4 items-center justify-center rounded align-[-2px] text-foreground-subtle outline-none transition-colors hover:text-amber-200 focus-visible:text-amber-200 md:inline-flex"
+      className="ml-1.5 hidden h-4 w-4 items-center justify-center rounded-control align-[-2px] text-foreground-subtle outline-none transition-colors hover:text-amber-200 focus-visible:text-amber-200 md:inline-flex"
     >
       <CalculatorIcon className="h-3.5 w-3.5" />
     </button>
@@ -1124,7 +1124,7 @@ export function WeaponDetailCard() {
       : null;
 
   return (
-    <div className={`rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg} p-6`}>
+    <div className={`rounded-panel border-2 ${rarityStyle.border} ${rarityStyle.bg} p-6`}>
       {/* 头部 */}
       <div className="mb-4 flex items-start justify-between">
         <div>
@@ -1138,7 +1138,7 @@ export function WeaponDetailCard() {
             {tags.map((tag) => (
               <span key={tag} className="flex items-center gap-2">
                 <span>·</span>
-                <span className="rounded bg-surface-active px-2 py-0.5 text-xs text-foreground-secondary">
+                <span className="rounded-badge bg-surface-active px-2 py-0.5 text-xs text-foreground-secondary">
                   {tag}
                 </span>
               </span>

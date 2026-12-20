@@ -223,7 +223,7 @@ export function OverlimitWeaponApplicability({
   if (appliesToAllWeapons) {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 rounded border border-[#d1ac69]/30 bg-[#d1ac69]/10 font-medium text-[#e2c38b] ${itemClass}`}
+        className={`inline-flex items-center gap-1.5 rounded-badge border border-[#d1ac69]/30 bg-[#d1ac69]/10 font-medium text-[#e2c38b] ${itemClass}`}
       >
         <Crosshair aria-hidden="true" className="h-3.5 w-3.5" />
         全部武器类型
@@ -238,7 +238,7 @@ export function OverlimitWeaponApplicability({
           return (
             <span
               key={type}
-              className={`inline-flex items-center ${compact ? "gap-0.5" : "gap-1.5"} rounded border border-line bg-surface-3/60 text-foreground-secondary ${typeItemClass}`}
+              className={`inline-flex items-center ${compact ? "gap-0.5" : "gap-1.5"} rounded-badge border border-line bg-surface-3/60 text-foreground-secondary ${typeItemClass}`}
             >
               <SpriteIcon
                 sprite={WEAPON_TYPE_SPRITES[type]}
@@ -251,7 +251,7 @@ export function OverlimitWeaponApplicability({
         })}
         {hasUnknownWeaponTypes && (
           <span
-            className={`inline-flex items-center rounded border border-line bg-surface-3/60 text-foreground-muted ${typeItemClass}`}
+            className={`inline-flex items-center rounded-badge border border-line bg-surface-3/60 text-foreground-muted ${typeItemClass}`}
           >
             其他武器类型
           </span>
@@ -262,7 +262,7 @@ export function OverlimitWeaponApplicability({
           {exclusiveWeaponNames.map((weaponName) => (
             <span
               key={weaponName}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded border border-[#d1ac69]/25 bg-[#d1ac69]/10 font-medium text-[#e2c38b] ${itemClass}`}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-badge border border-[#d1ac69]/25 bg-[#d1ac69]/10 font-medium text-[#e2c38b] ${itemClass}`}
             >
               <Crosshair aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
               {weaponName}
@@ -273,7 +273,7 @@ export function OverlimitWeaponApplicability({
         exclusiveWeaponNames.map((weaponName) => (
           <span
             key={weaponName}
-            className={`inline-flex items-center gap-1.5 rounded border border-[#d1ac69]/25 bg-[#d1ac69]/10 font-medium text-[#e2c38b] ${itemClass}`}
+            className={`inline-flex items-center gap-1.5 rounded-badge border border-[#d1ac69]/25 bg-[#d1ac69]/10 font-medium text-[#e2c38b] ${itemClass}`}
           >
             <Crosshair aria-hidden="true" className="h-3.5 w-3.5" />
             {weaponName}

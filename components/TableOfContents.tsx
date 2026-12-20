@@ -110,7 +110,7 @@ export function TableOfContents({ enabled = true }: TableOfContentsProps) {
 
       {/* 展开状态：完整目录 */}
       <div
-        className={`absolute left-0 top-0 min-w-36 bg-surface-2/95 backdrop-blur rounded-lg border border-line py-2 px-1 transition-all duration-200 origin-top-left ${
+        className={`absolute left-0 top-0 min-w-36 bg-surface-2/95 backdrop-blur rounded-card border border-line py-2 px-1 transition-all duration-200 origin-top-left ${
           isHovered
             ? "opacity-100 scale-100"
             : "opacity-0 scale-95 pointer-events-none"
@@ -120,7 +120,7 @@ export function TableOfContents({ enabled = true }: TableOfContentsProps) {
           {indicator && (
             <li
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 rounded bg-blue-500/10 transition-[transform,height] duration-200 ease-out motion-reduce:transition-none"
+              className="pointer-events-none absolute inset-x-0 top-0 rounded-control bg-blue-500/10 transition-[transform,height] duration-200 ease-out motion-reduce:transition-none"
               style={{
                 height: indicator.height,
                 transform: `translateY(${indicator.top}px)`,
@@ -133,7 +133,7 @@ export function TableOfContents({ enabled = true }: TableOfContentsProps) {
                 href={`#${heading.id}`}
                 data-toc-id={heading.id}
                 onClick={(e) => handleClick(e, heading.id)}
-                className={`relative block py-1 px-2 rounded transition-colors ${
+                className={`relative block py-1 px-2 rounded-control transition-colors ${
                   heading.level === 3 ? "pl-4 text-xs" : ""
                 } ${
                   activeId === heading.id

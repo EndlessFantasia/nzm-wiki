@@ -52,7 +52,7 @@ export function PerkHoverPreview({
       <CatalogLink
         ref={anchorRef}
         href={href}
-        className="group block rounded-lg focus-visible:outline-none focus-visible:underline focus-visible:decoration-[#d1ac69] focus-visible:underline-offset-4"
+        className="group block rounded-card focus-visible:outline-none focus-visible:underline focus-visible:decoration-[#d1ac69] focus-visible:underline-offset-4"
         aria-describedby={isOpen ? tooltipId : undefined}
         onMouseEnter={showHoverPreview}
         onMouseLeave={hidePreview}
@@ -89,7 +89,7 @@ export function PerkHoverPreview({
               </div>
 
               {appliesToAllWeapons ? (
-                <span className="inline-flex items-center gap-1.5 rounded border border-[#d1ac69]/30 bg-[#d1ac69]/10 px-2.5 py-1.5 text-xs font-medium text-[#e2c38b]">
+                <span className="inline-flex items-center gap-1.5 rounded-badge border border-[#d1ac69]/30 bg-[#d1ac69]/10 px-2.5 py-1.5 text-xs font-medium text-[#e2c38b]">
                   <Crosshair aria-hidden="true" className="h-3.5 w-3.5" />
                   全部武器类型
                 </span>
@@ -98,7 +98,7 @@ export function PerkHoverPreview({
                   {applicableWeaponTypes.map((type) => (
                     <span
                       key={type}
-                      className="inline-flex items-center gap-1.5 rounded border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-secondary"
+                      className="inline-flex items-center gap-1.5 rounded-badge border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-secondary"
                     >
                       <SpriteIcon
                         sprite={WEAPON_TYPE_SPRITES[type]}
@@ -109,14 +109,14 @@ export function PerkHoverPreview({
                     </span>
                   ))}
                   {hasUnknownWeaponTypes && (
-                    <span className="inline-flex items-center rounded border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-muted">
+                    <span className="inline-flex items-center rounded-badge border border-line bg-surface-3 px-2 py-1 text-xs text-foreground-muted">
                       其他武器类型
                     </span>
                   )}
                   {exclusiveWeaponNames.map((weaponName) => (
                     <span
                       key={weaponName}
-                      className="inline-flex items-center gap-1.5 rounded border border-[#d1ac69]/25 bg-[#d1ac69]/10 px-2 py-1 text-xs font-medium text-[#e2c38b]"
+                      className="inline-flex items-center gap-1.5 rounded-badge border border-[#d1ac69]/25 bg-[#d1ac69]/10 px-2 py-1 text-xs font-medium text-[#e2c38b]"
                     >
                       <Crosshair
                         aria-hidden="true"

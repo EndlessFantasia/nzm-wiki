@@ -124,7 +124,7 @@ export function getMdxComponents(bossData?: Record<string, Boss>) {
       const resolvedBoss = boss ?? (title ? bossData[title] : undefined);
       if (!resolvedBoss) {
         return (
-          <div className="not-prose flex h-32 w-full items-center justify-center rounded border border-red-500/30 bg-red-500/5 text-red-400">
+          <div className="not-prose flex h-32 w-full items-center justify-center rounded-card border border-red-500/30 bg-red-500/5 text-red-400">
             Boss not found: {title}
           </div>
         );

@@ -18,7 +18,7 @@ export function HuntingSpeedrunCardCatalog() {
       {HUNTING_SPEEDRUN_CARDS.map((card) => (
         <article
           key={card.cardId}
-          className={`group/card relative aspect-[960/1266] min-w-0 overflow-hidden rounded-lg border bg-zinc-950 transition-colors motion-reduce:transition-none ${CARD_STYLES[card.type]}`}
+          className={`group/card relative aspect-[960/1266] min-w-0 overflow-hidden rounded-card border bg-zinc-950 transition-colors motion-reduce:transition-none ${CARD_STYLES[card.type]}`}
         >
           <Image
             src={getAssetPath(card.icon)}
@@ -61,9 +61,9 @@ export function HuntingSpeedrunTacticalPropCatalog() {
       {HUNTING_SPEEDRUN_TACTICAL_PROPS.map((prop) => (
         <article
           key={prop.id}
-          className="flex min-h-40 gap-4 rounded-lg border border-line bg-surface-2/80 p-4 sm:p-5"
+          className="flex min-h-40 gap-4 rounded-card border border-line bg-surface-2/80 p-4 sm:p-5"
         >
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-line-strong bg-surface-inset">
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-card border border-line-strong bg-surface-inset">
             <Image
               src={getAssetPath(prop.icon)}
               alt=""

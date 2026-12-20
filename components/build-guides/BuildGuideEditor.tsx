@@ -33,9 +33,9 @@ type RangedWeaponRole = keyof BuildGuideSource["perks"];
 type EditorTab = "content" | "mdx";
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-md border border-line bg-surface-inset px-3 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-faint hover:border-line-strong focus-visible:border-[#d1ac69]";
+  "h-11 w-full rounded-control border border-line bg-surface-inset px-3 text-sm text-foreground outline-none transition-colors placeholder:text-foreground-faint hover:border-line-strong focus-visible:border-[#d1ac69]";
 const TEXTAREA_CLASS =
-  "w-full resize-y rounded-md border border-line bg-surface-inset px-3 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-foreground-faint hover:border-line-strong focus-visible:border-[#d1ac69]";
+  "w-full resize-y rounded-control border border-line bg-surface-inset px-3 py-3 text-sm leading-6 text-foreground outline-none transition-colors placeholder:text-foreground-faint hover:border-line-strong focus-visible:border-[#d1ac69]";
 const BUTTON_FOCUS =
   "focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4";
 
@@ -202,7 +202,7 @@ function ImageSelect({
         />
       </button>
       {open && (
-        <div className="absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-md border border-line bg-surface-inset shadow-2xl shadow-black/50">
+        <div className="absolute left-0 right-0 z-50 mt-1 overflow-hidden rounded-card border border-line bg-surface-inset shadow-2xl shadow-black/50">
           {options.length > 8 && (
             <label className="sticky top-0 z-10 flex h-11 items-center gap-2 border-b border-line-subtle bg-surface-inset px-3">
               <Search className="h-4 w-4 shrink-0 text-foreground-faint" />
@@ -227,7 +227,7 @@ function ImageSelect({
                   onChange(option.value);
                   setOpen(false);
                 }}
-                className={`flex min-h-12 w-full items-center gap-3 rounded px-2 py-1.5 text-left text-sm ${BUTTON_FOCUS} ${
+                className={`flex min-h-12 w-full items-center gap-3 rounded-control px-2 py-1.5 text-left text-sm ${BUTTON_FOCUS} ${
                   option.value === value
                     ? "bg-[#d1ac69]/15 text-[#e2c38b]"
                     : "text-foreground-secondary hover:bg-surface-2 hover:text-foreground-strong"
@@ -243,7 +243,7 @@ function ImageSelect({
                       className="h-10 w-14 object-contain"
                     />
                   ) : (
-                    <span className="h-8 w-8 rounded bg-surface-2" />
+                    <span className="h-8 w-8 rounded-badge bg-surface-2" />
                   )}
                 </span>
                 <span className="min-w-0 flex-1 break-words">{option.label}</span>
@@ -668,7 +668,7 @@ export function BuildGuideEditor({
               <button
                 type="submit"
                 disabled={status.kind === "saving"}
-                className={`flex h-11 items-center gap-2 rounded-md border border-[#d1ac69]/55 bg-[#d1ac69]/15 px-4 text-sm font-semibold text-[#e2c38b] hover:bg-[#d1ac69]/20 disabled:cursor-wait disabled:opacity-60 ${BUTTON_FOCUS}`}
+                className={`flex h-11 items-center gap-2 rounded-control border border-[#d1ac69]/55 bg-[#d1ac69]/15 px-4 text-sm font-semibold text-[#e2c38b] hover:bg-[#d1ac69]/20 disabled:cursor-wait disabled:opacity-60 ${BUTTON_FOCUS}`}
               >
                 {status.kind === "success" ? (
                   <Check className="h-4 w-4" />
@@ -708,7 +708,7 @@ export function BuildGuideEditor({
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field id="guide-slug" label="文件名" error={errors.slug}>
-                  <div className="flex items-center rounded-md border border-line bg-surface-inset focus-within:border-[#d1ac69]">
+                  <div className="flex items-center rounded-control border border-line bg-surface-inset focus-within:border-[#d1ac69]">
                     <span className="pl-3 text-xs text-foreground-faint">builds/</span>
                     <input
                       id="guide-slug"
@@ -825,7 +825,7 @@ export function BuildGuideEditor({
                       onClick={() =>
                         updateSource("talent", { ...source.talent, tree: tree.id })
                       }
-                      className={`flex min-h-16 items-center gap-3 rounded-md border px-3 py-2 text-left transition-colors ${BUTTON_FOCUS} ${
+                      className={`flex min-h-16 items-center gap-3 rounded-control border px-3 py-2 text-left transition-colors ${BUTTON_FOCUS} ${
                         selected
                           ? "border-[#d1ac69]/65 bg-[#d1ac69]/10 text-foreground-strong"
                           : "border-line-subtle bg-surface-2/60 text-foreground-muted hover:border-line hover:text-foreground-secondary"
@@ -988,7 +988,7 @@ export function BuildGuideEditor({
                   className={`${TEXTAREA_CLASS} min-h-[34rem] font-mono`}
                 />
               ) : (
-                <pre className="max-h-[calc(100dvh-10rem)] min-h-[34rem] overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-line-subtle bg-surface-inset p-4 font-mono text-xs leading-5 text-foreground-muted">
+                <pre className="max-h-[calc(100dvh-10rem)] min-h-[34rem] overflow-y-auto whitespace-pre-wrap break-words rounded-card border border-line-subtle bg-surface-inset p-4 font-mono text-xs leading-5 text-foreground-muted">
                   {generatedMdx}
                 </pre>
               )}

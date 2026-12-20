@@ -16,7 +16,7 @@ function PerkLinks({ perks }: { perks: Perk[] }) {
               perk={perk}
               href={`/perks/${perk.slug.split("/").map(encodeURIComponent).join("/")}`}
             >
-              <span className="detail-panel detail-perk flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface-2 px-2.5 py-1.5 transition-colors group-hover:border-line-strong group-hover:bg-surface-3">
+              <span className="detail-panel detail-perk flex min-h-11 items-center gap-2 rounded-card border border-line bg-surface-2 px-2.5 py-1.5 transition-colors group-hover:border-line-strong group-hover:bg-surface-3">
                 {perk.icon ? (
                   <Image
                     src={getAssetPath(`/webp/icons/perks/${perk.icon}.webp`)}

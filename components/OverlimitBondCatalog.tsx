@@ -85,7 +85,7 @@ export function OverlimitBondCatalog({
               {group.bonds.map((bond) => (
                 <article
                   key={bond.name}
-                  className="grid grid-rows-[4rem_auto_3.5rem] overflow-hidden rounded-lg border border-line bg-surface-2"
+                  className="grid grid-rows-[4rem_auto_3.5rem] overflow-hidden rounded-card border border-line bg-surface-2"
                 >
                   <header
                     className="flex min-h-16 items-center justify-between gap-3 border-b border-line px-4 py-3"
@@ -131,7 +131,7 @@ export function OverlimitBondCatalog({
                       type="button"
                       onClick={() => onSearchBond(bond.name)}
                       aria-label={`检索${bond.name}羁绊对应卡片`}
-                      className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded px-3 text-sm font-medium text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                      className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-control px-3 text-sm font-medium text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
                     >
                       检索对应卡片
                       <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -153,7 +153,7 @@ function BondThresholds({ counts }: { counts: number[] }) {
       {counts.map((count) => (
         <span
           key={count}
-          className="rounded border border-line bg-surface-2 px-2 py-1 font-semibold text-foreground-secondary"
+          className="rounded-badge border border-line bg-surface-2 px-2 py-1 font-semibold text-foreground-secondary"
         >
           x{count}
         </span>

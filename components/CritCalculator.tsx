@@ -87,7 +87,7 @@ export function CritCalculator({
   const dmgBoost = result.dmgMultiplier - 1;
 
   return (
-    <div className="not-prose my-6 rounded-lg border border-line bg-surface-2 p-4 sm:p-5">
+    <div className="not-prose my-6 rounded-panel border border-line bg-surface-2 p-4 sm:p-5">
       {/* 输入区 */}
       <div
         className={`grid gap-3 ${hasStacking ? "grid-cols-3" : "grid-cols-2"}`}
@@ -199,7 +199,7 @@ function InputField({
         <div className="relative flex-1">
           <input
             type="number"
-            className="w-full appearance-none rounded-md border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
+            className="w-full appearance-none rounded-control border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
             value={draft ?? value}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}
@@ -214,7 +214,7 @@ function InputField({
             {unit}
           </span>
         </div>
-        <div className="flex shrink-0 flex-col overflow-hidden rounded border border-line-strong">
+        <div className="flex shrink-0 flex-col overflow-hidden rounded-control border border-line-strong">
           <button
             type="button"
             className="flex h-[14px] w-5 items-center justify-center bg-surface-3 text-[10px] leading-none text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground-secondary active:bg-surface-active"
@@ -249,7 +249,7 @@ function ResultCard({
 }) {
   return (
     <div
-      className={`rounded-md border px-3 py-2.5 ${
+      className={`rounded-card border px-3 py-2.5 ${
         highlight
           ? "border-amber-600/40 bg-amber-950/20"
           : "border-line-subtle bg-surface-3/50"

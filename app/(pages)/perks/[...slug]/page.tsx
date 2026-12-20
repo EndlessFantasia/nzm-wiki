@@ -153,7 +153,7 @@ export default async function PerkDetailPage({
         ) : (
           <MultiplierProviderPanel
             source={multiplierSource}
-            className="mt-4 rounded-lg border border-line bg-surface-2"
+            className="mt-4 rounded-panel border border-line bg-surface-2"
           />
         )}
 

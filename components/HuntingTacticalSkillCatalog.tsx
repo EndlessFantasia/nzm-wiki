@@ -32,9 +32,9 @@ export function HuntingTacticalSkillCatalog({
         {entries.map((skill) => (
           <article
             key={skill.id}
-            className={`relative flex min-h-40 gap-4 rounded-lg border border-line bg-surface-2/80 p-4 sm:p-5 ${isStarship ? "hover:border-line-active" : ""}`}
+            className={`relative flex min-h-40 gap-4 rounded-card border border-line bg-surface-2/80 p-4 sm:p-5 ${isStarship ? "hover:border-line-active" : ""}`}
           >
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-line-strong bg-surface-inset">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-card border border-line-strong bg-surface-inset">
               <Image
                 src={getAssetPath(skill.icon)}
                 alt=""
@@ -58,7 +58,7 @@ export function HuntingTacticalSkillCatalog({
                   ) : skill.name}
                 </CardHeading>
                 {"availability" in skill && skill.availability === "limited" && (
-                  <span className="inline-flex min-h-7 items-center rounded border border-amber-400/50 bg-amber-400/10 px-2 py-1 text-xs font-semibold text-amber-200">
+                  <span className="inline-flex min-h-7 items-center rounded-badge border border-amber-400/50 bg-amber-400/10 px-2 py-1 text-xs font-semibold text-amber-200">
                     限时
                   </span>
                 )}
@@ -87,13 +87,13 @@ export function StarshipTacticalItemIntro({ slug }: { slug: string }) {
         <ArrowLeft aria-hidden="true" className="size-4" />
         返回星舰战术道具
       </Link>
-      <div className="mt-2 flex items-center gap-4 rounded-lg border border-line bg-surface-2/80 p-4">
+      <div className="mt-2 flex items-center gap-4 rounded-card border border-line bg-surface-2/80 p-4">
         <Image
           src={getAssetPath(item.icon)}
           alt=""
           width={64}
           height={64}
-          className="size-16 shrink-0 rounded-md border border-line-strong bg-surface-inset p-1"
+          className="size-16 shrink-0 rounded-card border border-line-strong bg-surface-inset p-1"
         />
         <p className="text-sm leading-6 text-foreground-secondary">{item.description}</p>
       </div>

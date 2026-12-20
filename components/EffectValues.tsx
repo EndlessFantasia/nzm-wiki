@@ -47,7 +47,7 @@ function DetailEffect({
   const matchingRelations = relations.filter(relation => relation.modifierTypeId === facetId);
 
   return (
-    <div className="detail-inset grid gap-3 rounded-lg border border-line-subtle bg-surface-inset/40 px-3 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center">
+    <div className="detail-inset grid gap-3 rounded-card border border-line-subtle bg-surface-inset/40 px-3 py-3 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:items-center">
       <p className="text-sm font-medium text-foreground-secondary">{effect.label}</p>
       <div className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5">
         {effect.stages.map((stage) => (
@@ -115,7 +115,7 @@ export function EffectValuesPanel({
 
   const layoutClass = flush
     ? "border-t border-line-subtle px-4 py-5 sm:px-6"
-    : "overflow-hidden rounded-lg border border-line bg-surface-2 px-4 py-4 sm:px-5";
+    : "overflow-hidden rounded-panel border border-line bg-surface-2 px-4 py-4 sm:px-5";
 
   return (
     <section
@@ -132,7 +132,7 @@ export function EffectValuesPanel({
               ["持续时间", skill.parameters.duration === undefined ? "未核验" : skill.parameters.duration === 0 ? "瞬时" : `${skill.parameters.duration}S${skill.durationIsBase ? "起" : ""}`],
               ["阻回", skill.parameters.blocking === undefined ? "未核验" : skill.parameters.blocking ? "是" : "否"],
             ].map(([label, value]) => (
-              <div key={label} className="flex min-w-0 items-center justify-between gap-1 whitespace-nowrap rounded border border-line-subtle bg-surface-inset/40 px-2 py-2 text-xs sm:px-3 sm:text-sm">
+              <div key={label} className="flex min-w-0 items-center justify-between gap-1 whitespace-nowrap rounded-card border border-line-subtle bg-surface-inset/40 px-2 py-2 text-xs sm:px-3 sm:text-sm">
                 <dt className="text-foreground-muted">{label}</dt>
                 <dd className="text-foreground tabular-nums">{value}</dd>
               </div>

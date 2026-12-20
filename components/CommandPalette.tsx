@@ -256,7 +256,7 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
       />
 
       {/* 命令面板 */}
-      <div className="palette-panel relative w-full max-w-lg mx-4 overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl">
+      <div className="palette-panel relative w-full max-w-lg mx-4 overflow-hidden rounded-panel border border-line bg-surface-2 shadow-2xl">
         {/* 搜索框 */}
         <div className="flex items-center gap-3 border-b border-line-subtle px-4 py-3">
           <Search className="h-5 w-5 text-foreground-subtle" />
@@ -271,7 +271,7 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
             autoComplete="off"
             spellCheck={false}
           />
-          <kbd className="hidden rounded bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-subtle sm:inline">
+          <kbd className="hidden rounded-badge bg-surface-3 px-1.5 py-0.5 text-xs text-foreground-subtle sm:inline">
             ESC
           </kbd>
         </div>
@@ -287,14 +287,14 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
               <button
                 key={cmd.id}
                 onClick={() => executeCommand(cmd)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
+                className={`flex w-full items-center gap-3 rounded-control px-3 py-2 text-left transition-colors ${
                   index === selectedIndex
                     ? "bg-surface-3 text-foreground-strong"
                     : "text-foreground-muted hover:bg-surface-3/50 hover:text-foreground-secondary"
                 }`}
               >
                 {cmd.icon && (
-                  <span className="flex h-8 w-8 items-center justify-center rounded bg-surface-3 text-foreground-muted">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-badge bg-surface-3 text-foreground-muted">
                     {cmd.icon}
                   </span>
                 )}
@@ -315,14 +315,14 @@ export function CommandPalette({ commands }: CommandPaletteProps) {
         <div className="flex items-center justify-between border-t border-line-subtle px-4 py-2 text-xs text-foreground-faint">
           <div className="flex gap-2">
             <span>
-              <kbd className="rounded bg-surface-3 px-1 py-0.5">↑↓</kbd> 选择
+              <kbd className="rounded-badge bg-surface-3 px-1 py-0.5">↑↓</kbd> 选择
             </span>
             <span>
-              <kbd className="rounded bg-surface-3 px-1 py-0.5">Enter</kbd> 执行
+              <kbd className="rounded-badge bg-surface-3 px-1 py-0.5">Enter</kbd> 执行
             </span>
           </div>
           <span>
-            <kbd className="rounded bg-surface-3 px-1 py-0.5">Ctrl+Shift+P</kbd>
+            <kbd className="rounded-badge bg-surface-3 px-1 py-0.5">Ctrl+Shift+P</kbd>
           </span>
         </div>
       </div>

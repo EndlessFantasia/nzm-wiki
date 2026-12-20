@@ -51,7 +51,7 @@ function FireRateStages({ stages }: { stages: EffectValueStage[] }) {
 
 function CatalogRows({ entries }: { entries: CatalogEntry[] }) {
   return (
-    <div className="not-prose my-5 overflow-hidden rounded-lg border border-line bg-surface-2/50">
+    <div className="not-prose my-5 overflow-hidden rounded-card border border-line bg-surface-2/50">
       {entries.map((entry) => (
         <article
           key={entry.id}
@@ -87,7 +87,7 @@ async function BaseFireRateCatalog() {
   const entries = await getBaseFireRateEntries();
 
   return (
-    <div className="not-prose my-5 overflow-hidden rounded-lg border border-line bg-surface-2/50">
+    <div className="not-prose my-5 overflow-hidden rounded-card border border-line bg-surface-2/50">
       {entries.map((entry) => (
         <article
           key={entry.slug}
@@ -208,7 +208,7 @@ export function WeaponEffectValuesPanel({ slug }: { slug: string }) {
       effects={effects}
       relations={getProviderRelationsForSource({ type: "weapon", slug })}
       title="效果数值"
-      className="not-prose mt-4 rounded-xl!"
+      className="not-prose mt-4 rounded-panel!"
     />
   );
 }

@@ -226,7 +226,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
             选择乘区后，可继续按增伤类型或关键词精确过滤。
           </p>
         </div>
-        <div className="grid grid-cols-2 rounded-md border border-line bg-surface-2 p-1">
+        <div className="grid grid-cols-2 rounded-card border border-line bg-surface-2 p-1">
           {(
             [
               { id: "providers", label: "增伤来源", icon: Zap },
@@ -238,7 +238,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
               type="button"
               aria-pressed={view === id}
               onClick={() => updateQuery({ view: id })}
-              className={`flex min-h-11 items-center justify-center gap-2 rounded border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 sm:min-h-9 ${
+              className={`flex min-h-11 items-center justify-center gap-2 rounded-control border px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 sm:min-h-9 ${
                 view === id
                   ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                   : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -251,7 +251,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
         </div>
       </div>
 
-      <fieldset className="mb-4 rounded-lg border border-line bg-surface-2/60 p-3 sm:p-4">
+      <fieldset className="mb-4 rounded-panel border border-line bg-surface-2/60 p-3 sm:p-4">
         <legend className="px-1 text-sm font-semibold text-foreground">
           <span className="inline-flex items-center gap-2">
             <ListFilter aria-hidden="true" className="h-4 w-4 text-[color:var(--guide-accent)]" />
@@ -271,7 +271,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => selectFactor(factor.id)}
-                  className={`min-h-11 cursor-pointer touch-manipulation rounded-md border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+                  className={`min-h-11 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
                     selected
                       ? "border-[color:var(--guide-accent)] bg-[color:var(--guide-accent-soft)] text-[color:var(--guide-accent)]"
                       : "border-line bg-surface-inset/50 text-foreground-secondary hover:border-line-active hover:bg-surface-3 hover:text-foreground"
@@ -301,7 +301,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
                     ? "搜索技能、插件、卡片或羁绊"
                     : "搜索武器或伤害来源"
                 }
-                className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 py-2 pl-10 pr-3 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)]"
+                className="min-h-11 w-full rounded-control border border-line bg-surface-inset/50 py-2 pl-10 pr-3 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus:border-[color:var(--guide-accent)]"
               />
             </span>
           </label>
@@ -310,7 +310,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
             <select
               value={effectiveModifier}
               onChange={(event) => updateQuery({ modifier: event.target.value })}
-              className="min-h-11 w-full rounded-md border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
+              className="min-h-11 w-full rounded-control border border-line bg-surface-inset/50 px-3 py-2 text-base text-foreground-secondary outline-none transition-colors focus:border-[color:var(--guide-accent)]"
             >
               <option value="">全部类型</option>
               {modifierOptions.map((modifier) => (
@@ -334,7 +334,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
       </p>
 
       {resultCount > 0 ? (
-        <ul className="divide-y divide-line-subtle rounded-lg border border-line bg-surface-2/60">
+        <ul className="divide-y divide-line-subtle rounded-card border border-line bg-surface-2/60">
           {view === "providers"
             ? providerItems.map((item) => (
                   <li key={item.id}>
@@ -374,7 +374,7 @@ export function MultiplierBidirectionalIndex({ targets }: {
               ))}
         </ul>
       ) : (
-        <div className="rounded-lg border border-dashed border-line px-4 py-10 text-center text-sm text-foreground-subtle">
+        <div className="rounded-card border border-dashed border-line px-4 py-10 text-center text-sm text-foreground-subtle">
           当前筛选下没有已核验的来源
         </div>
       )}

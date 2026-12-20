@@ -92,7 +92,7 @@ export default function GuidesPageClient({
 
       <nav
         aria-label="攻略机制模块"
-        className="mx-auto mb-6 grid max-w-xl grid-cols-3 rounded-2xl border border-line-strong bg-surface-2/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:mb-7 xl:mb-3 xl:p-0.5"
+        className="mx-auto mb-6 grid max-w-xl grid-cols-3 rounded-card border border-line-strong bg-surface-2/80 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:mb-7 xl:mb-3 xl:p-0.5"
       >
         {MODULES.map((module) => {
           const active = activeModule === module.id;
@@ -104,7 +104,7 @@ export default function GuidesPageClient({
               aria-pressed={active}
               aria-controls={`${module.id}-panel`}
               onClick={() => selectModule(module.id)}
-              className={`min-h-12 cursor-pointer touch-manipulation rounded-xl border px-2 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none sm:px-4 sm:text-base xl:min-h-11 xl:py-1.5 ${
+              className={`min-h-12 cursor-pointer touch-manipulation rounded-control border px-2 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none sm:px-4 sm:text-base xl:min-h-11 xl:py-1.5 ${
                 active
                   ? "border-[color:var(--guide-accent)] bg-[linear-gradient(135deg,#d8a846,#edc56f)] text-[#211909]"
                   : "border-transparent bg-transparent text-foreground-muted hover:bg-surface-3/80 hover:text-foreground"

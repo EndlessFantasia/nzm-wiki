@@ -17,13 +17,13 @@ const categoryStyles = {
   normal: { label: "普通词条", border: "border-line-strong", bg: "bg-surface-3/60", star: "fill-foreground-muted text-foreground-muted" },
 } as const;
 const inactiveFilter = "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong";
-const filterButton = "flex min-h-11 touch-manipulation items-center justify-center rounded border px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4";
+const filterButton = "flex min-h-11 touch-manipulation items-center justify-center rounded-control border px-3 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4";
 
 function AffixCard({ affix, linked, showOperation }: { affix: OriginAffix; linked: boolean; showOperation: boolean }) {
   const style = categoryStyles[affix.category];
   const relations = getProviderRelationsForSource({ type: "origin-affix", id: affix.id });
   return <article id={`affix-${affix.id}`} aria-labelledby={`affix-${affix.id}-name`}
-    className={`relative flex min-w-0 scroll-mt-24 gap-3 rounded-lg border-2 p-3 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4 ${linked ? "border-line-active" : style.border} ${style.bg}`}>
+    className={`relative flex min-w-0 scroll-mt-24 gap-3 rounded-card border-2 p-3 transition duration-200 hover:-translate-y-0.5 hover:brightness-110 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4 ${linked ? "border-line-active" : style.border} ${style.bg}`}>
     <span className="sr-only">{style.label}，ID {affix.id}</span>
     <Star aria-hidden="true" className={`mt-0.5 h-7 w-7 shrink-0 ${style.star}`} />
     <div className="min-w-0 flex-1">
@@ -67,16 +67,16 @@ export default function OriginAffixesClient({ catalog, showOperation }: { catalo
 
   return (
     <section id="affixes" aria-label="词条图鉴" className="scroll-mt-6">
-      <div className="mb-5 rounded-lg border border-line bg-surface-2 p-4">
+      <div className="mb-5 rounded-panel border border-line bg-surface-2 p-4">
         <div role="search" className="relative mb-6 max-w-xl">
           <label htmlFor="origin-affix-search" className="sr-only">搜索词条名称、描述或 ID</label>
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
           <input id="origin-affix-search" type="search" value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索词条名称、描述或 ID"
-            className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus-visible:border-line-strong focus-visible:underline" />
+            className="min-h-11 w-full rounded-control border border-line-subtle bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle hover:border-line focus:border-line-active" />
           {query && <button type="button" onClick={() => setQuery("")} aria-label="清空搜索" title="清空搜索"
-            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong">
+            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong">
             <X aria-hidden="true" className="h-4 w-4" />
           </button>}
         </div>

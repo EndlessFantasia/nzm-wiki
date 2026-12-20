@@ -29,7 +29,7 @@ export function PostArchiveList({
               <Link
                 key={tag}
                 href={`/posts/tags/${encodeURIComponent(tag)}`}
-                className="rounded bg-surface-3 px-2 py-0.5 text-xs text-foreground-secondary transition-colors hover:bg-surface-hover"
+                className="rounded-badge bg-surface-3 px-2 py-0.5 text-xs text-foreground-secondary transition-colors hover:bg-surface-hover"
               >
                 {tag}
               </Link>

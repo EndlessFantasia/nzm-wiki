@@ -42,7 +42,7 @@ export default function TrapsClient({
       )}
 
       {/* 筛选区域 */}
-      <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
+      <div className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
         <FilterSection
           title="位置类型"
           items={TRAP_TYPES}

@@ -64,7 +64,7 @@ function Switch({
 }
 
 const textButtonClass =
-  "shrink-0 cursor-pointer rounded-md px-2.5 py-1 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 disabled:cursor-default disabled:text-foreground-faint disabled:hover:bg-transparent";
+  "shrink-0 cursor-pointer rounded-control px-2.5 py-1 text-sm text-foreground-muted transition-colors hover:bg-surface-3 hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 disabled:cursor-default disabled:text-foreground-faint disabled:hover:bg-transparent";
 
 function ShortcutSettings({
   shortcuts,
@@ -145,7 +145,7 @@ function ShortcutSettings({
           恢复默认
         </button>
       </div>
-      <ul className="divide-y divide-line-subtle rounded-lg border border-line-subtle bg-surface-2">
+      <ul className="divide-y divide-line-subtle rounded-panel border border-line-subtle bg-surface-2">
         {shortcuts.map((shortcut) => {
           const isRecording = recording === shortcut.action;
           const rowMessage = message?.action === shortcut.action ? message.text : null;
@@ -171,7 +171,7 @@ function ShortcutSettings({
                       isRecording ? "正在录制，再次点击取消" : shortcut.keys ? `${shortcut.keys}，点击修改` : "未绑定，点击绑定"
                     }`}
                     title={isRecording ? "再次点击取消" : shortcut.keys ? "点击修改" : "点击绑定"}
-                    className={`min-w-24 cursor-pointer rounded border px-2 py-1 text-center font-mono text-xs transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${
+                    className={`min-w-24 cursor-pointer rounded-control border px-2 py-1 text-center font-mono text-xs transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${
                       isRecording
                         ? "border-emerald-500 bg-surface-3 text-emerald-300"
                         : shortcut.keys
@@ -245,7 +245,7 @@ function DesktopSettingsPanel() {
 
   if (error) {
     return (
-      <p className="rounded-lg border border-line-subtle bg-surface-2 px-4 py-3 text-sm text-foreground-muted">
+      <p className="rounded-panel border border-line-subtle bg-surface-2 px-4 py-3 text-sm text-foreground-muted">
         读取桌面端设置失败，可能需要更新桌面端：{error}
       </p>
     );
@@ -256,7 +256,7 @@ function DesktopSettingsPanel() {
     <div className="space-y-8">
       <section>
         <SectionTitle>窗口</SectionTitle>
-        <div className="rounded-lg border border-line-subtle bg-surface-2">
+        <div className="rounded-panel border border-line-subtle bg-surface-2">
           <Switch
             checked={settings.pinned}
             label="窗口置顶"
@@ -269,7 +269,7 @@ function DesktopSettingsPanel() {
       {settings.desktopCache !== undefined && (
         <section>
           <SectionTitle>缓存</SectionTitle>
-          <div className="divide-y divide-line-subtle rounded-lg border border-line-subtle bg-surface-2">
+          <div className="divide-y divide-line-subtle rounded-panel border border-line-subtle bg-surface-2">
             <Switch
               checked={settings.desktopCache}
               label="桌面端缓存"
@@ -381,7 +381,7 @@ function AboutSettings({
   return (
     <section>
       <SectionTitle>关于</SectionTitle>
-      <div className="rounded-lg border border-line-subtle bg-surface-2 px-4 py-3">
+      <div className="rounded-panel border border-line-subtle bg-surface-2 px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           <span>
             <span className="block text-foreground-secondary">桌面端版本</span>
@@ -418,7 +418,7 @@ export default function DesktopSettings() {
       {isDesktop ? (
         <DesktopSettingsPanel />
       ) : (
-        <p className="rounded-lg border border-line-subtle bg-surface-2 px-4 py-3 text-sm text-foreground-muted">
+        <p className="rounded-panel border border-line-subtle bg-surface-2 px-4 py-3 text-sm text-foreground-muted">
           这里是逆战未来维基桌面端的设置页，需要在桌面端中打开。
         </p>
       )}

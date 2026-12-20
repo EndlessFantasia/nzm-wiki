@@ -119,7 +119,7 @@ export function SeasonTalentTabs({ s4Panel }: { s4Panel: ReactNode }) {
       <div
         role="tablist"
         aria-label="赛季天赋版本"
-        className="relative z-30 mx-auto mb-5 flex max-w-xl rounded-2xl border border-zinc-600 bg-zinc-900/85 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm lg:absolute lg:left-1/2 lg:top-3 lg:mb-0 lg:w-full lg:-translate-x-1/2"
+        className="relative z-30 mx-auto mb-5 flex max-w-xl rounded-card border border-zinc-600 bg-zinc-900/85 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm lg:absolute lg:left-1/2 lg:top-3 lg:mb-0 lg:w-full lg:-translate-x-1/2"
       >
         {seasonPages.map((page) => (
           <button
@@ -133,7 +133,7 @@ export function SeasonTalentTabs({ s4Panel }: { s4Panel: ReactNode }) {
             onClick={() => selectPage(page)}
             onKeyDown={handleTabKeyDown}
             onPointerUp={(event) => event.currentTarget.blur()}
-            className={`min-h-12 flex-1 cursor-pointer touch-manipulation rounded-xl border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
+            className={`min-h-12 flex-1 cursor-pointer touch-manipulation rounded-control border px-3 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
               activePage === page
                 ? "border-[color:var(--guide-accent)] bg-[linear-gradient(135deg,#d8a846,#edc56f)] text-[#211909]"
                 : "border-transparent bg-transparent text-zinc-400 hover:bg-zinc-800/75 hover:text-zinc-100"

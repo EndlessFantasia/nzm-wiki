@@ -48,22 +48,22 @@ export function MultiplierBadges({
             <span
               key={factorId}
               aria-hidden="true"
-              className="col-start-1 row-start-1 rounded bg-surface-2"
+              className="col-start-1 row-start-1 rounded-badge bg-surface-2"
               style={{ transform: `translate(3px, ${index % 2 === 0 ? -4 : 4}px)` }}
             >
-              <span className={`flex h-6 whitespace-nowrap rounded border px-2 py-0.5 text-[11px] font-medium leading-4 ${getMultiplierFactorStyle(factorId)}`}>
+              <span className={`flex h-6 whitespace-nowrap rounded-badge border px-2 py-0.5 text-[11px] font-medium leading-4 ${getMultiplierFactorStyle(factorId)}`}>
                 <span className="invisible">{factorLabel}</span>
               </span>
             </span>
           ))}
-          <span className="relative col-start-1 row-start-1 rounded bg-surface-2">
-            <span className={`flex h-6 items-center justify-center whitespace-nowrap rounded border px-2 py-0.5 text-[11px] font-medium leading-4 ${getMultiplierFactorStyle(front.factorId)}`}>
+          <span className="relative col-start-1 row-start-1 rounded-badge bg-surface-2">
+            <span className={`flex h-6 items-center justify-center whitespace-nowrap rounded-badge border px-2 py-0.5 text-[11px] font-medium leading-4 ${getMultiplierFactorStyle(front.factorId)}`}>
               {front.factorLabel}
             </span>
           </span>
         </summary>
         <div className="multiplier-badge-preview absolute right-0 top-full z-20 pt-2">
-          <div className="rounded-md border border-line bg-surface-2 p-2 shadow-lg">
+          <div className="rounded-card border border-line bg-surface-2 p-2 shadow-lg">
             <MultiplierBadges relations={relations} showOperation={showOperation} className="w-max flex-col items-stretch" />
           </div>
         </div>
@@ -106,8 +106,8 @@ export function MultiplierBadges({
         });
         const description = `${displayLabel}：${modifierLabels.join("、")}；点击查看乘区说明`;
         const catalogOverlayClass = isSplitCatalogOverlay
-          ? `${index === 0 ? "rounded-br-md rounded-tl-md" : "rounded-bl-md rounded-tr-md"} min-h-7 shrink-0 whitespace-nowrap justify-center px-1 py-0.5 text-center text-[9px] font-medium leading-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']`
-          : "min-h-7 rounded-bl-md rounded-br-none rounded-tl-none rounded-tr-md px-2 py-0.5 text-[11px] font-medium leading-4 after:absolute after:-inset-x-1 after:-inset-y-2 after:content-['']";
+          ? `${index === 0 ? "rounded-br-badge rounded-tl-badge" : "rounded-bl-badge rounded-tr-badge"} min-h-7 shrink-0 whitespace-nowrap justify-center px-1 py-0.5 text-center text-[9px] font-medium leading-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']`
+          : "min-h-7 rounded-bl-badge rounded-br-none rounded-tl-none rounded-tr-badge px-2 py-0.5 text-[11px] font-medium leading-4 after:absolute after:-inset-x-1 after:-inset-y-2 after:content-['']";
 
         return (
           <Link
@@ -116,7 +116,7 @@ export function MultiplierBadges({
             prefetch={false}
             title={description}
             aria-label={description}
-            className={`relative inline-flex touch-manipulation items-center border transition-colors duration-200 hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${isCatalogOverlay ? catalogOverlayClass : isCatalogInline ? "min-h-5 rounded px-2 text-[11px] font-medium leading-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-['']" : isCatalogCompact ? "min-h-6 rounded px-2 py-0.5 text-[11px] font-medium leading-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']" : "min-h-11 gap-1 rounded px-2 py-1 text-xs font-semibold leading-5 sm:min-h-7"} ${getMultiplierFactorStyle(factorId)}`}
+            className={`relative inline-flex touch-manipulation items-center border transition-colors duration-200 hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${isCatalogOverlay ? catalogOverlayClass : isCatalogInline ? "min-h-5 rounded-badge px-2 text-[11px] font-medium leading-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-['']" : isCatalogCompact ? "min-h-6 rounded-badge px-2 py-0.5 text-[11px] font-medium leading-4 after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']" : "min-h-11 gap-1 rounded-badge px-2 py-1 text-xs font-semibold leading-5 sm:min-h-7"} ${getMultiplierFactorStyle(factorId)}`}
           >
             {!isCompact && (
               <Layers3 aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
@@ -178,7 +178,7 @@ export function MultiplierProviderRows({
             id={placementSource?.anchor}
             className={
               framed
-                ? "detail-inset grid gap-3 rounded-lg border border-line-subtle bg-surface-inset/40 px-3 py-3 sm:grid-cols-[minmax(9rem,1fr)_auto] sm:items-center"
+                ? "detail-inset grid gap-3 rounded-card border border-line-subtle bg-surface-inset/40 px-3 py-3 sm:grid-cols-[minmax(9rem,1fr)_auto] sm:items-center"
                 : "flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
             }
           >

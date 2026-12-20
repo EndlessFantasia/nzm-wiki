@@ -23,7 +23,7 @@ export function BossDifficultyControl({
       <div
         aria-label={label}
         aria-busy={!ready}
-        className={`inline-grid min-h-11 max-w-full ${bossOnly ? "grid-cols-3" : "grid-cols-4"} rounded border border-line bg-surface-inset p-1`}
+        className={`inline-grid min-h-11 max-w-full ${bossOnly ? "grid-cols-3" : "grid-cols-4"} rounded-control border border-line bg-surface-inset p-1`}
       >
         {options.map((option) => {
           const selected = ready && difficulty === option.value;
@@ -33,7 +33,7 @@ export function BossDifficultyControl({
               type="button"
               aria-pressed={selected}
               onClick={() => setDifficulty(option.value)}
-              className={`min-h-11 min-w-16 touch-manipulation rounded px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${
+              className={`min-h-11 min-w-16 touch-manipulation rounded-control px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${
                 selected
                   ? "bg-[#d1ac69]/20 text-[#efd59f]"
                   : "text-foreground-muted hover:bg-surface-3 hover:text-foreground-strong"

@@ -127,7 +127,7 @@ function CustomTooltip({
   const hasPellets = pellets !== null && pellets > 1;
 
   return (
-    <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 text-sm shadow-lg">
+    <div className="rounded-card border border-line bg-surface-2 px-3 py-2 text-sm shadow-lg">
       <p className="text-foreground-muted">
         距离 <span className="text-foreground-secondary">{formatNumber(data.distance, 1)}m</span>
       </p>
@@ -183,7 +183,7 @@ export function WeaponAttenuationChart() {
   );
 
   return (
-    <div className="detail-panel not-prose my-6 h-72 w-full rounded-xl border border-line-subtle bg-surface-2/60 p-3 sm:h-80 sm:p-4">
+    <div className="detail-panel not-prose my-6 h-72 w-full rounded-panel border border-line-subtle bg-surface-2/60 p-3 sm:h-80 sm:p-4">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
           <defs>

@@ -35,7 +35,7 @@ export default function EnemiesPage() {
           <div key={category.title}>
             {category.available ? (
               <Link href={category.href}>
-                <div className="group rounded-lg border-2 border-line bg-surface-2 p-6 transition-all hover:scale-[1.02] hover:border-line-active hover:bg-surface-3">
+                <div className="group rounded-card border-2 border-line bg-surface-2 p-6 transition-all hover:scale-[1.02] hover:border-line-active hover:bg-surface-3">
                   <h2 className="text-xl font-bold text-foreground-strong group-hover:text-blue-400 transition-colors">
                     {category.title}
                   </h2>
@@ -48,7 +48,7 @@ export default function EnemiesPage() {
                 </div>
               </Link>
             ) : (
-              <div className="rounded-lg border-2 border-line-subtle bg-surface-2/60 p-6 opacity-60">
+              <div className="rounded-card border-2 border-line-subtle bg-surface-2/60 p-6 opacity-60">
                 <h2 className="text-xl font-bold text-foreground-subtle">
                   {category.title}
                 </h2>

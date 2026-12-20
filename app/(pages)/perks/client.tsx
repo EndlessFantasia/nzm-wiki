@@ -108,7 +108,7 @@ function PerkCard({ perk, showLinglong }: { perk: Perk; showLinglong: boolean })
     <div className="catalog-card relative min-w-0">
       <PerkHoverPreview perk={perk} href={href}>
         <div
-          className={`catalog-card-frame flex flex-col items-center rounded-lg border-2 ${rarityStyle.border} ${rarityStyle.bg} p-3 pb-4`}
+          className={`catalog-card-frame flex flex-col items-center rounded-card border-2 ${rarityStyle.border} ${rarityStyle.bg} p-3 pb-4`}
         >
           {perk.icon ? (
             <FadeInImage
@@ -127,7 +127,7 @@ function PerkCard({ perk, showLinglong }: { perk: Perk; showLinglong: boolean })
             {perk.name}
           </h3>
           {tag && (
-            <span className={`mt-1.5 whitespace-nowrap rounded px-1.5 py-0.5 text-[11px] leading-4 ${LINGLONG_TAG_STYLES[tag]}`}>
+            <span className={`mt-1.5 whitespace-nowrap rounded-badge px-1.5 py-0.5 text-[11px] leading-4 ${LINGLONG_TAG_STYLES[tag]}`}>
               {tag}
             </span>
           )}
@@ -323,7 +323,7 @@ export default function PerksPageClient({
       {isPreview && <p className="-mt-4 mb-6 text-sm leading-6 text-foreground-muted">仅显示新增和调整的插件，最终以正式上线为准。<Link className="ml-2 text-amber-300 hover:underline focus-visible:underline focus-visible:outline-none" href="/preview">查看天赋、新武器与平衡调整 →</Link></p>}
 
       {/* Filter section */}
-      <div className="mb-8 rounded-lg border border-line bg-surface-2 p-4">
+      <div className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
         <FilterSection
           title="稀有度"
           items={RARITY_OPTIONS.map((item) => ({

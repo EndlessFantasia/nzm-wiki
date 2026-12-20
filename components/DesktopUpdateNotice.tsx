@@ -128,7 +128,7 @@ function UpdateWatcher({ currentVersion }: { currentVersion: string }) {
       type="button"
       onClick={() => window.location.reload()}
       title="站点已更新，点击刷新"
-      className="flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-sm text-amber-300 transition-colors hover:bg-surface-3 hover:text-amber-200 focus-visible:outline-none focus-visible:underline"
+      className="flex h-8 shrink-0 items-center gap-1.5 rounded-control px-2.5 text-sm text-amber-300 transition-colors hover:bg-surface-3 hover:text-amber-200 focus-visible:outline-none focus-visible:underline"
     >
       <RefreshCw aria-hidden="true" className="h-3.5 w-3.5" />
       站点已更新

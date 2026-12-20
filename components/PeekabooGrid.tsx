@@ -34,7 +34,7 @@ export function PeekabooGrid() {
 
   return (
     <>
-      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2 p-4 rounded-lg border border-line">
+      <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2 p-4 rounded-card border border-line">
         {images.map((image, index) => (
           <div
             key={imageIds[index]}
@@ -47,7 +47,7 @@ export function PeekabooGrid() {
               width={512}
               height={512}
               sizes="(min-width: 1024px) 10vw, (min-width: 768px) 12.5vw, (min-width: 640px) 16.67vw, 25vw"
-              className="w-full h-auto rounded transition-transform group-hover:scale-105"
+              className="w-full h-auto rounded-badge transition-transform group-hover:scale-105"
             />
             {/* 我决定不显示 caption */}
             {/* <span className="text-xs text-zinc-500 mt-1">{imageIds[index]}</span> */}

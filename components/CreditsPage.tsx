@@ -151,7 +151,7 @@ function CoreCard({ person }: { person: CoreContributor }) {
 
   return (
     <div
-      className={`group relative flex items-center gap-4 rounded-xl border transition-colors p-4 ${
+      className={`group relative flex items-center gap-4 rounded-panel border transition-colors p-4 ${
         flair
           ? `credit-${flair} overflow-hidden`
           : "border-line-subtle bg-surface-2 hover:bg-surface-3/70 hover:border-line"
@@ -229,7 +229,7 @@ function Pagination({
       <button
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
-        className="flex items-center justify-center h-9 w-9 rounded-lg bg-surface-3 hover:bg-surface-hover text-foreground-muted hover:text-foreground-strong transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+        className="flex items-center justify-center h-9 w-9 rounded-control bg-surface-3 hover:bg-surface-hover text-foreground-muted hover:text-foreground-strong transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         aria-label="上一页"
       >
         <ChevronLeft className="h-5 w-5" />
@@ -240,7 +240,7 @@ function Pagination({
       <button
         onClick={() => onPageChange(page + 1)}
         disabled={page >= total}
-        className="flex items-center justify-center h-9 w-9 rounded-lg bg-surface-3 hover:bg-surface-hover text-foreground-muted hover:text-foreground-strong transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+        className="flex items-center justify-center h-9 w-9 rounded-control bg-surface-3 hover:bg-surface-hover text-foreground-muted hover:text-foreground-strong transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         aria-label="下一页"
       >
         <ChevronRight className="h-5 w-5" />

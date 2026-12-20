@@ -128,7 +128,7 @@ function IndexBadges({ buff, stacked = false }: { buff: WeeklyBuff; stacked?: bo
           key={factorId}
           href={resolveMultiplierFactorHref(factorId, { view: "providers" })}
           prefetch={false}
-          className={`inline-flex min-h-7 touch-manipulation items-center gap-1 rounded border px-2 py-1 text-xs font-semibold transition-[filter] hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${getMultiplierFactorStyle(factorId)}`}
+          className={`inline-flex min-h-7 touch-manipulation items-center gap-1 rounded-badge border px-2 py-1 text-xs font-semibold transition-[filter] hover:brightness-125 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${getMultiplierFactorStyle(factorId)}`}
         >
           {FACTOR_LABELS.get(factorId)}
           <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
@@ -139,13 +139,13 @@ function IndexBadges({ buff, stacked = false }: { buff: WeeklyBuff; stacked?: bo
           <Link
             href="/multiplier?part=damage-sources"
             prefetch={false}
-            className={`inline-flex min-h-7 touch-manipulation items-center gap-1 rounded border px-2 py-1 text-xs font-semibold hover:brightness-125 focus-visible:outline-none focus-visible:underline ${INDEX_KIND_STYLES.extra}`}
+            className={`inline-flex min-h-7 touch-manipulation items-center gap-1 rounded-badge border px-2 py-1 text-xs font-semibold hover:brightness-125 focus-visible:outline-none focus-visible:underline ${INDEX_KIND_STYLES.extra}`}
           >
             {buff.indexLabel}
             <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
           </Link>
         ) : (
-          <span className={`inline-flex min-h-7 items-center rounded border px-2 py-1 text-xs font-semibold ${INDEX_KIND_STYLES.critical}`}>
+          <span className={`inline-flex min-h-7 items-center rounded-badge border px-2 py-1 text-xs font-semibold ${INDEX_KIND_STYLES.critical}`}>
             {buff.indexLabel}
           </span>
         )
@@ -161,10 +161,10 @@ function BuffCard({ buff }: { buff: WeeklyBuff }) {
   return (
     <article
       id={`buff-${buff.id}`}
-      className="scroll-mt-20 rounded-lg border border-line bg-surface-2/80 p-4 transition-colors target:border-amber-400/70 sm:p-5"
+      className="scroll-mt-20 rounded-card border border-line bg-surface-2/80 p-4 transition-colors target:border-amber-400/70 sm:p-5"
     >
       <div className="flex items-start gap-4">
-        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md border border-line-strong bg-surface-inset sm:h-20 sm:w-20">
+        <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-control border border-line-strong bg-surface-inset sm:h-20 sm:w-20">
           <Image
             src={getAssetPath(buff.icon)}
             alt=""
@@ -201,7 +201,7 @@ function RotationButton({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`min-h-11 touch-manipulation rounded-md border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+      className={`min-h-11 touch-manipulation rounded-control border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
         selected
           ? "border-amber-400/70 bg-amber-400/12 text-amber-100"
           : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -298,7 +298,7 @@ export function WeeklyBuffGuide({
           </Link>
         ))}
       </nav>
-      <section className="grid overflow-hidden rounded-lg border border-line bg-surface-2/50 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.8fr)]">
+      <section className="grid overflow-hidden rounded-panel border border-line bg-surface-2/50 lg:grid-cols-[minmax(0,1.2fr)_minmax(19rem,0.8fr)]">
         <div className="p-4 lg:border-r lg:border-line">
           <div className="flex items-start gap-3">
             <TimerReset aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
@@ -331,7 +331,7 @@ export function WeeklyBuffGuide({
           <div
             role="group"
             aria-label="选择地图池"
-            className="grid grid-cols-2 rounded-lg border border-line bg-surface-2 p-1"
+            className="grid grid-cols-2 rounded-card border border-line bg-surface-2 p-1"
           >
             {WEEKLY_BUFF_POOLS.map((pool) => (
               <button
@@ -339,7 +339,7 @@ export function WeeklyBuffGuide({
                 type="button"
                 aria-pressed={pool.id === poolId}
                 onClick={() => selectPool(pool.id)}
-                className={`min-h-11 touch-manipulation rounded-md border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                className={`min-h-11 touch-manipulation rounded-control border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                   pool.id === poolId
                     ? "border-amber-400/70 bg-amber-400/12 text-amber-100"
                     : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -349,7 +349,7 @@ export function WeeklyBuffGuide({
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-3 rounded-lg border border-line bg-surface-2/80 p-1">
+          <div className="grid grid-cols-3 rounded-card border border-line bg-surface-2/80 p-1">
             {[1, 2, 3].map((index) => (
               <RotationButton
                 key={index}
@@ -376,7 +376,7 @@ export function WeeklyBuffGuide({
 
       <details
         id="damage-index"
-        className="scroll-mt-20 rounded-lg border border-line bg-surface-2/50"
+        className="scroll-mt-20 rounded-panel border border-line bg-surface-2/50"
       >
         <summary className="flex min-h-12 cursor-pointer select-none items-center justify-between gap-3 px-4 text-sm font-semibold text-foreground-secondary hover:text-foreground-strong focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4">
           <span className="flex items-center gap-2">
@@ -392,7 +392,7 @@ export function WeeklyBuffGuide({
           <div
             role="group"
             aria-label="筛选增伤索引"
-            className="mb-4 grid grid-cols-2 rounded-lg border border-line bg-surface-2 p-1 sm:grid-cols-5"
+            className="mb-4 grid grid-cols-2 rounded-card border border-line bg-surface-2 p-1 sm:grid-cols-5"
           >
             {INDEX_FILTERS.map((filter) => (
               <button
@@ -400,7 +400,7 @@ export function WeeklyBuffGuide({
                 type="button"
                 aria-pressed={indexFilter === filter.id}
                 onClick={() => selectFilter(filter.id)}
-                className={`min-h-11 touch-manipulation rounded-md border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                className={`min-h-11 touch-manipulation rounded-control border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
                   indexFilter === filter.id
                     ? "border-rose-400/60 bg-rose-400/10 text-rose-100"
                     : "border-transparent text-foreground-muted hover:bg-surface-3 hover:text-foreground"
@@ -411,7 +411,7 @@ export function WeeklyBuffGuide({
             ))}
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-line bg-surface-2/70">
+          <div className="overflow-hidden rounded-card border border-line bg-surface-2/70">
           <div className="hidden grid-cols-[minmax(12rem,0.8fr)_minmax(9rem,0.65fr)_minmax(0,1.55fr)_2rem] gap-4 border-b border-line px-5 py-3 text-xs font-semibold text-foreground-subtle md:grid">
             <span>Buff</span>
             <span>收益归类</span>
@@ -425,7 +425,7 @@ export function WeeklyBuffGuide({
                 className="grid gap-3 px-4 py-4 md:grid-cols-[minmax(12rem,0.8fr)_minmax(9rem,0.65fr)_minmax(0,1.55fr)_2rem] md:items-center md:gap-4 md:px-5"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded border border-line bg-surface-inset">
+                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-badge border border-line bg-surface-inset">
                     <Image
                       src={getAssetPath(buff.icon)}
                       alt=""
@@ -453,7 +453,7 @@ export function WeeklyBuffGuide({
                   onClick={() => revealBuff(buff)}
                   aria-label={`在轮换表中定位${buff.name}`}
                   title={`定位${buff.name}`}
-                  className="hidden h-8 w-8 touch-manipulation items-center justify-center rounded text-foreground-subtle transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:outline-none focus-visible:underline md:flex"
+                  className="hidden h-8 w-8 touch-manipulation items-center justify-center rounded-control text-foreground-subtle transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:outline-none focus-visible:underline md:flex"
                 >
                   <ChevronRight aria-hidden="true" className="h-4 w-4" />
                 </button>

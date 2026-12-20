@@ -15,7 +15,7 @@ import { revealLocatedTarget } from "@/lib/locate-target";
 
 const qualityOptions = [5, 4, 3] as const;
 const inactiveFilter = "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong";
-const filterButton = "flex min-h-11 touch-manipulation items-center justify-center gap-1 rounded border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 sm:gap-2 sm:px-3";
+const filterButton = "flex min-h-11 touch-manipulation items-center justify-center gap-1 rounded-control border px-2 py-2 text-sm font-medium transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 sm:gap-2 sm:px-3";
 
 function RuneIcon({ path, quality }: { path: string; quality: OriginRuneQuality }) {
   const maskImage = `url("${getAssetPath(path)}")`;
@@ -46,7 +46,7 @@ function RuneDetails({ rune, tagNames, showOperation }: {
 }) {
   const quality = qualityStyles[rune.quality];
   const relations = getProviderRelationsForSource({ type: "origin-rune", id: rune.id });
-  const chip = "inline-flex items-center rounded border px-2 py-1 text-xs";
+  const chip = "inline-flex items-center rounded-badge border px-2 py-1 text-xs";
   return (
     <div className="min-w-0 bg-surface-2">
       <div className="flex items-center gap-2 border-b border-line-subtle bg-surface-3/40 px-4 py-3">
@@ -92,11 +92,11 @@ function RuneCard({ rune, tagNames, showOperation }: {
       onFocus={(event) => { if (event.currentTarget.matches(":focus-visible") && window.matchMedia("(min-width: 1024px)").matches) showPreview(); }}
       onBlur={() => setIsOpen(false)}
       onKeyDown={(event) => { if (event.key === "Escape") setIsOpen(false); }}
-      className={`group relative flex h-full w-full min-w-0 touch-manipulation flex-col items-center overflow-hidden rounded-lg border-2 p-3 pb-4 text-left transition-colors duration-200 outline-none hover:brightness-110 focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4 ${quality.border} ${quality.bg}`}>
+      className={`group relative flex h-full w-full min-w-0 touch-manipulation flex-col items-center overflow-hidden rounded-card border-2 p-3 pb-4 text-left transition-colors duration-200 outline-none hover:brightness-110 focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4 ${quality.border} ${quality.bg}`}>
       <span className="sr-only">{quality.label}品质，{rune.category === "special" ? "特殊强化" : "普通强化"}</span>
       <span className={`pointer-events-none absolute inset-x-0.5 top-0.5 flex-wrap gap-0.5 ${relations.length ? (hasMultipleFactors || rune.tagIds.length > 1 ? "hidden" : "hidden sm:flex") : "flex"}`}>
         {rune.tagIds.map((id) => <span key={id}
-          className="rounded border border-line-active bg-surface-active px-[3px] py-px text-[10px] font-medium leading-3 text-foreground-secondary">
+          className="rounded-badge border border-line-active bg-surface-active px-[3px] py-px text-[10px] font-medium leading-3 text-foreground-secondary">
           {tagNames.get(id)}
         </span>)}
       </span>
@@ -148,16 +148,16 @@ export default function OriginRunesClient({ catalog, showOperation, onShowOperat
 
   return (
     <section id="runes" aria-label="强化图鉴" className="scroll-mt-6">
-      <div className="mb-5 rounded-lg border border-line bg-surface-2 p-4">
+      <div className="mb-5 rounded-panel border border-line bg-surface-2 p-4">
         <div role="search" className="relative mb-6 max-w-xl">
           <label htmlFor="origin-rune-search" className="sr-only">搜索强化名称或 ID</label>
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
           <input id="origin-rune-search" type="search" value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索强化名称或 ID"
-            className="min-h-11 w-full rounded border border-line bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle focus-visible:border-line-strong focus-visible:underline" />
+            className="min-h-11 w-full rounded-control border border-line-subtle bg-surface-inset py-2 pl-10 pr-11 text-base text-foreground outline-none transition-colors placeholder:text-foreground-subtle hover:border-line focus:border-line-active" />
           {query && <button type="button" onClick={() => setQuery("")} aria-label="清空搜索" title="清空搜索"
-            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong">
+            className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-foreground-muted outline-none hover:bg-surface-3 hover:text-foreground-strong focus-visible:bg-surface-active focus-visible:text-foreground-strong">
             <X aria-hidden="true" className="h-4 w-4" />
           </button>}
         </div>

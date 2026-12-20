@@ -78,7 +78,7 @@ function S4TalentMarker({ talent }: { talent: S4Talent }) {
         />
       </span>
       <span
-        className="relative flex h-[3.6rem] min-w-52 items-center rounded-lg border border-white/20 border-l-2 bg-[#07141d]/80 px-5 pr-10 text-white shadow-[0_7px_18px_rgba(0,0,0,0.32)] backdrop-blur-sm transition-colors duration-200 group-hover:bg-[#0b1c27]/92 motion-reduce:transition-none"
+        className="relative flex h-[3.6rem] min-w-52 items-center rounded-card border border-white/20 border-l-2 bg-[#07141d]/80 px-5 pr-10 text-white shadow-[0_7px_18px_rgba(0,0,0,0.32)] backdrop-blur-sm transition-colors duration-200 group-hover:bg-[#0b1c27]/92 motion-reduce:transition-none"
         style={{ borderLeftColor: talent.accent }}
       >
         <span>
@@ -131,7 +131,7 @@ function MobileTalentButton({ talent }: { talent: S4Talent }) {
         />
       </span>
       <span
-        className="relative flex min-h-16 min-w-0 flex-1 items-center rounded-md border border-white/20 border-l-2 bg-[#07141d] py-2 pl-12 pr-12 shadow-[0_7px_18px_rgba(0,0,0,0.3)] transition-colors duration-200 group-hover:bg-[#0b202b] motion-reduce:transition-none"
+        className="relative flex min-h-16 min-w-0 flex-1 items-center rounded-card border border-white/20 border-l-2 bg-[#07141d] py-2 pl-12 pr-12 shadow-[0_7px_18px_rgba(0,0,0,0.3)] transition-colors duration-200 group-hover:bg-[#0b202b] motion-reduce:transition-none"
         style={{ borderLeftColor: talent.accent }}
       >
         <span className="min-w-0">
