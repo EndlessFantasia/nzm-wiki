@@ -84,6 +84,7 @@ export const failures = {
   region: "凭证和账号区服不一致，请检查当前账号的区服。",
   owner: "凭证与此前同步的账号不一致，请切换或新建本地账号。",
   cloud: "云端战绩暂时不可用，已保留本地数据。",
+  cloudDisabled: "云端同步已由账号设置关闭，已保留本地数据。",
   cloudConflict: "云端存在较新版本，已自动合并后重试。",
 };
 export class QueryError extends Error {

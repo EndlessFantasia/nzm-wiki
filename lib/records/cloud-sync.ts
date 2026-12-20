@@ -60,19 +60,26 @@ export type CloudPushResponse = z.infer<typeof cloudPushResponse>;
 
 export const cloudStatusResponse = z.object({
   action: z.literal("status"),
+  syncEnabled: z.boolean(),
   deviceCount: nonNegative.max(100),
+  revision: nonNegative,
+  updatedAt: nonNegative.nullable(),
   hasCloudData: z.boolean(),
 });
 export type CloudStatusResponse = z.infer<typeof cloudStatusResponse>;
 
 export const cloudStatusPath = "/records/sync/status";
+export const cloudSettingsPath = "/records/sync/settings";
+export const cloudSettingsResponse = z.object({
+  action: z.literal("settings"),
+  syncEnabled: z.boolean(),
+  revision: nonNegative,
+  updatedAt: nonNegative.nullable(),
+  hasCloudData: z.boolean(),
+});
+export type CloudSettingsResponse = z.infer<typeof cloudSettingsResponse>;
 
 export type CloudMeta = { revision: number; updatedAt: number | null };
-
-export function cloudSyncEnabled(account: Pick<Account, "cloud">) {
-  // 没有 enabled 字段的旧档案来自旧版自动云同步，继续保持开启。
-  return !!account.cloud && account.cloud.enabled !== false;
-}
 
 let temporaryDeviceId = "";
 export function browserDeviceId() {
@@ -131,7 +138,11 @@ export function cloudAccountPatch(account: Account): Pick<
     official: account.official,
     weeks: account.weeks,
     extras: account.extras,
-    cloud: account.cloud,
+    cloud: account.cloud ? {
+      revision: account.cloud.revision,
+      updatedAt: account.cloud.updatedAt,
+      ...(account.cloud.dismissedAt ? { dismissedAt: account.cloud.dismissedAt } : {}),
+    } : undefined,
   };
 }
 
@@ -154,7 +165,6 @@ export function mergeCloudAccount(account: Account, snapshot: CloudSyncSnapshot,
     extras,
     cloud: {
       ...cloud,
-      ...(account.cloud?.enabled !== undefined ? { enabled: account.cloud.enabled } : {}),
       ...(account.cloud?.dismissedAt ? { dismissedAt: account.cloud.dismissedAt } : {}),
     },
   };

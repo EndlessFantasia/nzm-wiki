@@ -2,9 +2,9 @@ import { isLegacyVault, readCredential, type Account } from "./local";
 import { mergeMatches, normalizeMatchMode, roomId, type Match, type MatchDetail } from "./model";
 import { mergeLocalDrops, upcomingActivities, type AccountExtras } from "./extras";
 import {
-  browserDeviceId, cloudPullResponse, cloudPushResponse, cloudSnapshotOf, cloudStatusPath,
-  cloudStatusResponse, cloudSyncEnabled, mergeCloudAccount,
-  type CloudMeta,
+  browserDeviceId, cloudPullResponse, cloudPushResponse, cloudSettingsPath, cloudSettingsResponse,
+  cloudSnapshotOf, cloudStatusPath, cloudStatusResponse, mergeCloudAccount,
+  type CloudMeta, type CloudSettingsResponse,
 } from "./cloud-sync";
 import {
   failures, localSite, parseCredential, productionSite, queryModes, queryPath, queryResult, workerOrigin,
@@ -67,6 +67,7 @@ async function requestCloud<T>(
   if (!response.ok) {
     const code = (data as { error?: unknown } | null)?.error;
     if (code === "conflict") throw new QueryError("cloudConflict");
+    if (code === "sync_disabled") throw new QueryError("cloudDisabled");
     if (code === "invalid") throw new QueryError("format");
     throw new QueryError("cloud");
   }
@@ -86,7 +87,6 @@ async function openSession(account: Account, cancel: AbortSignal) {
 }
 
 export async function pullCloudAccount(account: Account, cancel: AbortSignal) {
-  if (!cloudSyncEnabled(account)) return { account, changed: false, error: null };
   const { cookie } = await openSession(account, cancel);
   try {
     const remote = await requestCloud(cloudPullPath, { cookie }, cloudPullResponse, cancel);
@@ -120,15 +120,34 @@ export async function checkCloudDevices(account: Account, cancel: AbortSignal) {
     cancel.throwIfAborted();
     return {
       action: "status" as const,
+      syncEnabled: false,
       deviceCount: 1,
+      revision: account.cloud?.revision ?? 0,
+      updatedAt: account.cloud?.updatedAt ?? null,
       hasCloudData: false,
       error: error instanceof QueryError ? error : new QueryError("cloud"),
     };
   }
 }
 
+export async function setCloudSyncSetting(account: Account, enabled: boolean, cancel: AbortSignal): Promise<{
+  account: Account;
+  status: CloudSettingsResponse;
+}> {
+  const { cookie } = await openSession(account, cancel);
+  const status = await requestCloud(
+    cloudSettingsPath, { cookie, enabled }, cloudSettingsResponse, cancel,
+  );
+  return {
+    account: {
+      ...account,
+      cloud: { revision: status.revision, updatedAt: status.updatedAt, ...(account.cloud?.dismissedAt ? { dismissedAt: account.cloud.dismissedAt } : {}) },
+    },
+    status,
+  };
+}
+
 export async function pushCloudAccount(account: Account, cancel: AbortSignal) {
-  if (!cloudSyncEnabled(account)) throw new QueryError("cloud");
   const { cookie } = await openSession(account, cancel);
   let payload;
   try {
