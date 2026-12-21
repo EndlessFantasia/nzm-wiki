@@ -13,6 +13,7 @@ import {
   type S3BuildTalentId,
 } from "@/lib/build-guides";
 import { getAllPerks } from "@/lib/perks";
+import { getPerkAvailability } from "@/lib/perk-release";
 import { getResolvedFieldValue } from "@/lib/weapon-consumers";
 import { getAllResolvedWeapons } from "@/lib/weapons";
 import type { PerkSlot } from "@/types";
@@ -158,21 +159,8 @@ function readBuildGuideDocument(file: string): BuildGuideEditorDocument {
   };
 }
 
-export async function getBuildGuideEditorData(
-  requestedFile?: string,
-): Promise<{
-  catalog: BuildGuideEditorCatalog;
-  document: BuildGuideEditorDocument;
-}> {
-  const files = listBuildGuideFiles();
-  const selectedFile = requestedFile
-    ? resolveBuildGuideEditorFile(requestedFile).file
-    : files.includes(DEFAULT_BUILD_GUIDE_FILE)
-      ? DEFAULT_BUILD_GUIDE_FILE
-      : files[0];
-  if (!selectedFile) throw new Error("data/builds 中没有可编辑的攻略文件");
-
-  const [weapons] = await Promise.all([getAllResolvedWeapons("lc")]);
+export async function getLoadoutCatalog(onlineOnly: boolean) {
+  const weapons = await getAllResolvedWeapons("lc");
   const weaponOptions = weapons
     .filter(
       (weapon): weapon is typeof weapon & {
@@ -190,7 +178,7 @@ export async function getBuildGuideEditorData(
       icon: `/icons/weapons/normal/${weapon.title}.png`,
     }));
 
-  const perks = getAllPerks().map((perk) => ({
+  const perks = getAllPerks().filter((perk) => !onlineOnly || getPerkAvailability(perk) === "online").map((perk) => ({
     slug: perk.slug,
     name: perk.name,
     slot: perk.slot,
@@ -198,6 +186,24 @@ export async function getBuildGuideEditorData(
     weaponType: perk.weaponType ?? [],
     weaponNames: perk.weaponNames ?? [],
   }));
+  return { weapons: weaponOptions, perks };
+}
+
+export async function getBuildGuideEditorData(
+  requestedFile?: string,
+): Promise<{
+  catalog: BuildGuideEditorCatalog;
+  document: BuildGuideEditorDocument;
+}> {
+  const files = listBuildGuideFiles();
+  const selectedFile = requestedFile
+    ? resolveBuildGuideEditorFile(requestedFile).file
+    : files.includes(DEFAULT_BUILD_GUIDE_FILE)
+      ? DEFAULT_BUILD_GUIDE_FILE
+      : files[0];
+  if (!selectedFile) throw new Error("data/builds 中没有可编辑的攻略文件");
+
+  const { weapons: weaponOptions, perks } = await getLoadoutCatalog(false);
 
   const sharedGeneralNodes = TALENT_TREES[0].nodes.filter(
     (node) => node.column >= 5,

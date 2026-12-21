@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import fs from "node:fs";
+import matter from "gray-matter";
+import version from "../config/content-version.json";
 import {
   getAllBuildGuides,
   resolveBuildGuideSource,
@@ -170,6 +173,12 @@ test("rejects an unknown S3 passive", async () => {
 test("filters draft build guides for production consumers", async () => {
   const withDrafts = await getAllBuildGuides({ includeDrafts: true });
   const withoutDrafts = await getAllBuildGuides({ includeDrafts: false });
-  assert.ok(withDrafts.some((guide) => guide.slug === "s3-build-template"));
-  assert.ok(!withoutDrafts.some((guide) => guide.slug === "s3-build-template"));
+  const files = fs.readdirSync("data/builds").filter((file) => file.endsWith(".mdx"));
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    const { data } = matter.read(`data/builds/${file}`);
+    const slug = file.slice(0, -4);
+    assert.equal(withDrafts.some((g) => g.slug === slug), !data.draft || data.season === version.season, slug);
+    assert.equal(withoutDrafts.some((g) => g.slug === slug), !data.draft, slug);
+  }
 });
