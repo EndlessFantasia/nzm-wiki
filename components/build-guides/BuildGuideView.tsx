@@ -3,13 +3,12 @@ import Link from "next/link";
 import { ArrowRight, Minus } from "lucide-react";
 import type { ReactNode } from "react";
 import { getAssetPath } from "@/lib/path";
-import {
-  BUILD_GUIDE_PERK_SLOTS,
-  type BuildGuideSummary,
-  type ResolvedBuildGuide,
-  type ResolvedBuildGuidePerk,
-  type ResolvedBuildGuideWeapon,
+import type {
+  BuildGuideSummary, ResolvedBuildGuide, ResolvedBuildGuidePerk, ResolvedBuildGuideWeapon,
 } from "@/lib/build-guides";
+import type { OnlineCard } from "@/lib/online-build";
+
+const BUILD_GUIDE_PERK_SLOTS = [1, 2, 3, 4] as const;
 
 function WeaponIcon({
   weapon,
@@ -48,7 +47,7 @@ function PerkIcon({
   }
   return perk.icon ? (
     <Image
-      src={getAssetPath(`/webp/icons/perks/${perk.icon}.webp`)}
+      src={getAssetPath(perk.icon.startsWith("/") ? perk.icon : `/webp/icons/perks/${perk.icon}.webp`)}
       alt=""
       width={64}
       height={64}
@@ -154,7 +153,7 @@ function BuildWeaponPreview({
   );
 }
 
-export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
+export function BuildGuideList({ guides }: { guides: (BuildGuideSummary | OnlineCard)[] }) {
   if (guides.length === 0) {
     return (
       <div className="mx-auto flex min-h-52 max-w-3xl items-center justify-center border-y border-line-subtle px-6 text-center">
@@ -166,10 +165,10 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
   return (
     <ul className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3 2xl:max-w-none">
       {guides.map((guide) => (
-        <li key={guide.slug}>
+        <li key={guide.slug} className="min-w-0 [overflow-wrap:anywhere]">
           <article className="group relative flex min-h-full flex-col rounded-card border border-line bg-surface-2/60 p-4 transition-colors duration-200 hover:border-[#d1ac69]/70 hover:bg-surface-2 motion-reduce:transition-none sm:p-5 lg:[zoom:0.66] 2xl:[zoom:0.9]">
             <Link
-              href={`/builds/${encodeURIComponent(guide.slug)}`}
+              href={guide.season === "s3" ? `/builds/${encodeURIComponent(guide.slug)}` : `/builds?id=${guide.slug}`}
               aria-labelledby={`build-guide-title-${guide.slug}`}
               className="peer absolute inset-0 z-0 cursor-pointer touch-manipulation rounded-card focus-visible:outline-none"
             />
@@ -177,7 +176,7 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
               <div className="min-w-0">
                 <div className="mb-2 flex flex-wrap gap-1.5">
                   <span className="rounded-badge border border-[#d1ac69]/35 bg-[#d1ac69]/10 px-2 py-0.5 text-xs font-semibold text-[#e2c38b]">
-                    S3
+                    {guide.season.toUpperCase()}
                   </span>
                   {guide.tags.map((tag) => (
                     <span
@@ -205,12 +204,18 @@ export function BuildGuideList({ guides }: { guides: BuildGuideSummary[] }) {
               <p className="min-w-0 text-sm leading-6 text-foreground-muted">
                 {guide.summary}
               </p>
-              <Link
-                href="/credits#main-credits"
-                className="pointer-events-auto relative z-20 inline-flex shrink-0 cursor-pointer touch-manipulation whitespace-nowrap py-1 text-xs text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
-              >
-                搭配来源：<span className="text-foreground-secondary">{guide.source}</span>
-              </Link>
+              {guide.season === "s3" ? (
+                <Link
+                  href="/credits#main-credits"
+                  className="pointer-events-auto relative z-20 inline-flex shrink-0 cursor-pointer touch-manipulation whitespace-nowrap py-1 text-xs text-foreground-subtle hover:text-foreground-secondary focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                >
+                  搭配来源：<span className="text-foreground-secondary">{guide.source}</span>
+                </Link>
+              ) : (
+                <span className="max-w-full text-xs text-foreground-secondary sm:max-w-36 sm:shrink-0">
+                  作者 · {guide.author}
+                </span>
+              )}
             </div>
 
             <div className="pointer-events-none relative z-10 mt-2">
@@ -361,6 +366,50 @@ function WeaponBuildSection({
   );
 }
 
+export function LoadoutView({ guide }: { guide: Pick<ResolvedBuildGuide, "weapons" | "perks"> }) {
+  return (
+    <section aria-labelledby="build-loadout-heading" className="pt-3 pb-2 sm:pt-4 sm:pb-3">
+      <h2 id="build-loadout-heading" className="text-xl font-semibold text-foreground">
+        武器与插件
+      </h2>
+      <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-10">
+        <WeaponBuildSection
+          label="主武器"
+          weapon={guide.weapons.primary}
+          perks={guide.perks.primary}
+        />
+        <WeaponBuildSection
+          label="副武器"
+          weapon={guide.weapons.secondary}
+          perks={guide.perks.secondary}
+        />
+      </div>
+
+      <section aria-label="近战武器" className="mt-8 border-t border-line pt-4 lg:mt-10">
+        <Link
+          href={guide.weapons.melee.href}
+          className="group flex min-h-24 cursor-pointer touch-manipulation items-center gap-4 focus-visible:outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
+        >
+          <WeaponIcon
+            weapon={guide.weapons.melee}
+            className="h-20 w-32 shrink-0 sm:h-24 sm:w-44"
+          />
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-foreground-subtle">近战武器</p>
+            <h3 className="mt-1 text-xl font-semibold text-foreground sm:text-2xl">
+              {guide.weapons.melee.title}
+            </h3>
+          </div>
+          <ArrowRight
+            aria-hidden="true"
+            className="ml-auto h-5 w-5 shrink-0 text-foreground-faint transition-colors group-hover:text-[#e2c38b]"
+          />
+        </Link>
+      </section>
+    </section>
+  );
+}
+
 export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
   return (
     <div className="mx-auto w-full max-w-6xl py-6 sm:py-8">
@@ -398,45 +447,7 @@ export function BuildGuideDetail({ guide }: { guide: ResolvedBuildGuide }) {
         )}
       </header>
 
-      <section aria-labelledby="build-loadout-heading" className="pt-3 pb-2 sm:pt-4 sm:pb-3">
-        <h2 id="build-loadout-heading" className="text-xl font-semibold text-foreground">
-          武器与插件
-        </h2>
-        <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-10">
-          <WeaponBuildSection
-            label="主武器"
-            weapon={guide.weapons.primary}
-            perks={guide.perks.primary}
-          />
-          <WeaponBuildSection
-            label="副武器"
-            weapon={guide.weapons.secondary}
-            perks={guide.perks.secondary}
-          />
-        </div>
-
-        <section aria-label="近战武器" className="mt-8 border-t border-line pt-4 lg:mt-10">
-          <Link
-            href={guide.weapons.melee.href}
-            className="group flex min-h-24 cursor-pointer touch-manipulation items-center gap-4 focus-visible:outline-none focus-visible:[&_h3]:underline focus-visible:[&_h3]:decoration-2 focus-visible:[&_h3]:underline-offset-4"
-          >
-            <WeaponIcon
-              weapon={guide.weapons.melee}
-              className="h-20 w-32 shrink-0 sm:h-24 sm:w-44"
-            />
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-foreground-subtle">近战武器</p>
-              <h3 className="mt-1 text-xl font-semibold text-foreground sm:text-2xl">
-                {guide.weapons.melee.title}
-              </h3>
-            </div>
-            <ArrowRight
-              aria-hidden="true"
-              className="ml-auto h-5 w-5 shrink-0 text-foreground-faint transition-colors group-hover:text-[#e2c38b]"
-            />
-          </Link>
-        </section>
-      </section>
+      <LoadoutView guide={guide} />
 
       <section aria-labelledby="build-talent-heading" className="border-t border-line py-7 sm:py-9">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">

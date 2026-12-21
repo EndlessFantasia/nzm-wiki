@@ -37,24 +37,32 @@ const errors: Record<string, string> = {
   forbidden: "当前账号没有操作权限。",
   unavailable: "账号状态已改变，请刷新后重试。",
   offline: "暂时无法连接创作者服务，请稍后重试。",
+  notFound: "攻略未发布、已下架或无权访问。",
+  conflict: "这篇攻略已被更新。请先复制未保存的修改，再返回列表重新打开。",
+  invalidBuild: "攻略资料无效，请检查武器、插件和天赋，或刷新页面更新图鉴。",
 };
 
 export class StudioError extends Error {
   constructor(readonly code: string) { super(errors[code] ?? errors.offline); }
 }
 
-export async function send(command: Command): Promise<Dashboard | null> {
+export async function requestWiki(api: "studio" | "builds", command: object, anonymous = false) {
   const { hostname, origin } = window.location;
   const local = hostname === "127.0.0.1" || hostname === "localhost";
   if (!local && origin !== "https://nzm-wiki.com") throw new StudioError("offline");
-  const endpoint = local ? `http://${hostname}:8787/api/studio` : "/api/studio";
+  const endpoint = (local ? `http://${hostname}:8787` : "") + "/api/" + api;
   const response = await fetch(endpoint, {
-    method: "POST", credentials: "include", cache: "no-store", redirect: "error",
+    method: "POST", credentials: anonymous ? "omit" : "include", cache: "no-store", redirect: "error",
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(command),
     signal: AbortSignal.timeout(15000),
   });
   const result = await response.json();
   if (!response.ok) throw new StudioError(result.error);
+  return result as unknown;
+}
+
+export async function send(command: Command): Promise<Dashboard | null> {
+  const result = await requestWiki("studio", command);
   if (["logout", "reset", "password", "checkLink"].includes(command.action)) return null;
   return dashboard.parse(result);
 }

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readLink } from "../app/studio/api";
 import onRequest from "../edge-functions/api/studio.js";
+import builds from "../edge-functions/api/builds.js";
 
 const site = "https://nzm-wiki.com";
 const token = "t".repeat(32);
@@ -38,4 +39,19 @@ test("studio proxy only passes same-origin JSON and the studio cookie, without c
   assert.equal(res.status, 401);
   assert.equal(res.headers.get("Set-Cookie"), "__Host-studio=; Max-Age=0");
   assert.match(res.headers.get("Cache-Control")!, /no-store/);
+});
+
+test("public builds use the fixed Worker route and cannot set account cookies", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+    assert.equal(new URL(url).pathname, "/api/builds");
+    assert.equal(new Headers(init.headers).has("Cookie"), false);
+    return Response.json({ guides: [] }, { headers: { "Set-Cookie": cookie } });
+  });
+  const request = new Request(site + "/api/builds", {
+    method: "POST", headers: { Origin: site, "Content-Type": "application/json" }, body: '{"action":"list"}',
+  });
+  const res = await builds({ request });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.has("Set-Cookie"), false);
+  assert.deepEqual(await res.json(), { guides: [] });
 });
