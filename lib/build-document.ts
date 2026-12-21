@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const ref = z.string().trim().max(128);
 const slots = z.strictObject({ "1": ref, "2": ref, "3": ref, "4": ref });
+export const MAX_LOADOUT_CODE_LENGTH = 256;
 
 export const buildDocument = z.strictObject({
   season: z.literal("s4.5"),
@@ -11,6 +12,7 @@ export const buildDocument = z.strictObject({
   tags: z.array(z.string().trim().min(1).max(16)).max(8),
   content: z.string().max(20000),
   weapons: z.strictObject({ primary: ref, secondary: ref, melee: ref }),
+  loadoutCode: z.string().trim().max(MAX_LOADOUT_CODE_LENGTH).regex(/^[^\r\n]*$/).optional(),
   perks: z.strictObject({ primary: slots, secondary: slots }),
   talent: z.strictObject({
     tree: ref, light: ref, dark: ref,

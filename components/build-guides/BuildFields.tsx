@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { BuildCatalog } from "@/lib/build-catalog";
-import type { BuildDocument } from "@/lib/build-document";
+import { MAX_LOADOUT_CODE_LENGTH, type BuildDocument } from "@/lib/build-document";
 import { defaultTalent } from "@/lib/online-build";
 import { getAssetPath } from "@/lib/path";
-import { getSpentTalentPoints, isTalentNodeUnlocked, setTalentNodeLevel } from "@/lib/season-talent-builder";
+import { getSpentTalentPoints } from "@/lib/season-talent-builder";
+import { getThemeStyle, type S4TalentId } from "@/components/season-talents/s4/TalentGrid";
+import { GuideTalentTree } from "./GuideTalentTree";
 import { changeWeapon, ImageSelect, INPUT_CLASS, LoadoutEditor, TEXTAREA_CLASS, WeaponIcon } from "./LoadoutEditor";
 
 const section = "min-w-0 space-y-4 rounded-panel border border-line bg-surface-2 p-4 sm:p-5";
@@ -21,10 +23,12 @@ function TalentFields({ catalog, doc, change }: Props) {
   const spent = getSpentTalentPoints(levels);
   const update = (patch: Partial<BuildDocument["talent"]>) => change({ ...doc, talent: { ...talent, ...patch } });
   return (
-    <section className={section}>
+    <section className={`${section} @container`} style={getThemeStyle(tree.id as S4TalentId)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">赛季天赋</h2>
-        <span className="text-sm tabular-nums text-accent">{spent} / {tree.pointLimit} 点</span>
+        <span aria-live="polite" className="text-sm tabular-nums text-accent">
+          {spent} / {tree.pointLimit} 点 · 剩余 {tree.pointLimit - spent} 点
+        </span>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <div className={field}>
@@ -52,38 +56,14 @@ function TalentFields({ catalog, doc, change }: Props) {
           );
         })}
       </div>
-      <details className="group border-t border-line pt-4">
+      <details open className="border-t border-line pt-4">
         <summary className="cursor-pointer text-sm font-medium text-foreground-secondary outline-none focus-visible:underline">
           分配天赋点数 · 已选 {Object.keys(levels).length} 个节点
         </summary>
-        <p className="mt-3 text-xs leading-5 text-foreground-muted">选择互斥节点会替换原节点，降低前置等级会移除失效的后续加点。</p>
-        {Array.from(new Set(tree.nodes.filter((n) => !n.isRoot).map((n) => n.phase))).map((phase) => (
-          <div className="mt-4" key={phase}>
-            <h3 className="mb-2 text-xs text-foreground-muted">阶段 {phase}</h3>
-            <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-              {tree.nodes.filter((n) => !n.isRoot && n.phase === phase).map((n) => {
-                const level = levels[n.id] ?? 0;
-                const unlocked = isTalentNodeUnlocked(n, tree.nodes, levels);
-                const max = setTalentNodeLevel(tree, levels, n.id, n.maxLevel)[n.id] ?? 0;
-                return (
-                  <label key={n.id} title={n.descriptions[Math.max(0, level - 1)]?.replace(/<[^>]+>/g, "")}
-                    className={`flex min-w-0 items-center gap-2 rounded-control border p-2 text-sm ${level
-                      ? "border-amber-400/40 bg-amber-400/5" : "border-line-subtle bg-surface-inset"}`}>
-                    <Image src={getAssetPath(n.icon)} alt="" width={32} height={32} />
-                    <span className="min-w-0 flex-1">{n.name}</span>
-                    <select aria-label={n.name} className="h-9 rounded-control bg-surface-3 px-1 outline-none focus-visible:underline disabled:text-foreground-muted"
-                      value={level} disabled={!unlocked || !max}
-                      onChange={(e) => update({ levels: setTalentNodeLevel(tree, levels, n.id, Number(e.target.value)) })}>
-                      {Array.from({ length: max + 1 }, (_, v) => (
-                        <option key={v} value={v}>{unlocked ? `${v} / ${n.maxLevel}` : "未解锁"}</option>
-                      ))}
-                    </select>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        <p className="my-3 text-xs leading-5 text-foreground-muted">
+          点击节点调整等级。切换互斥节点会继承等级，降低前置等级会移除失效的后续加点。
+        </p>
+        <GuideTalentTree key={tree.id} tree={tree} levels={levels} onChange={(levels) => update({ levels })} />
       </details>
     </section>
   );
@@ -120,7 +100,15 @@ export function BuildFields({ catalog, doc, change }: Props) {
         </div>
       </section>
       <section className={section}>
-        <h2 className="text-lg font-semibold">武器与插件</h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 className="shrink-0 text-lg font-semibold">武器与插件</h2>
+          <label className="flex min-w-0 items-center gap-3 text-sm text-foreground-secondary sm:w-full sm:max-w-md">
+            <span className="shrink-0">背包改枪码</span>
+            <input className={`${INPUT_CLASS} min-w-0 flex-1`} autoComplete="off" spellCheck={false}
+              maxLength={MAX_LOADOUT_CODE_LENGTH} placeholder="粘贴游戏内改枪码（选填）"
+              value={doc.loadoutCode ?? ""} onChange={(e) => change({ ...doc, loadoutCode: e.target.value })} />
+          </label>
+        </div>
         <div className="grid divide-y divide-line lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           {(["primary", "secondary"] as const).map((role) => (
             <LoadoutEditor key={role} role={role} catalog={catalog} source={doc}

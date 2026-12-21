@@ -51,10 +51,40 @@ export function TalentNode({ node, selected, level, unlocked, mutuallyExcluded =
       if (Date.now() <= rapidUntil.current) return;
       rapidUntil.current = Date.now() + 1000; onIncrease();
     }}>
+    <TalentNodeContent node={node} level={level} iconContent={iconContent} nameClassName={nameClassName} />
+  </button>;
+}
+
+function TalentNodeContent({ node, level, iconContent, nameClassName = "" }: {
+  node: TalentNodeView; level: number; iconContent?: ReactNode; nameClassName?: string;
+}) {
+  return <>
     <span className={styles.nodeIcon}>{iconContent ?? <Image src={getAssetPath(node.icon)} alt="" fill sizes="80px" />}</span>
     {!node.isRoot && <span className={styles.pips} aria-hidden="true">{Array.from({ length: node.maxLevel }, (_, i) => <span key={i} data-filled={i < level} />)}</span>}
     <span className={`${styles.nodeName} ${nameClassName}`}>{node.name}</span>
-  </button>;
+  </>;
+}
+
+export function GuideTalentNode({ node, level, style, href, edit, children }: {
+  node: TalentNodeView; level: number; style: CSSProperties; href: string; children?: ReactNode;
+  edit?: { expanded: boolean; open: (anchor: HTMLButtonElement) => void };
+}) {
+  const label = `${node.name}，${level}/${node.maxLevel} 级`;
+  const props = {
+    style, className: `${styles.theme} ${styles.node} ${styles.guideNode}`,
+    "data-active": level > 0, "data-maxed": level >= node.maxLevel, "data-unlocked": level > 0,
+  };
+  const content = <>
+    <TalentNodeContent node={node} level={level} />
+    {level > 0 && <span aria-hidden="true" className={styles.nodeLevel}>{level}/{node.maxLevel}</span>}
+  </>;
+  if (!edit) return <Link {...props} href={href} prefetch={false} aria-label={label} title={label}>{content}</Link>;
+  return (
+    <button {...props} type="button" aria-label={label} aria-haspopup="dialog" aria-expanded={edit.expanded}
+      onClick={(e) => edit.open(e.currentTarget)}>
+      {content}{children}
+    </button>
+  );
 }
 
 export function TalentDetails({ season, eyebrow, name, icon, level, maxLevel, children, actions, onReset, resetLabel = "重置方案", imageContent, hideImage = false, headingActions, panelRef, id }: {

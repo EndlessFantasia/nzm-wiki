@@ -7,6 +7,7 @@ import type {
   BuildGuideSummary, ResolvedBuildGuide, ResolvedBuildGuidePerk, ResolvedBuildGuideWeapon,
 } from "@/lib/build-guides";
 import type { OnlineCard } from "@/lib/online-build";
+import { LoadoutCode } from "./LoadoutCode";
 
 const BUILD_GUIDE_PERK_SLOTS = [1, 2, 3, 4] as const;
 
@@ -366,12 +367,14 @@ function WeaponBuildSection({
   );
 }
 
-export function LoadoutView({ guide }: { guide: Pick<ResolvedBuildGuide, "weapons" | "perks"> }) {
+export function LoadoutView({ guide }: { guide: Pick<ResolvedBuildGuide, "weapons" | "perks"> & Pick<OnlineCard, "loadoutCode"> }) {
+  const code = guide.loadoutCode?.trim();
   return (
     <section aria-labelledby="build-loadout-heading" className="pt-3 pb-2 sm:pt-4 sm:pb-3">
-      <h2 id="build-loadout-heading" className="text-xl font-semibold text-foreground">
-        武器与插件
-      </h2>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="build-loadout-heading" className="shrink-0 text-xl font-semibold text-foreground">武器与插件</h2>
+        {code && <LoadoutCode key={code} code={code} />}
+      </div>
       <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:gap-10">
         <WeaponBuildSection
           label="主武器"
