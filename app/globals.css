@@ -591,6 +591,29 @@ details:not(.multiplier-badge-stack):not([open])::details-content {
   animation: palette-panel-out 150ms ease-in forwards;
 }
 
+.palette-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 14%) transparent;
+}
+
+.palette-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.palette-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.palette-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.palette-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 24%);
+}
+
 /* 页面切换：SiteShell 中以路径为 key 的 ViewTransition 触发 */
 @keyframes page-exit {
   to {

@@ -14,8 +14,9 @@ import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "../lib/overlimi
 import type { OverlimitCatalog } from "../lib/overlimit-catalog";
 import { ORIGIN_RUNE_CATALOG } from "../lib/origin-rune-catalog";
 import { getOriginRuneHref, ORIGIN_RUNE_QUALITY_STYLES, type OriginRune } from "../lib/origin-runes";
-import { getStatusEffectSearchDocuments } from "../lib/status-effects";
+import { getStatusEffectCatalog, getStatusEffectSearchDocuments } from "../lib/status-effects";
 import { getSummonSearchDocuments } from "../lib/summons";
+import summonData from "../data/summons.json";
 import { SURVIVAL_CODEX } from "../lib/survival-codex";
 import { getAllResolvedWeapons } from "../lib/weapons";
 import { getAllPublishedPerks, getPerkDocument } from "../lib/perks";
@@ -25,6 +26,7 @@ import { getReleasePreview } from "../lib/release-preview";
 import { getLighthouseCatalog } from "../lib/lighthouse";
 import { getS2TalentTree, S2_TALENT_IDS } from "../lib/s2-season-talents";
 import { getLegacyTalentCatalog } from "../lib/s0s1-season-talents";
+import { RARITY_NUM_MAP } from "../constants/common";
 import type { OverlimitCard, Perk } from "../types";
 
 export interface SearchItem {
@@ -32,9 +34,55 @@ export interface SearchItem {
   slug: string;
   path: string;
   category: string;
+  subtitle?: string;
+  icon?: string;
   keywords: string[];
   pinyin: string[];  // 预计算的拼音
 }
+
+const publicDir = path.join(process.cwd(), "public");
+const publicAssetCache = new Map<string, string | undefined>();
+
+function resolvePublicIcon(candidate: string | null | undefined): string | undefined {
+  if (!candidate) return undefined;
+  const normalized = candidate.startsWith("/") ? candidate : `/${candidate}`;
+  if (publicAssetCache.has(normalized)) return publicAssetCache.get(normalized);
+
+  const directFile = path.join(publicDir, normalized.slice(1));
+  if (fs.existsSync(directFile)) {
+    publicAssetCache.set(normalized, normalized);
+    return normalized;
+  }
+  if (normalized.endsWith(".png")) {
+    const webpPath = `/webp${normalized.replace(/\.png$/, ".webp")}`;
+    if (fs.existsSync(path.join(publicDir, webpPath.slice(1)))) {
+      publicAssetCache.set(normalized, normalized);
+      return normalized;
+    }
+  }
+  publicAssetCache.set(normalized, undefined);
+  return undefined;
+}
+
+function resolveFirstPublicIcon(candidates: readonly (string | null | undefined)[]): string | undefined {
+  for (const candidate of candidates) {
+    const resolved = resolvePublicIcon(candidate);
+    if (resolved) return resolved;
+  }
+  return undefined;
+}
+
+const OVERLIMIT_QUALITY_LABELS: Record<number, string> = {
+  3: "紫卡",
+  4: "金卡",
+  5: "橙卡",
+};
+
+const MAX_PINYIN_KEYWORD_LENGTH = 16;
+const MAX_PINYIN_TITLE_LENGTH = 48;
+const CJK_PATTERN = /[\u4e00-\u9fff]/;
+const TEMPLATE_PATTERN = /[{}<>]/;
+const SENTENCE_PUNCTUATION_PATTERN = /[，。；！？]/;
 
 const baseDir = path.join(process.cwd(), "data");
 
@@ -251,24 +299,54 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
       }
 
       // 生成拼音索引（全拼和首字母）
-      const allText = [data.title || fileName, ...keywords].filter(Boolean);
-      const pinyinSet = new Set<string>();
-      for (const text of allText) {
-        // 全拼
-        const fullPinyin = pinyin(String(text), { toneType: "none", type: "array" }).join("");
-        if (fullPinyin) pinyinSet.add(fullPinyin.toLowerCase());
-        // 首字母
-        const initials = pinyin(String(text), { pattern: "first", toneType: "none", type: "array" }).join("");
-        if (initials) pinyinSet.add(initials.toLowerCase());
+      const title = String(data.title || fileName);
+      const uniqueKeywords = [...new Set(keywords.filter(Boolean).map(String))];
+      const buildWeapons = data.weapons as { primary?: unknown } | undefined;
+      let subtitle: string | undefined;
+      if (slug.startsWith("builds/")) {
+        subtitle = joinSubtitle([
+          typeof buildWeapons?.primary === "string" ? buildWeapons.primary : undefined,
+          typeof data.source === "string" ? data.source : undefined,
+        ]);
+      } else if (category === "文章") {
+        const firstTag = Array.isArray(data.tag)
+          ? data.tag[0]
+          : typeof data.tag === "string"
+            ? data.tag
+            : undefined;
+        subtitle = joinSubtitle([firstTag ? String(firstTag) : undefined]);
+      } else {
+        subtitle = joinSubtitle([
+          typeof data.nickname === "string" && data.nickname !== title ? data.nickname : undefined,
+        ]);
+      }
+
+      let icon: string | undefined;
+      if (typeof data.icon === "string") {
+        icon = resolvePublicIcon(data.icon);
+      } else if (typeof data.image === "string") {
+        icon = resolvePublicIcon(data.image);
+      } else if (category === "首领") {
+        icon = resolvePublicIcon(`/icons/enemies/lc/boss/${fileName}.png`);
+      } else if (category === "陷阱") {
+        icon = resolvePublicIcon(`/icons/traps/${fileName}.png`);
+      } else if (category === "塔防敌人") {
+        icon = resolveFirstPublicIcon([
+          `/icons/enemies/td/boss/${fileName}.png`,
+          `/icons/enemies/td/elite/${fileName}.png`,
+          `/icons/enemies/td/normal/${fileName}.png`,
+        ]);
       }
 
       results.push({
-        title: data.title || fileName,
+        title,
         slug,
         path: urlPath,
         category,
-        keywords: [...new Set(keywords.filter(Boolean).map(String))],
-        pinyin: [...pinyinSet],
+        ...(subtitle ? { subtitle } : {}),
+        ...(icon ? { icon } : {}),
+        keywords: uniqueKeywords,
+        pinyin: buildPinyin(uniqueKeywords, [title]),
       });
     }
   }
@@ -276,23 +354,69 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
   return results;
 }
 
-function buildPinyin(texts: readonly string[]): string[] {
-  const values = new Set<string>();
-  for (const text of texts) {
-    const full = pinyin(text, { toneType: "none", type: "array" }).join("");
-    if (full) values.add(full.toLowerCase());
-    const initials = pinyin(text, {
-      pattern: "first",
-      toneType: "none",
-      type: "array",
-    }).join("");
-    if (initials) values.add(initials.toLowerCase());
-  }
-  return [...values];
+function cleanSearchText(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, "")
+    .replace(/\*\*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function cleanSearchText(value: string): string {
-  return value.replace(/<[^>]+>/g, "").replace(/\*\*/g, "");
+function joinSubtitle(parts: readonly (string | null | undefined)[]): string | undefined {
+  const uniqueParts: string[] = [];
+  for (const part of parts) {
+    if (!part) continue;
+    const cleaned = cleanSearchText(part);
+    if (!cleaned || TEMPLATE_PATTERN.test(cleaned)) continue;
+    if (!uniqueParts.includes(cleaned)) uniqueParts.push(cleaned);
+  }
+  return uniqueParts.length > 0 ? uniqueParts.join(" ") : undefined;
+}
+
+function appendPinyinForText(
+  values: Set<string>,
+  rawText: string,
+  maxLength: number,
+  skipSentences = false,
+) {
+  const text = cleanSearchText(rawText);
+  if (
+    !text ||
+    text.length > maxLength ||
+    TEMPLATE_PATTERN.test(text) ||
+    !CJK_PATTERN.test(text) ||
+    (skipSentences && SENTENCE_PUNCTUATION_PATTERN.test(text))
+  ) {
+    return;
+  }
+  const full = pinyin(text, { toneType: "none", type: "array" })
+    .join("")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  if (full) values.add(full);
+  const initials = pinyin(text, {
+    pattern: "first",
+    toneType: "none",
+    type: "array",
+  })
+    .join("")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  if (initials) values.add(initials);
+}
+
+function buildPinyin(
+  texts: readonly string[],
+  alwaysInclude: readonly string[] = [],
+): string[] {
+  const values = new Set<string>();
+  for (const text of alwaysInclude) {
+    appendPinyinForText(values, text, MAX_PINYIN_TITLE_LENGTH, false);
+  }
+  for (const text of texts) {
+    appendPinyinForText(values, text, MAX_PINYIN_KEYWORD_LENGTH, true);
+  }
+  return [...values];
 }
 
 export function createPerkSearchItem(
@@ -303,57 +427,83 @@ export function createPerkSearchItem(
   const label = isPreviewSeason(perk.season)
     ? activePreview && perk.season === getPreviewSeasonKey(activePreview) ? activePreview.label : perk.season
     : undefined;
+  const rarityLabel =
+    typeof perk.rarity === "number" ? RARITY_NUM_MAP[perk.rarity] : perk.rarity;
   const extraKeywords = [metadata.keywords, metadata.tag, metadata.tags]
     .flatMap((value) => Array.isArray(value) ? value : [value])
     .filter((value): value is string => typeof value === "string");
+  const cleanedDescription = perk.description ? cleanSearchText(perk.description) : "";
   const keywords = [...new Set([
     perk.name,
     perk.id,
     perk.itemId,
     `${perk.slot}号槽位`,
     String(perk.rarity),
+    ...(rarityLabel ? [rarityLabel] : []),
+    ...(cleanedDescription ? [cleanedDescription] : []),
     ...(perk.weaponNames ?? []),
     ...extraKeywords,
     ...(label ? [label, "预览"] : []),
-  ])];
+  ].filter(Boolean))];
+  const subtitle = perk.weaponNames?.length
+    ? `专插 ${perk.weaponNames.join(" / ")}`
+    : `${perk.slot}号`;
+  const icon = perk.icon ? resolvePublicIcon(`/icons/perks/${perk.icon}.png`) : undefined;
   return {
     title: label ? `${perk.name} · ${label}` : perk.name,
     slug: `perks/${perk.slug}`,
     path: `/perks/${perk.slug}`,
     category: "特性",
+    ...(subtitle ? { subtitle } : {}),
+    ...(icon ? { icon } : {}),
     keywords,
-    pinyin: buildPinyin([perk.name, ...keywords]),
+    pinyin: buildPinyin(keywords, [perk.name]),
   };
 }
 
 export function createOriginRuneSearchItem(rune: OriginRune): SearchItem {
+  const qualityLabel = `${ORIGIN_RUNE_QUALITY_STYLES[rune.quality].label}品质`;
+  const kindLabel = rune.category === "special" ? "特殊强化" : "普通强化";
+  const tagNames = ORIGIN_RUNE_CATALOG.tags
+    .filter((tag) => rune.tagIds.includes(tag.id))
+    .map((tag) => tag.name);
   const keywords = [
     rune.id,
     "原点猎场", "原点强化", "强化卡",
-    rune.category === "special" ? "特殊强化" : "普通强化",
-    `${ORIGIN_RUNE_QUALITY_STYLES[rune.quality].label}品质`,
+    kindLabel,
+    qualityLabel,
     cleanSearchText(rune.description),
-    ...ORIGIN_RUNE_CATALOG.tags.filter((tag) => rune.tagIds.includes(tag.id)).map((tag) => tag.name),
-  ];
+    ...tagNames,
+  ].filter(Boolean);
+  const subtitle = joinSubtitle([
+    tagNames[0] ?? (rune.category === "special" ? "特殊强化" : undefined),
+  ]);
+  const icon = resolvePublicIcon(rune.icon);
   return {
     title: rune.name,
     slug: `origin/runes/${rune.id}`,
     path: getOriginRuneHref(rune.id),
     category: "原点强化",
+    ...(subtitle ? { subtitle } : {}),
+    ...(icon ? { icon } : {}),
     keywords: [...new Set(keywords)],
-    pinyin: buildPinyin([rune.name, ...keywords]),
+    pinyin: buildPinyin(keywords, [rune.name]),
   };
 }
 
 export function createOverlimitCardSearchItem(card: OverlimitCard, edition?: { basePath: string; label: string }): SearchItem {
+  const qualityLabel = OVERLIMIT_QUALITY_LABELS[card.quality];
+  const cleanedDescription = cleanSearchText(card.description);
+  const tagNames = card.tags.map((tag) => tag.name);
   const keywords = [
     card.id,
-    cleanSearchText(card.description),
+    cleanedDescription,
     `${card.quality}品质`,
+    ...(qualityLabel ? [qualityLabel] : []),
     ...(card.weight !== undefined ? [`权重${card.weight}`] : []),
     ...(card.slot !== undefined ? [`${card.slot}号槽位`] : []),
     ...card.weaponNames,
-    ...card.tags.map((tag) => tag.name),
+    ...tagNames,
     ...(card.effectValues ?? []).flatMap((effect) => [
       effect.label,
       ...effect.stages.flatMap((stage) => [
@@ -361,14 +511,20 @@ export function createOverlimitCardSearchItem(card: OverlimitCard, edition?: { b
         stage.value,
       ]),
     ]),
-  ];
+  ].filter(Boolean);
+  const subtitle = joinSubtitle([
+    card.weaponNames.length ? card.weaponNames.join(" / ") : tagNames[0],
+  ]);
+  const icon = resolvePublicIcon(card.icon);
   return {
     title: edition ? `${card.name} · ${edition.label}` : card.name,
     slug: `${edition?.basePath.slice(1) ?? "overlimit"}/${card.id}`,
     path: `${edition?.basePath ?? "/overlimit"}/${card.id}`,
     category: "超限卡片",
+    ...(subtitle ? { subtitle } : {}),
+    ...(icon ? { icon } : {}),
     keywords: [...new Set(keywords)],
-    pinyin: buildPinyin([card.name, ...keywords]),
+    pinyin: buildPinyin(keywords, [card.name]),
   };
 }
 
@@ -387,7 +543,8 @@ export function createOverlimitPreviewSearchItems(catalog: OverlimitCatalog): Se
   return [...cards, ...modules.map(module => ({
     title: `${label} ${module.title}`, slug: `overlimit/preview/${module.id}`,
     path: `${basePath}#${module.id}`, category: "超限图鉴",
-    keywords: [label, "预览", ...module.values], pinyin: buildPinyin([label, module.title, ...module.values]),
+    subtitle: `${label} 预览`,
+    keywords: [label, "预览", ...module.values], pinyin: buildPinyin([label, ...module.values], [`${label} ${module.title}`, module.title]),
   }))];
 }
 
@@ -404,7 +561,7 @@ export function createLighthouseSearchItems(): SearchItem[] {
   ];
   return [...cards, ...modules.map(module => ({ title: module.title, slug: `lighthouse/${module.id}`,
     path: `/lighthouse#${module.id}`, category: "灯塔保卫战", keywords: module.values,
-    pinyin: buildPinyin([module.title, ...module.values]) }))];
+    pinyin: buildPinyin(module.values, [module.title]) }))];
 }
 
 type StatusEffectSearchDocument = ReturnType<
@@ -413,9 +570,11 @@ type StatusEffectSearchDocument = ReturnType<
 
 export function createStatusEffectSearchItem(
   document: StatusEffectSearchDocument,
+  icon?: string,
 ): SearchItem {
   const route =
     document.target === "enemy" ? "enemy-buffs" : "player-buffs";
+  const targetLabel = document.target === "enemy" ? "敌方 Debuff" : "玩家 Buff";
   const keywords = [
     String(document.buffId),
     ...document.keywords,
@@ -423,14 +582,17 @@ export function createStatusEffectSearchItem(
     (value, index, values) =>
       value.length > 0 && values.indexOf(value) === index,
   );
+  const resolvedIcon = resolvePublicIcon(icon);
 
   return {
     title: document.title,
     slug: `status-effects/${document.target}/${document.buffId}`,
     path: `/posts/${route}?buff=${document.buffId}#status-effect-${document.buffId}`,
     category: "状态效果",
+    subtitle: targetLabel,
+    ...(resolvedIcon ? { icon: resolvedIcon } : {}),
     keywords,
-    pinyin: buildPinyin([document.title, ...keywords]),
+    pinyin: buildPinyin(keywords, [document.title]),
   };
 }
 
@@ -438,6 +600,7 @@ type SummonSearchDocument = ReturnType<typeof getSummonSearchDocuments>[number];
 
 export function createSummonSearchItem(
   document: SummonSearchDocument,
+  icon?: string,
 ): SearchItem {
   const params = new URLSearchParams({ summon: document.summonId });
   if (document.section) params.set("section", document.section);
@@ -451,6 +614,7 @@ export function createSummonSearchItem(
   ].filter(
     (value, index, values) => value.length > 0 && values.indexOf(value) === index,
   );
+  const resolvedIcon = resolvePublicIcon(icon);
   return {
     title: document.title,
     slug: document.section
@@ -458,8 +622,9 @@ export function createSummonSearchItem(
       : `summons/${document.summonId}`,
     path: `/posts/summons?${params.toString()}#${anchor}`,
     category: "召唤物",
+    ...(resolvedIcon ? { icon: resolvedIcon } : {}),
     keywords,
-    pinyin: buildPinyin([document.title, ...keywords]),
+    pinyin: buildPinyin(keywords, [document.title]),
   };
 }
 
@@ -470,6 +635,7 @@ type SeasonTalentSearchDocument = {
   id: string;
   title: string;
   kind: "node" | "passive";
+  icon?: string;
   keywords: string[];
 };
 
@@ -492,13 +658,16 @@ export function createSeasonTalentSearchItem(
     (value, index, values) =>
       value.length > 0 && values.indexOf(value) === index,
   );
+  const resolvedIcon = resolvePublicIcon(document.icon);
   return {
     title: document.title,
     slug: `season-talents/${document.season}/${document.tree}/${queryKey}/${document.id}`,
     path: `/guides/season-talents/${document.season}/${document.tree}?${queryKey}=${document.id}#${anchor}`,
     category: "赛季天赋",
+    subtitle: `${seasonLabel} ${document.treeName}`,
+    ...(resolvedIcon ? { icon: resolvedIcon } : {}),
     keywords,
-    pinyin: buildPinyin([document.title, ...keywords]),
+    pinyin: buildPinyin(keywords, [document.title]),
   };
 }
 
@@ -516,13 +685,17 @@ export function createWeaponSearchItem(weapon: ResolvedWeapon): SearchItem {
     element,
     rarity,
   ].filter((value): value is string => typeof value === "string" && value.length > 0);
+  const subtitle = joinSubtitle([weaponType, element]);
+  const icon = resolvePublicIcon(`/icons/weapons/normal/${weapon.slug}.png`);
   return {
     title: weapon.title,
     slug: `weapons/${weapon.slug}`,
     path: `/weapons/${weapon.slug}`,
     category: "武器",
+    ...(subtitle ? { subtitle } : {}),
+    ...(icon ? { icon } : {}),
     keywords: [...new Set(keywords)],
-    pinyin: buildPinyin([weapon.title, ...keywords]),
+    pinyin: buildPinyin(keywords, [weapon.title]),
   };
 }
 
@@ -533,12 +706,12 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
   const recordKeywords = ["战绩面板", "反重力", "历史战绩", "对局详情", "地图分布", "每日简报", "战绩周报", "配装计划", "综合分", "猎场积分", "导入战绩"];
   items.push({
     title: "战绩面板", slug: "records", path: "/records", category: "工具",
-    keywords: recordKeywords, pinyin: buildPinyin(recordKeywords),
+    keywords: recordKeywords, pinyin: buildPinyin(recordKeywords, ["战绩面板"]),
   });
   const release = getReleasePreview();
   if (release) {
     const addPreview = (title: string, route: string, keywords: string[], category = release.label) => items.push({
-      title, slug: route.slice(1), path: route, category, keywords: [release.label, ...keywords], pinyin: buildPinyin([title, ...keywords]),
+      title, slug: route.slice(1), path: route, category, keywords: [release.label, ...keywords], pinyin: buildPinyin(keywords, [title]),
     });
     addPreview(`${release.label}与平衡调整`, release.href, ["S4.5", "平衡调整", "新武器", "新插件"]);
   }
@@ -548,7 +721,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
   if (perkPreview) {
     const title = `${perkPreview.season.label} 插件图鉴`;
     const keywords = [perkPreview.season.label, "插件", "特性", "预览"];
-    items.push({ title, slug: "perks/preview", path: "/perks/preview", category: "特性", keywords, pinyin: buildPinyin([title, ...keywords]) });
+    items.push({ title, slug: "perks/preview", path: "/perks/preview", category: "特性", keywords, pinyin: buildPinyin(keywords, [title]) });
   }
   const damageSourceKeywords = [
     "伤害来源",
@@ -566,27 +739,57 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
     path: "/multiplier?part=damage-sources",
     category: "攻略机制",
     keywords: damageSourceKeywords,
-    pinyin: buildPinyin(["伤害来源分类", ...damageSourceKeywords]),
+    pinyin: buildPinyin(damageSourceKeywords, ["伤害来源分类"]),
   });
+  const statusEffectIcons = new Map<number, string>();
+  for (const target of ["enemy", "player"] as const) {
+    for (const entry of getStatusEffectCatalog(target).entries) {
+      if (entry.icon && !statusEffectIcons.has(entry.buffId)) {
+        statusEffectIcons.set(entry.buffId, entry.icon);
+      }
+    }
+  }
+  const summonIcons = new Map<string, string>();
+  const summonRaw = summonData as {
+    summons: Array<{ id: string; icon?: string; mechanics?: Array<{ id: string; icon?: string }> }>;
+  };
+  for (const summon of summonRaw.summons) {
+    if (summon.icon) summonIcons.set(summon.id, summon.icon);
+    for (const mechanic of summon.mechanics ?? []) {
+      if (mechanic.icon) summonIcons.set(`${summon.id}:${mechanic.id}`, mechanic.icon);
+    }
+  }
+
   items.push(...weapons.map(createWeaponSearchItem));
   items.push(
-    ...getStatusEffectSearchDocuments().map(createStatusEffectSearchItem),
+    ...getStatusEffectSearchDocuments().map((doc) =>
+      createStatusEffectSearchItem(doc, statusEffectIcons.get(doc.buffId)),
+    ),
   );
-  items.push(...getSummonSearchDocuments().map(createSummonSearchItem));
+  items.push(
+    ...getSummonSearchDocuments().map((doc) =>
+      createSummonSearchItem(
+        doc,
+        doc.section
+          ? summonIcons.get(`${doc.summonId}:${doc.section}`) ?? summonIcons.get(doc.summonId)
+          : summonIcons.get(doc.summonId),
+      ),
+    ),
+  );
   const shootingRangeKeywords = ["靶场", "敌人图鉴", "生命", "护盾", "变异丧尸男", "冲锋工程师", "衣之枢"];
-  items.push({ title: "靶场", slug: "enemies/lc/shooting-range", path: "/enemies/lc/shooting-range", category: "敌人图鉴", keywords: shootingRangeKeywords, pinyin: buildPinyin(["靶场", ...shootingRangeKeywords]) });
+  items.push({ title: "靶场", slug: "enemies/lc/shooting-range", path: "/enemies/lc/shooting-range", category: "敌人图鉴", keywords: shootingRangeKeywords, pinyin: buildPinyin(shootingRangeKeywords, ["靶场"]) });
   const s3TalentSlugs = ["iron-fist", "zero", "grappling-hook"];
   for (const season of ["s0", "s1"] as const) {
     for (const tree of getLegacyTalentCatalog(season)) {
       const keywords = [season.toUpperCase(), "赛季天赋", tree.name, tree.subtitle];
-      items.push({ title: `${tree.name}天赋树（${season.toUpperCase()}）`, slug: `season-talents/${season}/${tree.id}`, path: `/guides/season-talents/${season}/${tree.id}`, category: "赛季天赋", keywords, pinyin: buildPinyin(keywords) });
+      items.push({ title: `${tree.name}天赋树（${season.toUpperCase()}）`, slug: `season-talents/${season}/${tree.id}`, path: `/guides/season-talents/${season}/${tree.id}`, category: "赛季天赋", subtitle: joinSubtitle([season.toUpperCase(), tree.subtitle]), keywords, pinyin: buildPinyin(keywords, [`${tree.name}天赋树`]) });
       for (const node of tree.nodes) items.push(createSeasonTalentSearchItem({ season, tree: tree.id, treeName: tree.name, id: node.id, title: node.name, kind: "node", keywords: node.levels.map(level => level.description) }));
     }
   }
   for (const id of S2_TALENT_IDS) {
     const tree = getS2TalentTree(id)!;
     const keywords = ["S2", "赛季天赋", tree.name, tree.subtitle, tree.applicableWeapons];
-    items.push({ title: `${tree.name}天赋树（S2）`, slug: `season-talents/s2/${id}`, path: `/guides/season-talents/s2/${id}`, category: "赛季天赋", keywords, pinyin: buildPinyin(keywords) });
+    items.push({ title: `${tree.name}天赋树（S2）`, slug: `season-talents/s2/${id}`, path: `/guides/season-talents/s2/${id}`, category: "赛季天赋", subtitle: joinSubtitle(["S2", tree.subtitle]), keywords, pinyin: buildPinyin(keywords, [`${tree.name}天赋树`]) });
     for (const node of tree.nodes) items.push(createSeasonTalentSearchItem({ season: "s2", tree: id, treeName: tree.name, id: node.id, title: node.name, kind: "node", keywords: node.descriptions }));
     for (const passive of tree.passives) items.push(createSeasonTalentSearchItem({ season: "s2", tree: id, treeName: tree.name, id: passive.id, title: passive.name, kind: "passive", keywords: [passive.description] }));
   }
@@ -599,7 +802,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       name: string;
       subtitle: string;
       applicableWeapons: string[];
-      nodes: Array<{ id: string; name: string; descriptions: string[] }>;
+      nodes: Array<{ id: string; name: string; icon?: string; descriptions: string[] }>;
     };
     const keywords = [
       "S3",
@@ -610,28 +813,15 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       ...talent.nodes.map((node) => node.name),
       ...talent.nodes.flatMap((node) => node.descriptions),
     ];
-    const pinyinSet = new Set<string>();
-    for (const text of [talent.name, ...keywords]) {
-      const fullPinyin = pinyin(String(text), {
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (fullPinyin) pinyinSet.add(fullPinyin.toLowerCase());
-      const initials = pinyin(String(text), {
-        pattern: "first",
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (initials) pinyinSet.add(initials.toLowerCase());
-    }
 
     items.push({
       title: `${talent.name}天赋树（S3）`,
       slug: `season-talents/s3/${slug}`,
       path: `/guides/season-talents/s3/${slug}`,
       category: "赛季天赋",
+      subtitle: joinSubtitle(["S3", talent.subtitle]),
       keywords: [...new Set(keywords)],
-      pinyin: [...pinyinSet],
+      pinyin: buildPinyin(keywords, [talent.name, `${talent.name}天赋树`]),
     });
 
     items.push(
@@ -643,6 +833,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
           id: node.id,
           title: node.name,
           kind: "node",
+          icon: node.icon,
           keywords: [
             talent.subtitle,
             ...talent.applicableWeapons,
@@ -662,6 +853,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       passives: Array<{
         id: string;
         name: string;
+        icon?: string;
         unlockLevel: number;
         tags: string[];
         description: string;
@@ -676,6 +868,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
           id: passive.id,
           title: passive.name,
           kind: "passive",
+          icon: passive.icon,
           keywords: [
             `等级 ${passive.unlockLevel}`,
             ...passive.tags,
@@ -707,12 +900,14 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
             light: Array<{
               id: string;
               name: string;
+              icon?: string;
               description: string;
               tags: string[];
             }>;
             dark: Array<{
               id: string;
               name: string;
+              icon?: string;
               description: string;
               tags: string[];
             }>;
@@ -734,7 +929,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       name: string;
       subtitle: string;
       applicableWeapons: string;
-      nodes: Array<{ id: string; name: string; descriptions: string[] }>;
+      nodes: Array<{ id: string; name: string; icon?: string; descriptions: string[] }>;
     };
     if (talent.draft === true || s4PassiveData?.draft === true) continue;
 
@@ -746,13 +941,15 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       clean(talent.applicableWeapons),
       ...talent.nodes.map((node) => node.name),
     ];
+    const seasonTag = slug === "rift-focus" ? "S4.5" : "S4";
     items.push({
-      title: `${talent.name}天赋树（${slug === "rift-focus" ? "S4.5" : "S4"}）`,
+      title: `${talent.name}天赋树（${seasonTag}）`,
       slug: `season-talents/s4/${slug}`,
       path: `/guides/season-talents/s4/${slug}`,
       category: "赛季天赋",
+      subtitle: joinSubtitle([seasonTag, talent.subtitle]),
       keywords: [...new Set(keywords)],
-      pinyin: buildPinyin([talent.name, ...keywords]),
+      pinyin: buildPinyin(keywords, [talent.name, `${talent.name}天赋树`]),
     });
     items.push(
       ...talent.nodes.map((node) =>
@@ -763,6 +960,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
           id: node.id,
           title: node.name,
           kind: "node",
+          icon: node.icon,
           keywords: [
             talent.subtitle,
             clean(talent.applicableWeapons),
@@ -783,52 +981,73 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
           id: passive.id,
           title: passive.name,
           kind: "passive",
+          icon: passive.icon,
           keywords: [...passive.tags, clean(passive.description)],
         }),
       ),
     );
   }
   const originKeywords = ["原点猎场", "原点图鉴", "强化", "强化图鉴", "特殊强化", "普通强化"];
-  const originPinyin = new Set<string>();
-  for (const text of originKeywords) {
-    for (const pattern of ["pinyin", "first"] as const) {
-      const value = pinyin(text, { pattern, toneType: "none", type: "array" }).join("").toLowerCase();
-      if (value) originPinyin.add(value);
-    }
-  }
-  items.push({ title: "强化图鉴", slug: "origin/runes", path: "/origin#runes",
-    category: "原点图鉴", keywords: originKeywords, pinyin: [...originPinyin] });
+  items.push({
+    title: "强化图鉴",
+    slug: "origin/runes",
+    path: "/origin#runes",
+    category: "原点图鉴",
+    keywords: originKeywords,
+    pinyin: buildPinyin(originKeywords, ["强化图鉴"]),
+  });
   items.push(...ORIGIN_RUNE_CATALOG.runes.map(createOriginRuneSearchItem));
 
   const affixKeywords = ["原点猎场", "原点图鉴", "词条", "词条图鉴", "武器词条", "特殊词条", "普通词条"];
-  items.push({ title: "词条图鉴", slug: "origin/affixes", path: "/origin#affixes",
-    category: "原点图鉴", keywords: affixKeywords,
-    pinyin: [...new Set(affixKeywords.flatMap((text) =>
-      (["pinyin", "first"] as const).map((pattern) =>
-        pinyin(text, { pattern, toneType: "none", type: "array" }).join("").toLowerCase())))] });
+  items.push({
+    title: "词条图鉴",
+    slug: "origin/affixes",
+    path: "/origin#affixes",
+    category: "原点图鉴",
+    keywords: affixKeywords,
+    pinyin: buildPinyin(affixKeywords, ["词条图鉴"]),
+  });
 
   const talentKeywords = ["原点猎场", "原点天赋", "天赋树", "战斗", "幸运", "技巧", "终极天赋", "强化预载"];
-  items.push({ title: "原点天赋", slug: "origin/talents", path: "/origin#talents",
-    category: "原点图鉴", keywords: talentKeywords,
-    pinyin: [...new Set(talentKeywords.flatMap((text) =>
-      (["pinyin", "first"] as const).map((pattern) =>
-        pinyin(text, { pattern, toneType: "none", type: "array" }).join("").toLowerCase())))] });
+  items.push({
+    title: "原点天赋",
+    slug: "origin/talents",
+    path: "/origin#talents",
+    category: "原点图鉴",
+    keywords: talentKeywords,
+    pinyin: buildPinyin(talentKeywords, ["原点天赋"]),
+  });
 
   const survivalKeywords = ["生存战", "生存战图鉴", "时空猎场", "战术技能", "终极进化"];
-  items.push({ title: "生存战图鉴", slug: "survival", path: "/survival",
-    category: "生存战图鉴", keywords: survivalKeywords, pinyin: buildPinyin(survivalKeywords) });
+  items.push({
+    title: "生存战图鉴",
+    slug: "survival",
+    path: "/survival",
+    category: "生存战图鉴",
+    keywords: survivalKeywords,
+    pinyin: buildPinyin(survivalKeywords, ["生存战图鉴"]),
+  });
   const survivalEntries = [
-    ...SURVIVAL_CODEX.skills.map((skill) => ({ kind: "skill", id: skill.id, name: skill.name,
+    ...SURVIVAL_CODEX.skills.map((skill) => ({ kind: "skill", kindLabel: "战术技能", id: skill.id, name: skill.name, icon: skill.levels[0]?.icon ?? skill.ultimate.icon,
       keywords: [skill.ultimate.name, ...skill.tags.map((tag) => tag.text)] })),
-    ...SURVIVAL_CODEX.passives.map((passive) => ({ kind: "passive", id: passive.id, name: passive.name,
+    ...SURVIVAL_CODEX.passives.map((passive) => ({ kind: "passive", kindLabel: "被动", id: passive.id, name: passive.name, icon: passive.levels[0]?.icon,
       keywords: passive.tags.map((tag) => tag.text) })),
-    ...SURVIVAL_CODEX.specials.map((special) => ({ kind: "special", id: special.id, name: special.name,
+    ...SURVIVAL_CODEX.specials.map((special) => ({ kind: "special", kindLabel: "特殊增益", id: special.id, name: special.name, icon: special.node.icon,
       keywords: special.tags.map((tag) => tag.text) })),
   ];
   for (const entry of survivalEntries) {
     const keywords = ["生存战", entry.name, ...entry.keywords];
-    items.push({ title: entry.name, slug: `survival/${entry.kind}-${entry.id}`, path: `/survival#${entry.kind}-${entry.id}`,
-      category: "生存战图鉴", keywords, pinyin: buildPinyin(keywords) });
+    const icon = resolvePublicIcon(entry.icon);
+    items.push({
+      title: entry.name,
+      slug: `survival/${entry.kind}-${entry.id}`,
+      path: `/survival#${entry.kind}-${entry.id}`,
+      category: "生存战图鉴",
+      subtitle: entry.kindLabel,
+      ...(icon ? { icon } : {}),
+      keywords,
+      pinyin: buildPinyin(keywords, [entry.name]),
+    });
   }
 
   items.push(...getAllOverlimitCards().map(card => createOverlimitCardSearchItem(card)));
@@ -852,20 +1071,6 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       "暴击升级",
       "重抽费用",
     ];
-    const pinyinSet = new Set<string>();
-    for (const text of ["等级图鉴", ...keywords]) {
-      const fullPinyin = pinyin(text, {
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (fullPinyin) pinyinSet.add(fullPinyin.toLowerCase());
-      const initials = pinyin(text, {
-        pattern: "first",
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (initials) pinyinSet.add(initials.toLowerCase());
-    }
 
     items.push({
       title: "等级图鉴",
@@ -873,7 +1078,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       path: "/overlimit#levels",
       category: "超限图鉴",
       keywords,
-      pinyin: [...pinyinSet],
+      pinyin: buildPinyin(keywords, ["等级图鉴"]),
     });
   }
 
@@ -889,20 +1094,6 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
         ...bond.effects.map((effect) => effect.description),
       ]),
     ];
-    const pinyinSet = new Set<string>();
-    for (const text of ["羁绊效果", ...keywords]) {
-      const fullPinyin = pinyin(text, {
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (fullPinyin) pinyinSet.add(fullPinyin.toLowerCase());
-      const initials = pinyin(text, {
-        pattern: "first",
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (initials) pinyinSet.add(initials.toLowerCase());
-    }
 
     items.push({
       title: "羁绊效果",
@@ -910,7 +1101,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       path: "/overlimit#bonds",
       category: "超限图鉴",
       keywords,
-      pinyin: [...pinyinSet],
+      pinyin: buildPinyin(keywords, ["羁绊效果"]),
     });
   }
 
@@ -934,20 +1125,6 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       ...mapNames,
       ...bondNames,
     ];
-    const pinyinSet = new Set<string>();
-    for (const text of ["地图轮换", ...keywords]) {
-      const fullPinyin = pinyin(text, {
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (fullPinyin) pinyinSet.add(fullPinyin.toLowerCase());
-      const initials = pinyin(text, {
-        pattern: "first",
-        toneType: "none",
-        type: "array",
-      }).join("");
-      if (initials) pinyinSet.add(initials.toLowerCase());
-    }
 
     items.push({
       title: "地图轮换",
@@ -955,7 +1132,7 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
       path: "/overlimit#map-rotation",
       category: "超限图鉴",
       keywords,
-      pinyin: [...pinyinSet],
+      pinyin: buildPinyin(keywords, ["地图轮换"]),
     });
   }
 
@@ -975,7 +1152,16 @@ export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
     fs.mkdirSync(outputDir, { recursive: true });
   }
 
-  fs.writeFileSync(outputPath, JSON.stringify(items, null, 2), "utf-8");
+  const compactItems = items.map((item) => ({
+    title: item.title,
+    path: item.path,
+    category: item.category,
+    ...(item.subtitle ? { subtitle: item.subtitle } : {}),
+    ...(item.icon ? { icon: item.icon } : {}),
+    keywords: item.keywords,
+    pinyin: item.pinyin,
+  }));
+  fs.writeFileSync(outputPath, JSON.stringify(compactItems), "utf-8");
 
   console.log(`Generated search index with ${items.length} items`);
   console.log(`Output: ${outputPath}`);
