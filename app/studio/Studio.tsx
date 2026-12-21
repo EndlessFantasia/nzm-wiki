@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import dynamic from "next/dynamic";
+import type { BuildCatalog } from "@/lib/build-catalog";
 import {
   ArrowRight, Check, Copy, KeyRound, LockKeyhole, LogOut, Plus, RefreshCw, ShieldCheck, Users, X,
 } from "lucide-react";
 import { readLink, send, StudioError, type Command, type Dashboard, type LinkMode } from "./api";
+
+const GuideDesk = dynamic(() => import("./GuideDesk").then((mod) => mod.GuideDesk), {
+  loading: () => <p role="status">正在加载编辑器…</p>,
+});
 
 const panel = "min-w-0 rounded-panel border border-line bg-surface-2";
 const input = "w-full min-w-0 rounded-control border border-line bg-surface-inset px-3 py-2.5 text-base outline-none placeholder:text-foreground-subtle hover:border-line-strong focus:border-accent sm:text-sm";
@@ -194,7 +200,8 @@ function Members({ data, run }: { data: Dashboard; run: Run }) {
   );
 }
 
-export function Studio() {
+export function Studio({ catalog }: { catalog: BuildCatalog }) {
+  const [guides, setGuides] = useState(false);
   const [data, setData] = useState<Dashboard | null>(null);
   const [link, setLink] = useState<LinkMode | null>(null);
   const [editing, setEditing] = useState(false);
@@ -271,6 +278,13 @@ export function Studio() {
   const mode = editing ? "password" : link?.mode ?? "login";
   const form = !data || editing;
   const secret = data?.invite ?? data?.reset;
+  if (guides && data) {
+    return (
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8">
+        <GuideDesk author={data.author} catalog={catalog} close={() => setGuides(false)} />
+      </main>
+    );
+  }
   return (
     <main className={`mx-auto flex min-h-[calc(100dvh-var(--site-header-height))] max-w-5xl flex-col px-4 py-8 sm:px-8 sm:py-12 ${form ? "justify-center" : ""}`}>
       {!ready ? <p role="status" className="text-center text-sm text-foreground-muted">正在检查登录状态…</p> : (
@@ -296,7 +310,14 @@ export function Studio() {
                   <h2 className="break-all text-lg font-bold">{data.author.nickname}</h2>
                   <p className="mt-1 break-all text-sm text-foreground-muted">@{data.author.username}</p>
                 </div>
-                <button className={secondary} onClick={() => { cancel(); setEditing(true); }}><KeyRound size={16} />修改密码</button>
+                <div className="flex flex-wrap gap-2">
+                  <button className={secondary} onClick={() => { cancel(); setEditing(true); }}><KeyRound size={16} />修改密码</button>
+                  <button className={primary} onClick={() => {
+                    cancel();
+                    setData({ ...data, invite: undefined, reset: undefined });
+                    setGuides(true);
+                  }}>管理攻略 <ArrowRight size={16} /></button>
+                </div>
               </section>
               {secret && <LinkBox key={secret} code={secret} inviteId={data.inviteId}
                 dismiss={() => setData({ ...data, invite: undefined, reset: undefined })} />}

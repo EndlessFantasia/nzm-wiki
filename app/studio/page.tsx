@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Studio } from "./Studio";
+import { getBuildCatalog } from "@/lib/build-catalog";
 
 export const metadata: Metadata = {
   title: "创作者中心",
@@ -9,6 +10,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/studio" },
 };
 
-export default function StudioPage() {
-  return <Studio />;
+export default async function StudioPage() {
+  return <Studio catalog={await getBuildCatalog()} />;
 }
