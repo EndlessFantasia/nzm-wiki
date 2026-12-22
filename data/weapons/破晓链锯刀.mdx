@@ -1,0 +1,48 @@
+---
+schema_version: 2
+title: 破晓链锯刀
+tag: S4.5
+keywords: [S4.5, 灵笼, 马克, 破晓链锯, 马克的链锯, 破晓之力]
+game_modes: [lc, td]
+prototype_id: "20013000084"
+item_id: "20113000084"
+use_type: 近战武器
+weapon_type: 近战武器
+weapon_type_id: 13
+element: 物理
+rarity: 传说
+active_skill_id: 0
+damage_sources:
+  - id: light-attack-1
+    name: 轻击 1
+    section: melee
+    source:
+      prototype_mode: 0
+      numerical: { id: 121300841, level: 1 }
+      asc_type_id: "401"
+  - id: light-attack-2
+    name: 轻击 2
+    section: melee
+    source:
+      numerical: { id: 121300842, level: 1 }
+      asc_type_id: "401"
+  - id: heavy-attack
+    name: 重击
+    section: melee
+    source:
+      prototype_mode: 0
+      numerical: { id: 121300840, level: 1 }
+      asc_type_id: "401"
+skills:
+  - id: passive-1
+    kind: passive
+    name: 破晓之力
+    icon: /icons/weapons/skills/T_Weapon_Skill_20013000084.png
+    game_skill_id: 1013084001
+---
+
+<WeaponSkill>
+  <PassiveSkill skill="passive-1">
+    装备破晓链锯刀后，主武器或副武器的子弹穿透敌人或命中弱点时，会触发小型爆炸。
+  </PassiveSkill>
+</WeaponSkill>

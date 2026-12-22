@@ -1,0 +1,49 @@
+---
+schema_version: 2
+title: 唐刀-阿赖耶识
+tag: S4.5
+keywords: [S4.5, 灵笼, 白月魁, 白月魁唐刀, 唐刀, 阿赖耶识, 阿耶, 源质爆发]
+game_modes: [lc, td]
+prototype_id: "20013000081"
+item_id: "20113000081"
+use_type: 近战武器
+weapon_type: 近战武器
+weapon_type_id: 13
+element: 电弧
+rarity: 传说
+active_skill_id: 0
+damage_sources:
+  - id: light-attack-1
+    name: 轻击 1
+    section: melee
+    source:
+      prototype_mode: 0
+      numerical: { id: 121300811, level: 1 }
+      asc_type_id: "443"
+  - id: light-attack-2
+    name: 轻击 2
+    section: melee
+    source:
+      numerical: { id: 121300812, level: 1 }
+      asc_type_id: "443"
+  - id: heavy-attack
+    name: 重击
+    section: melee
+    source:
+      prototype_mode: 0
+      numerical: { id: 121300810, level: 1 }
+      asc_type_id: "443"
+skills:
+  - id: passive-1
+    kind: passive
+    name: 源质爆发
+    icon: /icons/weapons/skills/T_Weapon_Skill_20013000081.png
+    game_skill_id: 1013081001
+    modifier_sources: ["weapon:唐刀-阿赖耶识:源质爆发"]
+---
+
+<WeaponSkill>
+  <PassiveSkill skill="passive-1">
+    角色造成的电弧伤害提升<Yellow>5%</Yellow>，暴击率提升<Yellow>1.5%</Yellow>。
+  </PassiveSkill>
+</WeaponSkill>

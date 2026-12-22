@@ -1134,6 +1134,38 @@
       "draft": false
     },
     {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "源质爆发",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000081.png",
+      "gameSkillId": 1013081001,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [
+        "weapon:唐刀-阿赖耶识:源质爆发"
+      ],
+      "provenance": {},
+      "weaponSlug": "唐刀-阿赖耶识",
+      "mode": "lc",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "源质爆发",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000081.png",
+      "gameSkillId": 1013081001,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [
+        "weapon:唐刀-阿赖耶识:源质爆发"
+      ],
+      "provenance": {},
+      "weaponSlug": "唐刀-阿赖耶识",
+      "mode": "td",
+      "draft": false
+    },
+    {
       "id": "active-1",
       "kind": "active",
       "name": "次元雷击",
@@ -1226,11 +1258,14 @@
     {
       "id": "passive-1",
       "kind": "passive",
-      "name": "快速脱战",
-      "icon": "/icons/weapons/skills/T_Weapon_Skill_20103000005.png",
+      "name": "圣诞快乐",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000039.png",
+      "gameSkillId": 1013039001,
       "display": true,
       "parameters": {},
-      "modifierSources": [],
+      "modifierSources": [
+        "weapon:圣诞雪镐:圣诞快乐"
+      ],
       "provenance": {},
       "weaponSlug": "圣诞雪镐",
       "mode": "lc",
@@ -1239,11 +1274,14 @@
     {
       "id": "passive-1",
       "kind": "passive",
-      "name": "快速脱战",
-      "icon": "/icons/weapons/skills/T_Weapon_Skill_20103000005.png",
+      "name": "圣诞快乐",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000039.png",
+      "gameSkillId": 1013039001,
       "display": true,
       "parameters": {},
-      "modifierSources": [],
+      "modifierSources": [
+        "weapon:圣诞雪镐:圣诞快乐"
+      ],
       "provenance": {},
       "weaponSlug": "圣诞雪镐",
       "mode": "td",
@@ -5046,6 +5084,34 @@
     {
       "id": "passive-1",
       "kind": "passive",
+      "name": "破晓之力",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000084.png",
+      "gameSkillId": 1013084001,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [],
+      "provenance": {},
+      "weaponSlug": "破晓链锯刀",
+      "mode": "lc",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "破晓之力",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000084.png",
+      "gameSkillId": 1013084001,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [],
+      "provenance": {},
+      "weaponSlug": "破晓链锯刀",
+      "mode": "td",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
       "name": "势大力沉",
       "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000040.png",
       "display": true,
@@ -5726,6 +5792,38 @@
       "modifierSources": [],
       "provenance": {},
       "weaponSlug": "葫芦",
+      "mode": "td",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "蚀梦守心",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000091.png",
+      "gameSkillId": 1013091001,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [
+        "weapon:蚀梦:蚀梦守心"
+      ],
+      "provenance": {},
+      "weaponSlug": "蚀梦",
+      "mode": "lc",
+      "draft": false
+    },
+    {
+      "id": "passive-1",
+      "kind": "passive",
+      "name": "蚀梦守心",
+      "icon": "/icons/weapons/skills/T_Weapon_Skill_20013000091.png",
+      "gameSkillId": 1013091001,
+      "display": true,
+      "parameters": {},
+      "modifierSources": [
+        "weapon:蚀梦:蚀梦守心"
+      ],
+      "provenance": {},
+      "weaponSlug": "蚀梦",
       "mode": "td",
       "draft": false
     },

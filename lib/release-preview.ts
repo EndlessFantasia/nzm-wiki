@@ -44,6 +44,10 @@ export function getReleasePreview() {
     })),
     weapons: [
       { slug: "四维势", access: "解锁灵笼特别篇通行证获得" },
+      { slug: "唐刀-阿赖耶识", access: "在商城购买获得" },
+      { slug: "破晓链锯刀", access: "参与活动获得" },
+      { slug: "蚀梦", access: "挑战英雄及以上难度的灯塔保卫战有概率掉落" },
+      { slug: "圣诞雪镐", access: "参与活动获得" },
     ].flatMap(({ slug, access }) => {
       const weapon = getResolvedWeaponBySlugSync(slug, "lc");
       return weapon && !weapon.draft ? [{ slug, name: weapon.title, access }] : [];

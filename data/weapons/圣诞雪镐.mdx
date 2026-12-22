@@ -1,11 +1,13 @@
 ---
-title: 圣诞雪镐
+title: 冬日冰镐
+tag: S4.5
+keywords: [S4.5, 圣诞雪镐, 圣诞冰镐, 圣诞快乐]
 game_modes:
   - lc
   - td
 use_type: 近战武器
 weapon_type: 近战武器
-element: 物理
+element: 寒冷
 rarity: 史诗
 weapon_type_id: 13
 prototype_id: "20013000039"
@@ -53,11 +55,13 @@ damage_sources:
 skills:
   - id: passive-1
     kind: passive
-    name: 快速脱战
-    icon: /icons/weapons/skills/T_Weapon_Skill_20103000005.png
+    name: 圣诞快乐
+    icon: /icons/weapons/skills/T_Weapon_Skill_20013000039.png
+    game_skill_id: 1013039001
+    modifier_sources: ["weapon:圣诞雪镐:圣诞快乐"]
 ---
 <WeaponSkill>
   <PassiveSkill skill="passive-1">
-    携带圣诞雪镐时，角色不再受到攻击后，开始回复护盾需等待的时间变为<Yellow>4秒</Yellow>。
+    角色造成的寒冷伤害提升<Yellow>5%</Yellow>。
   </PassiveSkill>
 </WeaponSkill>

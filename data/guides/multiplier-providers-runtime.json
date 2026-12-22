@@ -2,6 +2,45 @@
   "schemaVersion": 1,
   "providers": [
     {
+      "id": "weapon:唐刀-阿赖耶识:源质爆发",
+      "label": "唐刀-阿赖耶识·源质爆发",
+      "source": {
+        "type": "weapon",
+        "slug": "唐刀-阿赖耶识",
+        "skillName": "源质爆发",
+        "component": "PassiveSkill"
+      },
+      "modifierTypeIds": [
+        "element"
+      ]
+    },
+    {
+      "id": "weapon:蚀梦:蚀梦守心",
+      "label": "蚀梦·蚀梦守心",
+      "source": {
+        "type": "weapon",
+        "slug": "蚀梦",
+        "skillName": "蚀梦守心",
+        "component": "PassiveSkill"
+      },
+      "modifierTypeIds": [
+        "element"
+      ]
+    },
+    {
+      "id": "weapon:圣诞雪镐:圣诞快乐",
+      "label": "冬日冰镐·圣诞快乐",
+      "source": {
+        "type": "weapon",
+        "slug": "圣诞雪镐",
+        "skillName": "圣诞快乐",
+        "component": "PassiveSkill"
+      },
+      "modifierTypeIds": [
+        "element"
+      ]
+    },
+    {
       "id": "weapon:四维势:电势注入",
       "label": "四维势·电势注入",
       "source": {
@@ -10059,16 +10098,16 @@
       "reason": "技能造成独立伤害、改变攻击模式或仅描述基础倍率，不提供角色增伤通道。"
     },
     {
-      "id": "weapon:圣诞雪镐:快速脱战",
-      "label": "圣诞雪镐·快速脱战",
+      "id": "weapon:破晓链锯刀:破晓之力",
+      "label": "破晓链锯刀·破晓之力",
       "source": {
         "type": "weapon",
-        "slug": "圣诞雪镐",
-        "skillName": "快速脱战",
+        "slug": "破晓链锯刀",
+        "skillName": "破晓之力",
         "component": "PassiveSkill"
       },
       "reasonCode": "independent-damage-event",
-      "reason": "技能造成独立伤害、改变攻击模式或仅描述基础倍率，不提供角色增伤通道。"
+      "reason": "子弹穿透或命中弱点时触发独立爆炸，未确认有角色增伤效果。"
     },
     {
       "id": "weapon:胜利誓约:分裂弹药",

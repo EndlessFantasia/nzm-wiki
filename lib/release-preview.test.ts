@@ -11,6 +11,23 @@ import { NUM_MODIFIER_RESOLVER } from "./num-modifier-data";
 import { getProviderRelationsForSource, resolveMultiplierSourceHref } from "./multiplier-data";
 import registry from "../data/modifier-providers.json";
 
+test("S4.5 melee weapons use the configured attack sequences in both modes", () => {
+  const sequences = {
+    "唐刀-阿赖耶识": [121300811, 121300812, 121300810],
+    破晓链锯刀: [121300841, 121300842, 121300840],
+    蚀梦: [121300911, 121300912, 121300910],
+    圣诞雪镐: [121300391, 121300392, 121300390],
+  };
+  for (const mode of ["lc", "td"] as const) {
+    for (const [slug, expected] of Object.entries(sequences)) {
+      const weapon = getResolvedWeaponBySlugSync(slug, mode)!;
+      const melee = weapon.damageSources.filter(source => source.section === "melee");
+      assert.deepEqual(melee.map(source => source.raw.numerical?.id), expected, `${slug} ${mode}`);
+    }
+    assert.equal(getResolvedWeaponBySlugSync("圣诞雪镐", mode)?.title, "冬日冰镐");
+  }
+});
+
 test("S4.5 formal perks and weapons use the live numerical values", () => {
   assert.ok(getPerkByItemId("20703040579")?.description?.includes("0.7"));
   assert.ok(getPerkByItemId("20703040540")?.description?.includes("100%"));
@@ -30,7 +47,7 @@ test("S4.5 formal perks and weapons use the live numerical values", () => {
     }
   }
   const weapons = getReleasePreview()!.weapons;
-  assert.deepEqual(weapons.map(weapon => weapon.name), ["四维势"]);
+  assert.deepEqual(weapons.map(weapon => weapon.name), ["四维势", "唐刀-阿赖耶识", "破晓链锯刀", "蚀梦", "冬日冰镐"]);
   for (const { name } of weapons) {
     assert.ok(fs.existsSync(`public/icons/weapons/normal/${name}.png`));
     assert.ok(fs.existsSync(`public/webp/icons/weapons/normal/${name}.webp`));
