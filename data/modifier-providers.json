@@ -18790,7 +18790,7 @@
           "ItemID=20703040582 → WeaponModItemData.PassiveSkill_ID=1316223001:1 → MGEPassive_BD:1316223001_1.MGE.Id=1316223001 → Abilities/Build/CBT3/Perk04/MGE_1316223001.json",
           "DT_GPMGESkillDesConfig_BD:1316223001_1，描述只确认机制与条件；属性值绑定Numerical。",
           "kismet/live/20261217T040902Z-4097f0a2a96449458048644345cb6b95/json/NZM/Content/Abilities/Build/CBT3/Perk04/MGE_1316223001.uasset.json；SHA256=b9ad132fdc31afc62c6b040f44194381c4f62b73a3bcb988122f42fbbba36b5c",
-          "ExecuteUbergraph_MGE_1316223001@371: AddDuration+1，传入裂空印记生命周期倍率；CDO.AddDuration=0.2，采用延长20%，拒绝描述100%。"
+          "111051064 仅承载射击增伤。印记时长按正式服录像复核采用延长 100%。MGE_1316223001@316–459 的 AddDuration 默认值 0.2 与实测不符，详见 docs/architecture/s45-content-evidence.md。"
         ]
       }
     },
