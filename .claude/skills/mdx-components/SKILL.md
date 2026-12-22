@@ -10,6 +10,7 @@ description: "nzm-wiki 可用的 MDX 组件参考。包含 Callout、Credit、Vi
 |---|---|---|
 | TextStyle | 彩色文字（Red/Yellow/Green 等）、元素色（Fire/Ice 等）、高亮 | [text-style.md](text-style.md) |
 | Callout | 提示框（6 色） | [callout.md](callout.md) |
+| Tips | 机制补充、实用技巧 | [callout.md](callout.md#tips) |
 | VideoGif | mp4 自动播放（类 GIF） | [video-gif.md](video-gif.md) |
 | Credit | 致谢来源卡片（7 个平台） | [credit.md](credit.md) |
 | LevelTable | 等级数据表（带色条） | [level-table.md](level-table.md) |

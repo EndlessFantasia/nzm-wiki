@@ -1,5 +1,6 @@
 import { ProseTable } from "@/components/ProseTable";
 import { Callout } from "@/components/Callout";
+import { Tips } from "@/components/Tips";
 import { LevelTable } from "@/components/LevelTable";
 import { DataTable } from "@/components/DataTable";
 import { Credit } from "@/components/Credit";
@@ -63,6 +64,7 @@ export const mdxComponents = {
   a: MDXLink,
   table: ProseTable,
   Callout,
+  Tips,
   LevelTable,
   DataTable,
   Credit,
