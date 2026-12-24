@@ -1,0 +1,35 @@
+name: Publish BWIKI (protected)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nzm-bwiki-production
+  cancel-in-progress: false
+
+jobs:
+  native-probe:
+    if: github.ref == 'refs/heads/main' && github.actor == 'lostlightll'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: bwiki-production
+    steps:
+      - name: Checkout reviewed BWIKI publisher
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: EndlessFantasia/nzm-bwiki-build
+          ref: e53790e4485d9fdaa287274603e5e6cd55e0a413
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Setup Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Authenticate and stage isolated native compatibility probe
+        run: node scripts/bwiki-native-probe.mjs
+        env:
+          BWIKI_PROTECTED_DEPLOY: '1'
+          BWIKI_SESSDATA: ${{ secrets.BWIKI_SESSDATA }}
