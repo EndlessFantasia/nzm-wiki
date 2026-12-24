@@ -8,14 +8,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/credits" },
 };
 
-// Tier 1 核心致谢数据（不含头像 URL，由服务端 fetch）
+// Tier 1 核心致谢数据，头像随站点一起发布
 const CORE_CONTRIBUTORS = [
   {
     name: "幻想延续",
     platform: "github" as const,
     url: "https://github.com/lostlightll",
     description: "本项目维护者",
-    githubUser: "lostlightll",
+    avatarUrl: getAssetPath("/avatars/lostlightll.webp"),
     extraLink: "https://github.com/lostlightll",
     extraLabel: "个人主页",
   },
@@ -24,28 +24,28 @@ const CORE_CONTRIBUTORS = [
     platform: "github" as const,
     url: "https://github.com/Sh4ck1e",
     description: "本项目维护者",
-    githubUser: "Sh4ck1e",
+    avatarUrl: getAssetPath("/avatars/sh4ck1e.webp"),
   },
   {
     name: "qiekn",
     platform: "github" as const,
     url: "https://github.com/qiekn",
     description: "原始项目 nzm-wiki，本项目 Fork 自此",
-    githubUser: "qiekn",
+    avatarUrl: getAssetPath("/avatars/qiekn.webp"),
   },
   {
     name: "Perpetual-Memories",
     platform: "github" as const,
     url: "https://github.com/Perpetual-Memories",
     description: "反重力数据面板 Android 版，战绩接口与数据结构参考",
-    githubUser: "Perpetual-Memories",
+    avatarUrl: getAssetPath("/avatars/perpetual-memories.webp"),
   },
   {
     name: "HaMan412",
     platform: "github" as const,
     url: "https://github.com/HaMan412",
     description: "反重力数据面板，战绩查询与数据面板实现参考",
-    githubUser: "HaMan412",
+    avatarUrl: getAssetPath("/avatars/haman412.webp"),
   },
   {
     name: "长夜白",
@@ -214,21 +214,9 @@ const CONTENT_CONTRIBUTORS = [
 ];
 
 export default function CreditsPageServer() {
-  // 注入头像 URL
-  const coreContributors = CORE_CONTRIBUTORS.map((c) => {
-    if ("avatarUrl" in c && c.avatarUrl) return c;
-    let avatarUrl: string | null = null;
-    let fallbackAvatarUrl: string | null = null;
-    if (c.platform === "github" && c.githubUser) {
-      avatarUrl = `https://github.com/${c.githubUser}.png`;
-      fallbackAvatarUrl = getAssetPath(`/avatars/${c.githubUser}.webp`);
-    }
-    return { ...c, avatarUrl, fallbackAvatarUrl };
-  });
-
   return (
     <CreditsPage
-      coreContributors={coreContributors}
+      coreContributors={CORE_CONTRIBUTORS}
       contentContributors={CONTENT_CONTRIBUTORS}
     />
   );
