@@ -5,7 +5,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [sandbox, full]
+        options: [sandbox, import-probe, full, full-import]
         default: sandbox
         required: true
 
@@ -20,14 +20,34 @@ concurrency:
 # Reuse the reviewed immutable release artifact. No recompilation and no
 # mixing source revisions during recovery from the target's rate guard.
 env:
-  BUILDER_REF: 56b1b1ece1a13ae72a3819ebb4117a8b6f7a8fa2
+  BUILDER_REF: d15e275dfe12700989c3f4b8d1b896fcf546dc66
   SOURCE_REF: 016f7371877646514e8525deaa655de70df055c6
   PLAN_ARTIFACT: nzm-bwiki-native-016f7371877646514e8525deaa655de70df055c6-4e8cd098112e0fcc235fc2ff615134b94a35c754
   PLAN_RUN: '51593063578'
 
 jobs:
+  probe-import:
+    if: inputs.mode == 'import-probe' && github.ref == 'refs/heads/main' && github.actor == 'lostlightll'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: bwiki-production
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: EndlessFantasia/nzm-bwiki-build
+          ref: ${{ env.BUILDER_REF }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Test authorized XML import in unique isolated ordinary pages
+        run: node scripts/bwiki-import-probe.mjs
+        env:
+          BWIKI_PROTECTED_DEPLOY: '1'
+          BWIKI_SESSDATA: ${{ secrets.BWIKI_SESSDATA }}
+
   stage-sandbox:
-    if: github.ref == 'refs/heads/main' && github.actor == 'lostlightll'
+    if: inputs.mode != 'import-probe' && github.ref == 'refs/heads/main' && github.actor == 'lostlightll'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: bwiki-production
@@ -84,7 +104,7 @@ jobs:
         run: node scripts/bwiki-live-smoke.mjs .cache/publication/native-sandbox/release-plan.json
 
   stage-full:
-    if: inputs.mode == 'full'
+    if: inputs.mode == 'full' || inputs.mode == 'full-import'
     needs: stage-sandbox
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -105,8 +125,12 @@ jobs:
           github-token: ${{ github.token }}
           path: .cache/publication
       - name: Resume all managed resources and native route pages
-        run: node scripts/bwiki-publish.mjs --mode stage --plan .cache/publication/native-plan/release-plan.json --checkpoint .cache/stage-checkpoint --batch-size 5
+        run: |
+          flags=(--mode stage --plan .cache/publication/native-plan/release-plan.json --checkpoint .cache/stage-checkpoint --batch-size 20)
+          if [[ "$IMPORT_MODE" == full-import ]]; then flags+=(--bulk-import); fi
+          node scripts/bwiki-publish.mjs "${flags[@]}"
         env:
+          IMPORT_MODE: ${{ inputs.mode }}
           BWIKI_PROTECTED_DEPLOY: '1'
           BWIKI_RELEASE_SOURCE_SHA: ${{ env.SOURCE_REF }}
           BWIKI_SESSDATA: ${{ secrets.BWIKI_SESSDATA }}
