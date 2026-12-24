@@ -1,0 +1,24 @@
+name: Build BWIKI snapshot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/bwiki-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nzm-bwiki-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@f9aff3584a50215b98b1f54d379646f03f405054
+    with:
+      source_ref: ${{ github.sha }}
+      builder_ref: f9aff3584a50215b98b1f54d379646f03f405054
