@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: EndlessFantasia/nzm-bwiki-build
-          ref: 1cc3d781f4d3280c5b9a4f1975f82c293d2fe1c4
+          ref: a6465c072b4ea932e36e13815e10b159a91af15d
           persist-credentials: false
           fetch-depth: 1
       - name: Setup Node.js 24
