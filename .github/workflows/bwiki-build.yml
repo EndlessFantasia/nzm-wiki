@@ -1,8 +1,6 @@
 name: Build BWIKI snapshot
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
     paths:
@@ -18,7 +16,7 @@ concurrency:
 
 jobs:
   compile:
-    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@4e8cd098112e0fcc235fc2ff615134b94a35c754
+    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@37134642453fd30deb7197bf2bafd22027848fd6
     with:
       source_ref: ${{ github.sha }}
-      builder_ref: 4e8cd098112e0fcc235fc2ff615134b94a35c754
+      builder_ref: 37134642453fd30deb7197bf2bafd22027848fd6

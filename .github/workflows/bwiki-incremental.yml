@@ -1,0 +1,242 @@
+name: Publish BWIKI incremental snapshot (environment-gated)
+
+on:
+  push:
+    branches: [main]
+    # Only tracked inputs to the source snapshot. A workflow-only change does
+    # not automatically start publication; enable/validate this flow manually.
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'config/**'
+      - 'constants/**'
+      - 'data/**'
+      - 'hooks/**'
+      - 'lib/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'types/**'
+      - 'mdx-components.tsx'
+      - 'next.config.ts'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'postcss.config.mjs'
+      - 'tsconfig.json'
+      - 'tsconfig.build.json'
+      - 'desktop/package.json'
+      - 'NOTICE.md'
+      - 'LICENSE'
+      - 'LICENSE-CONTENT'
+      - 'AGENTS.md'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Read remote ManagedIndex and print exact delta without writing to BWIKI
+        type: boolean
+        required: false
+        default: false
+      adopt_system_pages:
+        description: One-time opt-in to adopt manually edited BWIKI system pages (Common.css/js, Sidebar, Loader.js, Widget:NZM)
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+# Shares the existing initial/manual production publisher's lock. GitHub may
+# replace an older pending run with the newest commit, but never cancel a live
+# writer or overlap two publishers.
+concurrency:
+  group: nzm-bwiki-production
+  cancel-in-progress: false
+
+env:
+  # Pinned reviewed immutable nzm-bwiki-build commit SHA; both reusable build
+  # and protected publisher check out this exact commit.
+  BUILDER_REF: 37134642453fd30deb7197bf2bafd22027848fd6
+
+jobs:
+  scope-report:
+    name: Report publication eligibility
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      REPOSITORY: ${{ github.repository }}
+      REF: ${{ github.ref }}
+      ACTOR: ${{ github.actor }}
+      TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+      EVENT: ${{ github.event_name }}
+    steps:
+      - name: Explain accepted or skipped scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$REPOSITORY" != EndlessFantasia/nzm-wiki || "$REF" != refs/heads/main ]]; then
+            echo 'BWIKI publication skipped: requires the main branch of the canonical repository.' | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [[ "$ACTOR" != lostlightll || "$TRIGGERING_ACTOR" != lostlightll ]]; then
+            echo 'BWIKI publication skipped: this workflow is restricted to the authorized owner actor.' | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [[ "$EVENT" != push && "$EVENT" != workflow_dispatch ]]; then
+            echo 'BWIKI publication skipped: event outside the accepted deployment scope.' | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'BWIKI publication scope accepted; pinned compile, main-only deployment environment and strict incremental verification still required.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+  compile:
+    # Automatic source updates must land on canonical main. The deployment
+    # environment independently permits main only. Only owner push/dispatch/rerun; no PR or fork.
+    if: >-
+      github.repository == 'EndlessFantasia/nzm-wiki' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'lostlightll' &&
+      github.triggering_actor == 'lostlightll' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@37134642453fd30deb7197bf2bafd22027848fd6
+    with:
+      source_ref: ${{ github.sha }}
+      builder_ref: 37134642453fd30deb7197bf2bafd22027848fd6
+      native_plan: full
+      native_text: true
+
+  publish:
+    needs: compile
+    if: >-
+      success() &&
+      github.repository == 'EndlessFantasia/nzm-wiki' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'lostlightll' &&
+      github.triggering_actor == 'lostlightll' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # Existing environment deployment-branch policy is main only; this is
+    # an environment secret boundary, not repository branch protection.
+    environment: bwiki-production
+    env:
+      SOURCE_SHA: ${{ github.sha }}
+    steps:
+      - name: Record conservative publication deadline
+        id: clock
+        shell: bash
+        # Job timeout is 180 minutes. Reserve two minutes for finalization and
+        # artifact upload; each retry also reserves two minutes for live reads.
+        run: echo "deadline=$(($(date +%s) + 180 * 60 - 120))" >> "$GITHUB_OUTPUT"
+      - name: Checkout only the reviewed immutable publisher
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: EndlessFantasia/nzm-bwiki-build
+          ref: ${{ env.BUILDER_REF }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+
+      - name: Load current immutable native plan from the public build job
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nzm-bwiki-native-${{ github.sha }}-${{ env.BUILDER_REF }}
+          path: .cache/publication
+
+      - name: Verify build and publisher identity before secret-bearing step
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BUILDER_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$BUILDER_REF"
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const plan=JSON.parse(fs.readFileSync('.cache/publication/native-plan/release-plan.json','utf8'));
+          assert.equal(plan.commit,process.env.SOURCE_SHA);
+          assert.equal(plan.mode,'production-plan-only');
+          assert.equal(plan.sandbox,false);
+          assert(plan.native&&Array.isArray(plan.operations)&&plan.operations.length);
+          NODE
+
+      - name: Find checkpoint of the immediately preceding attempt
+        id: previous
+        if: github.run_attempt > 1
+        shell: bash
+        run: echo "attempt=$((GITHUB_RUN_ATTEMPT - 1))" >> "$GITHUB_OUTPUT"
+
+      - name: Restore previous attempt checkpoint if retained
+        if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: bwiki-incremental-checkpoint-${{ github.run_id }}-${{ steps.previous.outputs.attempt }}
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: .cache/incremental-checkpoint
+
+      - name: Publish only managed changed or missing resources, with safe resume
+        shell: bash
+        run: |
+          set -euo pipefail
+          # EX_TEMPFAIL (75) is a deliberately narrow interface: the publisher
+          # has reconciled the write by fresh live readback, or has not written.
+          # Any conflict, auth, schema/provenance or ambiguous write is fatal.
+          # Never dispatch another workflow to retry this job.
+          [[ "$BWIKI_RETRY_DEADLINE" =~ ^[0-9]+$ ]]
+          extra_args=()
+          if [[ "$DRY_RUN" == true ]]; then extra_args+=(--dry-run); fi
+          if [[ "$ADOPT_SYSTEM_PAGES" == true ]]; then extra_args+=(--adopt-system-ui); fi
+          for attempt in 1 2 3 4 5; do
+            # The failure record must belong to this exact invocation.
+            # Previous records remain local diagnostics, not replay authority.
+            if [[ -f .cache/incremental-checkpoint/failure.json ]]; then
+              mv -f .cache/incremental-checkpoint/failure.json .cache/incremental-checkpoint/previous-failure.json
+            fi
+            if node scripts/bwiki-incremental-publish.mjs --plan .cache/publication/native-plan/release-plan.json --checkpoint .cache/incremental-checkpoint "${extra_args[@]}"; then
+              exit 0
+            else
+              status=$?
+            fi
+            if [[ "$status" != 75 || "$attempt" == 5 ]]; then
+              exit "$status"
+            fi
+            # Require the exact trusted publisher failure-record schema, not
+            # merely a retry flag or an elapsed timer. The core has already
+            # reconciled uncertain operations against fresh live reads; this
+            # outer loop never blindly repeats an unresolved write.
+            delay=$(node -e 'try {const fs=require("fs"); const f=JSON.parse(fs.readFileSync(".cache/incremental-checkpoint/failure.json","utf8")); const allowed=new Set(["http-567","http-514","http-429","http-500","http-502","http-503","http-504","maxlag","ratelimited","readonly","transport-or-invalid-json","retry-after-exceeds-ci-budget"]); const ms=f.retryAfterMs??0; if(f.status!=="failure"||f.retryable!==true||f.uncertain!==false||!allowed.has(f.code)||!Number.isSafeInteger(ms)||ms<0||ms>1800000)process.exit(75); console.log(Math.max(300,Math.ceil(ms/1000)));}catch{process.exit(75)}') || exit 75
+            now=$(date +%s)
+            remaining=$((BWIKI_RETRY_DEADLINE - now))
+            if (( delay + 120 > remaining )); then
+              echo 'Safe retry requested, but service cooldown exceeds remaining job budget; preserving checkpoint.'
+              exit 75
+            fi
+            echo "Recoverable transient response; attempt $attempt of 5; cooling down ${delay}s."
+            sleep "$delay"
+          done
+        env:
+          BWIKI_RETRY_DEADLINE: ${{ steps.clock.outputs.deadline }}
+          BWIKI_PROTECTED_DEPLOY: '1'
+          BWIKI_RELEASE_SOURCE_SHA: ${{ github.sha }}
+          BWIKI_SESSDATA: ${{ secrets.BWIKI_SESSDATA }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          ADOPT_SYSTEM_PAGES: ${{ github.event_name == 'workflow_dispatch' && inputs.adopt_system_pages || false }}
+
+      - name: Store noncredential checkpoint for a safe rerun
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bwiki-incremental-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .cache/incremental-checkpoint/checkpoint.jsonl
+            .cache/incremental-checkpoint/failure.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
