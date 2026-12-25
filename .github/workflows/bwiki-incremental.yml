@@ -56,7 +56,7 @@ concurrency:
 env:
   # Pinned reviewed immutable nzm-bwiki-build commit SHA; both reusable build
   # and protected publisher check out this exact commit.
-  BUILDER_REF: 5bc44d271e7745ee696de8e2f410abd1d732de1d
+  BUILDER_REF: b3b9c4fd9394b76a3f66453651e9dfc2184a0bf8
 
 jobs:
   scope-report:
@@ -95,10 +95,10 @@ jobs:
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: read
-    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@5bc44d271e7745ee696de8e2f410abd1d732de1d
+    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@b3b9c4fd9394b76a3f66453651e9dfc2184a0bf8
     with:
       source_ref: ${{ github.sha }}
-      builder_ref: 5bc44d271e7745ee696de8e2f410abd1d732de1d
+      builder_ref: b3b9c4fd9394b76a3f66453651e9dfc2184a0bf8
       native_plan: full
       native_text: true
 
