@@ -6,11 +6,12 @@ import { ChevronDown, Search } from "lucide-react";
 import { FadeInImage } from "@/components/FadeInImage";
 import { FilterSection } from "@/components/Filter";
 import { CollectionDetail } from "@/components/CollectionDetail";
+import { DropLocations } from "@/components/DropLocations";
 import { RARITY_CARD_STYLES, RARITY_OPTIONS } from "@/constants/common";
 import { useSelection, useSessionValue } from "@/hooks/useSelection";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
 import {
-  catalogs, filterCollection, groupSources, itemGroup,
+  catalogs, filterCollection, filterDropGroups, groupDrops, itemGroup,
   type CatalogFilters, type CatalogKind, type CollectionItem,
 } from "@/lib/collection-catalog";
 import { getAssetPath } from "@/lib/path";
@@ -91,43 +92,57 @@ function AppearanceCard({ item }: { item: CollectionItem }) {
   );
 }
 
-function DropList({ results }: { results: CollectionItem[] }) {
+function DropRow({ items }: { items: CollectionItem[] }) {
+  const first = items[0];
+  const { rarity, category, sources } = first;
+  const type = <><span className={qualityStyles[rarity]?.text}>{rarity}</span> · {category}</>;
+  if (items.length === 1) {
+    return (
+      <button type="button" aria-haspopup="dialog" onClick={() => openItem(first.id)}
+        className="group grid w-full min-w-0 items-center gap-y-2 py-3 text-left text-sm hover:bg-surface-2 focus-visible:outline-none md:grid-cols-[34%_66%] md:px-3">
+        <span className="flex min-w-0 items-center gap-3 pr-2">
+          <FadeInImage src={getAssetPath(first.image)} width={92} height={64} alt="" className="h-14 w-20 shrink-0 object-contain md:w-24" />
+          <span className="min-w-0">
+            <span className="block font-semibold text-foreground-strong group-focus-visible:underline group-focus-visible:underline-offset-4">{first.name}</span>
+            <span className="mt-1 block text-xs text-foreground-muted">{type}</span>
+          </span>
+        </span>
+        <span className="min-w-0 text-foreground-secondary">
+          <DropLocations sources={sources ?? []} />
+        </span>
+      </button>
+    );
+  }
+  return (
+    <div role="group" aria-label={`${rarity}${category}，共 ${items.length} 件，掉落地点相同`} className="py-3 text-sm md:px-3">
+      <div className="grid gap-y-2 text-foreground-secondary md:grid-cols-[34%_66%]">
+        <p className="font-semibold">
+          {type}
+          <span className="ml-2 text-xs font-normal text-foreground-muted">{items.length} 件</span>
+        </p>
+        <DropLocations sources={sources ?? []} expandable />
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-x-2 sm:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
+        {items.map(item => (
+          <button type="button" key={item.id} aria-haspopup="dialog" onClick={() => openItem(item.id)}
+            className={`flex min-h-12 items-center gap-2 rounded-control px-1 text-left text-xs font-semibold text-foreground-strong hover:bg-surface-3 sm:text-sm ${focus}`}>
+            <FadeInImage src={getAssetPath(item.image)} width={72} height={48} alt=""
+              className={`h-11 shrink-0 object-contain ${category === "武器" ? "w-14 sm:w-16" : "w-12"}`} />
+            <span className="min-w-0 text-balance wrap-anywhere">{item.name}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DropList({ groups }: { groups: CollectionItem[][] }) {
   return (
     <div className="divide-y divide-line-subtle border-y border-line">
       <div className="hidden grid-cols-[34%_24%_21%_21%] bg-surface-2 px-3 py-2.5 text-sm font-medium text-foreground-muted md:grid">
         <span>掉落物</span><span>地图</span><span>结算首领</span><span>难度</span>
       </div>
-      {results.map(item => {
-        const sources = groupSources(item.sources ?? []);
-        const maps = new Set(sources.map(row => row.map));
-        const more = maps.size - new Set(sources.slice(0, 2).map(row => row.map)).size;
-        return (
-          <button type="button" aria-haspopup="dialog" key={item.id} onClick={() => openItem(item.id)}
-            className="group grid w-full min-w-0 items-center gap-y-2 py-3 text-left text-sm hover:bg-surface-2 focus-visible:outline-none md:grid-cols-[34%_66%] md:px-3">
-            <span className="flex min-w-0 items-center gap-3 pr-2">
-              <FadeInImage src={getAssetPath(item.image)} width={92} height={64} alt="" className="h-14 w-20 shrink-0 object-contain md:w-24" />
-              <span className="min-w-0">
-                <span className="block font-semibold text-foreground-strong group-focus-visible:underline group-focus-visible:underline-offset-4">{item.name}</span>
-                <span className="mt-1 block text-xs text-foreground-muted">
-                  <span className={qualityStyles[item.rarity]?.text}>{item.rarity}</span> · {item.category}
-                </span>
-              </span>
-            </span>
-            <span className="grid gap-y-1 text-xs leading-5 text-foreground-secondary sm:text-sm">
-              {sources.slice(0, 2).map(({ map, boss, historical, difficulties }) => (
-                <span key={[map, boss, historical].join("/")} className="grid grid-cols-[35%_30%_35%] md:grid-cols-[24fr_21fr_21fr]">
-                  <span className="pr-2">{map}{historical && <span className="ml-1 text-xs text-foreground-muted">历史</span>}</span>
-                  <span className="pr-2">{boss || "—"}</span>
-                  <span className="text-balance">{difficulties.join("、")}</span>
-                </span>
-              ))}
-              {sources.length > 2 && (
-                <span className="text-xs text-accent-prose">{more ? `另有 ${more} 张地图` : "查看全部难度"} →</span>
-              )}
-            </span>
-          </button>
-        );
-      })}
+      {groups.map(items => <DropRow key={items[0].id} items={items} />)}
     </div>
   );
 }
@@ -163,9 +178,12 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
     query, group, access, series, map, boss, difficulty, entrance,
     rarities: rarities.selected, tags: tags.selected, categories: categories.selected,
   };
-  const results = filterCollection(items, filters);
   const extraCount = rarities.selected.size + tags.selected.size + categories.selected.size + Number(!!series);
   const active = query || group || access || map || boss || difficulty || entrance || extraCount;
+  const dropGroups = useMemo(() => isDrops ? groupDrops(items) : null, [isDrops, items]);
+  const orderedItems = dropGroups?.flat() ?? items;
+  const visibleGroups = active && dropGroups ? filterDropGroups(dropGroups, filters) : dropGroups;
+  const results = !active ? orderedItems : visibleGroups?.flat() ?? filterCollection(orderedItems, filters);
 
   function reset(next: Partial<CatalogFilters> = {}) {
     setQuery("");
@@ -268,8 +286,8 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
       </div>
       {!results.length ? (
         <p className="py-16 text-center text-foreground-subtle">没有符合条件的{catalog.category}</p>
-      ) : isDrops ? (
-        <DropList results={results} />
+      ) : visibleGroups ? (
+        <DropList groups={visibleGroups} />
       ) : (
         <div className={`grid grid-cols-2 gap-3 sm:gap-5 ${kind === "characters"
           ? "sm:grid-cols-3 md:grid-cols-4 @min-[52rem]:grid-cols-5 @min-[66rem]:grid-cols-6"
@@ -278,7 +296,7 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
         </div>
       )}
       <Suspense>
-        <CollectionDetail items={items} results={results}
+        <CollectionDetail items={orderedItems} results={results}
           onFilter={next => { reset(next); window.scrollTo({ top: 0 }); }} />
       </Suspense>
     </>

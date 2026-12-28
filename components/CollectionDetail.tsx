@@ -4,10 +4,11 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { CatalogLink } from "@/components/CatalogLink";
+import { DropLocations } from "@/components/DropLocations";
 import { FadeInImage } from "@/components/FadeInImage";
 import { ImageViewer } from "@/components/ImageViewer";
 import { getAssetPath } from "@/lib/path";
-import { groupSources, itemGroup, type CatalogFilters, type CollectionItem } from "@/lib/collection-catalog";
+import { itemGroup, type CatalogFilters, type CollectionItem } from "@/lib/collection-catalog";
 
 const link = "text-accent-prose hover:underline focus-visible:underline focus-visible:outline-none";
 const iconButton = "grid size-11 shrink-0 place-items-center rounded-control text-foreground-secondary hover:bg-surface-3 focus-visible:bg-surface-active focus-visible:outline-none";
@@ -134,15 +135,7 @@ function DetailDialog({ item, list, variants, onFilter }: {
             {!!item.sources?.length && (
               <section>
                 <h3 className="mb-1 text-xs text-foreground-muted">掉落地点 · 结算首领 · 难度</h3>
-                <ul className="divide-y divide-line-subtle">
-                  {groupSources(item.sources).map(({ map, difficulties, boss, historical }) => (
-                    <li key={[map, boss, historical].join("/")} className="flex flex-wrap items-center justify-between gap-x-3 py-1">
-                      <button type="button" className={`min-h-9 text-left ${link}`} onClick={() => filter({ map })}
-                        aria-label={`查看${map}全部掉落物`}>{map}{historical && "（历史）"}</button>
-                      <span>{[boss, difficulties.join("、")].filter(Boolean).join(" · ")}</span>
-                    </li>
-                  ))}
-                </ul>
+                <DropLocations sources={item.sources} onMap={map => filter({ map })} />
               </section>
             )}
             {item.story && item.story !== item.description && (

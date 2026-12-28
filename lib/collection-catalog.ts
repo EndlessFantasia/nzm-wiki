@@ -61,15 +61,42 @@ export function matchingSources(sources: DropSource[], filters: CatalogFilters, 
     && words.every(word => normalize([s.map, s.boss, s.difficulty, s.historical ? "历史" : ""].join(" ")).includes(word)));
 }
 
-export function groupSources(sources: DropSource[]) {
-  const groups = new Map<string, DropSource & { difficulties: string[] }>();
-  for (const source of sources) {
-    const key = [source.map, source.boss, !!source.historical].join("/");
+function groupItems(items: CollectionItem[], keyOf: (item: CollectionItem) => string) {
+  const groups = new Map<string, CollectionItem[]>();
+  for (const item of items) {
+    const key = keyOf(item);
     const group = groups.get(key);
-    if (group) group.difficulties.push(source.difficulty);
-    else groups.set(key, { ...source, difficulties: [source.difficulty] });
+    if (group) group.push(item);
+    else groups.set(key, [item]);
   }
   return [...groups.values()];
+}
+
+export type DropStage = { boss: string; current: string[]; history: string[] };
+
+// 来源已由生成器按入口、地图、难度和首领排序。只有完整结算条件一致才能共用地点说明。
+export function groupDrops(items: CollectionItem[]) {
+  return groupItems(items, item => JSON.stringify([item.rarity, item.category, item.sources]));
+}
+
+// 一张地图只占一个预览位。首领与难度的配对、常规和历史入口仍分别保留。
+export function groupSources(sources: DropSource[]) {
+  const maps = new Map<string, DropStage[]>();
+  for (const { map, boss, difficulty, historical } of sources) {
+    let stages = maps.get(map);
+    if (!stages) {
+      stages = [];
+      maps.set(map, stages);
+    }
+    let stage = stages.find(row => row.boss === boss);
+    if (!stage) {
+      stage = { boss, current: [], history: [] };
+      stages.push(stage);
+    }
+    const levels = historical ? stage.history : stage.current;
+    if (!levels.includes(difficulty)) levels.push(difficulty);
+  }
+  return Array.from(maps, ([map, stages]) => ({ map, stages }));
 }
 
 export function filterCollection(items: CollectionItem[], filters: CatalogFilters) {
@@ -89,5 +116,14 @@ export function filterCollection(items: CollectionItem[], filters: CatalogFilter
     if (!item.sources) return rest.length ? [] : [item];
     const sources = matchingSources(item.sources, filters, rest);
     return sources.length ? [{ ...item, sources }] : [];
+  });
+}
+
+export function filterDropGroups(groups: CollectionItem[][], filters: CatalogFilters) {
+  return groups.flatMap(rows => {
+    const matches = filterCollection(rows, filters);
+    if (!matches.length) return [];
+    // 关键词可能命中某件物品的名称，却只命中另一件物品的部分地图。
+    return filters.query && matches.length > 1 ? groupDrops(matches) : [matches];
   });
 }

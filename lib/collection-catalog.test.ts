@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { emptyFilters, filterCollection, groupSources, itemHref } from "./collection-catalog";
+import { emptyFilters, filterCollection, filterDropGroups, groupDrops, groupSources, itemHref } from "./collection-catalog";
 import { getCollections } from "./collection-data";
 import { getAssetPath } from "./path";
 import { getWeaponSkins, standaloneSkins } from "./weapon-skins";
@@ -97,10 +97,35 @@ test("the same map, boss and difficulty must match within one settlement", async
   assert.equal(all.length, 1);
   assert.deepEqual(all[0].sources, [{ map, boss, difficulty: "英雄" }]);
   const hut = drops.find(row => row.id === "10001000042")!;
-  const byStage = groupSources(hut.sources!);
-  assert.deepEqual(byStage[0].difficulties, ["英雄", "炼狱", "折磨"]);
-  assert.equal(byStage[1].historical, true);
-  assert.deepEqual(byStage[1].difficulties, ["超限"]);
+  assert.deepEqual(groupSources(hut.sources!), [{
+    map: "昆仑神宫",
+    stages: [{ boss: "“蛇神”", current: ["英雄", "炼狱", "折磨"], history: ["超限"] }],
+  }]);
+});
+
+test("drop previews count distinct maps and keep every boss and difficulty paired", async () => {
+  const { drops } = await collections;
+  const thunder = drops.find(item => item.name === "雷霆999")!;
+  const maps = groupSources(thunder.sources!);
+  assert.equal(maps.length, 30);
+  assert.deepEqual(maps.slice(0, 2).map(row => row.map), ["20号星港", "20号星港·枢阵地"]);
+  assert.deepEqual(maps[0].stages, [
+    { boss: "", current: ["普通", "困难", "挑战", "自由挑战"], history: [] },
+    { boss: "重力使徒", current: ["英雄", "炼狱"], history: [] },
+  ]);
+  const [filtered] = filterCollection([thunder], { ...emptyFilters, map: "20号星港", boss: "重力使徒" });
+  assert.deepEqual(groupSources(filtered.sources!), [{ map: "20号星港", stages: [maps[0].stages[1]] }]);
+
+  for (const item of drops) {
+    const rows = groupSources(item.sources!);
+    assert.equal(rows.length, new Set(item.sources!.map(row => row.map)).size, item.name);
+    const expanded = rows.flatMap(({ map, stages }) => stages.flatMap(({ boss, current, history }) => [
+      ...current.map(difficulty => ({ map, boss, difficulty })),
+      ...history.map(difficulty => ({ map, boss, difficulty, historical: true })),
+    ]));
+    assert.equal(expanded.length, item.sources!.length, item.name);
+    assert.deepEqual(new Set(expanded), new Set(item.sources), item.name);
+  }
 });
 
 test("history is scoped to a single entrance and keeps overlapping items in both groups", async () => {
@@ -112,6 +137,33 @@ test("history is scoped to a single entrance and keeps overlapping items in both
   assert(history.every(item => item.sources?.every(source => source.historical)));
   assert(!current.some(item => item.name === "帅杰克"));
   assert(history.some(item => item.name === "帅杰克"));
+});
+
+test("sharing a drop row requires the same quality, type and complete set of settlements", async () => {
+  const { drops } = await collections;
+  const groups = groupDrops(drops);
+  assert.deepEqual(groups.flat().map(row => row.id).sort(), drops.map(row => row.id).sort());
+  for (const [first, ...rest] of groups) {
+    for (const row of rest) {
+      assert.equal(row.rarity, first.rarity);
+      assert.equal(row.category, first.category);
+      assert.deepEqual(row.sources, first.sources);
+    }
+  }
+  const shared = groups.find(rows => rows.some(item => item.name === "雷霆999"))!;
+  assert(shared.some(item => item.name === "裁决之眼"));
+  assert(!shared.some(item => ["四维势", "火山口"].includes(item.name)));
+  const filtered = filterDropGroups(groups, { ...emptyFilters, map: "20号星港", difficulty: "英雄" });
+  const thunder = filtered.find(rows => rows.some(item => item.name === "雷霆999"))!;
+  assert.deepEqual(thunder[0].sources, [{ map: "20号星港", boss: "重力使徒", difficulty: "英雄" }]);
+  assert(!thunder.some(item => item.name === "四维势"));
+
+  // “影”同时命中雷霆之影的名称和丛林魅影的地图名，两种结果不能共用地点。
+  const matched = filterDropGroups([shared], { ...emptyFilters, query: "影" });
+  assert.equal(matched.length, 2);
+  assert(matched.some(rows => rows.length === 1 && rows[0].name === "雷霆之影"));
+  const other = matched.find(rows => rows.length > 1)!;
+  assert(other.every(row => row.sources!.every(source => source.map === "丛林魅影")));
 });
 
 test("multi-select filters, mixed-width search and original comparison", async () => {
