@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CATALOG_PROPS, JESS_HEALTH_RATIO, JESS_STATUE_ID } from "../lib/enemy-area-health";
 import { ABILITY_OBJECTS, BOSS_VARIANTS, LEVELS, PROFILE_OBJECTS, type SceneLevel } from "./enemy-area-sources";
+import { QUEST_PRESETS, verifyQuestPresets } from "./enemy-quest-presets";
 
 type AssetObject = {
   Type: string;
@@ -77,12 +78,19 @@ export function verifyLevel({ level, objects }: SceneLevel, exports: AssetObject
 // Explicit opt-in only. The pinned toolkit inspects the listed sublevels in place.
 // Its temporary JSON stays in its own ignored output directory, outside site data.
 export function verifyInstalledLevels() {
-  for (const scene of LEVELS) {
-    const asset = `NZM/Content/Maps/${scene.level}.umap`;
+  const cache = new Map<string, AssetObject[]>();
+  function inspect(level: string): AssetObject[] {
+    const existing = cache.get(level);
+    if (existing) return existing;
+    const asset = `NZM/Content/Maps/${level}.umap`;
     const output = execFileSync("pwsh", ["-NoProfile", "-File", ".agents/skills/nzm-assets/scripts/Invoke-Nzm.ps1",
       "-Command", "inspect", "-Asset", asset], { encoding: "utf8", windowsHide: true });
     const { ok, mountComplete, result } = JSON.parse(output);
-    if (!ok || !mountComplete || result.asset !== asset) throw new Error(`Incomplete level inspection: ${scene.level}`);
-    verifyLevel(scene, JSON.parse(fs.readFileSync(result.output, "utf8").replace(/^\uFEFF/, "")));
+    if (!ok || !mountComplete || result.asset !== asset) throw new Error(`Incomplete level inspection: ${level}`);
+    const rows = JSON.parse(fs.readFileSync(result.output, "utf8").replace(/^\uFEFF/, ""));
+    cache.set(level, rows);
+    return rows;
   }
+  for (const scene of LEVELS) verifyLevel(scene, inspect(scene.level));
+  for (const quest of QUEST_PRESETS) verifyQuestPresets(quest, inspect(quest.level));
 }

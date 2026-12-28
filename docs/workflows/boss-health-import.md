@@ -260,4 +260,5 @@ pnpm test:enemies
 - 首领按地图、入口、任务、专属计划和阶段 ID 定位。现役值与 MDX 不一致时停止导入。历史入口找不到当期计划或复算不符时只保留旧值，标为 `archived`，缺关卡就放在“区域待核实”。鬼面将军分属城堡和铸剑池，终焉之樱两阶段即使同 ID 也分开。鬼舞樱的扇、伞和磁电双娇的黑、白各用本体 ID 算单体血量。骇影仅有计划证据，触发条件未知。
 - 有 `NZHealthData` 的关卡实例优先用自身 `GPEUniqueID`，未覆写时回查蓝图。空投货箱经投放飞机的类引用核对。`BP_GPE_Unit_HealthBased_BreakableBase` 的 `InitHealthData` 调用 `LoadMonsterAttributeDataV2_WithGlobalData(Self, GPEUniqueID)`。场景编号可跨多个对象共用，不能从编号反推名称、位置或数量。无独立名称的物件用模型或机关功能简称。历史酒瓶的类已不在正式服参考库，仅保留关卡实例记录。未启用的 NPC 身份不因此发布为怪物。
 - 专属计划缺行时只列已证实的基础系数，不能按 1 补倍率。康普尼信标部分关卡只有实名计划，单独标记。技能对象通过技能引用和血量属性字段核对，不能用目录名推断所属首领。绞杀藤蔓是独立 AI，枝条藤蔓取 `HealthAttributeID`。蛛丝节点的拖拽和空战形态分别取 `18803031`、`18803032`。
+- `scripts/enemy-quest-presets.ts` 单列 13 个任务子关卡的正权重刷怪预设。按 `AIPropertiesArray.SpawnRatio` 或 `AIProperties.Value` 大于零的记录，跟到预设的 `AICharacterClass` 和类默认对象的 `NPCAttributeID`。子类未声明时才沿父类回查。还需匹配同图入口提示。仅补区域关联，不按关卡文件名推断难度、血量或必刷波次。
 - 杰斯石像的表内值单独保留。本地蓝图 `BP_AIChar_JessSculpture` 的 `GetBossHealthValue` 先读 `18422171` 的最大生命，缺失时再读 `18422172`。两者均无效时的常量 1000 不当作实战数值。`ExecuteUbergraph` 内四处将返回值乘 `HealthRatio=0.03` 后调用 `K2_SetMaxHealth`。更新后需按 [Kismet 证据工作流](kismet-evidence.md) 重查函数体及默认值。页面按对应阶段的配置值推算，不能说成实测。

@@ -10,6 +10,7 @@ import bossSources from "../data/enemies/lc/boss/health-sources.json";
 import { BOSS_DIFFICULTIES } from "../lib/boss-health";
 import { LC_MAPS } from "../lib/lc-maps";
 import { MONSTER_KINDS, type HunterMonster, type MonsterAppearance } from "../lib/hunter-monster-health";
+import { checkPresetIds, presetEvidence, QUEST_PRESETS } from "./enemy-quest-presets";
 import type { BossDifficulty } from "../types";
 
 type Text = { LocalizedString?: string; SourceString?: string };
@@ -47,6 +48,7 @@ export function explicitHealth(base: number, matches: Plan[], maxHealth: number)
 export function appearanceKey(map: string, area: string) { return JSON.stringify([map, area]); }
 
 export function collect() {
+  checkPresetIds();
   const modes = Object.values(readRows<Mode>("LuaDataTable/HunterModeinfoTable"));
   const entrances = readRows<Entrance>("System/Dungeon/NewEntranceInfoTable");
   const tips = readRows<{ monster_ids: string; elite_ids: string; boss_ids: string }>("System/Dungeon/DungeonMonsterTipsTable");
@@ -110,6 +112,14 @@ export function collect() {
     if (reason) { exclusions.push({ monster_id: id, name: identity?.Name ?? "", reason }); return false; }
     return true;
   });
+  for (const quest of QUEST_PRESETS) {
+    const scopesForArea = scopes.filter(s => s.map === quest.map && s.tasks.some(q => questArea(q) === quest.area));
+    for (const id of quest.ids) {
+      if (!published.includes(id) || !scopesForArea.some(s => s.tipIds.includes(id))) {
+        throw new Error(`Unmatched quest preset: ${quest.map}/${quest.area}/${id}`);
+      }
+    }
+  }
   const entries: { file: string; data: HunterMonster; body: string }[] = [];
   const images: { source: string; target: string }[] = [];
   const evidence = {
@@ -170,6 +180,11 @@ export function collect() {
         row.health[scope.difficulty] = health;
         row.source_plans[scope.difficulty] = q.MonsterPlanID;
         records.push({ map: scope.map, difficulty: scope.difficulty, area, plan_id: q.MonsterPlanID, plan_health: matches[0].Health, max_health: multipliers[0].MaxHealth, health });
+      }
+    }
+    for (const quest of QUEST_PRESETS) {
+      if (quest.ids.includes(id) && !byArea.has(appearanceKey(quest.map, quest.area))) {
+        addArea(quest.map, quest.area, presetEvidence(quest, id));
       }
     }
     if (item && "appearances" in item) {

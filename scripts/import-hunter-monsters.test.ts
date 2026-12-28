@@ -2,12 +2,31 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { appearanceKey, collect, explicitHealth } from "./import-hunter-monsters";
+import { QUEST_PRESETS, verifyQuestPresets } from "./enemy-quest-presets";
 import { getAllBosses } from "../lib/bosses";
 import { getHunterMonsters } from "../lib/hunter-monsters";
 import bossSources from "../data/enemies/lc/boss/health-sources.json";
 import evidence from "../data/enemies/lc/monsters/evidence.json";
 
 const tipsPath = "refs/Exports/NZM/Content/DataTables/System/Dungeon/DungeonMonsterTipsTable.json";
+
+test("关卡刷怪预设只补区域，权重为零或仅有同名文本不算出场证据", () => {
+  const cave = QUEST_PRESETS.find(q => q.area === "洞穴")!;
+  const preset = "NZM/Content/AIBehavior/DungeonAI/EnemyData/Common-RM/RMMiner.0";
+  const item = { AISpawnPresetData: { ObjectPath: preset }, SpawnRatio: 0 };
+  assert.throws(() => verifyQuestPresets(cave, { AIPropertiesArray: [item], comment: preset }), /positive/);
+  verifyQuestPresets(cave, { AIPropertiesArray: [{ ...item, SpawnRatio: 1 }] });
+  const monsters = getHunterMonsters();
+  for (const quest of QUEST_PRESETS) {
+    for (const id of quest.ids) {
+      const position = monsters.find(m => m.monster_id === id)?.appearances.find(a => a.map === quest.map && a.area === quest.area);
+      assert.ok(position);
+      assert.deepEqual(position.health, {});
+      assert.deepEqual(position.source_plans, {});
+    }
+  }
+  assert.equal(monsters.flatMap(m => m.appearances).filter(r => r.area === "区域待核实").length, 1);
+});
 
 test("猎场入口提示的每个身份在同一地图都有档案，含类型 6 精英和首领阶段", {
   skip: !fs.existsSync(tipsPath),

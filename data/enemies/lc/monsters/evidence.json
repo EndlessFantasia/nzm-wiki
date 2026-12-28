@@ -6625,31 +6625,47 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "凯旋门",
       "difficulty": "torment",
       "monster_id": 18101031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40244
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "凯旋门",
       "difficulty": "inferno",
       "monster_id": 18101031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "heroic",
+      "monster_id": 18101031,
+      "quest_id": 4023,
+      "plan_ids": [
+        40234
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "死亡骑士",
+      "difficulty": "torment",
+      "monster_id": 18101031,
+      "quest_id": 4024,
+      "plan_ids": [
         40245
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -6657,15 +6673,23 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "死亡骑士",
+      "difficulty": "inferno",
+      "monster_id": 18101031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40245
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "死亡骑士",
       "difficulty": "heroic",
       "monster_id": 18101031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
         40235
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -6925,48 +6949,108 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "torment",
       "monster_id": 18103041,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40241
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "inferno",
       "monster_id": 18103041,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40241
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "heroic",
       "monster_id": 18103041,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40231
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "巴黎2区",
+      "difficulty": "torment",
+      "monster_id": 18103041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40242
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "巴黎2区",
+      "difficulty": "inferno",
+      "monster_id": 18103041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40242
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "巴黎2区",
+      "difficulty": "heroic",
+      "monster_id": 18103041,
+      "quest_id": 4023,
+      "plan_ids": [
+        40232
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "torment",
+      "monster_id": 18103041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "inferno",
+      "monster_id": 18103041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "heroic",
+      "monster_id": 18103041,
+      "quest_id": 4023,
+      "plan_ids": [
+        40234
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -7261,48 +7345,144 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "torment",
       "monster_id": 18104031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40241
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "inferno",
       "monster_id": 18104031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40241
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "heroic",
       "monster_id": 18104031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40231
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "巴黎2区",
+      "difficulty": "torment",
+      "monster_id": 18104031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40242
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "巴黎2区",
+      "difficulty": "inferno",
+      "monster_id": 18104031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40242
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "巴黎2区",
+      "difficulty": "heroic",
+      "monster_id": 18104031,
+      "quest_id": 4023,
+      "plan_ids": [
+        40232
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "红磨坊",
+      "difficulty": "torment",
+      "monster_id": 18104031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40243
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "红磨坊",
+      "difficulty": "inferno",
+      "monster_id": 18104031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40243
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "红磨坊",
+      "difficulty": "heroic",
+      "monster_id": 18104031,
+      "quest_id": 4023,
+      "plan_ids": [
+        40233
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "torment",
+      "monster_id": 18104031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "inferno",
+      "monster_id": 18104031,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "heroic",
+      "monster_id": 18104031,
+      "quest_id": 4023,
+      "plan_ids": [
+        40234
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -7650,48 +7830,36 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "torment",
       "monster_id": 18105031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40241
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "inferno",
       "monster_id": 18105031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40241
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎1区",
       "difficulty": "heroic",
       "monster_id": 18105031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40231
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -7842,48 +8010,36 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "红磨坊",
       "difficulty": "torment",
       "monster_id": 18106031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40243
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "红磨坊",
       "difficulty": "inferno",
       "monster_id": 18106031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40243
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "红磨坊",
       "difficulty": "heroic",
       "monster_id": 18106031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40233
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -8322,48 +8478,108 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "torment",
       "monster_id": 18108041,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40242
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "inferno",
       "monster_id": 18108041,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40242
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "heroic",
       "monster_id": 18108041,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40232
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "红磨坊",
+      "difficulty": "torment",
+      "monster_id": 18108041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40243
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "红磨坊",
+      "difficulty": "inferno",
+      "monster_id": 18108041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40243
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "红磨坊",
+      "difficulty": "heroic",
+      "monster_id": 18108041,
+      "quest_id": 4023,
+      "plan_ids": [
+        40233
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "torment",
+      "monster_id": 18108041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "inferno",
+      "monster_id": 18108041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "heroic",
+      "monster_id": 18108041,
+      "quest_id": 4023,
+      "plan_ids": [
+        40234
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -8478,96 +8694,72 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "红磨坊",
       "difficulty": "torment",
       "monster_id": 18109031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40243
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "红磨坊",
       "difficulty": "inferno",
       "monster_id": 18109031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40243
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "红磨坊",
       "difficulty": "heroic",
       "monster_id": 18109031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40233
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "凯旋门",
       "difficulty": "torment",
       "monster_id": 18110031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40244
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "凯旋门",
       "difficulty": "inferno",
       "monster_id": 18110031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40244
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "凯旋门",
       "difficulty": "heroic",
       "monster_id": 18110031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40234
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -9844,15 +10036,11 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "死亡骑士",
       "difficulty": "torment",
       "monster_id": 18117031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
         40245
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -9860,15 +10048,11 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "死亡骑士",
       "difficulty": "inferno",
       "monster_id": 18117031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
         40245
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -9876,15 +10060,11 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "死亡骑士",
       "difficulty": "heroic",
       "monster_id": 18117031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
         40235
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -10252,68 +10432,48 @@
     {
       "kind": "missing-health",
       "map": "樱之城",
-      "area": "区域待核实",
+      "area": "洞穴",
       "difficulty": "overlimit",
       "monster_id": 18122031,
       "quest_id": 4047,
       "plan_ids": [
-        40471,
-        40472,
-        40473,
-        40474,
-        40475,
-        40476
+        40474
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "樱之城",
-      "area": "区域待核实",
+      "area": "洞穴",
       "difficulty": "torment",
       "monster_id": 18122031,
       "quest_id": 4044,
       "plan_ids": [
-        40441,
-        40442,
-        40443,
-        40444,
-        40445,
-        40446
+        40444
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "樱之城",
-      "area": "区域待核实",
+      "area": "洞穴",
       "difficulty": "inferno",
       "monster_id": 18122031,
       "quest_id": 4044,
       "plan_ids": [
-        40441,
-        40442,
-        40443,
-        40444,
-        40445,
-        40446
+        40444
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "樱之城",
-      "area": "区域待核实",
+      "area": "洞穴",
       "difficulty": "heroic",
       "monster_id": 18122031,
       "quest_id": 4043,
       "plan_ids": [
-        40431,
-        40432,
-        40433,
-        40434,
-        40435,
-        40436
+        40434
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -10500,48 +10660,72 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "torment",
       "monster_id": 18124041,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40242
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "inferno",
       "monster_id": 18124041,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40242
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "heroic",
       "monster_id": 18124041,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40232
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "torment",
+      "monster_id": 18124041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "inferno",
+      "monster_id": 18124041,
+      "quest_id": 4024,
+      "plan_ids": [
+        40244
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "黑暗复活节",
+      "area": "凯旋门",
+      "difficulty": "heroic",
+      "monster_id": 18124041,
+      "quest_id": 4023,
+      "plan_ids": [
+        40234
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -11206,33 +11390,83 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "torment",
       "monster_id": 18143031,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40542
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "inferno",
       "monster_id": 18143031,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
+        40542
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室A",
+      "difficulty": "heroic",
+      "monster_id": 18143031,
+      "quest_id": 4053,
+      "plan_ids": [
+        40532
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "torment",
+      "monster_id": 18143031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "inferno",
+      "monster_id": 18143031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "heroic",
+      "monster_id": 18143031,
+      "quest_id": 4053,
+      "plan_ids": [
+        40533
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "torment",
+      "monster_id": 18143031,
+      "quest_id": 4054,
+      "plan_ids": [
         40549
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -11240,16 +11474,23 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室",
+      "difficulty": "inferno",
+      "monster_id": 18143031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
       "difficulty": "heroic",
       "monster_id": 18143031,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
         40539
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -11257,102 +11498,108 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "torment",
       "monster_id": 18146041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40541
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "inferno",
       "monster_id": 18146041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40541
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "heroic",
       "monster_id": 18146041,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40531
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室B",
+      "difficulty": "torment",
+      "monster_id": 18146041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "inferno",
+      "monster_id": 18146041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "heroic",
+      "monster_id": 18146041,
+      "quest_id": 4053,
+      "plan_ids": [
+        40533
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "北欧森林",
       "difficulty": "torment",
       "monster_id": 18148041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "inferno",
       "monster_id": 18148041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "heroic",
       "monster_id": 18148041,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40534
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -11503,152 +11750,179 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "torment",
       "monster_id": 18150011,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "inferno",
       "monster_id": 18150011,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "heroic",
       "monster_id": 18150011,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40534
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "英灵殿",
+      "difficulty": "torment",
+      "monster_id": 18150011,
+      "quest_id": 4054,
+      "plan_ids": [
+        40545
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "英灵殿",
+      "difficulty": "inferno",
+      "monster_id": 18150011,
+      "quest_id": 4054,
+      "plan_ids": [
+        40545
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "英灵殿",
+      "difficulty": "heroic",
+      "monster_id": 18150011,
+      "quest_id": 4053,
+      "plan_ids": [
+        40535
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "英灵殿",
       "difficulty": "torment",
       "monster_id": 18151011,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40545
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "英灵殿",
       "difficulty": "inferno",
       "monster_id": 18151011,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40545
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "英灵殿",
       "difficulty": "heroic",
       "monster_id": 18151011,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40535
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "torment",
       "monster_id": 18151041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40541
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "inferno",
       "monster_id": 18151041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40541
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "heroic",
       "monster_id": 18151041,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
+        40531
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "torment",
+      "monster_id": 18151041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "inferno",
+      "monster_id": 18151041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "heroic",
+      "monster_id": 18151041,
+      "quest_id": 4053,
+      "plan_ids": [
         40539
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -11656,101 +11930,179 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "torment",
       "monster_id": 18152031,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40541
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "inferno",
       "monster_id": 18152031,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40541
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧城市",
       "difficulty": "heroic",
       "monster_id": 18152031,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40531
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
+      "difficulty": "torment",
+      "monster_id": 18152031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40544
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "北欧森林",
+      "difficulty": "inferno",
+      "monster_id": 18152031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40544
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "北欧森林",
+      "difficulty": "heroic",
+      "monster_id": 18152031,
+      "quest_id": 4053,
+      "plan_ids": [
+        40534
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室A",
       "difficulty": "torment",
       "monster_id": 18153031,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40542
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "inferno",
       "monster_id": 18153031,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40542
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "heroic",
       "monster_id": 18153031,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
+        40532
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "torment",
+      "monster_id": 18153031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "inferno",
+      "monster_id": 18153031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "heroic",
+      "monster_id": 18153031,
+      "quest_id": 4053,
+      "plan_ids": [
+        40533
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "torment",
+      "monster_id": 18153031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "inferno",
+      "monster_id": 18153031,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "heroic",
+      "monster_id": 18153031,
+      "quest_id": 4053,
+      "plan_ids": [
         40539
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -11758,50 +12110,107 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "torment",
       "monster_id": 18154041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40542
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "inferno",
       "monster_id": 18154041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40542
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "地下实验室A",
       "difficulty": "heroic",
       "monster_id": 18154041,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
+        40532
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "torment",
+      "monster_id": 18154041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "inferno",
+      "monster_id": 18154041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40543
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室B",
+      "difficulty": "heroic",
+      "monster_id": 18154041,
+      "quest_id": 4053,
+      "plan_ids": [
+        40533
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "torment",
+      "monster_id": 18154041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "inferno",
+      "monster_id": 18154041,
+      "quest_id": 4054,
+      "plan_ids": [
+        40549
+      ],
+      "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
+    },
+    {
+      "kind": "missing-health",
+      "map": "冰点源起",
+      "area": "地下实验室",
+      "difficulty": "heroic",
+      "monster_id": 18154041,
+      "quest_id": 4053,
+      "plan_ids": [
         40539
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
@@ -12457,51 +12866,36 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "torment",
       "monster_id": 18160041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "inferno",
       "monster_id": 18160041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "heroic",
       "monster_id": 18160041,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40534
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -12724,51 +13118,36 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "torment",
       "monster_id": 18161041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "inferno",
       "monster_id": 18161041,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40544
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "北欧森林",
       "difficulty": "heroic",
       "monster_id": 18161041,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40534
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -13207,48 +13586,36 @@
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "torment",
       "monster_id": 18163031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40242
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "inferno",
       "monster_id": 18163031,
       "quest_id": 4024,
       "plan_ids": [
-        40241,
-        40242,
-        40243,
-        40244,
-        40245
+        40242
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "黑暗复活节",
-      "area": "区域待核实",
+      "area": "巴黎2区",
       "difficulty": "heroic",
       "monster_id": 18163031,
       "quest_id": 4023,
       "plan_ids": [
-        40231,
-        40232,
-        40233,
-        40234,
-        40235
+        40232
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -13903,64 +14270,48 @@
     {
       "kind": "missing-health",
       "map": "昆仑神宫",
-      "area": "区域待核实",
+      "area": "九层妖塔",
       "difficulty": "overlimit",
       "monster_id": 18166031,
       "quest_id": 4077,
       "plan_ids": [
-        40771,
-        40772,
-        40773,
-        40774,
-        40745
+        40772
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "昆仑神宫",
-      "area": "区域待核实",
+      "area": "九层妖塔",
       "difficulty": "torment",
       "monster_id": 18166031,
       "quest_id": 4074,
       "plan_ids": [
-        40741,
-        40742,
-        40743,
-        40744,
-        40745
+        40742
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "昆仑神宫",
-      "area": "区域待核实",
+      "area": "九层妖塔",
       "difficulty": "inferno",
       "monster_id": 18166031,
       "quest_id": 4074,
       "plan_ids": [
-        40741,
-        40742,
-        40743,
-        40744,
-        40745
+        40742
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "昆仑神宫",
-      "area": "区域待核实",
+      "area": "九层妖塔",
       "difficulty": "heroic",
       "monster_id": 18166031,
       "quest_id": 4073,
       "plan_ids": [
-        40731,
-        40732,
-        40733,
-        40734,
-        40735
+        40732
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -14733,51 +15084,36 @@
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "英灵殿",
       "difficulty": "torment",
       "monster_id": 18259051,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40545
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "英灵殿",
       "difficulty": "inferno",
       "monster_id": 18259051,
       "quest_id": 4054,
       "plan_ids": [
-        40541,
-        40542,
-        40543,
-        40544,
-        40545,
-        40549
+        40545
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
     {
       "kind": "missing-health",
       "map": "冰点源起",
-      "area": "区域待核实",
+      "area": "英灵殿",
       "difficulty": "heroic",
       "monster_id": 18259051,
       "quest_id": 4053,
       "plan_ids": [
-        40531,
-        40532,
-        40533,
-        40534,
-        40535,
-        40539
+        40535
       ],
       "reason": "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1"
     },
@@ -26479,8 +26815,13 @@
         },
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "凯旋门",
+          "source": "L02_DarkEaster/Quest/Level/Triumph/Quest_4_Triumph_DarkEaster_NightmarePlus → Common-RM/RMAggressDog → NPCAttributeID 18101031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "死亡骑士",
+          "source": "L02_DarkEaster/Quest/Level/DeathKnight/Quest_DeathKnight_DarkEaster_Hard → Common-RM/RMAggressDog → NPCAttributeID 18101031；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "大都会x灵笼",
@@ -26703,8 +27044,18 @@
         },
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "巴黎1区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_1/Quest_1_Paris1_DarkEaster_NightmarePlus → Common-RM/RMFatBoy → NPCAttributeID 18103041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "巴黎2区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_2/Quest_2_Paris2_DarkEaster_NightmarePlus → Common-RM/RMFatBoy → NPCAttributeID 18103041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "凯旋门",
+          "source": "L02_DarkEaster/Quest/Level/Triumph/Quest_4_Triumph_DarkEaster_NightmarePlus → Common-RM/RMFatBoy → NPCAttributeID 18103041；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "大都会x灵笼",
@@ -26830,8 +27181,23 @@
         },
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "巴黎1区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_1/Quest_1_Paris1_DarkEaster_NightmarePlus → Common-RM/RMZombie → NPCAttributeID 18104031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "巴黎2区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_2/Quest_2_Paris2_DarkEaster_NightmarePlus → Common-RM/RMZombie → NPCAttributeID 18104031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "红磨坊",
+          "source": "L02_DarkEaster/Quest/Level/MoulinRouge/Quest_3_MoulinRouge_DarkEaster_NightmarePlus → Common-RM/RMZombie → NPCAttributeID 18104031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "凯旋门",
+          "source": "L02_DarkEaster/Quest/Level/Triumph/Quest_4_Triumph_DarkEaster_NightmarePlus → Common-RM/RMZombie → NPCAttributeID 18104031；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "大都会x灵笼",
@@ -26971,8 +27337,8 @@
         },
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "巴黎1区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_1/Quest_1_Paris1_DarkEaster_NightmarePlus → Common-RM/RMPoison → NPCAttributeID 18105031；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "大都会x灵笼",
@@ -27078,8 +27444,8 @@
       "appearances": [
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "红磨坊",
+          "source": "L02_DarkEaster/Quest/Level/MoulinRouge/Quest_3_MoulinRouge_DarkEaster_NightmarePlus → Common-RM/RMBunny → NPCAttributeID 18106031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -27234,8 +27600,18 @@
         },
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "巴黎2区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_2/Quest_2_Paris2_DarkEaster_NightmarePlus → Common-RM/RMChaser → NPCAttributeID 18108041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "红磨坊",
+          "source": "L02_DarkEaster/Quest/Level/MoulinRouge/Quest_3_MoulinRouge_DarkEaster_NightmarePlus → Common-RM/RMChaser → NPCAttributeID 18108041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "凯旋门",
+          "source": "L02_DarkEaster/Quest/Level/Triumph/Quest_4_Triumph_DarkEaster_NightmarePlus → Common-RM/RMChaser → NPCAttributeID 18108041；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "大都会x灵笼",
@@ -27318,8 +27694,8 @@
       "appearances": [
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "红磨坊",
+          "source": "L02_DarkEaster/Quest/Level/MoulinRouge/Quest_3_MoulinRouge_DarkEaster_NightmarePlus → Common-RM/RMSuicideSpiderSpline → NPCAttributeID 18109031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -27332,8 +27708,8 @@
       "appearances": [
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "凯旋门",
+          "source": "L02_DarkEaster/Quest/Level/Triumph/Quest_4_Triumph_DarkEaster_NightmarePlus → Common-RM/RMMozzieLand → NPCAttributeID 18110031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -28121,8 +28497,8 @@
       "appearances": [
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "死亡骑士",
+          "source": "L02_DarkEaster/Quest/Level/DeathKnight/Quest_DeathKnight_DarkEaster_Hard → Common-RM/RMDeathScythe → NPCAttributeID 18117031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -28940,8 +29316,8 @@
       "appearances": [
         {
           "map": "樱之城",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "洞穴",
+          "source": "L03_SakuraCity/Quest/Level/C2/Quest_Cave_SakuraCity_Normal → Common-RM/RMMiner → NPCAttributeID 18122031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -29034,8 +29410,13 @@
       "appearances": [
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "巴黎2区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_2/Quest_2_Paris2_DarkEaster_NightmarePlus → Common-RM/RMBigArm → NPCAttributeID 18124041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "黑暗复活节",
+          "area": "凯旋门",
+          "source": "L02_DarkEaster/Quest/Level/Triumph/Quest_4_Triumph_DarkEaster_NightmarePlus → Common-RM/RMBigArm → NPCAttributeID 18124041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30201,8 +30582,18 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "地下实验室A",
+          "source": "LM01_Iceland/Quest/Area_B1/Level/Quest_Iceland_Area_B1 → Common-RM/RMNepalZombieLab → NPCAttributeID 18143031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室B",
+          "source": "LM01_Iceland/Quest/Area_B2/Level/Quest_Iceland_Area_B2 → Common-RM/RMNepalZombieLab → NPCAttributeID 18143031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室",
+          "source": "LM01_Iceland/Quest/Area_B/Level/Quest_Iceland_Area_B → Common-RM/RMNepalZombieLab → NPCAttributeID 18143031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30215,8 +30606,13 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧城市",
+          "source": "LM01_Iceland/Quest/Area_A/Level/Quest_Iceland_Area_A → Common-RM/RMStickPolice → NPCAttributeID 18146041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室B",
+          "source": "LM01_Iceland/Quest/Area_B2/Level/Quest_Iceland_Area_B2 → Common-RM/RMStickPolice → NPCAttributeID 18146041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30229,8 +30625,8 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧森林",
+          "source": "LM01_Iceland/Quest/Area_C/Level/Quest_Iceland_Area_C → Common-RM/RMIceWolf → NPCAttributeID 18148041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30309,8 +30705,13 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧森林",
+          "source": "LM01_Iceland/Quest/Area_C/Level/Quest_Iceland_Area_C → Common-RM/VikingZombie_Man → NPCAttributeID 18150011；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "英灵殿",
+          "source": "LM01_Iceland/Quest/Area_D/Level/Quest_Iceland_Area_D → Common-RM/VikingZombie_Man → NPCAttributeID 18150011；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30323,8 +30724,8 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "英灵殿",
+          "source": "LM01_Iceland/Quest/Area_D/Level/Quest_Iceland_Area_D → Common-RM/VikingZombie_Woman → NPCAttributeID 18151011；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30337,8 +30738,13 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧城市",
+          "source": "LM01_Iceland/Quest/Area_A/Level/Quest_Iceland_Area_A → Common-RM/RMPoisonGas → NPCAttributeID 18151041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室",
+          "source": "LM01_Iceland/Quest/Area_B/Level/Quest_Iceland_Area_B → Common-RM/RMPoisonGas → NPCAttributeID 18151041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30351,8 +30757,13 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧城市",
+          "source": "LM01_Iceland/Quest/Area_A/Level/Quest_Iceland_Area_A → Common-MUT/MUT_Spitter_City → NPCAttributeID 18152031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "北欧森林",
+          "source": "LM01_Iceland/Quest/Area_C/Level/Quest_Iceland_Area_C → Common-MUT/MUT_Spitter_City → NPCAttributeID 18152031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30365,8 +30776,18 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "地下实验室A",
+          "source": "LM01_Iceland/Quest/Area_B1/Level/Quest_Iceland_Area_B1 → Common-MUT/MUT_Spitter_Lab → NPCAttributeID 18153031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室B",
+          "source": "LM01_Iceland/Quest/Area_B2/Level/Quest_Iceland_Area_B2 → Common-MUT/MUT_Spitter_Lab → NPCAttributeID 18153031；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室",
+          "source": "LM01_Iceland/Quest/Area_B/Level/Quest_Iceland_Area_B → Common-MUT/MUT_Spitter_Lab → NPCAttributeID 18153031；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30379,8 +30800,18 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "地下实验室A",
+          "source": "LM01_Iceland/Quest/Area_B1/Level/Quest_Iceland_Area_B1 → Common-MUT/MUT_FatZombie_Lab → NPCAttributeID 18154041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室B",
+          "source": "LM01_Iceland/Quest/Area_B2/Level/Quest_Iceland_Area_B2 → Common-MUT/MUT_FatZombie_Lab → NPCAttributeID 18154041；仅确认区域预设，具体难度与波次待核实"
+        },
+        {
+          "map": "冰点源起",
+          "area": "地下实验室",
+          "source": "LM01_Iceland/Quest/Area_B/Level/Quest_Iceland_Area_B → Common-MUT/MUT_FatZombie_Lab → NPCAttributeID 18154041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30855,8 +31286,8 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧森林",
+          "source": "LM01_Iceland/Quest/Area_C/Level/Quest_Iceland_Area_C → Common-CPN/CPN_WeakFrostGiant_Fire_New → NPCAttributeID 18160041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -30963,8 +31394,8 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "北欧森林",
+          "source": "LM01_Iceland/Quest/Area_C/Level/Quest_Iceland_Area_C → Common-CPN/CPN_WeakFrostGiant_Ice_New → NPCAttributeID 18161041；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
@@ -31119,8 +31550,8 @@
         },
         {
           "map": "黑暗复活节",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "巴黎2区",
+          "source": "L02_DarkEaster/Quest/Level/Paris_2/Quest_2_Paris2_DarkEaster_NightmarePlus → Common-RM/RMZombie_Worker → NPCAttributeID 18163031；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "大都会x灵笼",
@@ -31442,8 +31873,8 @@
       "appearances": [
         {
           "map": "昆仑神宫",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "九层妖塔",
+          "source": "LM02_KunLun/Quest/ZoneB1_Tower/Level/Quest_ZoneB1_Tower → Common-RM/RMBoomBugJC_Wall → NPCAttributeID 18166031；仅确认区域预设，具体难度与波次待核实"
         },
         {
           "map": "精绝古城",
@@ -34880,8 +35311,8 @@
       "appearances": [
         {
           "map": "冰点源起",
-          "area": "区域待核实",
-          "source": "DungeonMonsterTipsTable 入口提示，仅证明地图归属"
+          "area": "英灵殿",
+          "source": "LM01_Iceland/Quest/Area_D/Level/Quest_Iceland_Area_D → Common-MUT/MUTShaman → NPCAttributeID 18259051；仅确认区域预设，具体难度与波次待核实"
         }
       ],
       "records": []
