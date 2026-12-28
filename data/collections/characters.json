@@ -1,0 +1,460 @@
+[
+  {
+    "id": "10001000021",
+    "name": "金战云",
+    "rarity": "稀有",
+    "image": "/webp/collections/characters/10001000021.webp",
+    "access": [
+      "默认获得"
+    ],
+    "description": "蓝色护目镜搭配深色短袖作战服，双臂配有护甲。",
+    "character": "金战云",
+    "original": true,
+    "story": "金战云曾是当时第三特遣队唯一的幸存者，也是联盟已知的第一位逆行者。作为守卫者阵营的首席指挥官，一直寻找着拯救世界的契机。",
+    "tags": []
+  },
+  {
+    "id": "10001000034",
+    "name": "金战云·无尽雷霆",
+    "rarity": "超凡",
+    "image": "/webp/collections/characters/10001000034.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗跃迁招募凭证，获取金战云·无尽雷霆"
+    ],
+    "description": "深蓝重甲覆盖全身，胸甲和拳甲间闪着蓝色电光。",
+    "character": "金战云",
+    "original": false,
+    "story": "那原本切矿石的刀刃，竟能劈开最坚硬的机甲钢铁。就凭这股狠劲，金战云单枪匹马撕开包围圈，带着小队完成任务，“无尽雷霆” 的名号也从此传遍战场。",
+    "tags": []
+  },
+  {
+    "id": "10002000026",
+    "name": "贝拉",
+    "rarity": "稀有",
+    "image": "/webp/collections/characters/10002000026.webp",
+    "access": [
+      "在【GP商店】购买获得"
+    ],
+    "description": "银白短发，身穿黑色短上衣和长裤，手持黄绿色消音手枪。",
+    "character": "贝拉",
+    "original": true,
+    "story": "贝拉曾是意大利体坛著名射击运动员，人称“威尼斯回旋曲”。在一次比赛中意外失忆，现成为最顶尖的狙击手。",
+    "tags": []
+  },
+  {
+    "id": "10002000029",
+    "name": "贝拉·暗夜回旋曲",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000029.webp",
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "浅紫短发配耳麦，身穿高领短裙和长手套。",
+    "character": "贝拉",
+    "original": false,
+    "story": "无论是在聚光灯还是在暗处，重获新生的贝拉以美丽与智慧守护城市和平，奏响属于自己的“暗夜回旋曲”。",
+    "tags": []
+  },
+  {
+    "id": "10002000008",
+    "name": "安琪儿·血色蔷薇",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000008.webp",
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "红色短发上斜戴小帽，黑色披肩两侧系着红缎带。",
+    "character": "安琪儿",
+    "original": true,
+    "story": "联盟代号“血色蔷薇”，曾于九年前脱离联盟组织进行秘密任务。回归后，成为了联盟时空指挥部的情报官，目前在各个战场活跃着。",
+    "tags": []
+  },
+  {
+    "id": "10002000053",
+    "name": "安琪儿·永恒之火",
+    "rarity": "超凡",
+    "image": "/webp/collections/characters/10002000053.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗唤醒密钥，获取安琪儿·永恒之火"
+    ],
+    "description": "黑色双马尾，身着白色战甲，长刀与发梢泛着橙红火光。",
+    "character": "安琪儿",
+    "original": false,
+    "story": "她是炽烈不灭的火焰，是与你携手走向曙光的最佳战友，也是你最坚实的后盾。",
+    "tags": [
+      "战双联动"
+    ]
+  },
+  {
+    "id": "10001000025",
+    "name": "Jason",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000025.webp",
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "银黑色贴身战甲，肩部与手臂覆有分层甲片。",
+    "character": "Jason",
+    "original": true,
+    "story": "以歌手掩盖特工的身份，通过发布歌曲来传递情报。但在他的演唱会上，似乎传递更多的是“财运”，也许你可以带张彩票再去。",
+    "tags": []
+  },
+  {
+    "id": "10002000027",
+    "name": "缇娜·黑暗天使",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000027.webp",
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "亮粉色短发，黑色战斗服的肩甲和臂甲也以粉色点缀。",
+    "character": "缇娜",
+    "original": true,
+    "story": "逆光小队女指挥官，曾在僵尸战争中失去了所有亲人。她发誓要用绝对武力彻底消灭康普尼，不惜一切代价。",
+    "tags": []
+  },
+  {
+    "id": "10002000028",
+    "name": "茉莉·心动序曲",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000028.webp",
+    "access": [
+      "【7天登录】签到获得"
+    ],
+    "description": "金色短发，银灰短外套内搭绿色背心，腰间挂着小饰物。",
+    "character": "茉莉",
+    "original": true,
+    "story": "曾是校园歌手的茉莉，现在决定踏上属于自己的战场。",
+    "tags": []
+  },
+  {
+    "id": "10002000054",
+    "name": "茉莉·心音回响",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000054.webp",
+    "access": [
+      "参与活动获得",
+      "参与七实赠礼活动可免费领取茉莉·心音回响"
+    ],
+    "description": "银灰长发束成高马尾，白金装甲中央嵌着紫色圆环。",
+    "character": "茉莉",
+    "original": false,
+    "story": "因人类的爱而诞生的完美守护者，也会用尽全力，将这份爱意回馈给人类。",
+    "tags": [
+      "战双联动"
+    ]
+  },
+  {
+    "id": "10001000030",
+    "name": "万飞·时序特警",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000030.webp",
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "黑色战术服外覆灰白胸甲，腰间佩有装备包。",
+    "character": "万飞",
+    "original": true,
+    "story": "隶属于国际安全局的高级探员万飞，决定重返前线，寻找自己的亲兄弟。",
+    "tags": []
+  },
+  {
+    "id": "10001000031",
+    "name": "万阳·悖论囚徒",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000031.webp",
+    "access": [
+      "网吧环境下可使用"
+    ],
+    "description": "白色无袖上衣带有红色竖纹，手臂与腰间系着黑色束带。",
+    "character": "万阳",
+    "original": true,
+    "story": "从来没人见过万阳的家人，他效忠的势力成谜。他来到前线，是为了什么？",
+    "tags": []
+  },
+  {
+    "id": "10001000032",
+    "name": "柏翼·一线生机",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000032.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗穿梭招募凭证，获取柏翼·一线生机"
+    ],
+    "description": "银发配白色高领背心，黑色机械臂上方悬着一只机械蝶。",
+    "character": "柏翼",
+    "original": true,
+    "story": "以数据为刃，以算法为盾，在绝境中精准开辟‘一线生机’的技术专家。",
+    "tags": []
+  },
+  {
+    "id": "10001000038",
+    "name": "部哥·叛律频道",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000038.webp",
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "红色镜片配白色耳机，身穿无袖短外套，腰侧垂着金链。",
+    "character": "部哥",
+    "original": true,
+    "story": "战前非常受欢迎的电台DJ和说唱乐手，特立独行的叛逆风格在年轻人中深具影响力。",
+    "tags": []
+  },
+  {
+    "id": "10002000039",
+    "name": "黑寡妇·战术迷彩",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000039.webp",
+    "access": [
+      "达成【S1赛季收集】要求可获得"
+    ],
+    "description": "头戴贝雷帽和护目镜，身穿绿色作战服，肩扛重型武器。",
+    "character": "黑寡妇",
+    "original": true,
+    "story": "她身着紧身迷彩服，金色短发像风一般犀利。训人时眼神淬着火，学员动作稍错，要么被她精准点出问题，要么被她一记格斗术撂倒；训练场里，她只有一条规矩：“达标为止，别找借口”。",
+    "tags": []
+  },
+  {
+    "id": "10002000041",
+    "name": "雪莉杨",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000041.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗穿梭招募凭证，获取雪莉杨"
+    ],
+    "description": "长发束成高马尾，白衬衫外系着黑色背带，手中握着匕首。",
+    "character": "雪莉杨",
+    "original": true,
+    "story": "某知名地理杂志的摄影师，冷静果断、身手敏捷，为破解血脉诅咒踏入古墓，以理性直面未知。",
+    "tags": [
+      "鬼吹灯联动"
+    ]
+  },
+  {
+    "id": "10001000042",
+    "name": "胡八一",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000042.webp",
+    "access": [
+      "挑战【昆仑神宫】英雄及以上难度概率掉落"
+    ],
+    "description": "棕色皮夹克内搭绿色连帽衫，护目镜挂在颈间。",
+    "character": "胡八一",
+    "original": true,
+    "story": "祖上是大名鼎鼎的摸金校尉，胆大心细，通晓寻龙点穴之术，但心中一直暗藏着对战争中牺牲战友的哀伤。",
+    "tags": [
+      "鬼吹灯联动"
+    ]
+  },
+  {
+    "id": "10001000043",
+    "name": "云飞",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000043.webp",
+    "access": [
+      "达成【S2赛季收集】要求可获得"
+    ],
+    "description": "深色作战服配厚重肩甲，双手持蓝色枪械，俯身前进。",
+    "character": "云飞",
+    "original": true,
+    "story": "东联大队“黑色近卫军”的优秀士官，李兆龙最有力的竞争对手。",
+    "tags": []
+  },
+  {
+    "id": "10002000044",
+    "name": "精绝女王",
+    "rarity": "至臻",
+    "image": "/webp/collections/characters/10002000044.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗蛇纹密券，或使用黑石契印获取精绝女王"
+    ],
+    "description": "手持镶有紫色宝珠的权杖，紫金长蛇从身后探出。",
+    "character": "精绝女王",
+    "original": true,
+    "story": "精绝国女王，美貌倾城，但又诡异神秘。精绝古城的消失与她有着千丝万缕的关系，找到她，也许真相才会大白。",
+    "tags": [
+      "鬼吹灯联动"
+    ]
+  },
+  {
+    "id": "10002010044",
+    "name": "精绝女王（遮脸）",
+    "rarity": "至臻",
+    "image": "/webp/collections/characters/10002010044.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗蛇纹密券，或使用黑石契印获取精绝女王"
+    ],
+    "description": "兜帽下的金色面饰遮住双眼，身后两条巨蛇盘绕在石座旁。",
+    "character": "精绝女王",
+    "original": false,
+    "story": "精绝国女王，美貌倾城，但又诡异神秘。精绝古城的消失与她有着千丝万缕的关系，找到她，也许真相才会大白。",
+    "tags": [
+      "鬼吹灯联动"
+    ]
+  },
+  {
+    "id": "10002000045",
+    "name": "悦·无垢之春",
+    "rarity": "超凡",
+    "image": "/webp/collections/characters/10002000045.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗跃迁招募凭证，获取悦·无垢之春"
+    ],
+    "description": "粉色长发搭配白色短礼服，腰间系着红色束带，双手握剑。",
+    "character": "悦",
+    "original": true,
+    "story": "站在末日与黎明的分界线上，悦换上了象征“新生”的礼服，对她来说，这也是她与逆行者，共同走向新生活的起始。",
+    "tags": []
+  },
+  {
+    "id": "10002000055",
+    "name": "悦·无垢之誓",
+    "rarity": "超凡",
+    "image": "/webp/collections/characters/10002000055.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗唤醒密钥，获取悦·无垢之誓"
+    ],
+    "description": "浅金长发上戴着银色冠饰，白色礼服的裙摆层叠垂落。",
+    "character": "悦",
+    "original": false,
+    "story": "在命运的舞台上，她在等待——等待有人能看清她隐藏的挣扎。直至你到来，抚平所有恐惧，接过那颗灼热、真挚的心。",
+    "tags": [
+      "战双联动"
+    ]
+  },
+  {
+    "id": "10002000046",
+    "name": "安吉拉·晚宴特工",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000046.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗穿梭招募凭证，获取安吉拉·晚宴特工"
+    ],
+    "description": "黑色露背礼服配长手套，鬓边别着银色花饰，手持一杯红酒。",
+    "character": "安吉拉",
+    "original": true,
+    "story": "性感火辣的美艳女杀手，曾是米兰时装界的知名模特，被称为“西西里毒蝎”。",
+    "tags": []
+  },
+  {
+    "id": "10001000048",
+    "name": "幽魂骑士",
+    "rarity": "至臻",
+    "image": "/webp/collections/characters/10001000048.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗幽魂密券，或使用幽魂共鸣印获取幽魂骑士"
+    ],
+    "description": "长发披肩，黑色铠甲和巨镰上燃着幽绿色火焰。",
+    "character": "幽魂骑士",
+    "original": true,
+    "story": "曾经的诺曼底公爵，遭君主毒杀，长眠八百年后被康普尼的病毒唤醒，败于逆行者后被联盟收容，并恢复了神智。消失数十年后，以幽魂骑士之姿穿越时空，为向康普尼复仇而战。",
+    "tags": []
+  },
+  {
+    "id": "10001010048",
+    "name": "幽魂骑士（戴头盔）",
+    "rarity": "至臻",
+    "image": "/webp/collections/characters/10001010048.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗幽魂密券，或使用幽魂共鸣印获取幽魂骑士"
+    ],
+    "description": "戴双角头盔，手持长镰，骑着眼中泛着绿光的黑马。",
+    "character": "幽魂骑士",
+    "original": false,
+    "story": "曾经的诺曼底公爵，遭君主毒杀，长眠八百年后被康普尼的病毒唤醒，败于逆行者后被联盟收容，并恢复了神智。消失数十年后，以幽魂骑士之姿穿越时空，为向康普尼复仇而战。",
+    "tags": []
+  },
+  {
+    "id": "10002000050",
+    "name": "莉莉丝",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000050.webp",
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "红色短发，棕色短夹克内搭绿色背心，手中横握短刀。",
+    "character": "莉莉丝",
+    "original": true,
+    "story": "无数次将潘多拉从毁灭之际拯救出来的超级大英雄，莉莉丝。",
+    "tags": [
+      "无主之地联动",
+      "风格"
+    ]
+  },
+  {
+    "id": "10001000051",
+    "name": "克里格",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000051.webp",
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "金属面具遮住整张脸，胸前交叉绑着皮带，下身穿橙色长裤。",
+    "character": "克里格",
+    "original": true,
+    "story": "你不确定他在想什么，因为他根本不清楚自己在想什么！",
+    "tags": [
+      "无主之地联动",
+      "风格"
+    ]
+  },
+  {
+    "id": "10001000052",
+    "name": "帅杰克",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10001000052.webp",
+    "access": [
+      "挑战【销金之城】英雄以及以上难度概率掉落"
+    ],
+    "description": "深色长外套内搭棕色马甲，指间夹着纸牌，身侧飘着钞票。",
+    "character": "帅杰克",
+    "original": true,
+    "story": "从低级的程序员到亥伯龙的CEO，最后到统治潘多拉的独裁者，底层可以有梦想，你也可以有。",
+    "tags": [
+      "无主之地联动",
+      "风格"
+    ]
+  },
+  {
+    "id": "10002000057",
+    "name": "T0·白月魁",
+    "rarity": "超凡",
+    "image": "/webp/collections/characters/10002000057.webp",
+    "access": [
+      "在【商城】购买获得",
+      "消耗灵笼通令，获取T0·白月魁"
+    ],
+    "description": "银白短发，肩披带毛领的长斗篷，单手横举长刀。",
+    "character": "白月魁",
+    "original": true,
+    "story": "她是旧世界的天才脑科学家，因注射了“天使”药剂和“奇迹K”药剂而获得了超越人类极限的能力和寿命。在末日之后，她带领觉行者坚守地面，寻找根除玛娜生态的方法。",
+    "tags": [
+      "灵笼联动"
+    ]
+  },
+  {
+    "id": "10002000061",
+    "name": "艾玛",
+    "rarity": "传说",
+    "image": "/webp/collections/characters/10002000061.webp",
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "白色机械装甲覆盖全身，头盔正面是一整块蓝色面罩。",
+    "character": "艾玛",
+    "original": true,
+    "story": "作为禁魔岛研究所的人机共生实验体，艾玛通过斯格明石能量改造成为战斗机器，一场事故后，与萨沙的生命深度绑定。",
+    "tags": []
+  }
+]
