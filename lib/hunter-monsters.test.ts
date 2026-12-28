@@ -7,6 +7,8 @@ import { summarizeMonsterHealth, type MonsterAppearance } from "./hunter-monster
 import evidence from "../data/enemies/lc/monsters/evidence.json";
 import type { BossDifficulty } from "../types";
 import layout from "../data/enemies/lc/monsters/map-layout.json";
+import history from "../data/enemies/lc/monsters/historical-health.json";
+import { LC_MAPS } from "./lc-maps";
 
 type HealthRecord = (typeof evidence.monsters)[number]["records"][number];
 
@@ -36,8 +38,9 @@ test("发布血量匹配已审核证据，怪物身份和区域不能重复", ()
         const record: HealthRecord | undefined = source.records.find(r => r.map === row.map && r.difficulty === difficulty && r.area === row.area);
         assert.ok(record, `${monster.title}/${row.area}/${difficulty} 缺证据`);
         assert.equal(row.source_plans[difficulty], record.plan_id);
-        assert.ok(source.base_health !== null);
-        assert.equal(health, Math.round(source.base_health * record.plan_health * record.max_health));
+        const base: number | null = record.base_health ?? source.base_health;
+        assert.ok(base !== null);
+        assert.equal(health, Math.round(base * record.plan_health * record.max_health));
         checked++;
       }
     }
@@ -78,12 +81,16 @@ test("地图提示与脚本确认的怪物不会因缺少血量计划而漏收",
   assert.equal(summarizeMonsterHealth(metropolis, "overlimit").label, "待核实");
 });
 
-test("九图审核覆盖保持完整，同一身份跨地图复用且不借用别图血量", () => {
+test("十二张地图全覆盖，同一身份跨地图复用且不借用别图血量", () => {
   const monsters = getHunterMonsters();
-  assert.equal(monsters.length, 144);
-  assert.equal(evidence.monsters.reduce((n, m) => n + m.records.length, 0), 874);
+  assert.equal(monsters.length, 201);
+  assert.equal(evidence.monsters.reduce((n, m) => n + m.records.length, 0), 1642);
+  for (const id of [14306051, 14503051]) {
+    assert.equal(monsters.find(row => row.monster_id === id)?.kind, "elite");
+    assert.equal(evidence.monsters.find(row => row.monster_id === id)?.monster_type, 6);
+  }
   assert.deepEqual(new Set(monsters.flatMap(m => m.appearances.map(r => r.map))), new Set(layout.map(row => row.map)));
-  assert.equal(new Set(layout.map(row => row.map)).size, 9);
+  assert.deepEqual(new Set(layout.map(row => row.map)), new Set(LC_MAPS.map(row => row.name)));
   const bomber = monsters.filter(m => m.monster_id === 18102031);
   assert.equal(bomber.length, 1);
   assert.ok(bomber[0].appearances.some(r => r.map === "冰点源起" && r.health.heroic !== undefined));
@@ -93,4 +100,19 @@ test("九图审核覆盖保持完整，同一身份跨地图复用且不借用�
     for (const difficulty of Object.keys(row.health)) assert.ok(evidence.entrances.some(e => e.map === row.map && e.difficulty === difficulty));
   }
   assert.ok(evidence.exclusions.some(e => e.monster_id === 14303071 && e.reason.includes("缺行")));
+});
+
+test("历史血量按入口、身份、区域和计划核对，不进入重名现役地图", () => {
+  const records = evidence.monsters.flatMap(monster => monster.records.flatMap(record =>
+    "source" in record ? [{ ...record, monster_id: monster.monster_id }] : []));
+  assert.equal(records.length, history.records.length);
+  for (const { entrance_id, ...expected } of history.records) {
+    const entrance = evidence.entrances.find(row => row.id === entrance_id);
+    assert(entrance?.historical && entrance.map === expected.map && entrance.difficulty === expected.difficulty);
+    assert(records.some(row => row.source === history.source && row.monster_id === expected.monster_id
+      && row.map === expected.map && row.area === expected.area && row.difficulty === expected.difficulty
+      && row.plan_id === expected.plan_id && row.health === expected.health));
+  }
+  assert(layout.filter(row => row.map === "大都会").every(row => row.historical));
+  assert(layout.filter(row => row.map === "大都会x灵笼").every(row => !row.historical));
 });

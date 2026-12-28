@@ -2,6 +2,39 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { appearanceKey, collect, explicitHealth } from "./import-hunter-monsters";
+import { getAllBosses } from "../lib/bosses";
+import { getHunterMonsters } from "../lib/hunter-monsters";
+import bossSources from "../data/enemies/lc/boss/health-sources.json";
+import evidence from "../data/enemies/lc/monsters/evidence.json";
+
+const tipsPath = "refs/Exports/NZM/Content/DataTables/System/Dungeon/DungeonMonsterTipsTable.json";
+
+test("猎场入口提示的每个身份在同一地图都有档案，含类型 6 精英和首领阶段", {
+  skip: !fs.existsSync(tipsPath),
+}, async () => {
+  const raw = JSON.parse(fs.readFileSync(tipsPath, "utf8"));
+  const tips = (Array.isArray(raw) ? raw[0] : raw).Rows;
+  const mapsById = new Map<number, Set<string>>();
+  for (const monster of getHunterMonsters()) {
+    mapsById.set(monster.monster_id, new Set(monster.appearances.map(row => row.map)));
+  }
+  for (const boss of await getAllBosses()) {
+    const source = bossSources[boss.slug as keyof typeof bossSources];
+    for (const id of new Set(source.stages)) {
+      assert.ok(!mapsById.has(id), `重复收录首领阶段 ${id}`);
+      mapsById.set(id, new Set([boss.map].flat()));
+    }
+  }
+  for (const entrance of evidence.entrances) {
+    const row = tips[entrance.tips_id];
+    assert.ok(row, `${entrance.map} 缺少入口提示 ${entrance.tips_id}`);
+    for (const field of ["boss_ids", "elite_ids", "monster_ids"]) {
+      for (const id of row[field].split("|").filter(Boolean)) {
+        assert.ok(mapsById.get(Number(id))?.has(entrance.map), `${entrance.map} ${field} 缺少 ${id}`);
+      }
+    }
+  }
+});
 
 test("同名区域按地图隔离，避免跨图覆盖血量", () => {
   assert.notEqual(appearanceKey("大都会", "区域待核实"), appearanceKey("冰点源起", "区域待核实"));

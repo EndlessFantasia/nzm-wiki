@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import matter from "gray-matter";
 import sharp from "sharp";
 import manifest from "../data/enemies/lc/monsters/import-sources.json";
+import history from "../data/enemies/lc/monsters/historical-health.json";
+import bossSources from "../data/enemies/lc/boss/health-sources.json";
 import { BOSS_DIFFICULTIES } from "../lib/boss-health";
 import { LC_MAPS } from "../lib/lc-maps";
 import { MONSTER_KINDS, type HunterMonster, type MonsterAppearance } from "../lib/hunter-monster-health";
@@ -12,18 +14,19 @@ import type { BossDifficulty } from "../types";
 
 type Text = { LocalizedString?: string; SourceString?: string };
 type Mode = { map_name: Text; dungeonid_list: string };
-type Entrance = { quest_id: number; attribute_type: number; dungeon_monster_level: number; dungeon_difficulty_des: Text; monster_tips_id: string };
+type Entrance = { map_name: Text; quest_id: number; attribute_type: number; dungeon_monster_level: number; dungeon_difficulty_des: Text; monster_tips_id: string };
 type Quest = { DungeonID: number; MonsterPlanID: number; OrderID: number; AreaDisplayName: Text };
 type Plan = { MonsterPlanID: number; UniqueMonsterID: number; Health: number };
 type Identity = { Name: string; MonsterType: number; NarrativeContent: string; bShouldCook: boolean; MonsterIcon?: { AssetPathName: string } };
 type Attribute = { AttributeType: number; MonsterType: number; MonsterLevel: number; MaxHealth: number };
-type RecordEvidence = { map: string; difficulty: BossDifficulty; area: string; plan_id: number; plan_health: number; max_health: number; health: number };
-type Scope = { map: string; difficulty: BossDifficulty; entranceId: number; entrance: Entrance; tasks: Quest[]; tipIds: number[] };
+type RecordEvidence = { map: string; difficulty: BossDifficulty; area: string; plan_id: number; plan_health: number; max_health: number; health: number; base_health?: number; source?: string };
+type Scope = { map: string; difficulty: BossDifficulty; entranceId: number; entrance: Entrance; historical: boolean; tasks: Quest[]; tipIds: number[] };
 type Gap = { map: string; difficulty?: BossDifficulty; monster_id?: number; reason: string; kind?: "missing-health"; area?: string; quest_id?: number; plan_ids?: number[] };
 const root = process.cwd();
 const output = path.join(root, "data/enemies/lc/monsters");
 const contentDir = path.join(root, "refs/Exports/NZM/Content");
 const kinds = { 3: "normal", 4: "captain", 5: "elite" } as const;
+const bossIds = new Set(Object.values(bossSources).flatMap(row => row.stages));
 function readRows<T>(file: string): Record<string, T> {
   const value = JSON.parse(fs.readFileSync(path.join(contentDir, "DataTables", `${file}.json`), "utf8"));
   const rows = (Array.isArray(value) ? value[0] : value).Rows;
@@ -45,42 +48,64 @@ export function appearanceKey(map: string, area: string) { return JSON.stringify
 export function collect() {
   const modes = Object.values(readRows<Mode>("LuaDataTable/HunterModeinfoTable"));
   const entrances = readRows<Entrance>("System/Dungeon/NewEntranceInfoTable");
-  const tips = readRows<{ monster_ids: string; elite_ids: string }>("System/Dungeon/DungeonMonsterTipsTable");
+  const tips = readRows<{ monster_ids: string; elite_ids: string; boss_ids: string }>("System/Dungeon/DungeonMonsterTipsTable");
   const quests = Object.values(readRows<Quest>("HunterIntraquestTable"));
   const plans = Object.values(readRows<Plan>("HunterIntraMonsterTable"));
   const unique = readRows<Identity>("MonsterUniqueIDTable");
   const base = readRows<{ Health: number }>("HunterBaseMonsterTable");
   const attrs = Object.values(readRows<Attribute>("MonsterAttrTypeConfig"));
   const scopes: Scope[] = [];
+  const eliteTips = new Set<number>();
+  const bossTips = new Set<number>();
   const gaps: Gap[] = [];
   const knownMaps = new Set(LC_MAPS.map(m => m.name));
   for (const mode of modes) if (!knownMaps.has(localized(mode.map_name))) throw new Error(`Unreviewed hunter map: ${localized(mode.map_name)}`);
   for (const { name: map } of LC_MAPS) {
     const ids = [...new Set(modes.filter(m => localized(m.map_name) === map).flatMap(m => m.dungeonid_list.split(";").filter(Boolean)))];
+    const archived = manifest.historicalEntrances.find(row => row.map === map);
     for (const id of ids) if (!entrances[id]) throw new Error(`Missing entrance ${id}`);
     for (const { value: difficulty, label } of BOSS_DIFFICULTIES) {
       const matches = ids.filter(id => localized(entrances[id].dungeon_difficulty_des) === label);
+      // 仅回查上一版图鉴已核实的入口。历史同名地图还有竞速等其他任务，不能按名称兜底。
+      const previousId = archived?.[difficulty];
+      const historical = !matches.length && previousId !== undefined;
+      if (historical) matches.push(String(previousId));
       if (!matches.length && difficulty === "overlimit") {
         gaps.push({ map, difficulty, reason: "地图没有该难度入口，未生成血量" });
         continue;
       }
       if (matches.length !== 1) throw new Error(`${map}/${label}: ${matches.length} entrances`);
       const entrance = entrances[matches[0]];
+      if (localized(entrance?.map_name) !== map || localized(entrance?.dungeon_difficulty_des) !== label) {
+        throw new Error(`${map}/${label}: mismatched entrance ${matches[0]}`);
+      }
       const tasks = quests.filter(q => q.DungeonID === entrance.quest_id).sort((a, b) => a.OrderID - b.OrderID);
       if (!tasks.length) throw new Error(`${map}/${label}: no quest plans`);
       const tip = tips[entrance.monster_tips_id];
       if (!tip) gaps.push({ map, difficulty, reason: `缺少入口提示表 ${entrance.monster_tips_id}` });
+      if (tip) {
+        for (const id of tip.elite_ids.split("|").filter(Boolean)) eliteTips.add(Number(id));
+        for (const id of tip.boss_ids.split("|").filter(Boolean)) bossTips.add(Number(id));
+      }
       const tipIds = tip ? [...new Set(`${tip.monster_ids}|${tip.elite_ids}`.split("|").filter(Boolean).map(Number))] : [];
-      scopes.push({ map, difficulty, entranceId: Number(matches[0]), entrance, tasks, tipIds });
+      scopes.push({ map, difficulty, entranceId: Number(matches[0]), entrance, historical, tasks, tipIds });
     }
   }
   const planIds = new Set(scopes.flatMap(s => s.tasks.map(q => q.MonsterPlanID)));
-  const candidateIds = [...new Set([...plans.filter(p => planIds.has(p.MonsterPlanID)).map(p => p.UniqueMonsterID), ...scopes.flatMap(s => s.tipIds), ...manifest.monsters.map(m => m.id)])].sort((a, b) => a - b);
+  const saved = history.records.filter(row => scopes.some(s => s.historical && s.entranceId === row.entrance_id));
+  const candidateIds = [...new Set([...plans.filter(p => planIds.has(p.MonsterPlanID)).map(p => p.UniqueMonsterID), ...scopes.flatMap(s => s.tipIds), ...manifest.monsters.map(m => m.id), ...saved.map(row => row.monster_id)])].sort((a, b) => a - b);
   const exclusions: { monster_id: number; name: string; reason: string }[] = [];
+  // 类型 6 同时用于首领和少数精英。只调整图鉴分类，倍率查询继续使用真实 MonsterType。
+  const kindFor = (id: number) => {
+    const type = unique[id].MonsterType;
+    if (bossIds.has(id) || bossTips.has(id)) return undefined;
+    if (type === 6 && eliteTips.has(id)) return "elite";
+    return kinds[type as keyof typeof kinds];
+  };
   const published = candidateIds.filter(id => {
     const identity = unique[id];
     const manual = manifest.exclusions.find(m => m.id === id);
-    const reason = manual?.reason ?? (!identity ? "身份表缺行，不能推断名称与类型" : !identity.bShouldCook ? "身份未启用烹饪，暂不发布" : !identity.Name || identity.Name === "None" ? "身份名称为空，暂不发布" : !(identity.MonsterType in kinds) ? `MonsterType=${identity.MonsterType}，不属于普通/队长/精英图鉴` : undefined);
+    const reason = manual?.reason ?? (!identity ? "身份表缺行，不能推断名称与类型" : !identity.bShouldCook ? "身份未启用烹饪，暂不发布" : !identity.Name || identity.Name === "None" ? "身份名称为空，暂不发布" : !kindFor(id) ? `MonsterType=${identity.MonsterType}，不属于普通/队长/精英图鉴` : undefined);
     if (reason) { exclusions.push({ monster_id: id, name: identity?.Name ?? "", reason }); return false; }
     return true;
   });
@@ -88,10 +113,10 @@ export function collect() {
   const images: { source: string; target: string }[] = [];
   const evidence = {
     schema_version: 2,
-    scope: "九张经典猎场地图；区域计划与入口提示清单，加已审核脚本身份。未记录不代表不出现，实际波次完整性尚未确认。",
+    scope: "猎场当前及已核实的历史入口；区域计划与入口提示清单，加已审核脚本身份。未记录不代表不出现，实际波次完整性尚未确认。",
     formula: "Math.round(base_health * plan_health * max_health)",
     sources: { identity: "MonsterUniqueIDTable", base_health: "HunterBaseMonsterTable", plan_health: "HunterIntraMonsterTable", max_health: "MonsterAttrTypeConfig", entrance: "NewEntranceInfoTable", area: "HunterIntraquestTable", map_roster: "DungeonMonsterTipsTable" },
-    entrances: scopes.map(s => ({ map: s.map, difficulty: s.difficulty, id: s.entranceId, quest_id: s.entrance.quest_id, attribute_type: s.entrance.attribute_type, monster_level: s.entrance.dungeon_monster_level, tips_id: s.entrance.monster_tips_id })),
+    entrances: scopes.map(s => ({ map: s.map, difficulty: s.difficulty, ...(s.historical ? { historical: true } : {}), id: s.entranceId, quest_id: s.entrance.quest_id, attribute_type: s.entrance.attribute_type, monster_level: s.entrance.dungeon_monster_level, tips_id: s.entrance.monster_tips_id })),
     exclusions, gaps,
     monsters: [] as { monster_id: number; title: string; monster_type: number; base_health: number | null; appearances: { map: string; area: string; source: string }[]; records: RecordEvidence[] }[],
   };
@@ -99,7 +124,7 @@ export function collect() {
   for (const id of published) {
     const identity = unique[id];
     const item = manifest.monsters.find(m => m.id === id);
-    const kind = kinds[identity.MonsterType as keyof typeof kinds];
+    const kind = kindFor(id)!;
     const slug = item?.slug ?? `${identity.Name}-${id}`;
     if (usedSlugs.has(slug) || /[/\\]/.test(slug)) throw new Error(`Unsafe or duplicate slug: ${slug}`);
     usedSlugs.add(slug);
@@ -117,8 +142,22 @@ export function collect() {
     for (const scope of scopes) {
       for (const q of scope.tasks) {
         const matches = plans.filter(p => p.MonsterPlanID === q.MonsterPlanID && p.UniqueMonsterID === id);
-        if (!matches.length) continue;
         const area = localized(q.AreaDisplayName).trim() || `未命名区域（${q.OrderID}）`;
+        // 退场入口缺失整行时仅复用同一历史记录，不能拼接不同版本的基础值和倍率。
+        if (scope.historical && (!matches.length || baseHealth === undefined)) {
+          const previous = saved.find(r => r.entrance_id === scope.entranceId && r.monster_id === id
+            && r.map === scope.map && r.difficulty === scope.difficulty && r.area === area && r.plan_id === q.MonsterPlanID);
+          if (previous) {
+            const { plan_id, base_health, plan_health, max_health, health } = previous;
+            if (Math.round(base_health * plan_health * max_health) !== health) throw new Error(`Invalid historical health: ${id}/${plan_id}`);
+            const row = addArea(scope.map, area, history.source);
+            row.health[scope.difficulty] = health;
+            row.source_plans[scope.difficulty] = plan_id;
+            records.push({ map: scope.map, difficulty: scope.difficulty, area, plan_id, base_health, plan_health, max_health, health, source: history.source });
+            continue;
+          }
+        }
+        if (!matches.length) continue;
         const row = addArea(scope.map, area, "HunterIntraquestTable + HunterIntraMonsterTable 专属计划行");
         const multipliers = attrs.filter(a => a.AttributeType === scope.entrance.attribute_type && a.MonsterLevel === scope.entrance.dungeon_monster_level && a.MonsterType === identity.MonsterType);
         if (!Number.isFinite(baseHealth) || baseHealth <= 0 || multipliers.length !== 1) {
@@ -180,7 +219,7 @@ export function collect() {
     entries.push({ file, data, body });
     evidence.monsters.push({ monster_id: id, title, monster_type: identity.MonsterType, base_health: baseHealth ?? null, appearances: appearances.map(r => ({ map: r.map, area: r.area, source: appearanceSources.get(appearanceKey(r.map, r.area))! })), records });
   }
-  const layout = scopes.map(s => ({ map: s.map, difficulty: s.difficulty, areas: s.tasks.map(q => localized(q.AreaDisplayName).trim()), orders: s.tasks.map(q => q.OrderID) }));
+  const layout = scopes.map(s => ({ map: s.map, difficulty: s.difficulty, ...(s.historical ? { historical: true } : {}), areas: s.tasks.map(q => localized(q.AreaDisplayName).trim()), orders: s.tasks.map(q => q.OrderID) }));
   return { entries, evidence, images, layout };
 }
 

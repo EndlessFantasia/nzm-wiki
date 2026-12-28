@@ -1,6 +1,13 @@
 {
   "map": "大都会",
   "areas": ["下水道", "博物馆", "工厂", "Z博士"],
+  "historicalEntrances": [
+    { "map": "大都会", "heroic": 2004013, "inferno": 2004014, "torment": 2004015, "overlimit": 2006011 },
+    { "map": "昆仑神宫", "overlimit": 2006071 },
+    { "map": "精绝古城", "overlimit": 2006081 },
+    { "map": "销金之城", "heroic": 2004093, "inferno": 2004094, "torment": 2004095, "overlimit": 2006091 },
+    { "map": "丛林魅影", "overlimit": 2006061 }
+  ],
   "monsters": [
     { "id": 18104031, "slug": "丧尸", "title": "丧尸（男性）" },
     { "id": 18162031, "slug": "丧尸（女性）", "title": "丧尸（女性）" },
