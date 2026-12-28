@@ -228,6 +228,7 @@ export default function WeaponsClient({
           items={WEAPON_TYPES}
           selected={typeState.selected}
           onToggle={toggleWeaponType}
+          gridClass="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]"
           centerClass="sm:justify-center"
         />
 

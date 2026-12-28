@@ -447,7 +447,7 @@ export default function OverlimitPageClient({
             className="outline-none"
           >
         <h2 className="sr-only">卡片图鉴</h2>
-        <div className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
+        <div className="@container mb-8 rounded-panel border border-line bg-surface-2 p-4">
           <div role="search" className="relative mb-6 max-w-xl">
             <label htmlFor="overlimit-search" className="sr-only">
               搜索卡片
@@ -477,7 +477,7 @@ export default function OverlimitPageClient({
             )}
           </div>
 
-          <div className="mb-5 grid gap-x-6 gap-y-4 lg:grid-cols-3">
+          <div className="mb-5 grid gap-x-6 gap-y-4 @min-[36rem]:grid-cols-2 @min-[56rem]:grid-cols-3">
           <fieldset>
             <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               卡片品质
@@ -513,7 +513,7 @@ export default function OverlimitPageClient({
             <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               卡片槽位
             </legend>
-            <div className="grid max-w-lg grid-cols-5 gap-2">
+            <div className="grid max-w-lg grid-flow-col auto-cols-[1fr] gap-2">
               {slotOptions.map((slot) => {
                 const selected = selectedSlots.has(slot);
                 return (
@@ -522,7 +522,7 @@ export default function OverlimitPageClient({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => slotState.toggle(slot)}
-                    className={`flex min-h-11 touch-manipulation items-center justify-center rounded-control border px-3 py-2 text-sm font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 ${
+                    className={`flex min-h-11 touch-manipulation items-center justify-center whitespace-nowrap rounded-control border px-1 py-2 text-sm font-medium tabular-nums transition-colors outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 sm:px-2 ${
                       selected
                         ? "border-line-active bg-surface-active text-foreground-strong"
                         : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-hover hover:text-foreground-strong"
@@ -607,7 +607,7 @@ export default function OverlimitPageClient({
             <legend className="mb-3 text-lg font-semibold text-foreground-secondary">
               套装词条
             </legend>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 @min-[42rem]:grid-cols-7 @min-[56rem]:grid-cols-9">
               {tagOptions.map((tag) => {
                 const selected = selectedTags.has(tag.id);
                 return (
