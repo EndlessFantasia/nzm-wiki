@@ -18,6 +18,8 @@ import {
 import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "../lib/overlimit";
 import { ORIGIN_RUNE_CATALOG } from "../lib/origin-rune-catalog";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
+import { getCollections } from "../lib/collection-data";
+import { catalogs, itemHref, type CatalogKind } from "../lib/collection-catalog";
 
 // Historical S3 examples remain fixed even after the active release is withdrawn.
 const archiveRoot = path.resolve("archives/content-versions/s3/s3.2-final-20260922/files");
@@ -75,7 +77,8 @@ test("overlimit search keeps the card summary and structured values", () => {
   assert.ok(!fatalExplosionItem.keywords.some((keyword) => keyword.includes("8%")));
 });
 
-test("S4 official content replaces archived S3 and indexes only published preview channels", (t) => {
+test("S4 official content replaces archived S3 and indexes only published preview channels", async (t) => {
+  const collections = await getCollections();
   const catalog = getOverlimitCatalog();
   assert.equal(catalog.season.id, "s4.5");
   assert.equal(catalog.withdrawn, undefined);
@@ -84,9 +87,13 @@ test("S4 official content replaces archived S3 and indexes only published previe
     assert.equal(file, path.resolve("public/search-index.json"));
     captured = JSON.parse(String(data));
   });
-  generateSearchIndex([]);
+  generateSearchIndex([], collections);
   assert.ok(captured);
   const paths = new Set(captured.map(item => item.path));
+  for (const kind of Object.keys(catalogs) as CatalogKind[]) {
+    assert.ok(paths.has(catalogs[kind].route));
+    for (const item of collections[kind]) assert.ok(paths.has(itemHref(kind, item.id)), item.name);
+  }
   const currentIds = new Set(catalog.cards.map(card => card.id));
   for (const card of archivedOverlimit.cards) if (!currentIds.has(card.id)) {
     assert.ok(!paths.has(`/overlimit/${card.id}`), card.id);

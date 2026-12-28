@@ -19,6 +19,8 @@ import { getSummonSearchDocuments } from "../lib/summons";
 import summonData from "../data/summons.json";
 import { SURVIVAL_CODEX } from "../lib/survival-codex";
 import { getAllResolvedWeapons } from "../lib/weapons";
+import { catalogs, itemGroup, itemHref, itemKeywords, type CatalogKind } from "../lib/collection-catalog";
+import { getCollections } from "../lib/collection-data";
 import { getAllPublishedPerks, getPerkDocument } from "../lib/perks";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
 import { getActivePreview, getPreviewSeasonKey, isPreviewSeason } from "../lib/content-preview";
@@ -699,10 +701,29 @@ export function createWeaponSearchItem(weapon: ResolvedWeapon): SearchItem {
   };
 }
 
-export function generateSearchIndex(weapons: readonly ResolvedWeapon[]) {
+export function generateSearchIndex(
+  weapons: readonly ResolvedWeapon[],
+  collections: Awaited<ReturnType<typeof getCollections>>,
+) {
   console.log("Generating search index...");
 
   const items = scanDirectory(baseDir);
+  for (const kind of Object.keys(catalogs) as CatalogKind[]) {
+    const { title, route, category, hint } = catalogs[kind];
+    const keywords = [category, ...hint.split("、")];
+    items.push({
+      title, slug: route.slice(1), path: route, category, keywords,
+      pinyin: buildPinyin(keywords, [title]),
+    });
+    for (const item of collections[kind]) {
+      const terms = itemKeywords(item);
+      items.push({
+        title: item.name, slug: `${route.slice(1)}/${item.id}`, path: itemHref(kind, item.id), category,
+        icon: resolvePublicIcon(item.image), subtitle: joinSubtitle([itemGroup(item), item.rarity]),
+        keywords: terms, pinyin: buildPinyin(terms, [item.name]),
+      });
+    }
+  }
   const recordKeywords = ["战绩面板", "反重力", "历史战绩", "对局详情", "地图分布", "每日简报", "战绩周报", "配装计划", "综合分", "猎场积分", "导入战绩"];
   items.push({
     title: "战绩面板", slug: "records", path: "/records", category: "工具",
@@ -1249,7 +1270,7 @@ export function generateWeaponStats(resolvedWeapons: readonly ResolvedWeapon[]) 
 
 export async function generateIndexes() {
   const weapons = await getAllResolvedWeapons("lc");
-  generateSearchIndex(weapons);
+  generateSearchIndex(weapons, await getCollections());
   generateWeaponStats(weapons);
 }
 
