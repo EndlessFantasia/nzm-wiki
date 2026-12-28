@@ -1,7 +1,7 @@
 import characters from "@/data/collections/characters.json";
 import drops from "@/data/collections/drops.json";
 import trapSkins from "@/data/collections/trap-skins.json";
-import { itemHref, type CatalogKind, type CollectionItem } from "./collection-catalog";
+import { itemHref, orderBySeries, type CatalogKind, type CollectionItem } from "./collection-catalog";
 import { getWeaponSkins, standaloneSkins, type WeaponSkin } from "./weapon-skins";
 import { getAllResolvedWeapons } from "./weapons";
 
@@ -66,5 +66,9 @@ export async function getCollections() {
       });
     }
   }
+  result.skins = orderBySeries(result.skins);
+  result.trapSkins = orderBySeries(result.trapSkins);
+  result.characters = orderBySeries(result.characters);
+  result.drops = orderBySeries(result.drops);
   return result;
 }

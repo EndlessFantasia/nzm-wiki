@@ -1,3 +1,7 @@
+import { RARITY_OPTIONS } from "@/constants/common";
+
+export const collectionQualities = ["至臻", "超凡", ...RARITY_OPTIONS.map(option => option.type)];
+
 export const catalogs = {
   characters: { title: "角色图鉴", route: "/characters", category: "角色", hint: "角色、外观、系列、获取途径" },
   skins: { title: "武器涂装图鉴", route: "/weapons/skins", category: "武器涂装", hint: "武器、涂装、系列、获取途径" },
@@ -42,6 +46,38 @@ export function itemGroup(item: CollectionItem) {
   return item.character || item.weapon || item.trap || item.category || "";
 }
 
+function qualityRank(item: CollectionItem) {
+  const rank = collectionQualities.indexOf(item.rarity);
+  return rank === -1 ? collectionQualities.length : rank;
+}
+
+function groupItems(items: CollectionItem[], keyOf: (item: CollectionItem) => string) {
+  const groups = new Map<string, CollectionItem[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+  }
+  return [...groups.values()];
+}
+
+// 只用于排列，不把同名涂装推断成新的官方标签或掉落关联。
+function seriesKey(item: CollectionItem) {
+  if (item.series) return item.series;
+  const tag = item.tags?.find(value => value.endsWith("联动")) ?? item.tags?.[0];
+  if (tag) return tag;
+  if (item.weapon || item.category === "陷阱涂装") return item.name.split("-").at(-1);
+  if (item.category === "角色饰品") return item.name.split("·")[0];
+  if (item.category === "收藏卡牌") return item.sources?.[0]?.map;
+  return item.character ?? item.category;
+}
+
+export function orderBySeries(items: CollectionItem[]) {
+  return groupItems(items, item => `${item.rarity}/${item.category ?? ""}/${seriesKey(item)}`)
+    .sort(([a], [b]) => qualityRank(a) - qualityRank(b)).flat();
+}
+
 export function itemKeywords(item: CollectionItem) {
   return [...new Set([
     itemGroup(item), item.rarity, item.series ?? "", ...(item.tags ?? []), ...item.access,
@@ -59,17 +95,6 @@ export function matchingSources(sources: DropSource[], filters: CatalogFilters, 
     && (!difficulty || s.difficulty === difficulty)
     && (!entrance || (s.historical ? "历史入口" : "常规入口") === entrance)
     && words.every(word => normalize([s.map, s.boss, s.difficulty, s.historical ? "历史" : ""].join(" ")).includes(word)));
-}
-
-function groupItems(items: CollectionItem[], keyOf: (item: CollectionItem) => string) {
-  const groups = new Map<string, CollectionItem[]>();
-  for (const item of items) {
-    const key = keyOf(item);
-    const group = groups.get(key);
-    if (group) group.push(item);
-    else groups.set(key, [item]);
-  }
-  return [...groups.values()];
 }
 
 export type DropStage = { boss: string; current: string[]; history: string[] };

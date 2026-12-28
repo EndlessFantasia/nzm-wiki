@@ -7,17 +7,16 @@ import { FadeInImage } from "@/components/FadeInImage";
 import { FilterSection } from "@/components/Filter";
 import { CollectionDetail } from "@/components/CollectionDetail";
 import { DropLocations } from "@/components/DropLocations";
-import { RARITY_CARD_STYLES, RARITY_OPTIONS } from "@/constants/common";
+import { RARITY_CARD_STYLES } from "@/constants/common";
 import { useSelection, useSessionValue } from "@/hooks/useSelection";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
 import {
-  catalogs, filterCollection, filterDropGroups, groupDrops, itemGroup,
+  catalogs, collectionQualities, filterCollection, filterDropGroups, groupDrops, itemGroup,
   type CatalogFilters, type CatalogKind, type CollectionItem,
 } from "@/lib/collection-catalog";
 import { getAssetPath } from "@/lib/path";
 
 const focus = "focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none";
-const qualities = ["至臻", "超凡", ...RARITY_OPTIONS.map(option => option.type)];
 const qualityStyles: Record<string, typeof RARITY_CARD_STYLES[string]> = {
   传说: RARITY_CARD_STYLES.legendary,
   史诗: RARITY_CARD_STYLES.epic,
@@ -169,7 +168,7 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
     series: unique(items.map(item => item.series ?? "")),
     tags: unique(items.flatMap(item => item.tags ?? [])),
     access: unique(items.flatMap(item => item.access)),
-    rarities: qualities.filter(value => items.some(item => item.rarity === value)),
+    rarities: collectionQualities.filter(value => items.some(item => item.rarity === value)),
     maps: unique(items.flatMap(item => item.sources?.map(row => row.map) ?? [])),
   }), [items]);
   const sourceOptions = useMemo(() => items.flatMap(item =>

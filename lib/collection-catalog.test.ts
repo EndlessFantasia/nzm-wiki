@@ -9,6 +9,31 @@ import { getWeaponSkins, standaloneSkins } from "./weapon-skins";
 
 const collections = getCollections();
 
+test("quality comes first and series stay together within a quality", async () => {
+  const data = await collections;
+  const order = ["至臻", "超凡", "传说", "史诗", "稀有"];
+  for (const items of Object.values(data)) {
+    const ranks = items.map(item => order.indexOf(item.rarity));
+    assert(ranks.every((rank, i) => rank >= 0 && (!i || rank >= ranks[i - 1])));
+  }
+
+  function adjacent(keys: string[]) {
+    const groups = keys.filter((key, i) => key !== keys[i - 1]);
+    assert.deepEqual(groups, [...new Set(groups)]);
+  }
+  const { characters, skins, trapSkins, drops } = data;
+  adjacent(trapSkins.map(item => `${item.rarity}/${item.series}`));
+  adjacent(drops.map(item => `${item.rarity}/${item.category}`));
+  adjacent(characters.map(item => `${item.rarity}/${item.character}`));
+  for (const items of [characters, skins]) {
+    adjacent(items.map(item => `${item.rarity}/${item.tags?.find(tag => tag.endsWith("联动")) ?? item.id}`));
+  }
+  adjacent(skins.map(item => `${item.rarity}/${item.name.split("-").at(-1)}`));
+  assert.equal(skins.filter(item => item.name.endsWith("-航迹")).length, 4);
+  const filtered = filterCollection(skins, { ...emptyFilters, query: "野草" });
+  assert.deepEqual(filtered.map(item => item.rarity), ["传说", "传说", "史诗", "史诗"]);
+});
+
 test("all catalog entries have unique ids, images and valid in-catalog destinations", async () => {
   const data = await collections;
   const urls = new Set<string>();
