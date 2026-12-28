@@ -78,6 +78,19 @@ test("collection catalogs require exported HTML including both skin sections", t
   assert.equal(assertStaticExport(root), 4);
 });
 
+test("敌人图鉴入口和搜索索引收录的每份档案都需要导出 HTML", t => {
+  const { root, write } = fixture(t, { withdrawn: true, draft: true });
+  write("data/enemies/lc/boss/order.json", {});
+  const details = ["/bosses/金牌打手", "/enemies/lc/monsters/护士", "/enemies/td/战斗天使"];
+  write("out/search-index.json", [...details, "/enemies", "/weapons/示例"].map(path => ({ path })));
+  for (const route of ["enemies", "bosses", "enemies/lc/monsters", "enemies/td", "enemies/lc/shooting-range"]) {
+    write(`out/${route}.html`, route);
+  }
+  assert.throws(() => assertStaticExport(root), /missing 3 published pages.*金牌打手.*护士.*战斗天使/);
+  for (const route of details) write(`out${route}.html`, route);
+  assert.equal(assertStaticExport(root), 8);
+});
+
 test("withdrawn catalogs and draft talent trees do not require public pages", t => {
   const { root } = fixture(t, { withdrawn: true, draft: true });
   assert.equal(assertStaticExport(root), 0);

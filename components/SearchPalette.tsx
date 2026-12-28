@@ -30,7 +30,7 @@ interface SearchScope {
 const SEARCH_SCOPES: readonly SearchScope[] = [
   { id: "weapons", label: "武器图鉴", categories: ["武器"] },
   { id: "perks", label: "插件图鉴", categories: ["特性"] },
-  { id: "enemies", label: "敌人图鉴", categories: ["首领", "敌人图鉴"] },
+  { id: "enemies", label: "敌人图鉴", categories: ["首领", "猎场怪物", "塔防敌人", "敌人图鉴"] },
   { id: "characters", label: "角色图鉴", categories: ["角色"] },
   { id: "skins", label: "涂装图鉴", categories: ["武器涂装", "陷阱涂装"] },
   { id: "drops", label: "掉落物图鉴", categories: ["掉落物"] },
@@ -49,7 +49,8 @@ const SEARCH_SCOPES: readonly SearchScope[] = [
 const PAGE_SHORTCUTS: SearchItem[] = [
   { title: "武器图鉴", path: "/weapons", category: "导航", keywords: ["武器", "枪械"], pinyin: ["wqtj", "wuqitujian", "wq", "wuqi"] },
   { title: "插件图鉴", path: "/perks", category: "导航", keywords: ["插件", "特性"], pinyin: ["cjtj", "chajiantujian", "cj", "chajian"] },
-  { title: "敌人图鉴", path: "/bosses", category: "导航", keywords: ["敌人", "首领", "Boss"], pinyin: ["drtj", "direntujian", "sl", "shouling"] },
+  { title: "敌人图鉴", path: "/enemies", category: "导航", keywords: ["敌人", "怪物"], pinyin: ["drtj", "direntujian"] },
+  { title: "猎场首领", path: "/bosses", category: "导航", keywords: ["首领", "Boss"], pinyin: ["sl", "shouling"] },
   { title: "靶场", path: "/enemies/lc/shooting-range", category: "导航", keywords: ["靶场", "假人"], pinyin: ["bc", "bachang"] },
   { title: "塔防图鉴", path: "/tower-defense", category: "导航", keywords: ["塔防", "陷阱"], pinyin: ["tftj", "tafangtujian", "tf", "tafang"] },
   { title: "超限图鉴", path: "/overlimit", category: "导航", keywords: ["超限", "超限猎场", "卡片"], pinyin: ["cxtj", "chaoxiantujian", "cx", "chaoxian"] },

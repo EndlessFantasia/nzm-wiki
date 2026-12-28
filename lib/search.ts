@@ -37,6 +37,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   陷阱: "text-green-400",
   首领: "text-red-400",
   敌人图鉴: "text-red-400",
+  猎场怪物: "text-red-400",
   塔防敌人: "text-orange-400",
   卡牌: "text-blue-400",
   状态效果: "text-cyan-400",

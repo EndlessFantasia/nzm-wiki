@@ -43,6 +43,13 @@ export function assertStaticExport(root = process.cwd()): number {
   if (fs.existsSync(path.join(root, "data/collections"))) {
     requiredPages.push("/characters", "/weapons/skins", "/traps/skins", "/drops");
   }
+  if (fs.existsSync(path.join(root, "data/enemies"))) {
+    requiredPages.push("/enemies", "/bosses", "/enemies/lc/monsters", "/enemies/td", "/enemies/lc/shooting-range");
+    const index = JSON.parse(fs.readFileSync(path.join(root, "out/search-index.json"), "utf8")) as { path: string }[];
+    for (const item of index) {
+      if (/^\/(?:bosses|enemies\/lc\/monsters|enemies\/td)\/[^/?#]+$/.test(item.path)) requiredPages.push(item.path);
+    }
+  }
   const lighthouseFile = path.join(root, "data/lighthouse/catalog.json");
   if (fs.existsSync(lighthouseFile)) {
     const lighthouse = JSON.parse(fs.readFileSync(lighthouseFile, "utf8")) as { cards: { id: string }[] };

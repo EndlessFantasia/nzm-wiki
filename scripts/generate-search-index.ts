@@ -21,6 +21,8 @@ import { SURVIVAL_CODEX } from "../lib/survival-codex";
 import { getAllResolvedWeapons } from "../lib/weapons";
 import { catalogs, itemGroup, itemHref, itemKeywords, type CatalogKind } from "../lib/collection-catalog";
 import { getCollections } from "../lib/collection-data";
+import { ENEMY_KINDS, bossStageIds, type EnemyKind } from "../lib/enemy-catalog";
+import { getLcMapMeta } from "../lib/lc-maps";
 import { getAllPublishedPerks, getPerkDocument } from "../lib/perks";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
 import { getActivePreview, getPreviewSeasonKey, isPreviewSeason } from "../lib/content-preview";
@@ -207,8 +209,6 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
 
       // 猎场精英敌人尚未有公开路由，不生成失效的旧前缀链接。
       if (slug.startsWith("enemies/lc/elite/")) continue;
-      // 猎场怪物血量链路尚未补全，暂时关闭搜索入口。
-      if (slug.startsWith("enemies/lc/monsters/")) continue;
 
       // 确定分类
       let category = "其他";
@@ -236,13 +236,24 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
 
       // 收集关键词
       const keywords: string[] = [];
-
-      if (relativePath === "enemies/lc/monsters") {
-        const kinds: Record<string, string> = { normal: "普通", captain: "队长", elite: "精英" };
-        keywords.push(kinds[data.kind] ?? "", "猎场怪物");
+      let subtitle: string | undefined;
+      if (category === "猎场怪物" || category === "首领" || category === "塔防敌人") {
+        const kind = category === "首领" ? "首领" : ENEMY_KINDS[(data.kind ?? data.type) as EnemyKind];
+        const maps = new Set<string>([data.map ?? []].flat());
         for (const appearance of data.appearances ?? []) {
-          keywords.push(appearance.map, appearance.area);
+          maps.add(appearance.map);
+          keywords.push(appearance.area);
         }
+        const id = data.monster_id ? String(data.monster_id) : undefined;
+        keywords.push(category, kind, category === "塔防敌人" ? "塔防" : "猎场");
+        if (category === "首领") keywords.push(...bossStageIds(fileName).map(String), ...(data.phaseNames ?? []));
+        if (id) keywords.push(id);
+        for (const name of maps) keywords.push(name, ...(getLcMapMeta(name)?.aliases ?? []));
+        subtitle = joinSubtitle([
+          category === "首领" ? data.nickname : kind,
+          maps.size > 2 ? `${[...maps][0]}等 ${maps.size} 图` : [...maps].join("、"),
+          id,
+        ]);
       }
 
       // 添加文件名作为关键词
@@ -304,7 +315,6 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
       const title = String(data.title || fileName);
       const uniqueKeywords = [...new Set(keywords.filter(Boolean).map(String))];
       const buildWeapons = data.weapons as { primary?: unknown } | undefined;
-      let subtitle: string | undefined;
       if (slug.startsWith("builds/")) {
         subtitle = joinSubtitle([
           typeof buildWeapons?.primary === "string" ? buildWeapons.primary : undefined,
@@ -317,7 +327,7 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
             ? data.tag
             : undefined;
         subtitle = joinSubtitle([firstTag ? String(firstTag) : undefined]);
-      } else {
+      } else if (!subtitle) {
         subtitle = joinSubtitle([
           typeof data.nickname === "string" && data.nickname !== title ? data.nickname : undefined,
         ]);
@@ -797,8 +807,16 @@ export function generateSearchIndex(
       ),
     ),
   );
-  const shootingRangeKeywords = ["靶场", "敌人图鉴", "生命", "护盾", "变异丧尸男", "冲锋工程师", "衣之枢"];
-  items.push({ title: "靶场", slug: "enemies/lc/shooting-range", path: "/enemies/lc/shooting-range", category: "敌人图鉴", keywords: shootingRangeKeywords, pinyin: buildPinyin(shootingRangeKeywords, ["靶场"]) });
+  for (const [title, slug, ...aliases] of [
+    ["敌人图鉴", "enemies", "全部敌人", "敌人", "怪物"],
+    ["猎场首领", "bosses", "首领图鉴", "Boss"],
+    ["猎场怪物", "enemies/lc/monsters", "小怪", "精英", "队长", "怪物血量"],
+    ["塔防敌人", "enemies/td", "塔防怪物", "塔防首领"],
+    ["靶场", "enemies/lc/shooting-range", "生命", "护盾", "变异丧尸男", "冲锋工程师", "衣之枢"],
+  ]) {
+    const keywords = [title, "敌人图鉴", ...aliases];
+    items.push({ title, slug, path: `/${slug}`, category: "敌人图鉴", keywords, pinyin: buildPinyin(keywords, [title]) });
+  }
   const s3TalentSlugs = ["iron-fist", "zero", "grappling-hook"];
   for (const season of ["s0", "s1"] as const) {
     for (const tree of getLegacyTalentCatalog(season)) {

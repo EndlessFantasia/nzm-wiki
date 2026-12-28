@@ -44,7 +44,7 @@
 | 描述数值、属性效果、乘区或来源索引时的统一术语 | [`standards/mechanics-glossary.md`](standards/mechanics-glossary.md) | [`standards/num-modifier-semantics.md`](standards/num-modifier-semantics.md) | active |
 | Num Modifier Lock、Resolver 或消费者 | [`architecture/num-modifier-v2.md`](architecture/num-modifier-v2.md)、[`standards/num-modifier-semantics.md`](standards/num-modifier-semantics.md) | [`standards/perk-data.md`](standards/perk-data.md)、[`architecture/multiplier-index.md`](architecture/multiplier-index.md)、[`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |
 | Modifier 通用来源索引或属性分面查询 | [`architecture/num-modifier-v2.md`](architecture/num-modifier-v2.md)、[`standards/num-modifier-semantics.md`](standards/num-modifier-semantics.md) | [`standards/mechanics-glossary.md`](standards/mechanics-glossary.md)、[`architecture/multiplier-index.md`](architecture/multiplier-index.md)、[`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |
-| Boss 血量导入 | [`workflows/boss-health-import.md`](workflows/boss-health-import.md) | [`.claude/commands/import-boss-health.md`](../.claude/commands/import-boss-health.md) | active |
+| 敌人图鉴、Boss 血量、猎场怪物与塔防敌人导入 | [`workflows/boss-health-import.md`](workflows/boss-health-import.md) | [`.claude/commands/import-boss-health.md`](../.claude/commands/import-boss-health.md) | active |
 | Boss 机制视频与解包解析 | [`workflows/boss-mechanics-analysis.md`](workflows/boss-mechanics-analysis.md) | [`workflows/boss-health-import.md`](workflows/boss-health-import.md) | active |
 | change-log TODO | [`standards/todo-workflow.md`](standards/todo-workflow.md) | 无 | active |
 | 武器 V2 收尾 | [`plans/weapon-v2-cleanup.md`](plans/weapon-v2-cleanup.md) | 上述武器规范与架构文档 | proposed |

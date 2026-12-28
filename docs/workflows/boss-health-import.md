@@ -162,9 +162,15 @@ pnpm exec tsx scripts/import-origin-boss-health.ts --check
 
 ## 猎场普通怪物导入
 
-`scripts/import-hunter-monsters.ts` 使用同一乘算链路，按怪物身份、地图、区域与难度写入 `data/enemies/lc/monsters/`。范围为 `LC_MAPS` 中的九张经典猎场地图，覆盖英雄、炼狱、折磨及有入口的超限。`import-sources.json` 保留人工标题、稳定 slug、排除原因与大都会特殊脚本补充；其他身份从各地图专属计划和入口提示表联合发现。`evidence.json` 保存地图、入口、区域证据、每个数值的来源因子及排除项。
+`scripts/import-hunter-monsters.ts` 使用同一乘算链路，按怪物身份、地图、区域与难度写入 `data/enemies/lc/monsters/`。范围为 `LC_MAPS` 中的十二张猎场地图，覆盖英雄、炼狱、折磨及有入口的超限。`import-sources.json` 保留人工标题、稳定 slug、排除原因与大都会特殊脚本补充。其他身份从各地图专属计划和入口提示表联合发现。`evidence.json` 保存地图、入口、区域证据、每个数值的来源因子及排除项。
 
-同一个怪物 ID 跨地图只维护一个 MDX。不同 ID 即使同名也不合并，新档案使用“名称-ID”slug，标题保持配置名称，不凭描述猜测变体机制。缺少身份、未启用烹饪、空名称或类型不属于 3/4/5 的记录不发布；配置类型中包含可破坏对象，不等同于实际波次敌人清单。
+优先使用 `HunterModeinfoTable` 当前入口。旧版已核实的原版大都会、销金之城，以及昆仑神宫、精绝古城、丛林魅影的超限入口在 `historicalEntrances` 中单列。需按 ID 回查地图和难度，布局与证据标记 `historical`。大都会与大都会x灵笼使用各自的区域和数值。
+
+销金之城的神金开颅者缺少基础行，丛林魅影超限缺少部分计划行。`historical-health.json` 保存提交 `751cbe7a` 已核过的 35 条完整记录。仅在历史入口缺少相应行时，按入口、地图、难度、身份、区域与计划全部匹配后采用整条旧记录，并写明来源。复核时使用该条记录自己的 `base_health`，不能把旧倍率套到现役怪物上。
+
+同一个怪物 ID 跨地图只维护一个 MDX。不同 ID 即使同名也不合并，新档案使用“名称-ID”slug，标题保持配置名称，不凭描述猜测变体机制。缺少身份、未启用烹饪或空名称的记录不发布。配置类型中包含可破坏对象，实际波次仍需单独核实。
+
+通常按 `MonsterType` 的 3、4、5 分成普通、队长和精英。类型 6 同时用于首领与少数精英。先排除已在首领阶段表和入口 `boss_ids` 中收录的身份，再将有 `elite_ids` 证据的类型 6 归到精英。樱之渊的灰烬追猎者和大都会x灵笼的地螈兽适用此规则，计算倍率仍查类型 6。蛇神之眼已经有独立首领页，不重复创建怪物档案。
 
 只有入口提示而没有区域计划的地图归属写为“区域待核实”，不把其他地图的血量或区域复制过来。区域名前后空格会被去除，不同难度的区域拆分仍按配置保留。没有超限入口的地图不生成超限血量。
 
@@ -190,6 +196,23 @@ pnpm exec tsx scripts/import-hunter-monsters.ts --audit
 当前尚未闭合的链路是原生 `ANZHuntingGroundDifficultySystem::RegisterQuestDifficulty` 对专属计划缺行的处理。基础表存在有效 `Health` 并不能独自证明最终血量；客户端中的相关日志只证明此系统处理基础表与计划表，不证明缺行时的运算。补全这类血量需取得可解释的执行逻辑或运行态证据，不能把日志或表名当成默认倍率的依据。
 
 数值沿用现有 `Math.round(base * plan * maxHealth)` 的 JavaScript 计算口径，并非实测值。半整数边界可能受浮点误差影响，例如 `0.7 * 0.75 * 860` 得到 `451.49999999999994`，当前展示为 `451`；实际游戏取整行为仍需实测确认。
+
+## 塔防敌人与总览
+
+`/enemies` 按独立档案汇总猎场首领、猎场怪物与塔防敌人。多阶段首领共享一个档案。同一地图内有重名时，列表同时显示 ID。猎场怪物页可以按关卡展开，同一身份在不同关卡分别显示该关血量，计数仍按身份去重。
+
+塔防以正式服 `TDMapListTable` 开放的六张非训练地图为范围。合并普通、挑战和自由挑战入口，核对 `NewEntranceInfoTable` 的地图名与模式，再按 `DungeonMonsterTipsTable` 的三组 ID 查 `MonsterUniqueIDTable` 和 `TowerDefenseAIParamTable`。靶场预设不能证明地图归属。巨猩赛博格、巨型异形、脉冲和爆破手均有正式地图提示，已恢复收录。失落游轮的 IO量产型与空间站、20号星港的同名单位分开维护。
+
+导入器按 slug 读取 `data/enemies/td/import-config.json` 中的人工修正，保留已有昵称、范围与机制正文。既有五个首领的关卡血量在配置中单列。缺少换算证据的战斗天使只展示 `base_hp`，不得将基础值直接减半。新条目不填写推测的速度或硬直值。
+
+先检查默认预览的名单、地图、属性、图标和阻塞项。确认来源后使用 `--write` 更新，再执行一次默认预览确认无差异。
+
+```powershell
+pnpm exec tsx scripts/import-td-enemies.ts
+pnpm exec tsx scripts/import-td-enemies.ts --write
+pnpm test:enemies
+pnpm sync
+```
 
 ## 样例
 
