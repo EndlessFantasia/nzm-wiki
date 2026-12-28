@@ -2,7 +2,7 @@
 
 > 状态：active
 
-武器详情页的「涂装」区块读取已提交的 `data/weapon-skins.json` 和 `public/icons/weapon-skins/` 图标，页面运行时不读取 `refs/`。
+涂装图鉴分为武器 `/weapons/skins` 和[陷阱](collection-trap-skins.md) `/traps/skins`，各自记忆筛选条件。武器详情页和独立图鉴共用已提交的 `data/weapon-skins.json` 和 `public/icons/weapon-skins/` 图标，页面运行时不读取 `refs/`。站内搜索和掉落物图鉴通过 `?item=<WeaponSkinItemID>` 直达外观。
 
 ## 身份链
 
@@ -11,18 +11,21 @@ data/weapons/<slug>.mdx prototype_id
   -> WeaponSkinConnect 中 WeaponVisualSkinType = 0 的原皮行（WeaponSkinPrototypeID 相同）
   -> 同 ItemID 的其他行（涂装）
   -> CommonItemDataTable[WeaponSkinItemID]：Name、Quality、Access、Description、NarrativeDesc、CommonTagIDs、NormalIcon
+  -> CommonItemDataTable[WeaponVisualSkinID]：涂装道具身份、缺失的 Access
   -> TagInfo[CommonTagIDs]：典藏、联动系列等标签
 ```
 
 - `Quality` 2/3/4 对应稀有/史诗/传说，与武器 resolver 一致。
 - `WeaponVisualSkinType` ≥ 2 记为特殊外观，排序靠前；含义按数据推断，未找到官方定义。
+- `visualItemId` 必须命中已打包的涂装道具（主、次、子类型为 2、8、1）。例如极寒冰神的阳燧巡天在装备行 `20103000039` 没有获取途径，通过道具行 `20801030039` 回查。优先保留装备行已有的获取说明。地图掉落另外要求结算证据，见[掉落物图鉴](collection-drops.md)。
+- `weapons` 仅存有武器 MDX 映射的组，按正式发布的猎场或塔防路由生成详情链接。制式枪、最佳拍档等没有 MDX 身份映射的组单列到 `standalone`，以原皮行的物品名称展示。独立图鉴可查外观和原皮，不推断武器详情地址，也不参与战绩武器映射。
 
 ## 上线判定
 
 游戏表没有显式的上线字段。脚本只发布同时满足以下条件的涂装：
 
-1. CommonItem 存在，名称不含「占位符」「绑定」；
-2. `Access` 获取途径非空；
+1. 涂装行可选、CommonItem 存在且已打包，名称不含「占位符」「绑定」；
+2. 装备物品或关联涂装道具的 `Access` 获取途径非空；
 3. NormalIcon 已导出为 PNG。
 
 原皮不受第 2 条限制，排在列表第一位；没有任何可发布涂装的武器不输出，原皮也不单独展示。被跳过的条目及原因写入 `MD/_local/weapon-skins/report.json`。缺少 `Access` 的条目可能已上线也可能未上线，需要人工核实后再调整规则。

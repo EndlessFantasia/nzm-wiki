@@ -29,6 +29,8 @@ pnpm sync
 
 此命令不代替代码测试、生产构建或任务对应的专项审计。
 
+更新[角色](collection-characters.md)、[武器涂装](weapon-skins.md)、[陷阱涂装](collection-trap-skins.md)或[掉落物](collection-drops.md)后，运行 `pnpm test:collections` 检查已生成的图片、条目关联、筛选、站点导航、搜索和静态导出规则。此检查无需本地游戏资源。核对正式服导表时，分别运行对应文档中的只读检查。
+
 ## 静态构建
 
 `pnpm build` 不移动源码或 `public/` 目录。`next.config.ts` 根据发布状态选择复合 `pageExtensions`，规则集中在 `scripts/static-build-config.ts`：`page.dev.tsx` / `route.dev.ts` 只在开发环境成为路由，其他条件路由分别使用 `overlimit.tsx`、`overlimit-preview.tsx`、`perk-preview.tsx`、`build-guide.tsx`、`s4-talent.tsx` 后缀。新增开发专用路由应使用 `dev.ts` / `dev.tsx` 后缀。
