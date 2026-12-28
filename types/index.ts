@@ -369,6 +369,8 @@ export type EnemyType = "normal" | "elite" | "boss";
 export interface Enemy {
   slug: string;
   title: string;
+  monster_id?: number;
+  base_hp?: number;
   nickname?: string;
   type: EnemyType;
   iconPrefix: string;
@@ -396,6 +398,9 @@ export type TDEnemyType = "normal" | "elite" | "boss";
 export interface TDEnemy {
   slug: string;
   title: string;
+  monster_id?: number;
+  map?: string[];
+  base_hp?: number;
   nickname?: string;
   type: TDEnemyType;
   attack?: number | string;

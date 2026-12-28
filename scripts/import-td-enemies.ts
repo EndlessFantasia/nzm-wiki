@@ -20,32 +20,34 @@ type RowMap<T> = Record<string, T>;
 
 interface ImportFields {
   title: string;
+  monster_id?: number;
+  map?: string[];
   type: EnemyType;
   attack: Scalar;
-  hp: Scalar;
-  hitback_hp: Scalar;
-  hardstraight_hp: Scalar;
+  hp?: Scalar;
+  base_hp?: number;
+  hitback_hp?: Scalar;
+  hardstraight_hp?: Scalar;
   weight: Scalar;
-  speed: Scalar;
+  speed?: Scalar;
   kill_money?: number;
   description: string;
 }
 
 interface ImportConfig {
-  presetAliases: Record<string, string>;
+  slugs: Record<string, string>;
   excludedTitles: Record<string, string>;
   overrides: Record<string, Partial<ImportFields>>;
 }
 
-interface EnemyGroupRow {
-  [key: `EnemySpawnPresetKey${number}`]: string | undefined;
-}
-
-interface SpawnPresetRow {
-  UniqueMonsterID?: number;
-}
+type Text = { LocalizedString?: string; SourceString?: string };
+type TDMap = { Description: Text; Shield: number; MapPriority: number; DiffDungeonId: string; ChallengeDungeonId: string; FreeChallengeDungeonId: string };
+type Entrance = { map_name: Text; mode_type: Text; monster_tips_id: string };
+type Tips = { boss_ids: string; elite_ids: string; monster_ids: string };
+const localized = (text: Text) => text.LocalizedString ?? text.SourceString ?? "";
 
 interface MonsterRow {
+  bShouldCook?: boolean;
   UniqueMonsterID?: number;
   MonsterType?: number;
   Name?: string;
@@ -63,7 +65,7 @@ interface AIParamRow {
 
 interface SourceCandidate {
   title: string;
-  sourceIds: number[];
+  slug: string;
   fields: ImportFields;
   iconSource: string;
 }
@@ -91,7 +93,6 @@ export interface ImportPlan {
   files: FileChange[];
   icons: IconChange[];
   excluded: Array<{ title: string; reason: string }>;
-  aliases: Array<{ source: string; target: string }>;
   blockers: string[];
 }
 
@@ -106,9 +107,12 @@ const CONFIG = configData as ImportConfig;
 const IMPORT_FIELD_ORDER = [
   "title",
   "nickname",
+  "monster_id",
+  "map",
   "type",
   "attack",
   "hp",
+  "base_hp",
   "hitback_hp",
   "hardstraight_hp",
   "weight",
@@ -118,19 +122,6 @@ const IMPORT_FIELD_ORDER = [
   "search_range",
   "description",
 ] as const;
-
-const IMPORT_OWNED_FIELDS = new Set([
-  "title",
-  "type",
-  "attack",
-  "hp",
-  "hitback_hp",
-  "hardstraight_hp",
-  "weight",
-  "speed",
-  "kill_money",
-  "description",
-]);
 
 function readRows<T>(relativePath: string): RowMap<T> {
   const filePath = path.join(TABLE_DIR, relativePath);
@@ -190,13 +181,13 @@ export function mergeFrontmatter(
   const merged: Frontmatter = existing ? { ...existing } : {};
 
   if (!existing && fields.type !== "boss") merged.nickname = "";
-  for (const key of IMPORT_OWNED_FIELDS) {
-    if (key === "kill_money" && fields.kill_money === undefined) {
-      delete merged.kill_money;
-      continue;
-    }
-    merged[key] = fields[key as keyof ImportFields];
+  // 仅覆盖来源实际提供的字段，保留人工记录的射程、速度和机制信息。
+  for (const [key, value] of Object.entries(fields)) {
+    if (value !== undefined) merged[key] = value;
   }
+  if (fields.kill_money === undefined) delete merged.kill_money;
+  if (fields.hp !== undefined) delete merged.base_hp;
+  else if (fields.base_hp !== undefined) delete merged.hp;
 
   return orderedFrontmatter(merged);
 }
@@ -208,6 +199,7 @@ function changedFieldNames(before: Frontmatter, after: Frontmatter): string[] {
 
 function buildFields(
   title: string,
+  slug: string,
   monster: MonsterRow,
   aiParam: AIParamRow | undefined,
   blockers: string[],
@@ -230,7 +222,7 @@ function buildFields(
     }
   }
 
-  const override = CONFIG.overrides[title] ?? {};
+  const override = CONFIG.overrides[slug] ?? {};
   const rawDescription = normalizeNarrative(monster.NarrativeContent);
   if (/XXX/i.test(rawDescription) && override.description === undefined) {
     blockers.push(`${title}: NarrativeContent contains placeholder text`);
@@ -238,27 +230,13 @@ function buildFields(
   }
 
   const rewardCoins = aiParam?.KillReward?.RewardCoins;
-  if (
-    type !== "boss" &&
-    typeof rewardCoins !== "number" &&
-    override.kill_money === undefined
-  ) {
-    blockers.push(`${title}: missing KillReward.RewardCoins`);
-    return null;
-  }
-
   const base: ImportFields = {
     title,
     type,
     attack: monster.SpellPower as number,
-    hp:
-      type === "boss"
-        ? Math.round((monster.MaxHealth as number) * 0.5)
-        : (monster.MaxHealth as number),
-    hitback_hp: type === "boss" ? 36 : -1,
-    hardstraight_hp: type === "boss" ? 119988 : -1,
+    // 已有首领的人工血量在 overrides 中保留。缺少换算依据时只列基础配置。
+    ...(type !== "boss" ? { hp: monster.MaxHealth } : override.hp === undefined ? { base_hp: monster.MaxHealth } : {}),
     weight: monster.NPCBodyWeight as number,
-    speed: 5,
     ...(type === "boss" ? {} : { kill_money: rewardCoins }),
     description: rawDescription,
   };
@@ -266,23 +244,31 @@ function buildFields(
   return { ...base, ...override };
 }
 
-function sameCandidate(left: SourceCandidate, right: SourceCandidate): boolean {
-  return (
-    compareValues(left.fields, right.fields) &&
-    left.iconSource === right.iconSource
-  );
-}
-
-function readExistingFiles(): Map<string, string> {
-  const files = new Map<string, string>();
-  for (const file of fs.readdirSync(ENEMY_DIR).filter((name) => name.endsWith(".mdx"))) {
-    const filePath = path.join(ENEMY_DIR, file);
-    const parsed = matter(fs.readFileSync(filePath, "utf8"));
-    if (typeof parsed.data.title === "string") {
-      files.set(parsed.data.title, filePath);
+// 选图入口给出的是敌人提示名单。靶场预设还包含未选用的变体，不能充当地图归属。
+export function getTowerRoster(maps: TDMap[], entrances: RowMap<Entrance>, tips: RowMap<Tips>) {
+  const roster = new Map<number, Set<string>>();
+  for (const map of [...maps].sort((a, b) => a.MapPriority - b.MapPriority)) {
+    const name = localized(map.Description);
+    if (map.Shield || name.includes("训练")) continue;
+    const ids = [...map.DiffDungeonId.split("|"), map.ChallengeDungeonId, map.FreeChallengeDungeonId].filter(Boolean);
+    for (const id of ids) {
+      const entrance = entrances[id];
+      if (!entrance || localized(entrance.mode_type) !== "塔防" || localized(entrance.map_name) !== name) {
+        throw new Error(`${name}: invalid tower entrance ${id}`);
+      }
+      const row = tips[entrance.monster_tips_id];
+      if (!row) throw new Error(`${name}: missing monster tips for ${id}`);
+      for (const list of [row.boss_ids, row.elite_ids, row.monster_ids]) {
+        for (const key of list.split("|").filter(Boolean)) {
+          const monsterId = Number(key);
+          if (!Number.isSafeInteger(monsterId) || monsterId <= 0) throw new Error(`Invalid monster id ${key}`);
+          if (!roster.has(monsterId)) roster.set(monsterId, new Set());
+          roster.get(monsterId)!.add(name);
+        }
+      }
     }
   }
-  return files;
+  return roster;
 }
 
 function bufferChanged(filePath: string, next: Buffer): boolean {
@@ -291,98 +277,48 @@ function bufferChanged(filePath: string, next: Buffer): boolean {
 
 export async function createImportPlan(): Promise<ImportPlan> {
   const blockers: string[] = [];
-  const aliases: ImportPlan["aliases"] = [];
   const excluded: ImportPlan["excluded"] = [];
-  const groups = readRows<EnemyGroupRow>(
-    "TowerDefense/TowerDefenseEnemyGroupTable.json",
-  );
-  const presets = readRows<SpawnPresetRow>(
-    "TowerDefense/TowerDefenseSpawnPresetTable.json",
+  const roster = getTowerRoster(
+    Object.values(readRows<TDMap>("LuaDataTable/TDMapListTable.json")),
+    readRows<Entrance>("System/Dungeon/NewEntranceInfoTable.json"),
+    readRows<Tips>("System/Dungeon/DungeonMonsterTipsTable.json"),
   );
   const monsters = readRows<MonsterRow>("MonsterUniqueIDTable.json");
-  const aiParams = readRows<AIParamRow>(
-    "TowerDefense/TowerDefenseAIParamTable.json",
-  );
-  const usedPresets = new Set<string>();
-
-  for (const row of Object.values(groups)) {
-    for (let index = 1; index <= 5; index += 1) {
-      const key = row[`EnemySpawnPresetKey${index}`];
-      if (key) usedPresets.add(key);
-    }
-  }
-
-  const candidatesByTitle = new Map<string, SourceCandidate>();
-  for (const sourcePreset of [...usedPresets].sort((a, b) =>
-    a.localeCompare(b, "zh-CN"),
-  )) {
-    const targetPreset = presets[sourcePreset]
-      ? sourcePreset
-      : CONFIG.presetAliases[sourcePreset];
-    if (!targetPreset || !presets[targetPreset]) {
-      blockers.push(`${sourcePreset}: unresolved spawn preset`);
-      continue;
-    }
-    if (targetPreset !== sourcePreset) {
-      aliases.push({ source: sourcePreset, target: targetPreset });
-    }
-
-    const sourceId = presets[targetPreset].UniqueMonsterID;
-    const monster = sourceId === undefined ? undefined : monsters[String(sourceId)];
+  const aiParams = readRows<AIParamRow>("TowerDefense/TowerDefenseAIParamTable.json");
+  const candidates: SourceCandidate[] = [];
+  const slugs = new Set<string>();
+  for (const [sourceId, maps] of roster) {
+    const monster = monsters[sourceId];
     const title = monster?.Name;
-    if (sourceId === undefined || !monster || !title) {
-      blockers.push(`${sourcePreset}: missing UniqueMonsterID or monster row`);
+    if (!monster?.bShouldCook || !title || title === "None") {
+      blockers.push(`${sourceId}: missing packaged monster identity`);
       continue;
     }
-
-    const exclusionReason = CONFIG.excludedTitles[title];
-    if (exclusionReason) {
-      if (!excluded.some((item) => item.title === title)) {
-        excluded.push({ title, reason: exclusionReason });
-      }
+    const reason = CONFIG.excludedTitles[title];
+    if (reason) {
+      excluded.push({ title, reason });
       continue;
     }
-
+    const slug = CONFIG.slugs[sourceId] ?? title;
+    if (slugs.has(slug) || /[/\\]/.test(slug)) throw new Error(`Unsafe or duplicate TD slug ${slug}`);
+    slugs.add(slug);
     const iconSource = iconSourceFromAsset(monster.MonsterIcon?.AssetPathName);
     if (!iconSource) {
       blockers.push(`${title} (${sourceId}): missing source icon`);
       continue;
     }
-
-    const fields = buildFields(title, monster, aiParams[String(sourceId)], blockers);
-    if (!fields) continue;
-    const next: SourceCandidate = {
-      title,
-      sourceIds: [sourceId],
-      fields,
-      iconSource,
-    };
-    const previous = candidatesByTitle.get(title);
-    if (!previous) {
-      candidatesByTitle.set(title, next);
-    } else if (!sameCandidate(previous, next)) {
-      blockers.push(
-        `${title}: conflicting source rows ${previous.sourceIds.join(", ")} and ${sourceId}`,
-      );
-    } else if (!previous.sourceIds.includes(sourceId)) {
-      previous.sourceIds.push(sourceId);
-    }
+    const fields = buildFields(title, slug, monster, aiParams[sourceId], blockers);
+    if (fields) candidates.push({ title, slug, fields: { ...fields, monster_id: sourceId, map: [...maps] }, iconSource });
   }
-
-  const candidates = [...candidatesByTitle.values()].sort((a, b) =>
-    a.title.localeCompare(b.title, "zh-CN"),
-  );
-  const existingFiles = readExistingFiles();
   const files: FileChange[] = [];
   const icons: IconChange[] = [];
 
   for (const candidate of candidates) {
-    const existingPath = existingFiles.get(candidate.title);
-    const filePath =
-      existingPath ?? path.join(ENEMY_DIR, `${candidate.title}.mdx`);
-    const parsed = existingPath
-      ? matter(fs.readFileSync(existingPath, "utf8"))
-      : null;
+    const filePath = path.join(ENEMY_DIR, `${candidate.slug}.mdx`);
+    const parsed = fs.existsSync(filePath) ? matter(fs.readFileSync(filePath, "utf8")) : null;
+    if (parsed?.data.monster_id && parsed.data.monster_id !== candidate.fields.monster_id) {
+      throw new Error(`${candidate.slug}: monster identity changed`);
+    }
     const nextData = mergeFrontmatter(parsed?.data ?? null, candidate.fields);
     const changedFields = parsed
       ? changedFieldNames(parsed.data, nextData)
@@ -408,11 +344,11 @@ export async function createImportPlan(): Promise<ImportPlan> {
     const webp = await sharp(png)
       .webp({ quality: 80, alphaQuality: 100 })
       .toBuffer();
-    const pngPath = path.join(PNG_DIR, candidate.fields.type, `${candidate.title}.png`);
+    const pngPath = path.join(PNG_DIR, candidate.fields.type, `${candidate.slug}.png`);
     const webpPath = path.join(
       WEBP_DIR,
       candidate.fields.type,
-      `${candidate.title}.webp`,
+      `${candidate.slug}.webp`,
     );
     icons.push({
       title: candidate.title,
@@ -425,7 +361,7 @@ export async function createImportPlan(): Promise<ImportPlan> {
     });
   }
 
-  return { candidates, files, icons, excluded, aliases, blockers };
+  return { candidates, files, icons, excluded, blockers };
 }
 
 function relative(filePath: string): string {
@@ -456,10 +392,6 @@ function printPlan(plan: ImportPlan, write: boolean) {
       icon.webpChanged ? "webp" : "",
     ].filter(Boolean);
     console.log(`- ${icon.title}: ${formats.join(", ")}`);
-  }
-  console.log(`Aliases: ${plan.aliases.length}.`);
-  for (const alias of plan.aliases) {
-    console.log(`- ${alias.source} -> ${alias.target}`);
   }
   console.log(`Excluded: ${plan.excluded.length}.`);
   for (const item of plan.excluded) {
