@@ -7,11 +7,14 @@ import { FadeInImage } from "@/components/FadeInImage";
 import { FilterSection } from "@/components/Filter";
 import { CollectionDetail } from "@/components/CollectionDetail";
 import { DropLocations } from "@/components/DropLocations";
-import { RARITY_CARD_STYLES } from "@/constants/common";
+import { RARITY_CARD_STYLES, TRAP_POSITIONS } from "@/constants/common";
+import { ELEMENT_TYPES, WEAPON_SLOTS, WEAPON_TYPES } from "@/constants/weapons";
+import type { TrapType } from "@/types";
 import { useSelection, useSessionValue } from "@/hooks/useSelection";
+import { useWeaponFilters } from "@/hooks/useWeaponFilters";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
 import {
-  catalogs, collectionQualities, filterCollection, filterDropGroups, groupDrops, itemGroup,
+  catalogs, collectionQualities, filterCollection, filterDropGroups, groupDrops, itemGroup, orderBySeries,
   type CatalogFilters, type CatalogKind, type CollectionItem,
 } from "@/lib/collection-catalog";
 import { getAssetPath } from "@/lib/path";
@@ -29,6 +32,7 @@ const skinSections = [
   { kind: "skins", label: "武器" },
   { kind: "trapSkins", label: "陷阱" },
 ] as const;
+const skinSlots = [...WEAPON_SLOTS.map(({ type }) => ({ type })), { type: "装置枪" as const }];
 
 function unique(values: string[]) {
   return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN", { numeric: true }));
@@ -152,6 +156,7 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
   const [group, setGroup] = useSessionValue("group");
   const [access, setAccess] = useSessionValue("access");
   const [series, setSeries] = useSessionValue("skin-series");
+  const [skinOrder, setSkinOrder] = useSessionValue("skin-order", "equipment");
   const [map, setMap] = useSessionValue("map");
   const [difficulty, setDifficulty] = useSessionValue("difficulty");
   const [boss, setBoss] = useSessionValue("boss");
@@ -160,6 +165,8 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
   const rarities = useSelection<string>("rarity");
   const tags = useSelection<string>("series");
   const categories = useSelection<string>("category");
+  const weaponFilters = useWeaponFilters(items);
+  const positions = useSelection<TrapType>("position");
   const catalog = catalogs[kind];
   const isDrops = kind === "drops";
   const isSkin = kind === "skins" || kind === "trapSkins";
@@ -176,13 +183,23 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
   const filters = {
     query, group, access, series, map, boss, difficulty, entrance,
     rarities: rarities.selected, tags: tags.selected, categories: categories.selected,
+    slots: weaponFilters.slots, weaponTypes: weaponFilters.weaponTypes, elements: weaponFilters.elements,
+    positions: positions.selected,
   };
-  const extraCount = rarities.selected.size + tags.selected.size + categories.selected.size + Number(!!series);
+  const extraCount = rarities.selected.size + tags.selected.size + categories.selected.size + Number(!!series)
+    + weaponFilters.count + positions.selected.size;
   const active = query || group || access || map || boss || difficulty || entrance || extraCount;
   const dropGroups = useMemo(() => isDrops ? groupDrops(items) : null, [isDrops, items]);
-  const orderedItems = dropGroups?.flat() ?? items;
+  const orderedItems = useMemo(() => {
+    if (isSkin && skinOrder === "series") return orderBySeries(items);
+    return dropGroups?.flat() ?? items;
+  }, [dropGroups, isSkin, items, skinOrder]);
   const visibleGroups = active && dropGroups ? filterDropGroups(dropGroups, filters) : dropGroups;
-  const results = !active ? orderedItems : visibleGroups?.flat() ?? filterCollection(orderedItems, filters);
+  // 下拉框只受其他条件影响，选中一把武器后仍能直接换到同类武器。
+  const candidates = !active ? orderedItems : visibleGroups?.flat()
+    ?? filterCollection(orderedItems, isSkin ? { ...filters, group: "" } : filters);
+  const groups = isSkin && active ? unique([group, ...candidates.map(itemGroup)]) : options.groups;
+  const results = isSkin && group ? candidates.filter(item => itemGroup(item) === group) : candidates;
 
   function reset(next: Partial<CatalogFilters> = {}) {
     setQuery("");
@@ -196,6 +213,8 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
     rarities.clear();
     tags.clear();
     categories.clear();
+    if (kind === "skins") weaponFilters.clear();
+    if (kind === "trapSkins") positions.clear();
   }
 
   return (
@@ -240,19 +259,42 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
             </>
           ) : (
             <>
-              <FilterSelect label={kind === "skins" ? "武器" : kind === "trapSkins" ? "陷阱" : "角色"} values={options.groups} value={group} change={setGroup} />
+              <FilterSelect label={kind === "skins" ? "武器" : kind === "trapSkins" ? "陷阱" : "角色"} values={groups} value={group} change={setGroup} />
               <FilterSelect label="获取途径" values={options.access} value={access} change={setAccess} />
             </>
           )}
         </div>
         <div id="collection-filters"
-          className={`${expanded ? "grid" : "hidden"} mt-5 min-w-0 gap-x-6 gap-y-4 text-sm md:grid [&_fieldset]:mb-0 ${kind === "trapSkins"
-            ? "@min-[48rem]:grid-cols-[1fr_1fr_2fr] [&_label]:px-1"
-            : "@min-[48rem]:grid-cols-[1fr_2fr] max-sm:[&_label]:px-1"}`}>
-          <FilterSection title="稀有度" items={options.rarities.map(type => ({
-            type, color: rarities.selected.has(type) ? qualityStyles[type]?.text : undefined,
-          }))} selected={rarities.selected} onToggle={rarities.toggle} centerClass="justify-center"
-            gridClass="grid grid-flow-col auto-cols-fr gap-2 [&_label]:px-1" />
+          className={`${expanded ? "grid" : "hidden"} min-w-0 gap-x-6 text-sm md:grid [&_fieldset]:mb-0 ${kind === "skins"
+            ? "mt-3 gap-y-3 [&_label]:px-1 [&_legend]:mb-2 [&_legend]:text-base @min-[32rem]:[&_legend]:float-left @min-[32rem]:[&_legend]:mb-0 @min-[32rem]:[&_legend]:w-20 @min-[32rem]:[&_legend]:leading-[2.75rem]"
+            : kind === "trapSkins"
+              ? "mt-5 gap-y-4 @min-[35rem]:grid-cols-2 @min-[56rem]:grid-cols-[2fr_3fr_2fr_4fr] [&_label]:px-1"
+              : "mt-5 gap-y-4 @min-[48rem]:grid-cols-[1fr_2fr] max-sm:[&_label]:px-1"}`}>
+          <div className={kind === "skins" ? "grid gap-x-6 gap-y-3 @min-[40rem]:grid-cols-[2fr_3fr]" : "contents"}>
+            <FilterSection title="稀有度" items={options.rarities.map(type => ({
+              type, color: rarities.selected.has(type) ? qualityStyles[type]?.text : undefined,
+            }))} selected={rarities.selected} onToggle={rarities.toggle} centerClass="justify-center"
+              gridClass="grid grid-flow-col auto-cols-fr gap-2 [&_label]:px-1" />
+            {kind === "skins" && (
+              <FilterSection title="武器槽位" items={skinSlots} selected={weaponFilters.slots}
+                onToggle={weaponFilters.toggleSlot} centerClass="justify-center"
+                gridClass="grid grid-cols-2 gap-2 @min-[19rem]:grid-cols-4" />
+            )}
+          </div>
+          {kind === "skins" && (
+            <>
+              <FilterSection title="武器类型" items={WEAPON_TYPES} selected={weaponFilters.weaponTypes}
+                onToggle={weaponFilters.toggleType} centerClass="justify-center"
+                gridClass="grid grid-cols-3 gap-2 @min-[23rem]:grid-cols-4 @min-[34rem]:grid-cols-5 @min-[58rem]:grid-cols-7 @max-[47rem]:[&_canvas]:hidden @max-[73rem]:[&_canvas]:h-auto! @max-[73rem]:[&_canvas]:w-7!" />
+              <FilterSection title="元素类型" items={ELEMENT_TYPES} selected={weaponFilters.elements}
+                onToggle={weaponFilters.toggleElement} centerClass="justify-center"
+                gridClass="grid grid-cols-3 gap-2 @min-[25rem]:grid-cols-5" />
+            </>
+          )}
+          {kind === "trapSkins" && (
+            <FilterSection title="位置类型" items={TRAP_POSITIONS.map(type => ({ type }))} selected={positions.selected}
+              onToggle={positions.toggle} centerClass="justify-center" gridClass="grid grid-cols-3 gap-2" />
+          )}
           {options.series.length > 0 && (
             <fieldset className="min-w-0">
               <legend className="mb-3 text-lg font-semibold text-foreground-secondary">系列</legend>
@@ -266,18 +308,30 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
           ) : options.tags.length > 0 && (
             <FilterSection title={kind === "trapSkins" ? "联动" : "系列"} items={options.tags.map(type => ({ type }))}
               selected={tags.selected} onToggle={tags.toggle}
-              gridClass={kind === "trapSkins" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(7rem,1fr))]"}
+              gridClass={kind === "trapSkins" ? "grid grid-cols-2 gap-2 @min-[38rem]:grid-cols-3"
+                : kind === "skins" ? "flex flex-wrap gap-2 [&_label]:grow [&_label]:px-2"
+                  : "grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(7rem,1fr))]"}
               centerClass="justify-center" />
           )}
         </div>
       </section>
-      <div className="my-1 flex min-h-11 flex-wrap items-center justify-between gap-x-2 text-sm text-foreground-subtle sm:my-2">
+      <div className={`my-1 flex min-h-11 flex-wrap items-center justify-between gap-x-2 text-sm text-foreground-subtle sm:my-2 ${isSkin ? "max-[400px]:gap-x-1 max-[400px]:text-xs" : ""}`}>
         <p role="status">
           共 {kind === "characters" && `${new Set(results.map(itemGroup)).size} 名角色，`}
           {kind === "skins" && `${new Set(results.map(itemGroup)).size} 把武器，`}
           {kind === "trapSkins" && `${new Set(results.map(itemGroup)).size} 种陷阱，`}
           {results.length} {isDrops ? "件掉落物" : isSkin ? "款涂装" : "款外观"}
         </p>
+        {isSkin && (
+          <div role="group" aria-label="涂装排序" className="ml-auto flex items-center gap-1">
+            {(["equipment", "series"] as const).map(order => (
+              <button key={order} type="button" aria-pressed={skinOrder === order} onClick={() => setSkinOrder(order)}
+                className={`min-h-11 min-w-11 text-foreground-muted hover:text-foreground aria-pressed:font-semibold aria-pressed:text-accent min-[400px]:px-2 ${focus}`}>
+                {order === "series" ? "按系列" : kind === "skins" ? "按武器" : "按陷阱"}
+              </button>
+            ))}
+          </div>
+        )}
         {!!active && (
           <button type="button" className={`min-h-11 text-foreground-secondary hover:text-foreground ${focus}`}
             onClick={() => reset()}>重置筛选</button>

@@ -5,12 +5,7 @@ import type { Trap, TrapType } from "@/types";
 import { useSelection } from "@/hooks/useSelection";
 import { FilterSection } from "@/components/Filter";
 import { TrapCard } from "@/components/TrapCard";
-
-const TRAP_TYPES: { type: TrapType }[] = [
-  { type: "地面" },
-  { type: "墙壁" },
-  { type: "天花板" },
-];
+import { TRAP_POSITIONS } from "@/constants/common";
 
 export default function TrapsClient({
   traps,
@@ -46,7 +41,7 @@ export default function TrapsClient({
       <div className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
         <FilterSection
           title="位置类型"
-          items={TRAP_TYPES}
+          items={TRAP_POSITIONS.map(type => ({ type }))}
           selected={typeState.selected}
           onToggle={typeState.toggle}
           gridClass="grid grid-cols-3 gap-2"

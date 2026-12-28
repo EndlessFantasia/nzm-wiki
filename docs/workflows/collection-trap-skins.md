@@ -12,6 +12,8 @@ pnpm exec tsx --test scripts/collections/trap-skins.test.ts
 
 ## 界面标签约定
 
+位置筛选沿用陷阱图鉴的 `data/traps/<短名>.mdx` 中的 `position`。默认先按涂装品质，再按地面、墙壁、天花板和陷阱名称排序。「按系列」只在同品质内分组。
+
 `tags` 是有序数组，生成和展示时均保留顺序。
 
 - `tags[0]` 必填，固定为 `TowerSkinTable.Description` 核实的正式系列名。

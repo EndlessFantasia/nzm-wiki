@@ -1,20 +1,24 @@
 import characters from "@/data/collections/characters.json";
 import drops from "@/data/collections/drops.json";
 import trapSkins from "@/data/collections/trap-skins.json";
-import { itemHref, orderBySeries, type CatalogKind, type CollectionItem } from "./collection-catalog";
+import { itemHref, orderByEquipment, orderBySeries, type CatalogKind, type CollectionItem } from "./collection-catalog";
 import { getWeaponSkins, standaloneSkins, type WeaponSkin } from "./weapon-skins";
+import { classifyWeapon, type WeaponClassification } from "./weapon-catalog";
 import { getAllResolvedWeapons } from "./weapons";
+import { getAllTraps } from "./traps";
 
 export async function getCollections() {
-  const [hunter, tower] = await Promise.all([getAllResolvedWeapons("lc"), getAllResolvedWeapons("td")]);
+  const [hunter, tower, trapList] = await Promise.all([getAllResolvedWeapons("lc"), getAllResolvedWeapons("td"), getAllTraps()]);
+  const positions = new Map(trapList.map(trap => [trap.slug, trap.position]));
   const weapons = new Map([...tower, ...hunter].map(w => [w.slug, w]));
   const weaponLinks = new Map<string, string>();
   const skins: CollectionItem[] = [];
   const skinDrops = new Map<string, CollectionItem>();
-  function addSkins(weapon: string, [base, ...variants]: WeaponSkin[], path?: string) {
+  function addSkins(weapon: string, [base, ...variants]: WeaponSkin[], classification?: WeaponClassification, path?: string) {
     if (base && path) weaponLinks.set(base.itemId, path);
     for (const skin of variants) {
       const entry: CollectionItem = {
+        ...(classification ?? base.classification),
         id: skin.itemId, name: skin.name, weapon,
         image: `/icons/weapon-skins/${skin.itemId}.png`,
         baseImage: `/icons/weapon-skins/${base.itemId}.png`,
@@ -30,10 +34,9 @@ export async function getCollections() {
   for (const [slug, weapon] of weapons) {
     const href = `/weapons/${weapon.table === "td" ? "td/" : ""}${encodeURIComponent(slug)}`;
     if (weapon.raw.item?.ItemID) weaponLinks.set(String(weapon.raw.item.ItemID), href);
-    addSkins(slug, getWeaponSkins(slug), href);
+    addSkins(slug, getWeaponSkins(slug), classifyWeapon(weapon), href);
   }
   for (const [name, group] of Object.entries(standaloneSkins)) addSkins(name, group);
-  skins.sort((a, b) => a.weapon!.localeCompare(b.weapon!, "zh-CN"));
   const trapLinks = new Map<string, string>();
   const result: Record<CatalogKind, CollectionItem[]> = {
     characters: characters.map(row => ({ ...row, links: [] })),
@@ -42,7 +45,7 @@ export async function getCollections() {
       const path = `/traps/${encodeURIComponent(row.trap)}`;
       if (trapItemId) trapLinks.set(trapItemId, path);
       return {
-        ...row, series, tags,
+        ...row, series, tags, position: positions.get(row.trap),
         links: [{ label: `查看陷阱 · ${row.trap}`, href: `${path}#trap-skin-${row.id}` }],
       };
     }),
@@ -66,8 +69,9 @@ export async function getCollections() {
       });
     }
   }
-  result.skins = orderBySeries(result.skins);
-  result.trapSkins = orderBySeries(result.trapSkins);
+  // 同一把武器的同品质款式沿用详情页顺序。切换系列时再按相应标签分组。
+  result.skins = orderByEquipment(result.skins);
+  result.trapSkins = orderByEquipment(result.trapSkins);
   result.characters = orderBySeries(result.characters);
   result.drops = orderBySeries(result.drops);
   return result;

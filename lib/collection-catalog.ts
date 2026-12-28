@@ -1,4 +1,6 @@
-import { RARITY_OPTIONS } from "@/constants/common";
+import { RARITY_OPTIONS, TRAP_POSITIONS } from "@/constants/common";
+import type { ElementType, TrapType, WeaponType } from "@/types";
+import { compareWeaponOrder, matchesWeapon, type CatalogSlot, type WeaponClassification } from "./weapon-catalog";
 
 export const collectionQualities = ["至臻", "超凡", ...RARITY_OPTIONS.map(option => option.type)];
 
@@ -12,7 +14,7 @@ export const catalogs = {
 export type CatalogKind = keyof typeof catalogs;
 export type DropSource = { map: string; boss: string; difficulty: string; historical?: boolean };
 
-export interface CollectionItem {
+export interface CollectionItem extends WeaponClassification {
   id: string;
   name: string;
   rarity: string;
@@ -26,6 +28,7 @@ export interface CollectionItem {
   original?: boolean;
   weapon?: string;
   trap?: string;
+  position?: TrapType;
   baseImage?: string;
   category?: string;
   sources?: DropSource[];
@@ -39,6 +42,7 @@ export function itemHref(kind: CatalogKind, id: string) {
 export const emptyFilters = {
   query: "", group: "", access: "", series: "", map: "", boss: "", difficulty: "", entrance: "",
   rarities: new Set<string>(), tags: new Set<string>(), categories: new Set<string>(),
+  slots: new Set<CatalogSlot>(), weaponTypes: new Set<WeaponType>(), elements: new Set<ElementType>(), positions: new Set<TrapType>(),
 };
 export type CatalogFilters = typeof emptyFilters;
 
@@ -49,6 +53,23 @@ export function itemGroup(item: CollectionItem) {
 function qualityRank(item: CollectionItem) {
   const rank = collectionQualities.indexOf(item.rarity);
   return rank === -1 ? collectionQualities.length : rank;
+}
+
+function positionRank(item: CollectionItem) {
+  return item.position ? TRAP_POSITIONS.indexOf(item.position) : TRAP_POSITIONS.length;
+}
+
+// 以涂装自身的品质排序，武器类型和名称顺序与武器图鉴一致。
+export function orderByEquipment(items: CollectionItem[]) {
+  return [...items].sort((a, b) => {
+    if (a.trap && b.trap) {
+      return qualityRank(a) - qualityRank(b) || positionRank(a) - positionRank(b) || a.trap.localeCompare(b.trap, "zh-CN");
+    }
+    return compareWeaponOrder(
+      { rarity: a.rarity, weaponType: a.weaponType, title: a.weapon ?? "" },
+      { rarity: b.rarity, weaponType: b.weaponType, title: b.weapon ?? "" },
+    );
+  });
 }
 
 function groupItems(items: CollectionItem[], keyOf: (item: CollectionItem) => string) {
@@ -80,7 +101,8 @@ export function orderBySeries(items: CollectionItem[]) {
 
 export function itemKeywords(item: CollectionItem) {
   return [...new Set([
-    itemGroup(item), item.rarity, item.series ?? "", ...(item.tags ?? []), ...item.access,
+    itemGroup(item), item.rarity, item.series ?? "", item.slot ?? "", item.weaponType ?? "", item.element ?? "",
+    item.position ?? "", ...(item.tags ?? []), ...item.access,
     ...(item.sources ?? []).flatMap(s => [s.map, s.boss, s.difficulty, s.historical ? "历史" : ""]),
   ].filter(Boolean))];
 }
@@ -129,13 +151,16 @@ export function filterCollection(items: CollectionItem[], filters: CatalogFilter
   const { rarities, group, tags, categories, access, series } = filters;
   return items.flatMap(item => {
     if (rarities.size && !rarities.has(item.rarity)) return [];
+    if (!matchesWeapon(item, filters)) return [];
+    if (filters.positions.size && (!item.position || !filters.positions.has(item.position))) return [];
     if (group && itemGroup(item) !== group) return [];
     if (series && item.series !== series) return [];
     if (tags.size && !item.tags?.some(tag => tags.has(tag))) return [];
     if (categories.size && !categories.has(item.category ?? "")) return [];
     if (access && !item.access.includes(access)) return [];
     // 掉落地点、难度、首领必须在同一行命中，获取文案不能代替来源证据。
-    const text = normalize([item.name, itemGroup(item), item.rarity, item.series, ...(item.tags ?? []),
+    const text = normalize([item.name, itemGroup(item), item.rarity, item.series, item.slot, item.weaponType,
+      item.element, item.position, ...(item.tags ?? []),
       ...(!item.sources ? item.access : [])].join(" "));
     const rest = words.filter(word => !text.includes(word));
     if (!item.sources) return rest.length ? [] : [item];

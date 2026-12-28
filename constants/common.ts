@@ -1,4 +1,6 @@
-import type { Rarity, ElementType, EnemyType } from "@/types";
+import type { Rarity, ElementType, EnemyType, TrapType } from "@/types";
+
+export const TRAP_POSITIONS: TrapType[] = ["地面", "墙壁", "天花板"];
 
 // 稀有度数字 -> 中文映射
 export const RARITY_NUM_MAP: Record<number, Rarity> = {

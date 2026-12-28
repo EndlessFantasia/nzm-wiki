@@ -2,10 +2,15 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
-import { emptyFilters, filterCollection, filterDropGroups, groupDrops, groupSources, itemHref } from "./collection-catalog";
+import {
+  emptyFilters, filterCollection, filterDropGroups, groupDrops, groupSources, itemHref, itemKeywords,
+  orderByEquipment, orderBySeries,
+} from "./collection-catalog";
 import { getCollections } from "./collection-data";
 import { getAssetPath } from "./path";
+import { requiredSlot } from "./weapon-catalog";
 import { getWeaponSkins, standaloneSkins } from "./weapon-skins";
+import { getAllResolvedWeapons } from "./weapons";
 
 const collections = getCollections();
 
@@ -21,7 +26,12 @@ test("quality comes first and series stay together within a quality", async () =
     const groups = keys.filter((key, i) => key !== keys[i - 1]);
     assert.deepEqual(groups, [...new Set(groups)]);
   }
-  const { characters, skins, trapSkins, drops } = data;
+  const { characters, drops } = data;
+  const skins = orderBySeries(data.skins);
+  const trapSkins = orderBySeries(data.trapSkins);
+  for (const rows of [skins, trapSkins]) {
+    assert.deepEqual(orderByEquipment(rows).map(row => row.rarity), rows.map(row => row.rarity));
+  }
   adjacent(trapSkins.map(item => `${item.rarity}/${item.series}`));
   adjacent(drops.map(item => `${item.rarity}/${item.category}`));
   adjacent(characters.map(item => `${item.rarity}/${item.character}`));
@@ -32,6 +42,68 @@ test("quality comes first and series stay together within a quality", async () =
   assert.equal(skins.filter(item => item.name.endsWith("-航迹")).length, 4);
   const filtered = filterCollection(skins, { ...emptyFilters, query: "野草" });
   assert.deepEqual(filtered.map(item => item.rarity), ["传说", "传说", "史诗", "史诗"]);
+});
+
+test("weapon skins follow the weapon catalog and retain the detail page's variant order within each quality", async () => {
+  const { skins } = await collections;
+  const weapons = (await getAllResolvedWeapons("lc")).filter(w => getWeaponSkins(w.slug).length);
+  for (const weapon of weapons) {
+    const rows = skins.filter(item => item.weapon === weapon.slug);
+    for (const row of rows) {
+      assert.equal(row.slot, weapon.useType);
+      assert.equal(row.weaponType, weapon.weaponType.value);
+      assert.equal(row.element, weapon.element.value);
+    }
+    for (const rarity of new Set(rows.map(row => row.rarity))) {
+      const variants = getWeaponSkins(weapon.slug).filter(item => !item.original && item.rarity === rarity);
+      assert.deepEqual(rows.filter(row => row.rarity === rarity).map(row => row.id), variants.map(item => item.itemId));
+    }
+  }
+  const linked = skins.filter(item => weapons.some(w => w.slug === item.weapon && w.rarity.value === item.rarity));
+  const groups = linked.filter((row, i) => row.weapon !== linked[i - 1]?.weapon);
+  assert.deepEqual(groups.map(row => row.weapon), weapons.filter(w => linked.some(row => row.weapon === w.slug)).map(w => w.slug));
+  const [first] = skins;
+  const lower = { ...first, rarity: "稀有" };
+  assert.deepEqual(orderByEquipment([lower, first]), [first, lower]);
+});
+
+test("weapon skin filters handle unique and cross-slot types, including weapons without a detail page", async () => {
+  const { skins } = await collections;
+  assert(skins.every(row => row.slot && (row.slot === "装置枪" || (row.weaponType && row.element))));
+  assert.equal(requiredSlot(skins, "手枪", new Set(["主武器"])), "副武器");
+  assert.equal(requiredSlot(skins, "手枪", new Set()), undefined);
+  assert.equal(requiredSlot(skins, "手枪", new Set(["主武器", "副武器"])), undefined);
+  assert.equal(requiredSlot(skins, "火箭发射器", new Set(["近战武器"])), undefined);
+  const arc = filterCollection(skins, {
+    ...emptyFilters, slots: new Set(["主武器"]), weaponTypes: new Set(["机枪"]),
+    elements: new Set(["电弧"]), rarities: new Set(["传说"]),
+  });
+  assert.deepEqual(new Set(arc.map(row => row.weapon)), new Set(["冥河之矛", "雷霆999"]));
+  const rockets = filterCollection(skins, {
+    ...emptyFilters, slots: new Set(["主武器", "副武器"]), weaponTypes: new Set(["火箭发射器"]), elements: new Set(["火焰"]),
+  });
+  assert.deepEqual(new Set(rockets.map(row => row.weapon)), new Set(["尖兵", "沙丘之怒"]));
+  const sidearms = filterCollection(skins, { ...emptyFilters, query: "副武器 火箭发射器 火焰" });
+  assert.deepEqual(sidearms, rockets.filter(item => item.weapon === "尖兵"));
+  assert(itemKeywords(sidearms[0]).includes("火箭发射器"));
+  const devices = filterCollection(skins, { ...emptyFilters, slots: new Set(["装置枪"]) });
+  assert.deepEqual(new Set(devices.map(row => row.weapon)), new Set(["过载", "星尘", "装置枪"]));
+  assert(devices.every(row => !row.element && !row.weaponType));
+});
+
+test("trap skins use placement before trap name and support combining placement with series", async () => {
+  const { trapSkins } = await collections;
+  const positions = ["地面", "墙壁", "天花板"];
+  assert(trapSkins.every(row => row.position && positions.includes(row.position)));
+  for (const [i, row] of trapSkins.entries()) {
+    const prev = trapSkins[i - 1];
+    if (prev?.rarity !== row.rarity) continue;
+    assert(positions.indexOf(prev.position!) <= positions.indexOf(row.position!));
+    if (prev.position === row.position) assert(prev.trap!.localeCompare(row.trap!, "zh-CN") <= 0);
+  }
+  const ground = filterCollection(trapSkins, { ...emptyFilters, series: "河洛科技", positions: new Set(["地面"]) });
+  assert(ground.length && ground.every(row => itemKeywords(row).includes("地面")));
+  assert.equal(filterCollection(trapSkins, { ...emptyFilters, series: "河洛科技", positions: new Set(["墙壁"]) }).length, 0);
 });
 
 test("all catalog entries have unique ids, images and valid in-catalog destinations", async () => {
