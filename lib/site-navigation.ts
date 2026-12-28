@@ -41,8 +41,29 @@ export interface ResolvedSiteNavigation {
   itemLabel: string;
 }
 
-export const SITE_NAVIGATION_CHANGE_EVENT =
-  "nzm-wiki:site-navigation-change";
+const SITE_NAVIGATION_CHANGE_EVENT = "nzm-wiki:site-navigation-change";
+
+export function notifySiteNavigation() {
+  window.dispatchEvent(new Event(SITE_NAVIGATION_CHANGE_EVENT));
+}
+
+// pushState 不会触发 hashchange；页内标签和侧栏都通过这里同步。
+export function setSiteNavigationHash(hash: string) {
+  if (window.location.hash === hash) return;
+  window.history.pushState(window.history.state, "", hash);
+  notifySiteNavigation();
+}
+
+export function subscribeSiteNavigation(sync: () => void) {
+  window.addEventListener("hashchange", sync);
+  window.addEventListener("popstate", sync);
+  window.addEventListener(SITE_NAVIGATION_CHANGE_EVENT, sync);
+  return () => {
+    window.removeEventListener("hashchange", sync);
+    window.removeEventListener("popstate", sync);
+    window.removeEventListener(SITE_NAVIGATION_CHANGE_EVENT, sync);
+  };
+}
 
 const activePreview = getActivePreview();
 

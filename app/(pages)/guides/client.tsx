@@ -5,7 +5,7 @@ import { SeasonTalentCatalog } from "@/components/SeasonTalentCatalog";
 import { MultiplierOverview } from "./MultiplierOverview";
 import type { WeaponBaseDamageEntry } from "@/lib/weapon-base-damage";
 import type { MultiplierTargetIndexEntry } from "./MultiplierBidirectionalIndex";
-import { SITE_NAVIGATION_CHANGE_EVENT } from "@/lib/site-navigation";
+import { notifySiteNavigation, setSiteNavigationHash } from "@/lib/site-navigation";
 
 type GuideModule = "multiplier" | "season-talents" | "archive";
 
@@ -43,10 +43,6 @@ function rememberModule(module: GuideModule) {
   }
 }
 
-function notifySiteNavigation() {
-  window.dispatchEvent(new Event(SITE_NAVIGATION_CHANGE_EVENT));
-}
-
 export default function GuidesPageClient({
   archivePanel,
   baseDamageEntries,
@@ -80,10 +76,9 @@ export default function GuidesPageClient({
   }, []);
 
   const selectModule = useCallback((module: GuideModule) => {
-    window.history.pushState(window.history.state, "", `#${module}`);
+    setSiteNavigationHash(`#${module}`);
     setActiveModule(module);
     rememberModule(module);
-    notifySiteNavigation();
   }, []);
 
   return (

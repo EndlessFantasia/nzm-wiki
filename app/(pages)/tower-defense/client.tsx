@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
+import { setSiteNavigationHash, subscribeSiteNavigation } from "@/lib/site-navigation";
 
 type TowerDefenseModule = "traps" | "enemies";
 
@@ -21,25 +22,10 @@ export default function TowerDefensePageClient({
   trapsPanel: ReactNode;
   enemiesPanel: ReactNode;
 }) {
-  const [activeModule, setActiveModule] = useState<TowerDefenseModule>("traps");
+  const activeModule = useSyncExternalStore(subscribeSiteNavigation, getModuleFromHash, () => "traps");
 
   useEffect(() => {
     restoreCatalogNavigation();
-
-    const syncModuleFromHash = () => setActiveModule(getModuleFromHash());
-    syncModuleFromHash();
-    window.addEventListener("hashchange", syncModuleFromHash);
-    window.addEventListener("popstate", syncModuleFromHash);
-    return () => {
-      window.removeEventListener("hashchange", syncModuleFromHash);
-      window.removeEventListener("popstate", syncModuleFromHash);
-    };
-  }, []);
-
-  const selectModule = useCallback((module: TowerDefenseModule) => {
-    setActiveModule(module);
-    const hash = module === "traps" ? "#traps" : "#enemies";
-    window.history.pushState(null, "", hash);
   }, []);
 
   return (
@@ -60,8 +46,9 @@ export default function TowerDefensePageClient({
               key={module.id}
               type="button"
               aria-pressed={active}
-              onClick={() => selectModule(module.id)}
-              className={`min-h-11 touch-manipulation rounded-control border px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-active ${
+              aria-controls={`tower-${module.id}`}
+              onClick={() => setSiteNavigationHash(`#${module.id}`)}
+              className={`min-h-11 touch-manipulation rounded-control border px-4 py-2 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4 ${
                 active
                   ? "border-line-active bg-surface-active text-foreground-strong"
                   : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong hover:bg-surface-active hover:text-foreground-strong"
@@ -73,8 +60,9 @@ export default function TowerDefensePageClient({
         })}
       </nav>
 
+      {/* hash 选择标签，面板的 id 要与它分开，避免浏览器跳过标题和切换按钮。 */}
       <section
-        id="traps"
+        id="tower-traps"
         aria-label="塔防陷阱"
         hidden={activeModule !== "traps"}
       >
@@ -83,7 +71,7 @@ export default function TowerDefensePageClient({
       </section>
 
       <section
-        id="enemies"
+        id="tower-enemies"
         aria-label="塔防敌人"
         hidden={activeModule !== "enemies"}
       >

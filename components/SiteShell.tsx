@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, ViewTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, ViewTransition } from "react";
 import { ArrowLeft, Command, Github, Menu, Search, X } from "lucide-react";
 import {
   BossDifficultyProvider,
@@ -22,7 +22,7 @@ import {
   SITE_NAV_FEATURED_ITEMS,
   SITE_NAV_FOOTER_ITEM,
   SITE_NAV_SECTIONS,
-  SITE_NAVIGATION_CHANGE_EVENT,
+  subscribeSiteNavigation,
   type SiteNavItem,
 } from "@/lib/site-navigation";
 
@@ -516,7 +516,7 @@ function SiteHeader({
 function SiteShellContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [hash, setHash] = useState("");
+  const hash = useSyncExternalStore(subscribeSiteNavigation, () => window.location.hash, () => "");
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const closeDrawer = useCallback(() => {
@@ -559,19 +559,6 @@ function SiteShellContent({ children }: { children: React.ReactNode }) {
     if (!isClientHost()) return;
     window.dispatchEvent(new CustomEvent("nzm:sidebar-change", { detail: drawerOpen }));
   }, [drawerOpen]);
-
-  useEffect(() => {
-    const syncHash = () => setHash(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    window.addEventListener("popstate", syncHash);
-    window.addEventListener(SITE_NAVIGATION_CHANGE_EVENT, syncHash);
-    return () => {
-      window.removeEventListener("hashchange", syncHash);
-      window.removeEventListener("popstate", syncHash);
-      window.removeEventListener(SITE_NAVIGATION_CHANGE_EVENT, syncHash);
-    };
-  }, [pathname]);
 
   useEffect(() => {
     const timeout = window.setTimeout(closeDrawer, 0);
