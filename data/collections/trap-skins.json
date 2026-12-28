@@ -1,0 +1,1004 @@
+[
+  {
+    "id": "40601000001",
+    "name": "减速陷阱-薛定谔",
+    "trap": "减速",
+    "image": "/webp/collections/trap-skins/40601000001.webp",
+    "baseImage": "/webp/icons/traps/减速.webp",
+    "rarity": "史诗",
+    "tags": [
+      "薛定谔"
+    ],
+    "access": [
+      "在【S1赛季结算商店】可购买"
+    ],
+    "description": "减速陷阱-薛定谔系列皮肤。",
+    "trapItemId": "40305080030"
+  },
+  {
+    "id": "40601000002",
+    "name": "突刺陷阱-薛定谔",
+    "trap": "地刺",
+    "image": "/webp/collections/trap-skins/40601000002.webp",
+    "baseImage": "/webp/icons/traps/地刺.webp",
+    "rarity": "史诗",
+    "tags": [
+      "薛定谔"
+    ],
+    "access": [
+      "在【S1赛季结算商店】可购买"
+    ],
+    "description": "突刺陷阱-薛定谔系列皮肤。",
+    "trapItemId": "40305080032"
+  },
+  {
+    "id": "40601000003",
+    "name": "防空导弹-炽焰",
+    "trap": "防空导弹",
+    "image": "/webp/collections/trap-skins/40601000003.webp",
+    "baseImage": "/webp/icons/traps/防空导弹.webp",
+    "rarity": "史诗",
+    "tags": [
+      "炽焰"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "防空导弹-炽焰系列皮肤。",
+    "trapItemId": "40305080042"
+  },
+  {
+    "id": "40601000004",
+    "name": "自修复磁暴塔-炽焰",
+    "trap": "自修复磁暴塔",
+    "image": "/webp/collections/trap-skins/40601000004.webp",
+    "baseImage": "/webp/icons/traps/自修复磁暴塔.webp",
+    "rarity": "史诗",
+    "tags": [
+      "炽焰"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "自修复磁暴塔-炽焰系列皮肤。",
+    "trapItemId": "40305080005"
+  },
+  {
+    "id": "40601000005",
+    "name": "破坏者-炽焰",
+    "trap": "破坏者",
+    "image": "/webp/collections/trap-skins/40601000005.webp",
+    "baseImage": "/webp/icons/traps/破坏者.webp",
+    "rarity": "史诗",
+    "tags": [
+      "炽焰"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "破坏者-炽焰系列皮肤。",
+    "trapItemId": "40305080007"
+  },
+  {
+    "id": "40601000006",
+    "name": "自修复磁暴塔-红莲业火",
+    "trap": "自修复磁暴塔",
+    "image": "/webp/collections/trap-skins/40601000006.webp",
+    "baseImage": "/webp/icons/traps/自修复磁暴塔.webp",
+    "rarity": "传说",
+    "tags": [
+      "红莲业火"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "自修复磁暴塔-红莲业火系列皮肤。",
+    "trapItemId": "40305080005"
+  },
+  {
+    "id": "40601000007",
+    "name": "破坏者-红莲业火",
+    "trap": "破坏者",
+    "image": "/webp/collections/trap-skins/40601000007.webp",
+    "baseImage": "/webp/icons/traps/破坏者.webp",
+    "rarity": "传说",
+    "tags": [
+      "红莲业火"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "破坏者-红莲业火系列皮肤。",
+    "trapItemId": "40305080007"
+  },
+  {
+    "id": "40601000008",
+    "name": "修理站-脉冲星核",
+    "trap": "修理站",
+    "image": "/webp/collections/trap-skins/40601000008.webp",
+    "baseImage": "/webp/icons/traps/修理站.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "修理站-脉冲星核系列皮肤。",
+    "trapItemId": "40305080038"
+  },
+  {
+    "id": "40601000009",
+    "name": "高能激光-脉冲星核",
+    "trap": "高能激光",
+    "image": "/webp/collections/trap-skins/40601000009.webp",
+    "baseImage": "/webp/icons/traps/高能激光.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "高能激光-脉冲星核系列皮肤。",
+    "trapItemId": "40305080009"
+  },
+  {
+    "id": "40601000010",
+    "name": "减速陷阱-脉冲星核",
+    "trap": "减速",
+    "image": "/webp/collections/trap-skins/40601000010.webp",
+    "baseImage": "/webp/icons/traps/减速.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "减速陷阱-脉冲星核系列皮肤。",
+    "trapItemId": "40305080030"
+  },
+  {
+    "id": "40601000011",
+    "name": "突刺陷阱-脉冲星核",
+    "trap": "地刺",
+    "image": "/webp/collections/trap-skins/40601000011.webp",
+    "baseImage": "/webp/icons/traps/地刺.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "突刺陷阱-脉冲星核系列皮肤。",
+    "trapItemId": "40305080032"
+  },
+  {
+    "id": "40601000012",
+    "name": "防空导弹-脉冲星核",
+    "trap": "防空导弹",
+    "image": "/webp/collections/trap-skins/40601000012.webp",
+    "baseImage": "/webp/icons/traps/防空导弹.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "防空导弹-脉冲星核系列皮肤。",
+    "trapItemId": "40305080042"
+  },
+  {
+    "id": "40601000013",
+    "name": "火焰发射器-脉冲星核",
+    "trap": "火墙",
+    "image": "/webp/collections/trap-skins/40601000013.webp",
+    "baseImage": "/webp/icons/traps/火墙.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "火焰发射器-脉冲星核系列皮肤。",
+    "trapItemId": "40305080034"
+  },
+  {
+    "id": "40601000014",
+    "name": "破坏者-脉冲星核",
+    "trap": "破坏者",
+    "image": "/webp/collections/trap-skins/40601000014.webp",
+    "baseImage": "/webp/icons/traps/破坏者.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "破坏者-脉冲星核系列皮肤。",
+    "trapItemId": "40305080007"
+  },
+  {
+    "id": "40601000015",
+    "name": "聚能炮-脉冲星核",
+    "trap": "聚能炮",
+    "image": "/webp/collections/trap-skins/40601000015.webp",
+    "baseImage": "/webp/icons/traps/聚能炮.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "聚能炮-脉冲星核系列皮肤。",
+    "trapItemId": "40305080036"
+  },
+  {
+    "id": "40601000016",
+    "name": "巨型弹板-脉冲星核",
+    "trap": "巨型弹板",
+    "image": "/webp/collections/trap-skins/40601000016.webp",
+    "baseImage": "/webp/icons/traps/巨型弹板.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "巨型弹板-脉冲星核系列皮肤。",
+    "trapItemId": "40305080017"
+  },
+  {
+    "id": "40601000017",
+    "name": "小型弹板-脉冲星核",
+    "trap": "小型弹板",
+    "image": "/webp/collections/trap-skins/40601000017.webp",
+    "baseImage": "/webp/icons/traps/小型弹板.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "小型弹板-脉冲星核系列皮肤。",
+    "trapItemId": "40305080015"
+  },
+  {
+    "id": "40601000018",
+    "name": "诱捕陷阱-脉冲星核",
+    "trap": "诱捕",
+    "image": "/webp/collections/trap-skins/40601000018.webp",
+    "baseImage": "/webp/icons/traps/诱捕.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "诱捕陷阱-脉冲星核系列皮肤。",
+    "trapItemId": "40305080013"
+  },
+  {
+    "id": "40601000019",
+    "name": "狂风陷阱-脉冲星核",
+    "trap": "狂风",
+    "image": "/webp/collections/trap-skins/40601000019.webp",
+    "baseImage": "/webp/icons/traps/狂风.webp",
+    "rarity": "史诗",
+    "tags": [
+      "脉冲星核"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "狂风陷阱-脉冲星核系列皮肤。",
+    "trapItemId": "40305080028"
+  },
+  {
+    "id": "40601000020",
+    "name": "天启-冰雪",
+    "trap": "天启",
+    "image": "/webp/collections/trap-skins/40601000020.webp",
+    "baseImage": "/webp/icons/traps/天启.webp",
+    "rarity": "史诗",
+    "tags": [
+      "冰雪"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "天启-冰雪系列皮肤。",
+    "trapItemId": "40305080024"
+  },
+  {
+    "id": "40601000021",
+    "name": "天网-冰雪",
+    "trap": "天网",
+    "image": "/webp/collections/trap-skins/40601000021.webp",
+    "baseImage": "/webp/icons/traps/天网.webp",
+    "rarity": "史诗",
+    "tags": [
+      "冰雪"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "天网-冰雪系列皮肤。",
+    "trapItemId": "40305080026"
+  },
+  {
+    "id": "40601000022",
+    "name": "天启-丹凤朝阳",
+    "trap": "天启",
+    "image": "/webp/collections/trap-skins/40601000022.webp",
+    "baseImage": "/webp/icons/traps/天启.webp",
+    "rarity": "传说",
+    "tags": [
+      "丹凤朝阳"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "天启-丹凤朝阳系列皮肤。",
+    "trapItemId": "40305080024"
+  },
+  {
+    "id": "40601000023",
+    "name": "天网-丹凤朝阳",
+    "trap": "天网",
+    "image": "/webp/collections/trap-skins/40601000023.webp",
+    "baseImage": "/webp/icons/traps/天网.webp",
+    "rarity": "传说",
+    "tags": [
+      "丹凤朝阳"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "天网-丹凤朝阳系列皮肤。",
+    "trapItemId": "40305080026"
+  },
+  {
+    "id": "40601000024",
+    "name": "火焰发射器-冥古釉彩",
+    "trap": "火墙",
+    "image": "/webp/collections/trap-skins/40601000024.webp",
+    "baseImage": "/webp/icons/traps/火墙.webp",
+    "rarity": "传说",
+    "tags": [
+      "冥古釉彩"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "火焰发射器-冥古釉彩系列皮肤。",
+    "trapItemId": "40305080034"
+  },
+  {
+    "id": "40601000025",
+    "name": "高能激光-冥古釉彩",
+    "trap": "高能激光",
+    "image": "/webp/collections/trap-skins/40601000025.webp",
+    "baseImage": "/webp/icons/traps/高能激光.webp",
+    "rarity": "传说",
+    "tags": [
+      "冥古釉彩"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "高能激光-冥古釉彩系列皮肤。",
+    "trapItemId": "40305080009"
+  },
+  {
+    "id": "40601000027",
+    "name": "激光箭-深空探索",
+    "trap": "激光箭",
+    "image": "/webp/collections/trap-skins/40601000027.webp",
+    "baseImage": "/webp/icons/traps/激光箭.webp",
+    "rarity": "史诗",
+    "tags": [
+      "深空探索"
+    ],
+    "access": [
+      "在【S2赛季结算商店】可购买"
+    ],
+    "description": "激光箭-深空探索系列皮肤。",
+    "trapItemId": "40305080052"
+  },
+  {
+    "id": "40601000028",
+    "name": "浮游雷-深空探索",
+    "trap": "浮游雷",
+    "image": "/webp/collections/trap-skins/40601000028.webp",
+    "baseImage": "/webp/icons/traps/浮游雷.webp",
+    "rarity": "史诗",
+    "tags": [
+      "深空探索"
+    ],
+    "access": [
+      "在【S2赛季结算商店】可购买"
+    ],
+    "description": "浮游雷-深空探索系列皮肤。",
+    "trapItemId": "40305080054"
+  },
+  {
+    "id": "40601000029",
+    "name": "修理站-翡翠剂",
+    "trap": "修理站",
+    "image": "/webp/collections/trap-skins/40601000029.webp",
+    "baseImage": "/webp/icons/traps/修理站.webp",
+    "rarity": "传说",
+    "tags": [
+      "翡翠剂"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "修理站-翡翠剂系列皮肤。",
+    "trapItemId": "40305080038"
+  },
+  {
+    "id": "40601000030",
+    "name": "激光发射器-翡翠剂",
+    "trap": "激光发射器",
+    "image": "/webp/collections/trap-skins/40601000030.webp",
+    "baseImage": "/webp/icons/traps/激光发射器.webp",
+    "rarity": "传说",
+    "tags": [
+      "翡翠剂"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "激光发射器-翡翠剂系列皮肤。",
+    "trapItemId": "40305080011"
+  },
+  {
+    "id": "40601000031",
+    "name": "防空导弹-蔷薇",
+    "trap": "防空导弹",
+    "image": "/webp/collections/trap-skins/40601000031.webp",
+    "baseImage": "/webp/icons/traps/防空导弹.webp",
+    "rarity": "史诗",
+    "tags": [
+      "蔷薇"
+    ],
+    "access": [
+      "挑战【蔷薇庄园】困难及以上难度概率掉落"
+    ],
+    "description": "防空导弹-蔷薇系列皮肤。",
+    "trapItemId": "40305080042"
+  },
+  {
+    "id": "40601000033",
+    "name": "智能枪塔-生命之树",
+    "trap": "智能枪塔",
+    "image": "/webp/collections/trap-skins/40601000033.webp",
+    "baseImage": "/webp/icons/traps/智能枪塔.webp",
+    "rarity": "传说",
+    "tags": [
+      "生命之树"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "智能枪塔-生命之树系列皮肤。",
+    "trapItemId": "40305080050"
+  },
+  {
+    "id": "40601000034",
+    "name": "暴风之眼-生命之树",
+    "trap": "暴风之眼",
+    "image": "/webp/collections/trap-skins/40601000034.webp",
+    "baseImage": "/webp/icons/traps/暴风之眼.webp",
+    "rarity": "传说",
+    "tags": [
+      "生命之树"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "暴风之眼-生命之树系列皮肤。",
+    "trapItemId": "40305080048"
+  },
+  {
+    "id": "40601000036",
+    "name": "战防炮-离子密藏",
+    "trap": "战防炮",
+    "image": "/webp/collections/trap-skins/40601000036.webp",
+    "baseImage": "/webp/icons/traps/战防炮.webp",
+    "rarity": "传说",
+    "tags": [
+      "离子密藏",
+      "无主之地联动"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "战防炮-离子密藏系列皮肤。",
+    "trapItemId": "40305080021"
+  },
+  {
+    "id": "40601000037",
+    "name": "防空导弹-离子密藏",
+    "trap": "防空导弹",
+    "image": "/webp/collections/trap-skins/40601000037.webp",
+    "baseImage": "/webp/icons/traps/防空导弹.webp",
+    "rarity": "传说",
+    "tags": [
+      "离子密藏",
+      "无主之地联动"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "防空导弹-离子密藏系列皮肤。",
+    "trapItemId": "40305080042"
+  },
+  {
+    "id": "40601000038",
+    "name": "毒刺陷阱-夏日沙滩",
+    "trap": "毒刺",
+    "image": "/webp/collections/trap-skins/40601000038.webp",
+    "baseImage": "/webp/icons/traps/毒刺.webp",
+    "rarity": "史诗",
+    "tags": [
+      "夏日沙滩"
+    ],
+    "access": [
+      "在【S3赛季结算商店】可购买"
+    ],
+    "description": "毒刺陷阱-夏日沙滩系列皮肤。",
+    "trapItemId": "40305080020"
+  },
+  {
+    "id": "40601000039",
+    "name": "泡泡陷阱-夏日沙滩",
+    "trap": "泡泡陷阱",
+    "image": "/webp/collections/trap-skins/40601000039.webp",
+    "baseImage": "/webp/icons/traps/泡泡陷阱.webp",
+    "rarity": "史诗",
+    "tags": [
+      "夏日沙滩"
+    ],
+    "access": [
+      "在【S3赛季结算商店】可购买"
+    ],
+    "description": "泡泡陷阱-夏日沙滩系列皮肤。",
+    "trapItemId": "40305080058"
+  },
+  {
+    "id": "40601000040",
+    "name": "激光发射器-街头涂鸦",
+    "trap": "激光发射器",
+    "image": "/webp/collections/trap-skins/40601000040.webp",
+    "baseImage": "/webp/icons/traps/激光发射器.webp",
+    "rarity": "史诗",
+    "tags": [
+      "街头涂鸦"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "激光发射器-街头涂鸦系列皮肤。",
+    "trapItemId": "40305080011"
+  },
+  {
+    "id": "40601000041",
+    "name": "净水大炮-街头涂鸦",
+    "trap": "净水大炮",
+    "image": "/webp/collections/trap-skins/40601000041.webp",
+    "baseImage": "/webp/icons/traps/净水大炮.webp",
+    "rarity": "史诗",
+    "tags": [
+      "街头涂鸦"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "净水大炮-街头涂鸦系列皮肤。",
+    "trapItemId": "40305080060"
+  },
+  {
+    "id": "40601000042",
+    "name": "火焰发射器-深空探索",
+    "trap": "火墙",
+    "image": "/webp/collections/trap-skins/40601000042.webp",
+    "baseImage": "/webp/icons/traps/火墙.webp",
+    "rarity": "史诗",
+    "tags": [
+      "深空探索"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "火焰发射器-深空探索系列皮肤。",
+    "trapItemId": "40305080034"
+  },
+  {
+    "id": "40601000043",
+    "name": "狂风陷阱-深空探索",
+    "trap": "狂风",
+    "image": "/webp/collections/trap-skins/40601000043.webp",
+    "baseImage": "/webp/icons/traps/狂风.webp",
+    "rarity": "史诗",
+    "tags": [
+      "深空探索"
+    ],
+    "access": [
+      "挑战星门要塞·铁壁概率掉落"
+    ],
+    "description": "狂风陷阱-深空探索系列皮肤。",
+    "trapItemId": "40305080028"
+  },
+  {
+    "id": "40601000044",
+    "name": "歼灭者-深空探索",
+    "trap": "歼灭者",
+    "image": "/webp/collections/trap-skins/40601000044.webp",
+    "baseImage": "/webp/icons/traps/歼灭者.webp",
+    "rarity": "史诗",
+    "tags": [
+      "深空探索"
+    ],
+    "access": [
+      "挑战20号星港·枢阵地概率掉落"
+    ],
+    "description": "歼灭者-深空探索系列皮肤。",
+    "trapItemId": "40305080023"
+  },
+  {
+    "id": "40601000045",
+    "name": "电击陷阱-冲刺工匠",
+    "trap": "电击",
+    "image": "/webp/collections/trap-skins/40601000045.webp",
+    "baseImage": "/webp/icons/traps/电击.webp",
+    "rarity": "史诗",
+    "tags": [
+      "冲刺工匠"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "电击陷阱-冲刺工匠系列皮肤。",
+    "trapItemId": "40305080019"
+  },
+  {
+    "id": "40601000046",
+    "name": "火焰炮台-冲刺工匠",
+    "trap": "火焰炮台",
+    "image": "/webp/collections/trap-skins/40601000046.webp",
+    "baseImage": "/webp/icons/traps/火焰炮台.webp",
+    "rarity": "史诗",
+    "tags": [
+      "冲刺工匠"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "火焰炮台-冲刺工匠系列皮肤。",
+    "trapItemId": "40305080056"
+  },
+  {
+    "id": "40601000047",
+    "name": "浮游雷-共赴晖光",
+    "trap": "浮游雷",
+    "image": "/webp/collections/trap-skins/40601000047.webp",
+    "baseImage": "/webp/icons/traps/浮游雷.webp",
+    "rarity": "传说",
+    "tags": [
+      "共赴晖光",
+      "战双联动"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "浮游雷-共赴晖光系列皮肤。",
+    "trapItemId": "40305080054"
+  },
+  {
+    "id": "40601000048",
+    "name": "聚能炮-共赴晖光",
+    "trap": "聚能炮",
+    "image": "/webp/collections/trap-skins/40601000048.webp",
+    "baseImage": "/webp/icons/traps/聚能炮.webp",
+    "rarity": "传说",
+    "tags": [
+      "共赴晖光",
+      "战双联动"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "聚能炮-共赴晖光系列皮肤。",
+    "trapItemId": "40305080036"
+  },
+  {
+    "id": "40601000049",
+    "name": "智能枪塔-星光之约",
+    "trap": "智能枪塔",
+    "image": "/webp/collections/trap-skins/40601000049.webp",
+    "baseImage": "/webp/icons/traps/智能枪塔.webp",
+    "rarity": "史诗",
+    "tags": [
+      "星光之约",
+      "战双联动"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "智能枪塔-星光之约系列皮肤。",
+    "trapItemId": "40305080050"
+  },
+  {
+    "id": "40601000050",
+    "name": "天网-暗星",
+    "trap": "天网",
+    "image": "/webp/collections/trap-skins/40601000050.webp",
+    "baseImage": "/webp/icons/traps/天网.webp",
+    "rarity": "传说",
+    "tags": [
+      "暗星"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "天网-暗星系列皮肤。",
+    "trapItemId": "40305080026"
+  },
+  {
+    "id": "40601000051",
+    "name": "毒刺陷阱-暗星",
+    "trap": "毒刺",
+    "image": "/webp/collections/trap-skins/40601000051.webp",
+    "baseImage": "/webp/icons/traps/毒刺.webp",
+    "rarity": "传说",
+    "tags": [
+      "暗星"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "毒刺陷阱-暗星系列皮肤。",
+    "trapItemId": "40305080020"
+  },
+  {
+    "id": "40601000052",
+    "name": "狂风陷阱-星宇奇航",
+    "trap": "狂风",
+    "image": "/webp/collections/trap-skins/40601000052.webp",
+    "baseImage": "/webp/icons/traps/狂风.webp",
+    "rarity": "传说",
+    "tags": [
+      "星宇奇航"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "狂风陷阱-星宇奇航系列皮肤。",
+    "trapItemId": "40305080028"
+  },
+  {
+    "id": "40601000053",
+    "name": "破坏者-星宇奇航",
+    "trap": "破坏者",
+    "image": "/webp/collections/trap-skins/40601000053.webp",
+    "baseImage": "/webp/icons/traps/破坏者.webp",
+    "rarity": "传说",
+    "tags": [
+      "星宇奇航"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "破坏者-星宇奇航系列皮肤。",
+    "trapItemId": "40305080007"
+  },
+  {
+    "id": "40601000054",
+    "name": "自修复磁暴塔-安全通道",
+    "trap": "自修复磁暴塔",
+    "image": "/webp/collections/trap-skins/40601000054.webp",
+    "baseImage": "/webp/icons/traps/自修复磁暴塔.webp",
+    "rarity": "史诗",
+    "tags": [
+      "安全通道"
+    ],
+    "access": [
+      "在【S4赛季结算商店】可购买"
+    ],
+    "description": "自修复磁暴塔-安全通道系列皮肤。",
+    "trapItemId": "40305080005"
+  },
+  {
+    "id": "40601000055",
+    "name": "小型弹板陷阱-安全通道",
+    "trap": "小型弹板",
+    "image": "/webp/collections/trap-skins/40601000055.webp",
+    "baseImage": "/webp/icons/traps/小型弹板.webp",
+    "rarity": "史诗",
+    "tags": [
+      "安全通道"
+    ],
+    "access": [
+      "在【S4赛季结算商店】可购买"
+    ],
+    "description": "小型弹板陷阱-安全通道系列皮肤。",
+    "trapItemId": "40305080015"
+  },
+  {
+    "id": "40601000056",
+    "name": "浮游雷-波普",
+    "trap": "浮游雷",
+    "image": "/webp/collections/trap-skins/40601000056.webp",
+    "baseImage": "/webp/icons/traps/浮游雷.webp",
+    "rarity": "史诗",
+    "tags": [
+      "波普"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "浮游雷-波普系列皮肤。",
+    "trapItemId": "40305080054"
+  },
+  {
+    "id": "40601000057",
+    "name": "减速陷阱-波普",
+    "trap": "减速",
+    "image": "/webp/collections/trap-skins/40601000057.webp",
+    "baseImage": "/webp/icons/traps/减速.webp",
+    "rarity": "史诗",
+    "tags": [
+      "波普"
+    ],
+    "access": [
+      "在【NZ券商店】可购买"
+    ],
+    "description": "减速陷阱-波普系列皮肤。",
+    "trapItemId": "40305080030"
+  },
+  {
+    "id": "40601000058",
+    "name": "修理站-星海",
+    "trap": "修理站",
+    "image": "/webp/collections/trap-skins/40601000058.webp",
+    "baseImage": "/webp/icons/traps/修理站.webp",
+    "rarity": "史诗",
+    "tags": [
+      "星海"
+    ],
+    "access": [
+      "挑战【银河战舰】困难及以上难度概率掉落"
+    ],
+    "description": "修理站-星海系列皮肤。",
+    "trapItemId": "40305080038"
+  },
+  {
+    "id": "40601000062",
+    "name": "激光箭-豹纹迷彩",
+    "trap": "激光箭",
+    "image": "/webp/collections/trap-skins/40601000062.webp",
+    "baseImage": "/webp/icons/traps/激光箭.webp",
+    "rarity": "史诗",
+    "tags": [
+      "豹纹迷彩"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "激光箭-豹纹迷彩系列皮肤。",
+    "trapItemId": "40305080052"
+  },
+  {
+    "id": "40601000063",
+    "name": "战防炮-豹纹迷彩",
+    "trap": "战防炮",
+    "image": "/webp/collections/trap-skins/40601000063.webp",
+    "baseImage": "/webp/icons/traps/战防炮.webp",
+    "rarity": "史诗",
+    "tags": [
+      "豹纹迷彩"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "战防炮-豹纹迷彩系列皮肤。",
+    "trapItemId": "40305080021"
+  },
+  {
+    "id": "40601000064",
+    "name": "诱捕陷阱-河洛科技",
+    "trap": "诱捕",
+    "image": "/webp/collections/trap-skins/40601000064.webp",
+    "baseImage": "/webp/icons/traps/诱捕.webp",
+    "rarity": "传说",
+    "tags": [
+      "河洛科技",
+      "灵笼联动"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "诱捕陷阱-河洛科技系列皮肤。",
+    "trapItemId": "40305080013"
+  },
+  {
+    "id": "40601000065",
+    "name": "天启-河洛科技",
+    "trap": "天启",
+    "image": "/webp/collections/trap-skins/40601000065.webp",
+    "baseImage": "/webp/icons/traps/天启.webp",
+    "rarity": "传说",
+    "tags": [
+      "河洛科技",
+      "灵笼联动"
+    ],
+    "access": [
+      "在【商城】购买获得"
+    ],
+    "description": "天启-河洛科技系列皮肤。",
+    "trapItemId": "40305080024"
+  },
+  {
+    "id": "40601000066",
+    "name": "歼灭者-腥荭余烬",
+    "trap": "歼灭者",
+    "image": "/webp/collections/trap-skins/40601000066.webp",
+    "baseImage": "/webp/icons/traps/歼灭者.webp",
+    "rarity": "传说",
+    "tags": [
+      "腥荭余烬",
+      "灵笼联动"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "歼灭者-腥荭余烬系列皮肤。",
+    "trapItemId": "40305080023"
+  },
+  {
+    "id": "40601000067",
+    "name": "突刺陷阱-光影使者",
+    "trap": "地刺",
+    "image": "/webp/collections/trap-skins/40601000067.webp",
+    "baseImage": "/webp/icons/traps/地刺.webp",
+    "rarity": "史诗",
+    "tags": [
+      "光影使者",
+      "灵笼联动"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "突刺陷阱-光影使者系列皮肤。",
+    "trapItemId": "40305080032"
+  },
+  {
+    "id": "40601000068",
+    "name": "激光箭-光影使者",
+    "trap": "激光箭",
+    "image": "/webp/collections/trap-skins/40601000068.webp",
+    "baseImage": "/webp/icons/traps/激光箭.webp",
+    "rarity": "史诗",
+    "tags": [
+      "光影使者",
+      "灵笼联动"
+    ],
+    "access": [
+      "参与活动获得"
+    ],
+    "description": "激光箭-光影使者系列皮肤。",
+    "trapItemId": "40305080052"
+  }
+]
