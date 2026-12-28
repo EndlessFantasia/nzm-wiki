@@ -2,8 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import weaponDataLockJson from "@/data/weapon-data-lock.json";
-import { RARITY_ORDER } from "@/constants/common";
-import { WEAPON_TYPES } from "@/constants/weapons";
+import { compareWeaponOrder } from "./weapon-catalog";
 import { getResolvedFieldValue } from "./weapon-consumers";
 import { createWeaponResolver, type ResolvedWeapon } from "./weapon-resolver";
 import type { NumericalTable } from "./weapon-source-v2";
@@ -11,9 +10,6 @@ import type { NumericalTable } from "./weapon-source-v2";
 const WEAPON_DIRECTORY = path.join(process.cwd(), "data/weapons");
 const isDev = process.env.NODE_ENV === "development";
 const weaponResolver = createWeaponResolver(weaponDataLockJson);
-const weaponTypeOrder = new Map(
-  WEAPON_TYPES.map((item, index) => [item.type, index]),
-);
 
 export interface ResolvedWeaponDocument {
   weapon: ResolvedWeapon;
@@ -48,19 +44,12 @@ function resolveWeaponFile(
   };
 }
 
-function weaponSorter(left: ResolvedWeapon, right: ResolvedWeapon): number {
-  const leftRarity = getResolvedFieldValue(left.rarity);
-  const rightRarity = getResolvedFieldValue(right.rarity);
-  const rarityLeft = leftRarity ? RARITY_ORDER[leftRarity] : 0;
-  const rarityRight = rightRarity ? RARITY_ORDER[rightRarity] : 0;
-  if (rarityLeft !== rarityRight) return rarityRight - rarityLeft;
-
-  const leftType = getResolvedFieldValue(left.weaponType);
-  const rightType = getResolvedFieldValue(right.weaponType);
-  const typeLeft = leftType ? (weaponTypeOrder.get(leftType) ?? 99) : 99;
-  const typeRight = rightType ? (weaponTypeOrder.get(rightType) ?? 99) : 99;
-  if (typeLeft !== typeRight) return typeLeft - typeRight;
-  return left.title.localeCompare(right.title, "zh-CN");
+function catalogOrder(weapon: ResolvedWeapon) {
+  return {
+    title: weapon.title,
+    rarity: getResolvedFieldValue(weapon.rarity),
+    weaponType: getResolvedFieldValue(weapon.weaponType),
+  };
 }
 
 function readResolvedWeapons(table: NumericalTable): ResolvedWeapon[] {
@@ -87,7 +76,7 @@ function readResolvedWeapons(table: NumericalTable): ResolvedWeapon[] {
     })
     .filter((weapon): weapon is ResolvedWeapon => weapon !== null)
     .filter((weapon) => !weapon.draft || isDev)
-    .sort(weaponSorter);
+    .sort((left, right) => compareWeaponOrder(catalogOrder(left), catalogOrder(right)));
 }
 
 export async function getAllResolvedWeapons(

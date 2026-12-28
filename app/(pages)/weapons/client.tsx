@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import type { WeaponType, ElementType, Rarity } from "@/types";
+import type { Rarity } from "@/types";
 import { useSelection } from "@/hooks/useSelection";
+import { useWeaponFilters } from "@/hooks/useWeaponFilters";
+import { classifyWeapon, matchesWeapon } from "@/lib/weapon-catalog";
 import { FilterSection } from "@/components/Filter";
 import { WeaponCard } from "@/components/WeaponCard";
 import { WeaponMasonry } from "@/components/WeaponMasonry";
@@ -28,10 +30,6 @@ const DETAIL_COLUMN_QUERIES = [
 
 const DEFAULT_WEAPON_SLOTS: WeaponSlot[] = ["主武器"];
 const DEFAULT_RARITIES: Rarity[] = ["传说"];
-
-function isWeaponSlot(value: string | undefined): value is WeaponSlot {
-  return value === "主武器" || value === "副武器" || value === "近战武器";
-}
 
 function subscribeDetailColumns(onStoreChange: () => void) {
   const mediaQueries = DETAIL_COLUMN_QUERIES.map(({ query }) =>
@@ -82,57 +80,15 @@ export default function WeaponsClient({
     getDetailColumnCount,
     getServerDetailColumnCount,
   );
-  const slotState = useSelection<WeaponSlot>("slot", DEFAULT_WEAPON_SLOTS);
-  const typeState = useSelection<WeaponType>("type");
-  const elementState = useSelection<ElementType>("element");
   const rarityState = useSelection<Rarity>("rarity", DEFAULT_RARITIES);
   const currentWeapons = isTD ? tdWeapons : weapons;
-
-  const slotsByWeaponType = useMemo(() => {
-    const slots = new Map<WeaponType, Set<WeaponSlot>>();
-
-    for (const weapon of currentWeapons) {
-      const weaponType = getResolvedFieldValue(weapon.weaponType);
-      if (!weaponType || !isWeaponSlot(weapon.useType)) continue;
-
-      const typeSlots = slots.get(weaponType) ?? new Set<WeaponSlot>();
-      typeSlots.add(weapon.useType);
-      slots.set(weaponType, typeSlots);
-    }
-
-    return slots;
-  }, [currentWeapons]);
-
-  const hasFilter =
-    slotState.selected.size > 0 ||
-    typeState.selected.size > 0 ||
-    elementState.selected.size > 0 ||
-    rarityState.selected.size > 0;
+  const classifications = useMemo(() => currentWeapons.map(classifyWeapon), [currentWeapons]);
+  const filters = useWeaponFilters(classifications, DEFAULT_WEAPON_SLOTS);
+  const hasFilter = filters.count > 0 || rarityState.selected.size > 0;
 
   const resetFilters = () => {
-    slotState.clear();
-    typeState.clear();
-    elementState.clear();
+    filters.clear();
     rarityState.clear();
-  };
-
-  const toggleWeaponType = (weaponType: WeaponType) => {
-    const isSelecting = !typeState.selected.has(weaponType);
-    const compatibleSlots = slotsByWeaponType.get(weaponType);
-    const hasCompatibleSlot =
-      compatibleSlots !== undefined &&
-      [...slotState.selected].some((slot) => compatibleSlots.has(slot));
-
-    if (
-      isSelecting &&
-      slotState.selected.size > 0 &&
-      compatibleSlots?.size === 1 &&
-      !hasCompatibleSlot
-    ) {
-      slotState.selectOnly(compatibleSlots.values().next().value);
-    }
-
-    typeState.toggle(weaponType);
   };
 
   const toggleMode = () => {
@@ -145,35 +101,12 @@ export default function WeaponsClient({
     router.push(`?${params.toString()}`, { scroll: false });
   };
 
-  const filteredWeapons = useMemo(
-    () =>
-      currentWeapons.filter((weapon) => {
-        const weaponType = getResolvedFieldValue(weapon.weaponType);
-        const element = getResolvedFieldValue(weapon.element);
-        const rarity = getResolvedFieldValue(weapon.rarity);
-        const slotMatch =
-          slotState.selected.size === 0 ||
-          (weapon.useType &&
-            slotState.selected.has(weapon.useType as WeaponSlot));
-        const typeMatch =
-          typeState.selected.size === 0 ||
-          (weaponType && typeState.selected.has(weaponType));
-        const elementMatch =
-          elementState.selected.size === 0 ||
-          (element !== undefined && elementState.selected.has(element));
-        const rarityMatch =
-          rarityState.selected.size === 0 ||
-          (rarity !== undefined && rarityState.selected.has(rarity));
-        return slotMatch && typeMatch && elementMatch && rarityMatch;
-      }),
-    [
-      elementState.selected,
-      currentWeapons,
-      rarityState.selected,
-      slotState.selected,
-      typeState.selected,
-    ],
-  );
+  const { slots, weaponTypes, elements } = filters;
+  const filteredWeapons = useMemo(() => currentWeapons.filter((weapon, index) => {
+    const rarity = getResolvedFieldValue(weapon.rarity);
+    return matchesWeapon(classifications[index], { slots, weaponTypes, elements })
+      && (!rarityState.selected.size || (rarity && rarityState.selected.has(rarity)));
+  }), [currentWeapons, classifications, slots, weaponTypes, elements, rarityState.selected]);
 
   return (
     <>
@@ -217,8 +150,8 @@ export default function WeaponsClient({
         <FilterSection
           title="武器槽位"
           items={WEAPON_SLOTS}
-          selected={slotState.selected}
-          onToggle={slotState.toggle}
+          selected={slots}
+          onToggle={filters.toggleSlot}
           gridClass="grid grid-cols-3 gap-2 max-w-2xl"
           iconOnlyOnMobile
         />
@@ -226,8 +159,8 @@ export default function WeaponsClient({
         <FilterSection
           title="武器类型"
           items={WEAPON_TYPES}
-          selected={typeState.selected}
-          onToggle={toggleWeaponType}
+          selected={weaponTypes}
+          onToggle={filters.toggleType}
           gridClass="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]"
           centerClass="sm:justify-center"
         />
@@ -235,8 +168,8 @@ export default function WeaponsClient({
         <FilterSection
           title="元素类型"
           items={ELEMENT_TYPES}
-          selected={elementState.selected}
-          onToggle={elementState.toggle}
+          selected={elements}
+          onToggle={filters.toggleElement}
           gridClass="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5"
         />
 
