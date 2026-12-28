@@ -29,9 +29,10 @@ const hash = (bytes: Buffer) => crypto.createHash("sha256").update(bytes).digest
 type Text = { LocalizedString?: string; SourceString?: string };
 type ConnectRow = {
   WeaponSkinItemID: number; WeaponSkinPrototypeID: number; ItemID: number;
-  WeaponName: Text; WeaponVisualSkinType: number;
+  WeaponName: Text; WeaponVisualSkinType: number; WeaponVisualSkinID: number; bUserSelectable: number;
 };
 type ItemRow = {
+  MainType: number; MidType: number; SubType: number; bIsCook: boolean;
   ItemID: number; Name?: Text; Description?: Text; NarrativeDesc?: Text; Access?: Text;
   Quality?: number; CommonTagIDs?: string; IconPath?: { NormalIcon?: { AssetPathName?: string } };
 };
@@ -55,15 +56,34 @@ async function main() {
   }
 
   const weapons: Record<string, unknown[]> = {};
+  const standalone: Record<string, unknown[]> = {};
   const icons = new Map<string, Buffer>();
   const skipped: { weapon: string; itemId: string; name: string; reasons: string[] }[] = [];
   const files = fs.readdirSync(path.join(root, "data/weapons")).filter((file) => file.endsWith(".mdx")).sort();
+  const slugs = new Map<string, string>();
   for (const file of files) {
     const slug = file.replace(/\.mdx$/, "");
     const data = matter(fs.readFileSync(path.join(root, "data/weapons", file), "utf8")).data;
-    const base = data.prototype_id ? baseByPrototype.get(String(data.prototype_id)) : undefined;
-    if (!base) continue;
+    if (!data.prototype_id) continue;
+    const prototype = String(data.prototype_id);
+    if (slugs.has(prototype)) throw new Error(`Duplicate MDX prototype: ${prototype}`);
+    slugs.set(prototype, slug);
+  }
+  const prototypes = [...baseByPrototype.keys()].sort((a, b) => {
+    const left = slugs.get(a) ?? a;
+    const right = slugs.get(b) ?? b;
+    return left === right ? 0 : left < right ? -1 : 1;
+  });
+  for (const prototype of prototypes) {
+    const base = baseByPrototype.get(prototype)!;
+    const linked = slugs.get(prototype);
+    const baseItem = items[base.WeaponSkinItemID];
+    const slug = linked ?? text(baseItem?.Name);
     const siblings = connect.filter((row) => row.ItemID === base.ItemID && row.WeaponVisualSkinType !== 0);
+    if (!siblings.length) continue;
+    // 没有武器详情页的制式枪等仍可独立查阅。不能据名称猜测详情页。
+    if (!linked && (!base.bUserSelectable || !baseItem?.bIsCook || !slug || /占位符|绑定/.test(slug)
+      || !siblings.some(row => text(items[row.WeaponSkinItemID]?.Access) || text(items[row.WeaponVisualSkinID]?.Access)))) continue;
     const skins = [];
     const sources = new Map<string, string>();
     for (const row of [base, ...siblings]) {
@@ -71,12 +91,17 @@ async function main() {
       const itemId = String(row.WeaponSkinItemID);
       const item = items[itemId];
       const name = text(item?.Name).replace(/\s*-\s*/g, "-");
-      const access = text(item?.Access).split("|").map((value) => value.trim()).filter(Boolean);
+      const visual = !original && row.WeaponVisualSkinID ? items[row.WeaponVisualSkinID] : undefined;
+      const isVisual = visual && visual.ItemID === row.WeaponVisualSkinID && visual.bIsCook
+        && visual.MainType === 2 && visual.MidType === 8 && visual.SubType === 1;
+      const accessText = text(item?.Access) || (isVisual ? text(visual.Access) : "");
+      const access = accessText.split("|").map((value) => value.trim()).filter(Boolean);
       const asset = item?.IconPath?.NormalIcon?.AssetPathName ?? "";
       const source = asset.startsWith("/Game/UI/") && !asset.includes("..")
         ? path.join(content, asset.split(".")[0].slice("/Game/".length) + ".png") : "";
       const reasons = [
         !item && "missing CommonItem",
+        !original && (!row.bUserSelectable || !item?.bIsCook) && "not selectable",
         (!name || /占位符|绑定/.test(name)) && "placeholder name",
         !original && access.length === 0 && "missing Access",
         !(source && fs.existsSync(source)) && "missing icon",
@@ -89,6 +114,7 @@ async function main() {
       }
       skins.push({
         itemId,
+        ...(isVisual ? { visualItemId: String(row.WeaponVisualSkinID) } : {}),
         name,
         original,
         rarity: RARITY[item.Quality!],
@@ -109,11 +135,16 @@ async function main() {
     skins.sort((left, right) => Number(right.original) - Number(left.original)
       || Number(right.special) - Number(left.special)
       || quality(right.itemId) - quality(left.itemId) || left.itemId.localeCompare(right.itemId));
-    for (const skin of skins) icons.set(skin.itemId, fs.readFileSync(sources.get(skin.itemId)!));
-    weapons[slug] = skins;
+    for (const skin of skins) {
+      if (icons.has(skin.itemId)) throw new Error(`Duplicate skin item: ${skin.itemId}`);
+      icons.set(skin.itemId, fs.readFileSync(sources.get(skin.itemId)!));
+    }
+    const target = linked ? weapons : standalone;
+    if (target[slug]) throw new Error(`Duplicate weapon skin group: ${slug}`);
+    target[slug] = skins;
   }
 
-  const output = JSON.stringify({ weapons }, null, 2) + "\n";
+  const output = JSON.stringify({ weapons, standalone }, null, 2) + "\n";
   const stalePng = fs.existsSync(pngRoot)
     ? fs.readdirSync(pngRoot).filter((file) => !icons.has(file.replace(/\.png$/, ""))) : [];
   const staleWebp = fs.existsSync(webpRoot)
@@ -139,7 +170,7 @@ async function main() {
   }
 
   const summary = {
-    weapons: Object.keys(weapons).length, skins: icons.size, skipped: skipped.length,
+    weapons: Object.keys(weapons).length, standalone: Object.keys(standalone).length, skins: icons.size, skipped: skipped.length,
     jsonChanged, pngChanged: changedPng.length, webpMissing: missingWebp.length,
     stale: stalePng.length + staleWebp.length,
   };

@@ -8,6 +8,7 @@ export interface WeaponSkinTag {
 
 export interface WeaponSkin {
   itemId: string;
+  visualItemId?: string;
   name: string;
   original: boolean;
   rarity: Rarity;
@@ -19,6 +20,7 @@ export interface WeaponSkin {
 }
 
 const weaponSkins = (weaponSkinsJson as { weapons: Record<string, WeaponSkin[]> }).weapons;
+export const standaloneSkins = weaponSkinsJson.standalone as Record<string, WeaponSkin[]>;
 
 export function getWeaponSkins(slug: string): WeaponSkin[] {
   return weaponSkins[slug] ?? [];
