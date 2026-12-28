@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
 import { getPageExtensions } from "./static-build-config";
-import { assertStaticExport } from "./static-export-check";
+import { assertStaticExport, normalizeExportedSegments } from "./static-export-check";
 
 test("Pages setup leaves the maintained Next config intact", () => {
   const workflow = parse(fs.readFileSync(path.join(process.cwd(), ".github/workflows/deploy.yml"), "utf8"));
@@ -54,6 +54,20 @@ test("published overlimit and S4 talent pages must have exported HTML", t => {
   assert.throws(() => assertStaticExport(root), /missing 1 published pages.*dual-star/);
   write("out/guides/season-talents/s4/dual-star.html", "dual-star");
   assert.equal(assertStaticExport(root), 4);
+});
+
+test("Windows segment directories become the exact prefetch URL without touching public text files", t => {
+  const { root, write } = fixture(t);
+  const out = path.join(root, "out");
+  const route = "weapons/极寒冰神";
+  const nested = "__next.!KHBhZ2VzKQ/weapons/$d$slug/__PAGE__.txt";
+  write(`out/${route}/__next._tree.txt`, "tree");
+  write(`out/${route}/${nested}`, "page");
+  write(`out/assets/${nested}`, "public");
+  assert.equal(normalizeExportedSegments(out), 1);
+  assert.equal(fs.readFileSync(path.join(out, route, nested.replaceAll("/", ".")), "utf8"), JSON.stringify("page"));
+  assert.ok(fs.existsSync(path.join(out, "assets", nested)));
+  assert.equal(normalizeExportedSegments(out), 0);
 });
 
 test("withdrawn catalogs and draft talent trees do not require public pages", t => {

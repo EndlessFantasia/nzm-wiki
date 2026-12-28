@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { isS4SeasonTalentDraft } from "./static-build-config";
-import { assertStaticExport } from "./static-export-check";
+import { assertStaticExport, normalizeExportedSegments } from "./static-export-check";
 
 // 每次构建唯一的站点版本号：桌面端用它判断页面是否落后于线上部署（components/DesktopUpdateNotice.tsx）
 function resolveSiteVersion() {
@@ -33,7 +33,11 @@ try {
     stdio: "inherit",
     env: { ...process.env, NEXT_PUBLIC_SITE_VERSION: siteVersion },
   });
-  console.log(`[EXPORT] Verified ${assertStaticExport()} published overlimit and S4 talent pages and the active Next config.`);
+  if (process.platform === "win32") {
+    const count = normalizeExportedSegments(path.resolve("out"));
+    console.log(`[EXPORT] Normalized ${count} Windows prefetch paths.`);
+  }
+  console.log(`[EXPORT] Verified ${assertStaticExport()} published pages and the active Next config.`);
   fs.writeFileSync(path.resolve("out/site-version.json"), JSON.stringify({ version: siteVersion }));
   console.log(`[VERSION] Site version ${siteVersion}`);
 

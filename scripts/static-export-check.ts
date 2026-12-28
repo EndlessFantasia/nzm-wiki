@@ -3,6 +3,26 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { getPageExtensions, isS4SeasonTalentDraft } from "./static-build-config";
 
+// On Windows Next may leave route separators inside a segment filename.
+// The browser always requests __next.<group>.<route>.__PAGE__.txt.
+export function normalizeExportedSegments(out: string) {
+  let normalized = 0;
+  for (const entry of fs.readdirSync(out, { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".txt")) continue;
+    const file = path.join(entry.parentPath, entry.name);
+    const parts = path.relative(out, file).split(path.sep);
+    const start = parts.findIndex(part => part.startsWith("__next."));
+    if (start < 0 || start === parts.length - 1) continue;
+    const route = path.join(out, ...parts.slice(0, start));
+    if (!fs.existsSync(path.join(route, "__next._tree.txt"))) continue;
+    const target = path.join(route, parts.slice(start).join("."));
+    if (fs.existsSync(target)) throw new Error(`Duplicate Next segment: ${target}`);
+    fs.renameSync(file, target);
+    normalized++;
+  }
+  return normalized;
+}
+
 /** Check the actual build config and exported pages, rather than compiler success alone. */
 export function assertStaticExport(root = process.cwd()): number {
   const manifestFile = path.join(root, process.env.NEXT_DIST_DIR || ".next", "required-server-files.json");
