@@ -118,6 +118,10 @@ function generateSitemap() {
   const staticPages: PageEntry[] = [
     { url: "/" },
     { url: "/weapons" },
+    { url: "/weapons/skins" },
+    { url: "/traps/skins" },
+    { url: "/characters" },
+    { url: "/drops" },
     { url: "/perks" },
     ...(getPerkPreviewCatalog() ? [{ url: "/perks/preview" }] : []),
     { url: "/overlimit", lastmod: overlimit.season.updatedAt },
@@ -183,7 +187,7 @@ function generateSitemap() {
     ];
   });
 
-  const allPages = [
+  const allPages: PageEntry[] = [
     ...staticPages,
     ...pages,
     ...overlimitPages,

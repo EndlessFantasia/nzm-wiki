@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import type { WeaponType, ElementType, Rarity } from "@/types";
 import { useSelection } from "@/hooks/useSelection";
 import { FilterSection } from "@/components/Filter";
@@ -181,6 +182,7 @@ export default function WeaponsClient({
           <h1 className="text-3xl font-bold text-foreground-strong">
             {isTD ? "塔防武器图鉴" : "武器图鉴"}
           </h1>
+          <Link href="/weapons/skins" className="shrink-0 text-sm text-accent-prose hover:underline focus-visible:underline focus-visible:outline-none">涂装图鉴 →</Link>
         </div>
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <button

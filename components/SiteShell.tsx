@@ -84,6 +84,7 @@ function getMobileBackLink(pathname: string) {
   if (pathname.startsWith("/perks/")) {
     return { href: "/perks", label: "返回插件图鉴" };
   }
+  if (/^\/(?:weapons|traps)\/skins\/?$/.test(pathname)) return null;
   if (/^\/weapons\/td\/[^/]+\/?$/.test(pathname)) {
     return { href: "/weapons?mode=td", label: "返回塔防武器图鉴" };
   }

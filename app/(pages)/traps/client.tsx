@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { Trap, TrapType } from "@/types";
 import { useSelection } from "@/hooks/useSelection";
 import { FilterSection } from "@/components/Filter";
@@ -62,9 +63,10 @@ export default function TrapsClient({
       </div>
 
       {/* 结果统计 */}
-      <p className="mb-4 text-sm text-foreground-subtle">
-        共 {filteredTraps.length} 个陷阱
-      </p>
+      <div className="mb-4 flex items-center gap-4 text-sm">
+        <p className="text-foreground-subtle">共 {filteredTraps.length} 个陷阱</p>
+        <Link href="/traps/skins" className="text-accent-prose hover:underline focus-visible:underline focus-visible:outline-none">陷阱涂装 →</Link>
+      </div>
 
       {/* 陷阱列表 */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">

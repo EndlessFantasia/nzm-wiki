@@ -40,6 +40,9 @@ export function assertStaticExport(root = process.cwd()): number {
     withdrawn?: boolean; cards: { id: string }[];
   };
   const requiredPages = catalog.withdrawn === true ? [] : catalog.cards.map(card => `/overlimit/${card.id}`);
+  if (fs.existsSync(path.join(root, "data/collections"))) {
+    requiredPages.push("/characters", "/weapons/skins", "/traps/skins", "/drops");
+  }
   const lighthouseFile = path.join(root, "data/lighthouse/catalog.json");
   if (fs.existsSync(lighthouseFile)) {
     const lighthouse = JSON.parse(fs.readFileSync(lighthouseFile, "utf8")) as { cards: { id: string }[] };

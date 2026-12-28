@@ -53,6 +53,7 @@
 | :--- | :--- | :--- | :---: |
 | 站点强调 | `--accent` / `--accent-heading` / `--accent-prose` | `text-accent` / `text-accent-heading` / `text-accent-prose` | `#fbbf24` / `#f59e0b` / `#60a5fa` |
 | 稀有度 | `--rarity-common` / `--rarity-rare` / `--rarity-epic` / `--rarity-legendary` | `text-rarity-*` / `border-rarity-*` / `bg-rarity-*` | `#9ca3af` / `#5589ab` / `#a65aae` / `#d1ac69` |
+| 角色超凡、至臻 | `--rarity-extraordinary` / `--rarity-ultimate` | `text-rarity-*` / `border-rarity-*` / `bg-rarity-*` | `#ff942b` / `#fd7070`，取正式服 ItemQualityTable 的 QualityColor |
 | 元素属性 | `--element-fire` / `--element-ice` / `--element-shock` / `--element-corrosive` / `--element-kinetic` | `text-element-*` | `#f8c618` / `#90f5ff` / `#a09eff` / `#c3db2a` / `#becacc` |
 
 ### 5. 圆角阶梯（Radius）

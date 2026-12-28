@@ -70,6 +70,14 @@ test("Windows segment directories become the exact prefetch URL without touching
   assert.equal(normalizeExportedSegments(out), 0);
 });
 
+test("collection catalogs require exported HTML including both skin sections", t => {
+  const { root, write } = fixture(t, { withdrawn: true, draft: true });
+  write("data/collections/characters.json", []);
+  assert.throws(() => assertStaticExport(root), /missing 4 published pages.*characters.*weapons\/skins.*traps\/skins.*drops/);
+  for (const route of ["characters", "weapons/skins", "traps/skins", "drops"]) write(`out/${route}.html`, route);
+  assert.equal(assertStaticExport(root), 4);
+});
+
 test("withdrawn catalogs and draft talent trees do not require public pages", t => {
   const { root } = fixture(t, { withdrawn: true, draft: true });
   assert.equal(assertStaticExport(root), 0);

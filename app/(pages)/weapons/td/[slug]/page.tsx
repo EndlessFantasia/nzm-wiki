@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { WeaponAttenuationChart } from "@/components/WeaponAttenuationChart";
 import { WeaponDetailCard } from "@/components/WeaponCard";
+import { WeaponSkins } from "@/components/WeaponSkins";
+import { getWeaponSkins } from "@/lib/weapon-skins";
 import { WeaponDetailProvider } from "@/components/WeaponDetailContext";
 import { WeaponModeDiff as WeaponModeDiffTable } from "@/components/WeaponModeDiff";
 import { MultiplierProviderPanel } from "@/components/MultiplierBadges";
@@ -128,6 +130,7 @@ export default async function TDWeaponDetailPage({
         style={customStyle}
       >
         <WeaponDetailCard />
+        <WeaponSkins skins={getWeaponSkins(weapon.slug)} />
         {!hasWeaponSkill && (
           <MultiplierProviderPanel
             source={{ type: "weapon", slug: weapon.slug }}

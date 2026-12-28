@@ -7,7 +7,7 @@ import { WeaponExclusivePerks } from "@/components/WeaponExclusivePerks";
 import { WeaponDetailProvider } from "@/components/WeaponDetailContext";
 import { WeaponModeDiff as WeaponModeDiffTable } from "@/components/WeaponModeDiff";
 import { WeaponEffectValuesPanel } from "@/components/FireRateCatalog";
-// import { WeaponSkins } from "@/components/WeaponSkins";
+import { WeaponSkins } from "@/components/WeaponSkins";
 import {
   WeaponSkill,
 } from "@/components/WeaponSkill";
@@ -26,7 +26,7 @@ import {
   getResolvedWeaponDocument,
   getResolvedWeaponSlugs,
 } from "@/lib/weapons";
-// import { getWeaponSkins } from "@/lib/weapon-skins";
+import { getWeaponSkins } from "@/lib/weapon-skins";
 
 export async function generateStaticParams() {
   return (await getResolvedWeaponSlugs("lc")).map((slug) => ({ slug }));
@@ -103,7 +103,7 @@ export default async function WeaponDetailPage({
         channel={perkChannel}
         perks={perkChannel === "preview" ? getPerkPreviewCatalog()?.entries.map(entry => entry.perk) ?? [] : getAllPerks()}
       />
-      {/* <WeaponSkins skins={getWeaponSkins(weapon.slug)} /> */}
+      <WeaponSkins skins={getWeaponSkins(weapon.slug)} />
     </>
   );
 

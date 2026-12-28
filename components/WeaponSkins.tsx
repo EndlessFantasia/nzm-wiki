@@ -1,9 +1,11 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import Link from "next/link";
 import { FadeInImage } from "@/components/FadeInImage";
 import { HoverPreviewPanel } from "@/components/HoverPreviewPanel";
 import { ImageViewer } from "@/components/ImageViewer";
+import { SkinList } from "@/components/SkinList";
 import { RARITY_CARD_STYLES, RARITY_KEY_MAP } from "@/constants/common";
 import { getAssetPath } from "@/lib/path";
 import type { WeaponSkin } from "@/lib/weapon-skins";
@@ -134,14 +136,15 @@ export function WeaponSkins({ skins }: { skins: WeaponSkin[] }) {
       <h2 id="weapon-skins" className="detail-heading text-sm font-semibold text-foreground-secondary">
         涂装
         <span className="detail-muted ml-2 text-xs font-normal">{skins.length - 1} 款</span>
+        <Link href="/weapons/skins" className="ml-4 font-normal text-accent-prose hover:underline focus-visible:underline focus-visible:outline-none">全部涂装 →</Link>
       </h2>
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <SkinList>
         {skins.map((skin, index) => (
-          <li key={skin.itemId} className="min-w-0">
+          <li key={skin.itemId} id={`weapon-skin-${skin.itemId}`} className="min-w-0 scroll-mt-24 rounded-card">
             <WeaponSkinCard skin={skin} onOpen={() => setViewerIndex(index)} />
           </li>
         ))}
-      </ul>
+      </SkinList>
       {viewerIndex !== null && (
         <ImageViewer
           images={skins.map((skin) => ({ src: getWeaponSkinIcon(skin), alt: skin.name }))}
