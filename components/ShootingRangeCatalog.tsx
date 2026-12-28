@@ -34,7 +34,6 @@ export function ShootingRangeCatalog() {
   const deferredQuery = useDeferredValue(query.trim().toLocaleLowerCase("zh-CN"));
   const visibleTargets = useMemo(() => SHOOTING_RANGE_TARGETS.filter((target) => !deferredQuery || `${target.title} ${target.kind}`.toLocaleLowerCase("zh-CN").includes(deferredQuery)), [deferredQuery]);
   return <div>
-    <h1 className="mb-6 text-3xl font-bold text-foreground-strong">敌人图鉴</h1>
     <EnemyCatalogNav active="shooting-range" />
     <section aria-label="靶场怪物搜索" className="mb-8 rounded-panel border border-line bg-surface-2 p-4">
       <div role="search" className="relative max-w-xl">

@@ -217,8 +217,6 @@ export function BossCatalog({ bosses }: { bosses: Boss[] }) {
 
   return (
     <div>
-      <h1 className="mb-6 text-3xl font-bold text-foreground-strong">敌人图鉴</h1>
-
       <EnemyCatalogNav active="bosses" />
 
       <section

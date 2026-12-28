@@ -41,6 +41,7 @@ function isBossRoute(pathname: string): boolean {
     pathname = pathname.slice(basePath.length);
   }
   return (
+    pathname === "/enemies" ||
     pathname === "/bosses" ||
     pathname.startsWith("/bosses/") ||
     pathname === "/enemies/lc" ||

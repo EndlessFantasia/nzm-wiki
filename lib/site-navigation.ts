@@ -123,7 +123,7 @@ export function getSiteNavSections(includeS5: boolean): readonly SiteNavSection[
       items: [
         { id: "weapons", label: "武器图鉴", href: "/weapons", hasDetails: true },
         { id: "perks", label: "插件图鉴", href: "/perks", hasDetails: true },
-        { id: "enemies", label: "敌人图鉴", href: "/bosses", hasDetails: true },
+        { id: "enemies", label: "敌人图鉴", href: "/enemies", hasDetails: true },
         {
           id: "collections",
           label: "外观与收藏",
@@ -253,8 +253,8 @@ export function resolveSiteNavigation({
 
   // 只有跨目录的入口、页内标签和旧地址需要额外映射。
   if (path === "/traps/skins") return resolveItem("skins");
-  if (isPath(path, "/traps") || isPath(path, "/enemies/td")) return resolveItem("tower-defense");
-  if (isPath(path, "/enemies")) return resolveItem("enemies");
+  if (isPath(path, "/traps") || path.startsWith("/enemies/td/")) return resolveItem("tower-defense");
+  if (isPath(path, "/bosses") || isPath(path, "/enemies")) return resolveItem("enemies");
 
   if (isPath(path, "/guides/season-talents")) return resolveItem("season-talents");
   if (path === "/guides") {

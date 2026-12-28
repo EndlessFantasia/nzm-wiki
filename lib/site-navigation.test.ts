@@ -68,7 +68,7 @@ test("秘境图鉴在原点之后，灯塔和生存战与其他独立玩法共�
 });
 
 test("高频入口不需要开右栏，低频详情能在所属栏目定位", () => {
-  for (const path of ["/weapons", "/perks", "/bosses", "/tower-defense", "/overlimit", "/origin"]) {
+  for (const path of ["/weapons", "/perks", "/enemies", "/bosses", "/tower-defense", "/overlimit", "/origin"]) {
     const resolved = resolveSiteNavigation({ pathname: path });
     assert.ok(resolved, path);
     assert.equal(resolved.panelId, undefined, path);
@@ -120,6 +120,9 @@ test("首页和普通图鉴路由解析到正确入口", () => {
   assert.equal(active("/drops"), "drops");
   assert.equal(active("/perks/example/detail"), "perks");
   assert.equal(active("/bosses/example"), "enemies");
+  assert.equal(active("/enemies"), "enemies");
+  assert.equal(active("/enemies/td"), "enemies");
+  assert.equal(active("/enemies/lc/monsters"), "enemies");
   assert.equal(active("/enemies/lc/example"), "enemies");
   assert.equal(active("/overlimit/example"), "overlimit");
   assert.equal(active("/origin"), "origin");

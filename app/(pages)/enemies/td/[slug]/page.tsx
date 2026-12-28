@@ -1,6 +1,7 @@
+import { notFound } from "next/navigation";
 import { getMDXList, getMDXDetail } from "@/lib/mdx";
 import { getTDEnemyBySlug, tdEnemyToEnemy } from "@/lib/td-enemies";
-import { EnemyDetailCard } from "@/components/EnemyCard";
+import { TowerEnemyDetail } from "@/components/EnemyDetail";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
@@ -19,12 +20,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { metadata } = getMDXDetail("enemies/td", slug);
-  const title = metadata.title || slug;
+  const enemy = await getTDEnemyBySlug(slug);
+  if (!enemy) notFound();
   return {
-    title,
-    description: `${title} — 逆战未来塔防敌人详情`,
-    alternates: { canonical: `/enemies/td/${slug}` },
+    title: enemy.title,
+    description: enemy.description || `逆战未来塔防敌人${enemy.title}的血量、属性与出现地图。`,
+    alternates: { canonical: `/enemies/td/${enemy.slug}` },
   };
 }
 
@@ -36,19 +37,12 @@ export default async function TDEnemyDetailPage({
   const { slug } = await params;
 
   const enemy = await getTDEnemyBySlug(slug);
-  const { content } = getMDXDetail("enemies/td", slug);
-
-  if (!enemy) {
-    return (
-      <div className="mx-auto max-w-3xl py-6 sm:p-10">
-        <p className="text-foreground-subtle">敌人不存在</p>
-      </div>
-    );
-  }
+  if (!enemy) notFound();
+  const { content } = getMDXDetail("enemies/td", enemy.slug);
 
   return (
-    <div className="mx-auto max-w-3xl py-6 sm:p-10">
-      <EnemyDetailCard enemy={tdEnemyToEnemy(enemy)} />
+    <div className="mx-auto max-w-4xl">
+      <TowerEnemyDetail enemy={tdEnemyToEnemy(enemy)} />
 
       {content.trim() && (
         <article className="prose prose-lg prose-invert mt-8 max-w-none">

@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
-import { HunterMonsterCatalog } from "@/components/HunterMonsterCatalog";
+import { EnemyCatalog } from "@/components/EnemyCatalog";
 import { getHunterMonsters } from "@/lib/hunter-monsters";
 
 export const metadata: Metadata = {
@@ -10,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Suspense fallback={<p className="text-foreground-muted">正在加载怪物图鉴…</p>}><HunterMonsterCatalog monsters={getHunterMonsters()} /></Suspense>;
+  return <EnemyCatalog scope="monsters" monsters={getHunterMonsters()} />;
 }

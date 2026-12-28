@@ -10,6 +10,7 @@ import { getAssetPath } from "@/lib/path";
 import { TableOfContents } from "@/components/TableOfContents";
 import { FadeInImage } from "@/components/FadeInImage";
 import { BossDetailHealth } from "@/components/BossHealth";
+import { EnemyBackLink } from "@/components/EnemyCatalogNav";
 import type { Boss } from "@/types";
 
 function getMaps(boss: Boss): string[] {
@@ -29,6 +30,7 @@ export async function BossDetailPage({ slug }: { slug: string }) {
     <>
       <TableOfContents enabled={showToc} />
       <div className="mx-auto max-w-5xl">
+        <EnemyBackLink section="bosses" />
         <section
           aria-labelledby="boss-title"
           className="relative isolate overflow-hidden rounded-panel border border-line bg-zinc-900"

@@ -32,7 +32,7 @@ const NAV_ITEMS = [
     title: "塔防图鉴",
   },
   {
-    href: "/bosses",
+    href: "/enemies",
     icon: "/icons/home/enemies.png",
     title: "敌人图鉴",
   },

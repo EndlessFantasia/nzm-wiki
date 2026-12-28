@@ -1,8 +1,7 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import { HunterMonsterDetail } from "@/components/HunterMonsterCatalog";
+import { HunterMonsterDetail } from "@/components/EnemyDetail";
 import { getHunterMonsters } from "@/lib/hunter-monsters";
 import { getMDXDetail } from "@/lib/mdx";
 
@@ -22,5 +21,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const monster = getHunterMonsters().find(item => item.slug === decodeURIComponent(slug));
   if (!monster) notFound();
   const { content } = getMDXDetail("enemies/lc/monsters", monster.slug);
-  return <Suspense fallback={<p className="text-foreground-muted">正在加载怪物档案…</p>}><HunterMonsterDetail monster={monster}><MDXRemote source={content} /></HunterMonsterDetail></Suspense>;
+  const notes = content.replace(/^\s*血量按地图、难度与区域分别列出。/, "").trim();
+  return <HunterMonsterDetail monster={monster}>{notes && <MDXRemote source={notes} />}</HunterMonsterDetail>;
 }
