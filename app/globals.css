@@ -172,10 +172,65 @@ html[data-client] dialog.site-nav-dialog {
   padding-top: var(--app-chrome-top, 0px);
 }
 
+nav[data-nav-expanded] {
+  --site-nav-row: 2.5rem;
+  --site-nav-gap: 0.75rem;
+  --site-nav-item-gap: 0.125rem;
+}
+
+.site-nav-primary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-nav-gap);
+  padding-block: var(--site-nav-gap);
+}
+
+.site-nav-primary > * {
+  flex-shrink: 0;
+}
+
+/* 矮屏优先收掉分组留白，正文和抽屉里的触控行高不变。 */
+@media (height < 55rem) {
+  [data-site-sidebar] nav[data-nav-expanded] {
+    --site-nav-row: 2.25rem;
+    --site-nav-gap: clamp(0.25rem, 6.25dvh - 2.5625rem, 0.75rem);
+    --site-nav-item-gap: 0px;
+  }
+
+  [data-site-sidebar] .site-nav-primary h2 {
+    margin-bottom: 0.125rem;
+  }
+}
+
+/* 两个版本共用一行，给新增的玩法入口留出空间。 */
+@media (height < 60rem) {
+  [data-site-sidebar] nav[data-paired-versions] {
+    --site-nav-gap: clamp(0.25rem, 6.25dvh - 2.75rem, 0.625rem);
+    --site-nav-item-gap: 0px;
+  }
+}
+
+@media (height < 47.25rem) {
+  [data-site-sidebar] nav[data-paired-versions] {
+    --site-nav-row: 2.125rem;
+  }
+
+  [data-site-sidebar] nav[data-paired-versions] > :last-child {
+    padding-block: 0.25rem;
+  }
+}
+
 /* 侧栏 ≥1024px 常驻，更窄时收进抽屉 */
 @media (width >= 64rem) {
   html {
-    --site-sidebar-width: 11.5rem;
+    --site-nav-primary-width: 11.5rem;
+    --site-nav-panel-width: 11rem;
+    --site-sidebar-width: var(--site-nav-primary-width);
+  }
+
+  /* 同一条边界同时控制侧栏、正文、页内目录和换页过渡的裁切区域。 */
+  html:not([data-client]):has([data-site-sidebar] [data-nav-expanded="true"]) {
+    --site-sidebar-width: calc(var(--site-nav-primary-width) + var(--site-nav-panel-width));
   }
 }
 

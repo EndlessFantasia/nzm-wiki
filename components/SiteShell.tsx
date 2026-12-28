@@ -13,17 +13,15 @@ import {
 import DesktopSettingsButton from "@/components/DesktopSettingsButton";
 import DesktopUpdateNotice from "@/components/DesktopUpdateNotice";
 import DesktopWindowControls from "@/components/DesktopWindowControls";
+import { SiteNavigation } from "@/components/SiteNavigation";
 import { canReturnToCatalog } from "@/lib/catalog-navigation";
 import { installClientActions, isClientHost, registerClientAction } from "@/lib/client-host";
 import { DESKTOP_CALCULATOR_PATH } from "@/lib/desktop";
 import { getAssetPath } from "@/lib/path";
 import {
   resolveSiteNavigation,
-  SITE_NAV_FEATURED_ITEMS,
-  SITE_NAV_FOOTER_ITEM,
-  SITE_NAV_SECTIONS,
   subscribeSiteNavigation,
-  type SiteNavItem,
+  type ResolvedSiteNavigation,
 } from "@/lib/site-navigation";
 
 const GITHUB_REPO = "https://github.com/EndlessFantasia/nzm-wiki";
@@ -77,6 +75,8 @@ function isInsideHorizontalScroller(target: EventTarget | null) {
 }
 
 function getMobileBackLink(pathname: string) {
+  if (pathname.startsWith("/secret-realm/modules/")) return { href: "/secret-realm", label: "返回模组图鉴" };
+  if (pathname.startsWith("/secret-realm/perks/")) return { href: "/secret-realm/perks", label: "返回秘境插件" };
   if (pathname.startsWith("/enemies/lc/monsters/")) {
     return { href: "/enemies/lc/monsters", label: "返回猎场怪物" };
   }
@@ -156,84 +156,11 @@ function Brand({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function SiteNavigation({
-  activeItemId,
-  onNavigate,
-}: {
-  activeItemId: SiteNavItem["id"] | null;
-  onNavigate?: () => void;
-}) {
-  const { withDifficulty } = useBossDifficulty();
-
-  const renderItem = (item: SiteNavItem, featured = false) => {
-    const active = activeItemId === item.id;
-    const href = item.id === "enemies" ? withDifficulty(item.href) : item.href;
-
-    return (
-      <Link
-        key={item.id}
-        href={href}
-        aria-current={active ? "page" : undefined}
-        onClick={onNavigate}
-        className={`relative flex min-h-11 touch-manipulation items-center rounded-control px-4 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none ${
-          featured ? "lg:min-h-9" : "lg:min-h-10"
-        } ${
-          active
-            ? "bg-surface-3 text-foreground-strong"
-            : "text-foreground-secondary hover:bg-surface-3/65 hover:text-foreground-strong"
-        }`}
-      >
-        {active && (
-          <span
-            aria-hidden="true"
-            className={`absolute left-2 w-0.5 rounded-full bg-amber-400 ${
-              featured ? "h-5 lg:h-4" : "h-5"
-            }`}
-          />
-        )}
-        <span className={featured ? undefined : "pl-3"}>{item.label}</span>
-      </Link>
-    );
-  };
-
-  return (
-    <nav aria-label="全站导航" className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-        {SITE_NAV_FEATURED_ITEMS.length > 0 && (
-          <div className="mb-2.5 space-y-0.5 border-b border-line-subtle pb-2.5">
-            {SITE_NAV_FEATURED_ITEMS.map((item) => renderItem(item, true))}
-          </div>
-        )}
-        {SITE_NAV_SECTIONS.map((section, index) => (
-          <section
-            key={section.id}
-            className={
-              section.id === "tools"
-                ? "mt-3 border-t border-line-subtle pt-3"
-                : index === 0
-                  ? ""
-                  : "mt-3"
-            }
-          >
-            <h2 className="mb-1 px-3 text-xs font-semibold text-foreground-subtle">
-              {section.label}
-            </h2>
-            <div className="space-y-0.5">{section.items.map((item) => renderItem(item))}</div>
-          </section>
-        ))}
-      </div>
-      <div className="border-t border-line px-3 py-2">
-        {renderItem(SITE_NAV_FOOTER_ITEM)}
-      </div>
-    </nav>
-  );
-}
-
-function SiteSidebar({ activeItemId }: { activeItemId: SiteNavItem["id"] | null }) {
+function SiteSidebar({ navigation }: { navigation: ResolvedSiteNavigation | null }) {
   return (
     <aside
       data-site-sidebar=""
-      className="fixed inset-y-0 left-0 z-40 hidden w-(--site-sidebar-width) flex-col border-r border-line bg-surface-1 shadow-[8px_0_28px_rgba(0,0,0,0.14)] lg:flex"
+      className="fixed inset-y-0 left-0 z-40 hidden w-(--site-sidebar-width) flex-col overflow-clip border-r border-line bg-surface-1 motion-safe:transition-[width] motion-safe:duration-200 lg:flex"
     >
       <div
         data-tauri-drag-region="deep"
@@ -241,18 +168,18 @@ function SiteSidebar({ activeItemId }: { activeItemId: SiteNavItem["id"] | null 
       >
         <Brand />
       </div>
-      <SiteNavigation activeItemId={activeItemId} />
+      <SiteNavigation key={navigation?.activeItemId} navigation={navigation} />
     </aside>
   );
 }
 
 function MobileNavigationDialog({
   dialogRef,
-  activeItemId,
+  navigation,
   onClose,
 }: {
   dialogRef: React.RefObject<HTMLDialogElement | null>;
-  activeItemId: SiteNavItem["id"] | null;
+  navigation: ResolvedSiteNavigation | null;
   onClose: () => void;
 }) {
   // 抽屉内向左拖动收起：拖动期直接改内联 translate，松手后再交回 CSS 过渡
@@ -391,7 +318,7 @@ function MobileNavigationDialog({
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>
-        <SiteNavigation activeItemId={activeItemId} onNavigate={onClose} />
+        <SiteNavigation key={navigation?.activeItemId} navigation={navigation} onCloseDrawer={onClose} />
       </div>
     </dialog>
   );
@@ -399,20 +326,19 @@ function MobileNavigationDialog({
 
 function SiteHeader({
   pathname,
-  sectionLabel,
-  itemLabel,
+  navigation,
   drawerOpen,
   onOpenDrawer,
 }: {
   pathname: string;
-  sectionLabel: string | null;
-  itemLabel: string | null;
+  navigation: ResolvedSiteNavigation | null;
   drawerOpen: boolean;
   onOpenDrawer: () => void;
 }) {
   const router = useRouter();
   const { withDifficulty } = useBossDifficulty();
   const mobileBackLink = getMobileBackLink(pathname);
+  const { sectionLabel, itemLabel } = navigation ?? {};
 
   return (
     <header
@@ -446,7 +372,7 @@ function SiteHeader({
             <Brand compact />
           </div>
           {itemLabel && (
-            <div className="hidden items-center gap-2 text-sm lg:flex">
+            <div className="hidden min-w-0 items-center gap-2 whitespace-nowrap text-sm lg:flex">
               {sectionLabel && (
                 <>
                   <span className="text-foreground-subtle">{sectionLabel}</span>
@@ -455,7 +381,7 @@ function SiteHeader({
                   </span>
                 </>
               )}
-              <strong className="font-medium text-foreground-secondary">{itemLabel}</strong>
+              <strong className="truncate font-medium text-foreground-secondary">{itemLabel}</strong>
             </div>
           )}
         </div>
@@ -721,16 +647,15 @@ function SiteShellContent({ children }: { children: React.ReactNode }) {
     };
   }, [drawerOpen]);
 
-  const resolvedNavigation = resolveSiteNavigation({ pathname, hash });
+  const navigation = resolveSiteNavigation({ pathname, hash });
 
   return (
     <div className="min-h-dvh" data-site-shell="">
-      <SiteSidebar activeItemId={resolvedNavigation?.activeItemId ?? null} />
-      <div className="min-w-0 lg:pl-(--site-sidebar-width) lg:[container-type:inline-size]">
+      <SiteSidebar navigation={navigation} />
+      <div className="min-w-0 motion-safe:transition-[padding-left] motion-safe:duration-200 lg:pl-(--site-sidebar-width) lg:[container-type:inline-size]">
         <SiteHeader
           pathname={pathname}
-          sectionLabel={resolvedNavigation?.sectionLabel ?? null}
-          itemLabel={resolvedNavigation?.itemLabel ?? null}
+          navigation={navigation}
           drawerOpen={drawerOpen}
           onOpenDrawer={openDrawer}
         />
@@ -741,7 +666,7 @@ function SiteShellContent({ children }: { children: React.ReactNode }) {
       </div>
       <MobileNavigationDialog
         dialogRef={dialogRef}
-        activeItemId={resolvedNavigation?.activeItemId ?? null}
+        navigation={navigation}
         onClose={closeDrawer}
       />
     </div>

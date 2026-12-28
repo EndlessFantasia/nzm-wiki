@@ -1,16 +1,24 @@
+import contentVersion from "@/config/content-version.json";
 import { currentReleasePage, getActivePreview } from "@/lib/content-preview";
 
 export type SiteNavItemId =
   | "preview"
   | "release"
   | "weapons"
+  | "characters"
+  | "skins"
+  | "drops"
   | "perks"
   | "enemies"
   | "tower-defense"
   | "overlimit"
   | "origin"
+  | (typeof realmItems)[number]["id"]
   | "lighthouse"
   | "survival"
+  | "monster-dispatch"
+  | "hunting-rush"
+  | "bio-chase"
   | "records"
   | "season-talents"
   | "builds"
@@ -22,12 +30,22 @@ export interface SiteNavItem {
   id: SiteNavItemId;
   label: string;
   href: string;
+  /** 详情页沿用列表入口，精确匹配的其他入口优先。 */
+  hasDetails?: boolean;
+  /** 右栏的分组标题，不增加一层折叠。 */
+  heading?: string;
+}
+
+export interface SiteNavPanel {
+  id: "collections" | "realm" | "more-games";
+  label: string;
+  items: readonly SiteNavItem[];
 }
 
 export interface SiteNavSection {
   id: "catalogs" | "gameplay" | "guides" | "tools";
   label: string;
-  items: readonly SiteNavItem[];
+  items: readonly (SiteNavItem | SiteNavPanel)[];
 }
 
 export interface SiteNavigationLocation {
@@ -37,6 +55,7 @@ export interface SiteNavigationLocation {
 
 export interface ResolvedSiteNavigation {
   activeItemId: SiteNavItemId | null;
+  panelId?: SiteNavPanel["id"];
   sectionLabel: string | null;
   itemLabel: string;
 }
@@ -76,63 +95,92 @@ export const SITE_NAV_FEATURED_ITEMS: readonly SiteNavItem[] = [
     : []),
 ];
 
-export const SITE_NAV_SECTIONS: readonly SiteNavSection[] = [
-  {
-    id: "catalogs",
-    label: "图鉴",
-    items: [
-      { id: "weapons", label: "武器图鉴", href: "/weapons" },
-      { id: "perks", label: "插件图鉴", href: "/perks" },
-      { id: "enemies", label: "敌人图鉴", href: "/bosses" },
-    ],
-  },
-  {
-    id: "gameplay",
-    label: "玩法",
-    items: [
-      {
-        id: "tower-defense",
-        label: "塔防图鉴",
-        href: "/tower-defense",
-      },
-      { id: "overlimit", label: "超限图鉴", href: "/overlimit" },
-      { id: "origin", label: "原点图鉴", href: "/origin" },
-      { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse" },
-      { id: "survival", label: "生存战图鉴", href: "/survival" },
-    ],
-  },
-  {
-    id: "guides",
-    label: "攻略资料",
-    items: [
-      {
-        id: "multiplier",
-        label: "游戏乘区",
-        href: "/multiplier",
-      },
-      {
-        id: "season-talents",
-        label: "赛季天赋",
-        href: "/season-talents",
-      },
-      {
-        id: "builds",
-        label: "搭配攻略",
-        href: "/builds",
-      },
-      {
-        id: "articles",
-        label: "攻略文章",
-        href: "/posts",
-      },
-    ],
-  },
-  {
-    id: "tools",
-    label: "工具",
-    items: [{ id: "records", label: "战绩面板", href: "/records" }],
-  },
+const realmItems = [
+  { id: "realm-modules", label: "模组图鉴", href: "/secret-realm", heading: "装备养成" },
+  { id: "realm-perks", label: "秘境插件", href: "/secret-realm/perks", hasDetails: true },
+  { id: "realm-attributes", label: "随机属性", href: "/secret-realm/attributes" },
+  { id: "realm-talents", label: "终局天赋", href: "/secret-realm/talents" },
+  { id: "realm-expedition", label: "试炼远征", href: "/secret-realm/expedition", heading: "副本玩法" },
+  { id: "realm-rift", label: "深渊秘境", href: "/secret-realm/rift" },
+  { id: "realm-miracle", label: "异相造物", href: "/secret-realm/miracle" },
+  { id: "realm-combat", label: "破盾与力场", href: "/secret-realm/combat" },
+  { id: "realm-drops", label: "秘境掉落", href: "/secret-realm/drops", heading: "获取与交易" },
+  { id: "realm-trading", label: "交易行", href: "/secret-realm/trading" },
+] as const;
+
+const realmPanel: SiteNavPanel = { id: "realm", label: "秘境图鉴", items: realmItems };
+const s5Modes: readonly SiteNavItem[] = [
+  { id: "monster-dispatch", label: "怪物远征", href: "/monster-dispatch", hasDetails: true },
+  { id: "hunting-rush", label: "猎场速刷", href: "/hunting-rush", hasDetails: true },
+  { id: "bio-chase", label: "变异追击", href: "/bio-chase", hasDetails: true },
 ];
+
+export function getSiteNavSections(includeS5: boolean): readonly SiteNavSection[] {
+  return [
+    {
+      id: "catalogs",
+      label: "图鉴",
+      items: [
+        { id: "weapons", label: "武器图鉴", href: "/weapons", hasDetails: true },
+        { id: "perks", label: "插件图鉴", href: "/perks", hasDetails: true },
+        { id: "enemies", label: "敌人图鉴", href: "/bosses", hasDetails: true },
+        {
+          id: "collections",
+          label: "外观与收藏",
+          items: [
+            { id: "characters", label: "角色图鉴", href: "/characters" },
+            { id: "skins", label: "涂装图鉴", href: "/weapons/skins" },
+            { id: "drops", label: "掉落物图鉴", href: "/drops" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "gameplay",
+      label: "玩法",
+      items: [
+        { id: "tower-defense", label: "塔防图鉴", href: "/tower-defense", hasDetails: true },
+        { id: "overlimit", label: "超限图鉴", href: "/overlimit", hasDetails: true },
+        { id: "origin", label: "原点图鉴", href: "/origin", hasDetails: true },
+        ...(includeS5 ? [realmPanel] : []),
+        {
+          id: "more-games",
+          label: "更多玩法",
+          items: [
+            { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse", hasDetails: true },
+            { id: "survival", label: "生存战图鉴", href: "/survival", hasDetails: true },
+            ...(includeS5 ? s5Modes : []),
+          ],
+        },
+      ],
+    },
+    {
+      id: "guides",
+      label: "攻略资料",
+      items: [
+        { id: "multiplier", label: "游戏乘区", href: "/multiplier" },
+        { id: "season-talents", label: "赛季天赋", href: "/season-talents" },
+        { id: "builds", label: "搭配攻略", href: "/builds", hasDetails: true },
+        { id: "articles", label: "攻略文章", href: "/posts", hasDetails: true },
+      ],
+    },
+    {
+      id: "tools",
+      label: "工具",
+      items: [{ id: "records", label: "战绩面板", href: "/records" }],
+    },
+  ];
+}
+
+export const SITE_NAV_SECTIONS = getSiteNavSections(
+  contentVersion.season === "s5" || activePreview?.season === "s5",
+);
+
+export const SITE_NAV_FOOTER_ITEM: SiteNavItem = { id: "credits", label: "致谢", href: "/credits" };
+
+export const SITE_NAV_PANELS = SITE_NAV_SECTIONS.flatMap((section) =>
+  section.items.filter((item): item is SiteNavPanel => "items" in item),
+);
 
 const RECORDS_SUBVIEW_LABELS: Record<string, string> = {
   history: "历史战绩",
@@ -150,12 +198,6 @@ const RECORDS_SUBVIEW_LABELS: Record<string, string> = {
   about: "关于",
 };
 
-export const SITE_NAV_FOOTER_ITEM: SiteNavItem = {
-  id: "credits",
-  label: "致谢",
-  href: "/credits",
-};
-
 function normalizePathname(pathname: string): string {
   if (pathname === "/") return pathname;
   return pathname.replace(/\/+$/, "");
@@ -165,132 +207,71 @@ function isPath(pathname: string, root: string): boolean {
   return pathname === root || pathname.startsWith(`${root}/`);
 }
 
+// 面包屑、所在分栏和选中项共用菜单定义，面板按钮本身不占用页面路由。
+const routes: { item: SiteNavItem; navigation: ResolvedSiteNavigation }[] = [];
+
+function registerItem(item: SiteNavItem, sectionLabel: string | null, panel?: SiteNavPanel) {
+  routes.push({
+    item,
+    navigation: {
+      activeItemId: item.id,
+      sectionLabel,
+      itemLabel: item.label,
+      ...(panel && { panelId: panel.id }),
+    },
+  });
+}
+
+for (const item of SITE_NAV_FEATURED_ITEMS) registerItem(item, null);
+for (const section of SITE_NAV_SECTIONS) {
+  for (const item of section.items) {
+    if ("items" in item) {
+      for (const link of item.items) registerItem(link, item.label, item);
+    } else {
+      registerItem(item, section.label);
+    }
+  }
+}
+registerItem(SITE_NAV_FOOTER_ITEM, null);
+
 function resolveItem(id: SiteNavItemId): ResolvedSiteNavigation {
-  const featured = SITE_NAV_FEATURED_ITEMS.find((candidate) => candidate.id === id);
-  if (featured) {
-    return {
-      activeItemId: id,
-      sectionLabel: null,
-      itemLabel: featured.label,
-    };
-  }
-
-  const section = SITE_NAV_SECTIONS.find((candidate) =>
-    candidate.items.some((item) => item.id === id),
-  );
-  const item =
-    section?.items.find((candidate) => candidate.id === id) ??
-    (SITE_NAV_FOOTER_ITEM.id === id ? SITE_NAV_FOOTER_ITEM : null);
-
-  if (!item) {
-    throw new Error(`Unknown site navigation item: ${id}`);
-  }
-
-  return {
-    activeItemId: id,
-    sectionLabel: section?.label ?? null,
-    itemLabel: item.label,
-  };
+  const entry = routes.find(({ item }) => item.id === id);
+  if (!entry) throw new Error(`Unknown site navigation item: ${id}`);
+  return entry.navigation;
 }
 
 export function resolveSiteNavigation({
   pathname,
   hash = "",
 }: SiteNavigationLocation): ResolvedSiteNavigation | null {
-  const normalizedPathname = normalizePathname(pathname);
-  const normalizedHash = hash.replace(/^#/, "");
+  const path = normalizePathname(pathname);
+  const tab = hash.replace(/^#/, "");
 
-  if (normalizedPathname === "/") {
+  if (path === "/") {
     return { activeItemId: null, sectionLabel: null, itemLabel: "首页" };
   }
 
-  if (
-    isPath(normalizedPathname, "/tower-defense") ||
-    isPath(normalizedPathname, "/weapons/td") ||
-    isPath(normalizedPathname, "/traps") ||
-    isPath(normalizedPathname, "/enemies/td")
-  ) {
-    return resolveItem("tower-defense");
+  // 只有跨目录的入口、页内标签和旧地址需要额外映射。
+  if (path === "/traps/skins") return resolveItem("skins");
+  if (isPath(path, "/traps") || isPath(path, "/enemies/td")) return resolveItem("tower-defense");
+  if (isPath(path, "/enemies")) return resolveItem("enemies");
+
+  if (isPath(path, "/guides/season-talents")) return resolveItem("season-talents");
+  if (path === "/guides") {
+    if (tab === "season-talents") return resolveItem("season-talents");
+    return resolveItem(tab === "archive" ? "articles" : "multiplier");
   }
 
-  if (
-    normalizedPathname === "/season-talents" ||
-    isPath(normalizedPathname, "/guides/season-talents") ||
-    (normalizedPathname === "/guides" && normalizedHash === "season-talents")
-  ) {
-    return resolveItem("season-talents");
+  if (isPath(path, "/records")) {
+    const subview = RECORDS_SUBVIEW_LABELS[tab.startsWith("day/") ? "day" : tab];
+    const records = resolveItem("records");
+    return subview
+      ? { ...records, sectionLabel: records.itemLabel, itemLabel: subview }
+      : records;
   }
 
-  if (isPath(normalizedPathname, "/builds")) {
-    return resolveItem("builds");
-  }
-
-  if (
-    isPath(normalizedPathname, "/posts") ||
-    (normalizedPathname === "/guides" && normalizedHash === "archive")
-  ) {
-    return resolveItem("articles");
-  }
-
-  if (normalizedPathname === "/multiplier") {
-    return resolveItem("multiplier");
-  }
-
-  if (normalizedPathname === "/guides") {
-    return resolveItem("multiplier");
-  }
-
-  if (isPath(normalizedPathname, "/weapons")) {
-    return resolveItem("weapons");
-  }
-
-  if (isPath(normalizedPathname, "/perks")) {
-    return resolveItem("perks");
-  }
-
-  if (
-    isPath(normalizedPathname, "/bosses") ||
-    isPath(normalizedPathname, "/enemies")
-  ) {
-    return resolveItem("enemies");
-  }
-
-  if (isPath(normalizedPathname, "/overlimit")) {
-    return resolveItem("overlimit");
-  }
-
-  if (isPath(normalizedPathname, "/origin")) {
-    return resolveItem("origin");
-  }
-
-  if (isPath(normalizedPathname, "/survival")) {
-    return resolveItem("survival");
-  }
-  if (isPath(normalizedPathname, "/records")) {
-    const subviewKey = normalizedHash.startsWith("day/") ? "day" : normalizedHash;
-    const subviewLabel = RECORDS_SUBVIEW_LABELS[subviewKey];
-    if (subviewLabel) {
-      return {
-        activeItemId: "records",
-        sectionLabel: "战绩面板",
-        itemLabel: subviewLabel,
-      };
-    }
-    return resolveItem("records");
-  }
-
-  if (isPath(normalizedPathname, "/lighthouse")) {
-    return resolveItem("lighthouse");
-  }
-
-  if (currentReleasePage && normalizedPathname === currentReleasePage.href) return resolveItem("release");
-  if (activePreview && normalizedPathname === "/preview") {
-    return resolveItem("preview");
-  }
-
-  if (normalizedPathname === "/credits") {
-    return resolveItem("credits");
-  }
-
-  return null;
+  const root = isPath(path, "/secret-realm/modules") ? "/secret-realm" : path;
+  const route = routes.find(({ item }) => item.href === root)
+    ?? routes.find(({ item }) => item.hasDetails && isPath(path, item.href));
+  return route?.navigation ?? null;
 }
