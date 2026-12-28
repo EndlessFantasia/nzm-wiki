@@ -1107,7 +1107,7 @@ const RECOGNIZED_UNMAPPED_SETTLEMENTS = new Set([
   "None",
 ]);
 
-const ELEMENT_TOKEN_MAP: Readonly<Record<string, ElementType>> = {
+export const ELEMENT_TOKEN_MAP: Readonly<Record<string, ElementType>> = {
   "EElementEffectType::EDamageType_Normal": "物理",
   "EElementEffectType::EDamageType_Kinetic": "物理",
   "EElementEffectType::EDamageType_Fire": "火焰",

@@ -1,5 +1,6 @@
 import weaponSkinsJson from "@/data/weapon-skins.json";
 import type { Rarity } from "@/types";
+import type { WeaponClassification } from "./weapon-catalog";
 
 export interface WeaponSkinTag {
   name: string;
@@ -8,6 +9,8 @@ export interface WeaponSkinTag {
 
 export interface WeaponSkin {
   itemId: string;
+  /** 仅无武器 MDX 的组在原皮上保存筛选字段。 */
+  classification?: WeaponClassification;
   visualItemId?: string;
   name: string;
   original: boolean;

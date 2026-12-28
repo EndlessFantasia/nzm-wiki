@@ -9,6 +9,10 @@ import path from "node:path";
 import crypto from "node:crypto";
 import matter from "gray-matter";
 import sharp from "sharp";
+import { WEAPON_TYPE_ID_MAP } from "../constants/weapons";
+import type { WeaponClassification } from "../lib/weapon-catalog";
+import { ELEMENT_TOKEN_MAP } from "../lib/weapon-resolver";
+import { createWeaponDataSourceReader } from "./weapon-data/source-reader";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -33,6 +37,7 @@ type ConnectRow = {
 };
 type ItemRow = {
   MainType: number; MidType: number; SubType: number; bIsCook: boolean;
+  ItemDisplayType: number;
   ItemID: number; Name?: Text; Description?: Text; NarrativeDesc?: Text; Access?: Text;
   Quality?: number; CommonTagIDs?: string; IconPath?: { NormalIcon?: { AssetPathName?: string } };
 };
@@ -47,6 +52,31 @@ async function main() {
   const connect = Object.values(rows<ConnectRow>("DataTables/LuaDataTable/WeaponSkinConnect.json"));
   const items = rows<ItemRow>("DataTables/System/Items/CommonItemDataTable.json");
   const tags = rows<TagRow>("DataTables/TagInfo.json");
+  const reader = createWeaponDataSourceReader({ contentRoot: content });
+  const ammunition = rows<{ Name: Text }>("DataTables/WeaponAmmoType.json");
+  const displayTypes = rows<{ ItemTypeName: Text }>("DataTables/System/Items/ItemDisplayTypeTable.json");
+
+  function standaloneClassification(base: ConnectRow): WeaponClassification {
+    const id = String(base.WeaponSkinItemID);
+    const type = reader.getItem(id).raw.WeaponType;
+    // 装置枪在背包里独立成类。它也使用 Light，不能据此算成近战武器。
+    if (type === 17 && text(displayTypes[items[id].ItemDisplayType]?.ItemTypeName) === "装置枪") {
+      return { slot: "装置枪" };
+    }
+    const weaponType = typeof type === "number" ? WEAPON_TYPE_ID_MAP[type] : undefined;
+    const prototype = reader.getPrototype({ prototypeId: String(base.WeaponSkinPrototypeID), mode: 0 }).raw;
+    const ammo = prototype.WeaponAmmoType as { TagName?: string } | undefined;
+    const slot = text(ammunition[`(TagName=${ammo?.TagName})`]?.Name);
+    if (!weaponType || (slot !== "主武器" && slot !== "副武器" && slot !== "近战武器")) {
+      throw new Error(`Unrecognized weapon classification for ${id}`);
+    }
+    const reference = { id: Number(prototype.NumericalID), level: 1 };
+    const lc = reader.getNumerical({ table: "lc", ...reference }).raw.ElementType;
+    const td = reader.getNumerical({ table: "td", ...reference }).raw.ElementType;
+    const element = typeof lc === "string" ? ELEMENT_TOKEN_MAP[lc] : undefined;
+    if (!element || td !== lc) throw new Error(`Review weapon element for ${id}`);
+    return { slot, weaponType, element };
+  }
 
   const baseByPrototype = new Map<string, ConnectRow>();
   for (const row of connect.filter((row) => row.WeaponVisualSkinType === 0)) {
@@ -114,6 +144,7 @@ async function main() {
       }
       skins.push({
         itemId,
+        ...(original && !linked ? { classification: standaloneClassification(base) } : {}),
         ...(isVisual ? { visualItemId: String(row.WeaponVisualSkinID) } : {}),
         name,
         original,

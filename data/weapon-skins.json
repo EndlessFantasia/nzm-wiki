@@ -2673,6 +2673,11 @@
     "制式步枪": [
       {
         "itemId": "20101000033",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "突击步枪",
+          "element": "物理"
+        },
         "name": "制式步枪",
         "original": true,
         "rarity": "稀有",
@@ -2744,6 +2749,11 @@
     "制式狙击步枪": [
       {
         "itemId": "20102000015",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "狙击步枪",
+          "element": "物理"
+        },
         "name": "制式狙击步枪",
         "original": true,
         "rarity": "稀有",
@@ -2815,6 +2825,11 @@
     "牺牲品": [
       {
         "itemId": "20103000005",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "霰弹枪",
+          "element": "腐蚀"
+        },
         "name": "牺牲品",
         "original": true,
         "rarity": "史诗",
@@ -2844,6 +2859,11 @@
     "尖兵": [
       {
         "itemId": "20104000006",
+        "classification": {
+          "slot": "副武器",
+          "weaponType": "火箭发射器",
+          "element": "火焰"
+        },
         "name": "尖兵",
         "original": true,
         "rarity": "稀有",
@@ -2887,6 +2907,11 @@
     "曙光印记": [
       {
         "itemId": "20105000009",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "冲锋枪",
+          "element": "物理"
+        },
         "name": "曙光印记",
         "original": true,
         "rarity": "稀有",
@@ -2944,6 +2969,11 @@
     "制式冲锋枪": [
       {
         "itemId": "20105000016",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "冲锋枪",
+          "element": "物理"
+        },
         "name": "制式冲锋枪",
         "original": true,
         "rarity": "稀有",
@@ -3041,6 +3071,11 @@
     "制式机枪": [
       {
         "itemId": "20106000012",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "机枪",
+          "element": "物理"
+        },
         "name": "制式机枪",
         "original": true,
         "rarity": "稀有",
@@ -3138,6 +3173,9 @@
     "装置枪": [
       {
         "itemId": "20117000001",
+        "classification": {
+          "slot": "装置枪"
+        },
         "name": "装置枪",
         "original": true,
         "rarity": "史诗",
@@ -3165,6 +3203,11 @@
     "逆火": [
       {
         "itemId": "20110000004",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "突击步枪",
+          "element": "物理"
+        },
         "name": "逆火",
         "original": true,
         "rarity": "稀有",
@@ -3236,6 +3279,11 @@
     "最佳拍档": [
       {
         "itemId": "20116000013",
+        "classification": {
+          "slot": "主武器",
+          "weaponType": "连发榴弹",
+          "element": "物理"
+        },
         "name": "最佳拍档",
         "original": true,
         "rarity": "传说",
@@ -3288,6 +3336,9 @@
     "过载": [
       {
         "itemId": "20117000003",
+        "classification": {
+          "slot": "装置枪"
+        },
         "name": "过载",
         "original": true,
         "rarity": "传说",
@@ -3331,6 +3382,9 @@
     "星尘": [
       {
         "itemId": "20117000002",
+        "classification": {
+          "slot": "装置枪"
+        },
         "name": "星尘",
         "original": true,
         "rarity": "传说",
