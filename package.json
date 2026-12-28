@@ -63,6 +63,7 @@
     "weapon-data:check": "tsx scripts/weapon-data/lock-cli.ts check",
     "weapon-skins:write": "tsx scripts/weapon-skins.ts --write",
     "weapon-skins:check": "tsx scripts/weapon-skins.ts",
+    "test:collections": "tsx --test scripts/collections/*.test.ts lib/collection-catalog.test.ts lib/site-navigation.test.ts lib/search.test.ts scripts/generate-search-index.test.ts scripts/static-export-check.test.ts",
     "weapon-mode-diff:check": "tsx scripts/weapon-data/mode-diff-check.ts",
     "weapon-data:static-check": "tsx scripts/weapon-data/static-boundary.ts",
     "webp": "pnpm exec tsx ./scripts/optimize-images.ts public/",
