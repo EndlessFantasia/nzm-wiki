@@ -34,6 +34,7 @@ function readRows<T>(file: string): Record<string, T> {
   return rows;
 }
 const localized = (text?: Text) => text?.LocalizedString ?? text?.SourceString ?? "";
+export const questArea = (quest: Quest) => localized(quest.AreaDisplayName).trim() || `未命名区域（${quest.OrderID}）`;
 
 export function explicitHealth(base: number, matches: Plan[], maxHealth: number): number | undefined {
   if (!matches.length) return undefined;
@@ -142,7 +143,7 @@ export function collect() {
     for (const scope of scopes) {
       for (const q of scope.tasks) {
         const matches = plans.filter(p => p.MonsterPlanID === q.MonsterPlanID && p.UniqueMonsterID === id);
-        const area = localized(q.AreaDisplayName).trim() || `未命名区域（${q.OrderID}）`;
+        const area = questArea(q);
         // 退场入口缺失整行时仅复用同一历史记录，不能拼接不同版本的基础值和倍率。
         if (scope.historical && (!matches.length || baseHealth === undefined)) {
           const previous = saved.find(r => r.entrance_id === scope.entranceId && r.monster_id === id
@@ -186,7 +187,7 @@ export function collect() {
     for (const row of appearances) {
       for (const scope of scopes.filter(scope => scope.map === row.map)) {
         if (row.health[scope.difficulty] !== undefined) continue;
-        const tasks = scope.tasks.filter(q => row.area === "区域待核实" || (localized(q.AreaDisplayName).trim() || `未命名区域（${q.OrderID}）`) === row.area);
+        const tasks = scope.tasks.filter(q => row.area === "区域待核实" || questArea(q) === row.area);
         // An area absent from this difficulty is not a missing health calculation.
         if (!tasks.length) continue;
         const planIds = [...new Set(tasks.map(q => q.MonsterPlanID))];
@@ -219,8 +220,8 @@ export function collect() {
     entries.push({ file, data, body });
     evidence.monsters.push({ monster_id: id, title, monster_type: identity.MonsterType, base_health: baseHealth ?? null, appearances: appearances.map(r => ({ map: r.map, area: r.area, source: appearanceSources.get(appearanceKey(r.map, r.area))! })), records });
   }
-  const layout = scopes.map(s => ({ map: s.map, difficulty: s.difficulty, ...(s.historical ? { historical: true } : {}), areas: s.tasks.map(q => localized(q.AreaDisplayName).trim()), orders: s.tasks.map(q => q.OrderID) }));
-  return { entries, evidence, images, layout };
+  const layout = scopes.map(s => ({ map: s.map, difficulty: s.difficulty, ...(s.historical ? { historical: true } : {}), areas: s.tasks.map(questArea), orders: s.tasks.map(q => q.OrderID) }));
+  return { entries, evidence, images, layout, sources: { scopes, plans, unique, base, attrs } };
 }
 
 async function main() {
