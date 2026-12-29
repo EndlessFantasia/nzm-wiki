@@ -21,8 +21,14 @@ import { EstimateMark } from "./EstimateMark";
 const focus = "focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4";
 const option = `min-h-11 cursor-pointer rounded-control border border-line bg-surface-3 px-1 text-sm text-foreground-secondary hover:border-line-strong aria-pressed:border-line-active aria-pressed:bg-surface-active aria-pressed:text-foreground-strong ${focus}`;
 const textOption = `min-h-11 px-1 text-sm text-foreground-muted hover:text-foreground-strong aria-pressed:font-semibold aria-pressed:text-accent ${focus}`;
-const kindClass = { boss: "text-accent", elite: "text-rarity-epic", captain: "text-rarity-rare", normal: "text-foreground-muted" };
-const grid = "grid gap-x-4 @min-[32rem]:grid-cols-2 @min-[47rem]:grid-cols-3 @min-[62rem]:grid-cols-4";
+const kindClass = {
+  boss: "text-accent", elite: "text-rarity-epic brightness-125",
+  captain: "text-rarity-rare brightness-125", normal: "text-foreground-muted",
+};
+const portraitTint = {
+  boss: "from-rarity-legendary/20", elite: "from-rarity-epic/20",
+  captain: "from-rarity-rare/20", normal: "from-rarity-common/10",
+};
 const noMonsters: HunterMonster[] = [];
 const noBosses: Boss[] = [];
 const noTower: Enemy[] = [];
@@ -34,9 +40,15 @@ function EnemyRows({ entries, ...context }: RowContext & { entries: EnemyEntry[]
   const key = (entry: EnemyEntry) => `${entry.kind}/${entry.data.title}`;
   const counts = new Map<string, number>();
   for (const entry of entries) counts.set(key(entry), (counts.get(key(entry)) ?? 0) + 1);
-  return entries.map(entry => (
-    <EnemyRow key={entry.href} entry={entry} duplicate={counts.get(key(entry))! > 1} {...context} />
-  ));
+  return (
+    <div className={`grid gap-2 @min-[44rem]:grid-cols-3 @min-[54rem]:gap-3 @min-[69rem]:grid-cols-4 ${
+      context.area ? "@min-[19.5rem]:grid-cols-2" : "@min-[31rem]:grid-cols-2"
+    }`}>
+      {entries.map(entry => (
+        <EnemyRow key={entry.href} entry={entry} duplicate={counts.get(key(entry))! > 1} {...context} />
+      ))}
+    </div>
+  );
 }
 
 function EnemyRow({ entry, map, area, source, duplicate }: RowContext & { entry: EnemyEntry; duplicate: boolean }) {
@@ -51,57 +63,69 @@ function EnemyRow({ entry, map, area, source, duplicate }: RowContext & { entry:
   const href = params.size ? `${entry.href}?${params}` : entry.href;
   const id = entry.source !== "bosses" && duplicate ? entry.data.monster_id : undefined;
   const isTower = entry.source === "td";
+  const single = !!area && regional.length === 1 && !regional[0].phase;
+  const phaseArea = !area && regional.length > 1 && regional.every(row => row.phase && row.area === regional[0].area)
+    ? regional[0].area : "";
 
   return (
     <CatalogLink href={isTower ? href : withDifficulty(href)} prefetch={false}
       title={id ? `${entry.data.title} · ID ${id}` : undefined}
-      className="group flex min-w-0 items-center gap-3 border-b border-line-subtle py-3 hover:bg-surface-2 focus-visible:outline-none">
-      <EnemyPortrait image={entry.image} />
-      <span className={`grid min-w-0 grow items-center gap-y-1 ${regional.length ? "" : "@max-[32rem]:grid-cols-[1fr_auto] @max-[32rem]:gap-x-1"}`}>
-        <span className="flex flex-wrap items-baseline gap-x-2">
-          <strong className="text-base text-foreground-strong group-hover:text-accent-prose group-focus-visible:underline group-focus-visible:underline-offset-4">
+      className={`group @container/enemy flex min-w-0 overflow-hidden rounded-card border border-line-subtle bg-surface-2 transition-colors hover:border-line-strong hover:bg-surface-3 focus-visible:outline-none ${
+        regional.length > 1 ? "@max-[31rem]:col-span-full" : ""
+      }`}>
+      <span className={`flex w-1/3 max-w-25 shrink-0 items-end bg-linear-to-r to-transparent @max-[19.5rem]/catalog:w-16 ${portraitTint[entry.kind]}`}>
+        <EnemyPortrait image={entry.image} />
+      </span>
+      <span className="flex min-h-25 min-w-0 grow flex-col justify-center gap-1.5 p-3
+        @max-[14rem]/enemy:min-h-20 @max-[14rem]/enemy:gap-1 @max-[14rem]/enemy:px-1.5 @max-[14rem]/enemy:py-2
+        @max-[19.5rem]/catalog:min-h-16 @max-[19.5rem]/catalog:gap-1 @max-[19.5rem]/catalog:py-1.5">
+        <span className="flex flex-wrap items-baseline gap-x-2 @max-[14rem]/enemy:flex-col-reverse">
+          <strong className="text-base leading-snug font-semibold text-foreground-strong group-hover:text-accent-prose group-focus-visible:underline group-focus-visible:underline-offset-4 @max-[14rem]/enemy:text-sm">
             {entry.data.title}
           </strong>
-          {regional.length > 0 && <span className={`text-xs ${kindClass[entry.kind]}`}>{ENEMY_KINDS[entry.kind]}</span>}
+          <span className={`text-xs ${kindClass[entry.kind]}`}>{isTower && source === "all" && "塔防"}{ENEMY_KINDS[entry.kind]}</span>
         </span>
         {regional.length ? (
-          <span className="grid gap-y-0.5 text-sm leading-5 tabular-nums @min-[32rem]:max-w-44">
+          <span className="grid gap-y-0.5 text-sm leading-5 tabular-nums">
+            {phaseArea && <span className="text-xs text-foreground-muted">{phaseArea}</span>}
             {regional.map(row => (
               <span key={`${row.area}/${row.phase ?? ""}`}
-                className={`flex items-baseline gap-2 ${!area || regional.length > 1 ? "justify-between" : ""}`}>
-                <span className="text-foreground-muted">
-                  {area ? row.phase ?? "血量" : [row.area, row.phase].filter(Boolean).join(" · ")}
+                className={`flex items-baseline gap-x-2 ${single ? "" : "justify-between"}`}>
+                <span className={`text-foreground-muted ${single ? "@max-[14rem]/enemy:sr-only" : ""}`}>
+                  {area || phaseArea ? row.phase ?? "血量" : [row.area, row.phase].filter(Boolean).join(" · ")}
                 </span>
-                <span className={row.health == null ? "shrink-0 text-xs text-foreground-muted" : "shrink-0 text-foreground"}>
-                  {(!area || row.phase) && <span className="sr-only">血量 </span>}{row.health?.toLocaleString("zh-CN") ?? "待核实"}
+                <span className="shrink-0 whitespace-nowrap">
+                  {!single && <span className="sr-only">血量 </span>}
+                  {row.health == null ? <span className="text-xs text-foreground-muted">待核实</span> : (
+                    <span className={single ? "text-xl font-semibold text-foreground-strong @max-[14rem]/enemy:text-base" : "font-medium text-foreground"}>
+                      {row.health.toLocaleString("zh-CN")}
+                    </span>
+                  )}
                   {row.estimated && <EstimateMark />}
                 </span>
               </span>
             ))}
           </span>
-        ) : <EnemySummary entry={entry} showMode={source === "all"} />}
+        ) : <EnemySummary entry={entry} />}
       </span>
     </CatalogLink>
   );
 }
 
-function EnemySummary({ entry, showMode }: { entry: EnemyEntry; showMode: boolean }) {
+function EnemySummary({ entry }: { entry: EnemyEntry }) {
   const { difficulty } = useBossDifficulty();
   const health = enemyHealth(entry, difficulty);
   const info = entry.maps.length > 2 ? `${entry.maps[0]}等 ${entry.maps.length} 图` : entry.maps.join("、");
   return (
     <>
-      <span className="block text-xs leading-5 text-foreground-muted @max-[32rem]:col-start-1">
-        <span className={kindClass[entry.kind]}>{entry.source === "td" && showMode && "塔防"}{ENEMY_KINDS[entry.kind]}</span>
-        {info && <span title={entry.maps.join("、")}> · {info}</span>}
-      </span>
-      <span className="text-xs leading-5 tabular-nums text-foreground-muted @max-[32rem]:col-start-2 @max-[32rem]:row-span-2 @max-[32rem]:row-start-1 @max-[32rem]:max-w-28 @max-[32rem]:text-right">
-        <span className="@max-[32rem]:block">{health.title} <span className="text-foreground-secondary">{health.label}</span>
+      {info && <span className="text-xs text-foreground-muted" title={entry.maps.join("、")}>{info}</span>}
+      <span className="flex flex-wrap items-baseline gap-x-3 text-xs leading-5 text-foreground-muted tabular-nums">
+        <span className="wrap-anywhere">{health.title} <span className="text-sm font-medium text-foreground">{health.label}</span>
           {"estimated" in health && health.estimated && <EstimateMark />}
           {health.partial && <span title="仅部分区域有血量数据" aria-label="仅部分区域有血量数据"> *</span>}
         </span>
         {entry.source === "td" && entry.data.attack != null && Number(entry.data.attack) >= 0 && (
-          <span className="ml-3">攻击 <span className="text-foreground-secondary">{entry.data.attack}</span></span>
+          <span>攻击 <span className="text-sm font-medium text-foreground">{entry.data.attack}</span></span>
         )}
       </span>
     </>
@@ -155,7 +179,7 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
   useEffect(() => { if (!embedded) restoreCatalogNavigation(); }, [embedded]);
 
   return (
-    <div className="@container">
+    <div className="@container/catalog">
       {!embedded && <EnemyCatalogNav active={scope} />}
       <section aria-label="筛选敌人" className="grid gap-3 rounded-panel border border-line bg-surface-2 p-3 sm:p-4">
         <div className="grid gap-2 @min-[38rem]:grid-cols-2 @min-[38rem]:gap-x-5">
@@ -234,18 +258,14 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
             {!group.supported && <p className="py-4 text-sm text-foreground-muted">该地图没有此难度的入口</p>}
             {group.sections.map(section => (
               <section key={section.area} className="mt-4">
-                <h3 className="mb-1 text-base font-semibold text-foreground-secondary">{section.number && `第 ${section.number} 关 · `}{section.area}</h3>
-                <div className={grid}>
-                  <EnemyRows source={scope} map={group.name} area={section.area} entries={section.entries} />
-                </div>
+                <h3 className="mb-2 text-lg font-semibold text-foreground-strong"><span className="mr-2 text-sm font-normal text-foreground-muted">{section.number && `第 ${section.number} 关`}</span>{section.area}</h3>
+                <EnemyRows source={scope} map={group.name} area={section.area} entries={section.entries} />
               </section>
             ))}
           </section>
         ))
       ) : (
-        <div className={`${grid} border-t border-line`}>
-          <EnemyRows source={embedded ? "tower" : scope} entries={results} map={map} area={area} />
-        </div>
+        <EnemyRows source={embedded ? "tower" : scope} entries={results} map={map} area={area} />
       )}
       {hasHunter && !noEntrance && results.length > 0 && <p className="mt-6 text-xs leading-6 text-foreground-subtle">
         {map || byStage ? "仅列出当前难度有出场依据的敌人。" : "选择猎场地图可查看各区域血量。多阶段首领用斜线分隔。"}

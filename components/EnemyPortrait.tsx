@@ -3,11 +3,11 @@ import { getAssetPath } from "@/lib/path";
 
 export function EnemyPortrait({ image, large = false }: { image?: string; large?: boolean }) {
   return (
-    <span className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-control bg-surface-2 ${large
-      ? "size-28 sm:size-44" : "size-16 @min-[62rem]:size-[4.5rem]"}`}>
+    <span className={`relative flex shrink-0 items-center justify-center overflow-hidden ${large
+      ? "size-28 rounded-control bg-surface-2 sm:size-44" : "aspect-square w-full @max-[14rem]/enemy:aspect-[5/6]"}`}>
       {image ? (
-        <Image alt="" src={getAssetPath(image)} fill sizes={large ? "176px" : "72px"}
-          className="not-prose object-contain" />
+        <Image alt="" src={getAssetPath(image)} fill sizes={large ? "176px" : "100px"}
+          className="not-prose object-contain @max-[14rem]/enemy:object-cover" />
       ) : <span className="text-xs text-foreground-subtle">暂无图像</span>}
     </span>
   );
