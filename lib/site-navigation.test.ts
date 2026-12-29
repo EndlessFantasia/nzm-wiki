@@ -156,8 +156,9 @@ test("首页和普通图鉴路由解析到正确入口", () => {
   assert.equal(active("/credits/"), "credits");
 });
 
-test("塔防图鉴只承载陷阱和敌人，塔防武器仍归武器图鉴", () => {
+test("塔防图鉴承载陷阱、科技和敌人，塔防武器仍归武器图鉴", () => {
   assert.equal(active("/tower-defense"), "tower-defense");
+  assert.equal(active("/tower-defense/tech"), "tower-defense");
   assert.equal(active("/tower-defense/", "#traps"), "tower-defense");
   assert.equal(active("/tower-defense/", "#enemies"), "tower-defense");
   assert.equal(active("/weapons/td/example"), "weapons");

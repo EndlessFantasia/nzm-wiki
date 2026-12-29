@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
 import { TRAP_LEVELS, type TrapLevel } from "@/lib/trap-combat";
 import { restoreTech, type TechConditions, type TechTree } from "@/lib/trap-tech";
@@ -32,7 +33,7 @@ function useTowerValue(key: string, storage: "localStorage" | "sessionStorage") 
   return [value, write] as const;
 }
 
-const modes = { normal: "普通塔防", max: "满科技" };
+const modes = { normal: "普通塔防", custom: "我的科技", max: "满科技" };
 type Mode = keyof typeof modes;
 type SavedPlan = TechConditions & { mode: Mode; ids: number[] };
 
@@ -41,7 +42,7 @@ function load(tree: TechTree, value: string): SavedPlan {
   try { data = JSON.parse(value) ?? {}; } catch { /* New or damaged save. */ }
   return {
     ids: [...restoreTech(tree, data.ids)],
-    mode: data.mode === "max" ? data.mode : "normal",
+    mode: data.mode === "max" || data.mode === "custom" ? data.mode : "normal",
     debuffed: data.debuffed === true, reverse: data.reverse === true, firstUpgrades: data.firstUpgrades === true,
   };
 }
@@ -50,7 +51,7 @@ export function useTechPlan(tree: TechTree) {
   const [value, write] = useTowerValue("nzm:td-technology:" + tree.season, "localStorage");
   const plan = useMemo(() => load(tree, value), [tree, value]);
   const learned = new Set(plan.ids);
-  const selected = plan.mode === "max" ? tree.nodes : [];
+  const selected = tree.nodes.filter(n => plan.mode === "max" || (plan.mode === "custom" && learned.has(n.id)));
   function update(patch: Partial<SavedPlan>) {
     write({ ...plan, ...patch });
   }
@@ -88,7 +89,7 @@ export function TechControls({ state }: { state: ReturnType<typeof useTechPlan> 
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div role="group" aria-label="科技方案" className="grid grid-cols-2 gap-1.5">
+        <div role="group" aria-label="科技方案" className="grid grid-cols-3 gap-1.5">
           {(Object.keys(modes) as Mode[]).map(mode => (
             <button key={mode} type="button" aria-pressed={plan.mode === mode} onClick={() => update({ mode })}
               className={`${action} whitespace-nowrap max-sm:px-2 ${plan.mode === mode ? active : idle}`}>
@@ -96,7 +97,13 @@ export function TechControls({ state }: { state: ReturnType<typeof useTechPlan> 
             </button>
           ))}
         </div>
+        <Link href="/tower-defense/tech" className="inline-flex min-h-9 items-center text-sm text-accent-prose hover:underline focus-visible:underline">
+          {plan.ids.length ? `编辑加点（${plan.ids.length}）` : "挑战科技树"} →
+        </Link>
       </div>
+      {plan.mode === "custom" && !selected.length && (
+        <p className="mt-2 text-sm text-foreground-muted">还没有点亮科技。前往科技树加点后，这里会自动套用。</p>
+      )}
       {(conditional || saving) && (
         <div className="mt-2 flex flex-wrap gap-x-5">
           {conditional && checkbox("debuffed", "目标带指定负面效果")}

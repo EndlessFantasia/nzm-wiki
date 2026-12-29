@@ -7,7 +7,7 @@ import TowerDefensePageClient from "./client";
 
 export const metadata: Metadata = {
   title: "塔防图鉴",
-  description: "逆战未来塔防图鉴，收录塔防陷阱与塔防敌人资料。",
+  description: "查看塔防陷阱等级、机制和敌人资料，模拟挑战科技加点。",
   alternates: { canonical: "/tower-defense" },
 };
 

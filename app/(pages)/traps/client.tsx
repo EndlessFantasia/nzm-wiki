@@ -5,6 +5,7 @@ import type { Trap, TrapType } from "@/types";
 import { useSelection, useSessionValue } from "@/hooks/useSelection";
 import { FilterSection } from "@/components/Filter";
 import { TrapCard } from "@/components/TrapCard";
+import { TowerNav } from "@/components/traps/TowerNav";
 import { TRAP_POSITIONS } from "@/constants/common";
 
 export default function TrapsClient({ traps, showHeading = true }: { traps: Trap[]; showHeading?: boolean }) {
@@ -30,7 +31,10 @@ export default function TrapsClient({ traps, showHeading = true }: { traps: Trap
 
   return (
     <>
-      {showHeading && <h1 className="mb-5 text-3xl font-bold text-foreground-strong">陷阱图鉴</h1>}
+      {showHeading && <>
+        <h1 className="mb-5 text-3xl font-bold text-foreground-strong">陷阱图鉴</h1>
+        <TowerNav current="traps" />
+      </>}
       <div className="rounded-panel border border-line bg-surface-2 p-4">
         <div className="grid gap-x-6 gap-y-3 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]">
           <FilterSection title="摆放位置" items={TRAP_POSITIONS.map(type => ({ type }))}

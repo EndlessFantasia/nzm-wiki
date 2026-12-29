@@ -129,6 +129,7 @@ function generateSitemap() {
     ...lighthouse.cards.map(card => ({ url: `/lighthouse/${card.id}`, lastmod: lighthouse.season.updatedAt })),
     ...(overlimitPreview ? [{ url: "/overlimit/preview", lastmod: overlimitPreview.season.updatedAt }] : []),
     { url: "/tower-defense" },
+    { url: "/tower-defense/tech" },
     { url: "/traps" },
     { url: "/enemies" },
     { url: "/bosses" },
