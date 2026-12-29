@@ -18,10 +18,10 @@ test("血量摘要保留区域差异，仅统计该难度有出场证据的行",
     { map: "大都会", area: "工厂", health: { overlimit: 2064 }, source_plans: { overlimit: 40173 } },
     { map: "大都会", area: "未知区域", health: {}, source_plans: {} },
   ];
-  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: false });
+  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: false, estimated: false });
   assert.deepEqual(summarizeMonsterHealth(rows, "heroic"), { label: "待核实", partial: false });
   rows[2].source_plans.overlimit = 40174;
-  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: true });
+  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: true, estimated: false });
 });
 
 test("发布血量匹配已审核证据，怪物身份和区域不能重复", () => {
@@ -39,7 +39,13 @@ test("发布血量匹配已审核证据，怪物身份和区域不能重复", ()
         const record: HealthRecord | undefined = source.records.find(r => r.map === row.map && r.difficulty === difficulty && r.area === row.area);
         assert.ok(record, `${monster.title}/${row.area}/${difficulty} 缺证据`);
         assert.equal(row.source_plans[difficulty], record.plan_id);
-        const base: number | null = record.base_health ?? source.base_health;
+        assert.equal(!!row.estimated?.includes(difficulty), "estimated" in record && record.estimated === true);
+        if ("estimated" in record && record.estimated) {
+          assert.equal(record.plan_health, 1);
+          assert.match(record.spawn_source, new RegExp(`NPCAttributeID ${monster.monster_id}$`));
+          assert.ok(!("source" in record));
+        }
+        const base: number | null = ("base_health" in record ? record.base_health : undefined) ?? source.base_health;
         assert.ok(base !== null);
         assert.equal(health, Math.round(base * record.plan_health * record.max_health));
         checked++;
@@ -49,25 +55,19 @@ test("发布血量匹配已审核证据，怪物身份和区域不能重复", ()
   assert.equal(checked, evidence.monsters.reduce((count, m) => count + m.records.length, 0));
 });
 
-test("可用难度的缺失血量均有明确断链记录，文件一致不代表数值完整", () => {
-  let missing = 0;
+test("缺少出场证据不产生血量或缺血量记录，推算只对应实际存在的难度", () => {
   for (const monster of getHunterMonsters()) {
     for (const row of monster.appearances) {
-      for (const scope of layout.filter(scope => scope.map === row.map)) {
-        if (row.area !== "区域待核实" && !scope.areas.includes(row.area)) continue;
-        const difficulty = scope.difficulty as BossDifficulty;
-        if (row.health[difficulty] !== undefined) continue;
-        const gap = evidence.gaps.find(gap => gap.kind === "missing-health" && gap.monster_id === monster.monster_id && gap.map === row.map && gap.area === row.area && gap.difficulty === difficulty);
-        assert.ok(gap, `${monster.title}/${row.map}/${row.area}/${difficulty} 缺少断链记录`);
-        assert.ok(gap.plan_ids?.length);
-        assert.ok(gap.quest_id);
-        missing++;
+      assert.deepEqual(Object.keys(row.health), Object.keys(row.source_plans));
+      for (const difficulty of row.estimated ?? []) {
+        assert.ok(row.health[difficulty]);
+        assert.ok(layout.some(l => l.map === row.map && l.difficulty === difficulty && !l.historical && l.areas.includes(row.area)));
       }
     }
   }
-  assert.equal(missing, evidence.gaps.filter(gap => gap.kind === "missing-health").length);
+  assert.ok(!evidence.gaps.some(gap => "kind" in gap && gap.kind === "missing-health"));
   const nurse = getHunterMonsters().find(monster => monster.monster_id === 18107041);
-  assert.deepEqual(nurse?.appearances.filter(row => row.map === "黑暗复活节").map(row => row.area), ["巴黎2区"]);
+  assert.deepEqual(nurse?.appearances.filter(row => row.map === "黑暗复活节").map(row => row.area), ["巴黎2区", "凯旋门"]);
 });
 
 test("地图提示与脚本确认的怪物不会因缺少血量计划而漏收", () => {
@@ -84,8 +84,10 @@ test("地图提示与脚本确认的怪物不会因缺少血量计划而漏收",
 
 test("十二张地图全覆盖，同一身份跨地图复用且不借用别图血量", () => {
   const monsters = getHunterMonsters();
-  assert.equal(monsters.length, 201);
-  assert.equal(evidence.monsters.reduce((n, m) => n + m.records.length, 0), 1642);
+  assert.equal(monsters.length, 203);
+  const records = evidence.monsters.flatMap(m => m.records);
+  assert.equal(records.filter(r => !("estimated" in r)).length, 1642);
+  assert.equal(records.filter(r => "estimated" in r && r.estimated).length, 133);
   for (const id of [14306051, 14503051]) {
     assert.equal(monsters.find(row => row.monster_id === id)?.kind, "elite");
     assert.equal(evidence.monsters.find(row => row.monster_id === id)?.monster_type, 6);

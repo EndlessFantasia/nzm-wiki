@@ -93,12 +93,13 @@ test("S4 official content replaces archived S3 and indexes only published previe
   for (const route of ["/enemies", "/bosses", "/enemies/lc/monsters", "/enemies/td", "/enemies/lc/shooting-range"]) {
     assert.equal(captured.filter(item => item.path === route).length, 1, route);
   }
-  for (const [prefix, count] of [["/bosses/", 47], ["/enemies/lc/monsters/", 201], ["/enemies/td/", 35]] as const) {
+  for (const [prefix, count] of [["/bosses/", 47], ["/enemies/lc/monsters/", 203], ["/enemies/td/", 35]] as const) {
     assert.equal([...paths].filter(route => route.startsWith(prefix)).length, count, prefix);
   }
   const dogs = captured.filter(item => item.title === "蛇狗" && item.category === "猎场怪物");
-  assert.equal(dogs.length, 2);
-  assert.equal(new Set(dogs.map(item => item.subtitle)).size, 2);
+  assert.equal(dogs.length, 3);
+  assert.equal(new Set(dogs.map(item => item.subtitle)).size, 3);
+  assert.ok(dogs.some(item => item.keywords.includes("14507033") && item.keywords.includes("花萼兽")));
   assert.ok(!captured.some(item => item.category === "猎场怪物" && item.keywords.includes("区域待核实")));
   assert.ok(dogs.every(item => item.keywords.includes("灵笼大都会") && item.keywords.includes("大都会×灵笼")));
   assert.ok(captured.some(item => item.title === "IO量产型" && item.keywords.includes("13113041") && item.subtitle?.includes("失落游轮")));

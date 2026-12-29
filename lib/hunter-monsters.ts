@@ -20,6 +20,7 @@ const monsterSchema = z.object({
     area: z.string().min(1),
     health: difficultyValues,
     source_plans: difficultyValues,
+    estimated: z.array(z.enum(["heroic", "inferno", "torment", "overlimit"])).optional(),
   })).min(1),
 });
 

@@ -6,7 +6,9 @@ export interface MonsterAppearance {
   map: string;
   area: string;
   health: Partial<Record<BossDifficulty, number>>;
+  /** Task plan IDs for evidenced appearances. An estimate has no monster row in that plan. */
   source_plans: Partial<Record<BossDifficulty, number>>;
+  estimated?: BossDifficulty[];
 }
 export interface HunterMonster {
   slug: string;
@@ -35,5 +37,6 @@ export function summarizeMonsterHealth(rows: MonsterAppearance[], difficulty: Bo
   return {
     label: min === max ? format(min) : `${format(min)}–${format(max)}`,
     partial: values.length < visible.length,
+    estimated: visible.some(row => row.estimated?.includes(difficulty)),
   };
 }

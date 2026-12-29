@@ -16,6 +16,7 @@ import { useBossDifficulty } from "./BossDifficultyProvider";
 import { CatalogLink } from "./CatalogLink";
 import { EnemyCatalogNav } from "./EnemyCatalogNav";
 import { EnemyPortrait } from "./EnemyPortrait";
+import { EstimateMark } from "./EstimateMark";
 
 const focus = "focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4";
 const option = `min-h-11 cursor-pointer rounded-control border border-line bg-surface-3 px-1 text-sm text-foreground-secondary hover:border-line-strong aria-pressed:border-line-active aria-pressed:bg-surface-active aria-pressed:text-foreground-strong ${focus}`;
@@ -63,6 +64,7 @@ function EnemyRow({ entry, map, area, source }: {
                 </span>
                 <span className={row.health == null ? "shrink-0 text-xs text-foreground-muted" : "shrink-0 text-foreground"}>
                   {(!area || row.phase) && <span className="sr-only">血量 </span>}{row.health?.toLocaleString("zh-CN") ?? "待核实"}
+                  {row.estimated && <EstimateMark />}
                 </span>
               </span>
             ))}
@@ -85,6 +87,7 @@ function EnemySummary({ entry, showMode }: { entry: EnemyEntry; showMode: boolea
       </span>
       <span className="text-xs leading-5 tabular-nums text-foreground-muted @max-[32rem]:col-start-2 @max-[32rem]:row-span-2 @max-[32rem]:row-start-1 @max-[32rem]:max-w-28 @max-[32rem]:text-right">
         <span className="@max-[32rem]:block">{health.title} <span className="text-foreground-secondary">{health.label}</span>
+          {"estimated" in health && health.estimated && <EstimateMark />}
           {health.partial && <span title="仅部分区域有血量数据" aria-label="仅部分区域有血量数据"> *</span>}
         </span>
         {entry.source === "td" && entry.data.attack != null && Number(entry.data.attack) >= 0 && (
@@ -133,6 +136,8 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
   const byStage = scope === "monsters" && params.get("view") === "stages";
   const results = filterEnemies(entries, { query, map, area, kind }, difficulty);
   const stages = byStage ? enemyStages(results, difficulty, map, area) : null;
+  const hasEstimates = results.some(entry => entry.source === "monsters"
+    && entry.data.appearances.some(row => row.estimated?.includes(difficulty)));
   const hasHunter = scope !== "td" && !maps.tower.includes(map);
   const layout = enemyLayout(map, difficulty);
   const noEntrance = maps.hunter.includes(map) && !layout;
@@ -236,6 +241,7 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
       )}
       {hasHunter && !noEntrance && results.length > 0 && <p className="mt-6 text-xs leading-6 text-foreground-subtle">
         {map || byStage ? "仅列出当前难度有出场依据的敌人。" : "选择猎场地图可查看各区域血量。多阶段首领用斜线分隔。"}
+        {hasEstimates && "「推算」表示缺少区域倍率，按 1 计算。"}
       </p>}
     </div>
   );

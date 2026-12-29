@@ -1,4 +1,4 @@
-/** Import all classic hunter maps by identity; missing plans never imply a multiplier of 1. */
+/** Import hunter maps by identity. Only reviewed difficulty-specific waves can supply a missing plan. */
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -10,17 +10,17 @@ import bossSources from "../data/enemies/lc/boss/health-sources.json";
 import { BOSS_DIFFICULTIES } from "../lib/boss-health";
 import { LC_MAPS } from "../lib/lc-maps";
 import { MONSTER_KINDS, type HunterMonster, type MonsterAppearance } from "../lib/hunter-monster-health";
-import { checkPresetIds, presetEvidence, QUEST_PRESETS } from "./enemy-quest-presets";
+import { checkPresetIds, DIFFICULTY_WAVES, presetEvidence, QUEST_PRESETS, spawnEvidence, WAVE_DIFFICULTIES } from "./enemy-quest-presets";
 import type { BossDifficulty } from "../types";
 
 type Text = { LocalizedString?: string; SourceString?: string };
 type Mode = { map_name: Text; dungeonid_list: string };
-type Entrance = { map_name: Text; quest_id: number; attribute_type: number; dungeon_monster_level: number; dungeon_difficulty_des: Text; monster_tips_id: string };
+type Entrance = { map_name: Text; quest_id: number; attribute_type: number; dungeon_monster_level: number; dungeon_difficulty_des: Text; sub_mode_type: Text; monster_tips_id: string };
 type Quest = { DungeonID: number; MonsterPlanID: number; OrderID: number; AreaDisplayName: Text };
 type Plan = { MonsterPlanID: number; UniqueMonsterID: number; Health: number };
 type Identity = { Name: string; MonsterType: number; NarrativeContent: string; bShouldCook: boolean; MonsterIcon?: { AssetPathName: string } };
 type Attribute = { AttributeType: number; MonsterType: number; MonsterLevel: number; MaxHealth: number };
-type RecordEvidence = { map: string; difficulty: BossDifficulty; area: string; plan_id: number; plan_health: number; max_health: number; health: number; base_health?: number; source?: string };
+type RecordEvidence = { map: string; difficulty: BossDifficulty; area: string; plan_id: number; plan_health: number; max_health: number; health: number; base_health?: number; source?: string; estimated?: true; spawn_source?: string };
 type Scope = { map: string; difficulty: BossDifficulty; entranceId: number; entrance: Entrance; historical: boolean; tasks: Quest[]; tipIds: number[] };
 type Gap = { map: string; difficulty?: BossDifficulty; monster_id?: number; reason: string; kind?: "missing-health"; area?: string; quest_id?: number; plan_ids?: number[] };
 const root = process.cwd();
@@ -37,15 +37,46 @@ function readRows<T>(file: string): Record<string, T> {
 const localized = (text?: Text) => text?.LocalizedString ?? text?.SourceString ?? "";
 export const questArea = (quest: Quest) => localized(quest.AreaDisplayName).trim() || `未命名区域（${quest.OrderID}）`;
 
+export function monsterHealth(base: number, matches: Plan[], maxHealth: number, spawnSource?: string) {
+  if (!matches.length && !spawnSource) return undefined;
+  if (matches.length > 1) throw new Error("Ambiguous monster plan rows");
+  const plan = matches.length ? matches[0].Health : 1;
+  if (![base, plan, maxHealth].every(value => Number.isFinite(value) && value > 0)) throw new Error("Invalid monster health factor");
+  return {
+    plan_health: plan, max_health: maxHealth, health: Math.round(base * plan * maxHealth),
+    ...(!matches.length && { estimated: true as const, spawn_source: spawnSource }),
+  };
+}
+
+// Boss phases and scenery never use a monster spawn as a substitute for an explicit plan.
 export function explicitHealth(base: number, matches: Plan[], maxHealth: number): number | undefined {
-  if (!matches.length) return undefined;
-  if (matches.length !== 1) throw new Error("Ambiguous monster plan rows");
-  if (![base, matches[0].Health, maxHealth].every(value => Number.isFinite(value) && value > 0)) throw new Error("Invalid monster health factor");
-  return Math.round(base * matches[0].Health * maxHealth);
+  return monsterHealth(base, matches, maxHealth)?.health;
 }
 
 /** Region names may repeat across maps. Never merge them without the map identity. */
 export function appearanceKey(map: string, area: string) { return JSON.stringify([map, area]); }
+
+// Different difficulties can share the same plan. Bind every reviewed wave to its entrance, too.
+function reviewedSpawns(scopes: Scope[]) {
+  const subModes = readRows<{ sub_mode_type: number }>("System/Dungeon/DungeonSubModeTypeDefineTable");
+  const spawns = new Map<string, string>();
+  for (const wave of DIFFICULTY_WAVES) {
+    for (const difficulty of wave.difficulties) {
+      const scope = scopes.find(s => !s.historical && s.map === wave.map && s.difficulty === difficulty);
+      const tasks = scope?.tasks.filter(q => questArea(q) === wave.area);
+      if (!scope || tasks?.length !== 1 ||
+        subModes[localized(scope.entrance.sub_mode_type)]?.sub_mode_type !== WAVE_DIFFICULTIES[difficulty].id) {
+        throw new Error(`Unmatched spawn branch: ${wave.map}/${wave.area}/${difficulty}`);
+      }
+      for (const id of wave.ids) {
+        const key = `${scope.entranceId}/${tasks[0].MonsterPlanID}/${id}`;
+        if (spawns.has(key)) throw new Error(`Duplicate spawn evidence: ${key}`);
+        spawns.set(key, spawnEvidence(wave, difficulty, id));
+      }
+    }
+  }
+  return spawns;
+}
 
 export function collect() {
   checkPresetIds();
@@ -96,7 +127,9 @@ export function collect() {
   }
   const planIds = new Set(scopes.flatMap(s => s.tasks.map(q => q.MonsterPlanID)));
   const saved = history.records.filter(row => scopes.some(s => s.historical && s.entranceId === row.entrance_id));
-  const candidateIds = [...new Set([...plans.filter(p => planIds.has(p.MonsterPlanID)).map(p => p.UniqueMonsterID), ...scopes.flatMap(s => s.tipIds), ...manifest.monsters.map(m => m.id), ...saved.map(row => row.monster_id)])].sort((a, b) => a - b);
+  const spawns = reviewedSpawns(scopes);
+  const waveIds = new Set(DIFFICULTY_WAVES.flatMap(wave => wave.ids));
+  const candidateIds = [...new Set([...plans.filter(p => planIds.has(p.MonsterPlanID)).map(p => p.UniqueMonsterID), ...scopes.flatMap(s => s.tipIds), ...manifest.monsters.map(m => m.id), ...saved.map(row => row.monster_id), ...waveIds])].sort((a, b) => a - b);
   const exclusions: { monster_id: number; name: string; reason: string }[] = [];
   // 类型 6 同时用于首领和少数精英。只调整图鉴分类，倍率查询继续使用真实 MonsterType。
   const kindFor = (id: number) => {
@@ -112,6 +145,7 @@ export function collect() {
     if (reason) { exclusions.push({ monster_id: id, name: identity?.Name ?? "", reason }); return false; }
     return true;
   });
+  for (const id of waveIds) if (!published.includes(id)) throw new Error(`Unresolved spawn identity: ${id}`);
   for (const quest of QUEST_PRESETS) {
     const scopesForArea = scopes.filter(s => s.map === quest.map && s.tasks.some(q => questArea(q) === quest.area));
     for (const id of quest.ids) {
@@ -123,9 +157,10 @@ export function collect() {
   const entries: { file: string; data: HunterMonster; body: string }[] = [];
   const images: { source: string; target: string }[] = [];
   const evidence = {
-    schema_version: 2,
-    scope: "猎场当前及已核实的历史入口；区域计划与入口提示清单，加已审核脚本身份。未记录不代表不出现，实际波次完整性尚未确认。",
+    schema_version: 3,
+    scope: "按入口、区域和怪物 ID 核对专属计划或难度刷怪配置。仅有地图提示或未区分难度的预设不计入出场。未记录不代表不会出现。",
     formula: "Math.round(base_health * plan_health * max_health)",
+    estimate: "estimated=true 时仅以已核实的难度刷怪配置补充出场，专属计划缺行按 plan_health=1 推算。plan_id 为该关所查计划，不代表存在专属行。",
     sources: { identity: "MonsterUniqueIDTable", base_health: "HunterBaseMonsterTable", plan_health: "HunterIntraMonsterTable", max_health: "MonsterAttrTypeConfig", entrance: "NewEntranceInfoTable", area: "HunterIntraquestTable", map_roster: "DungeonMonsterTipsTable" },
     entrances: scopes.map(s => ({ map: s.map, difficulty: s.difficulty, ...(s.historical ? { historical: true } : {}), id: s.entranceId, quest_id: s.entrance.quest_id, attribute_type: s.entrance.attribute_type, monster_level: s.entrance.dungeon_monster_level, tips_id: s.entrance.monster_tips_id })),
     exclusions, gaps,
@@ -168,29 +203,29 @@ export function collect() {
             continue;
           }
         }
-        if (!matches.length) continue;
-        const row = addArea(scope.map, area, "HunterIntraquestTable + HunterIntraMonsterTable 专属计划行");
+        const spawn = spawns.get(`${scope.entranceId}/${q.MonsterPlanID}/${id}`);
+        if (!matches.length && !spawn) continue;
+        const row = addArea(scope.map, area, matches.length
+          ? "HunterIntraquestTable + HunterIntraMonsterTable 专属计划行"
+          : "按难度核实的关卡刷怪预设，见各记录 spawn_source");
+        if (row.source_plans[scope.difficulty] !== undefined) throw new Error(`Duplicate area ${id}/${scope.map}/${scope.difficulty}/${area}`);
+        row.source_plans[scope.difficulty] = q.MonsterPlanID;
         const multipliers = attrs.filter(a => a.AttributeType === scope.entrance.attribute_type && a.MonsterLevel === scope.entrance.dungeon_monster_level && a.MonsterType === identity.MonsterType);
         if (!Number.isFinite(baseHealth) || baseHealth <= 0 || multipliers.length !== 1) {
-          gaps.push({ map: scope.map, difficulty: scope.difficulty, monster_id: id, reason: "基础血量缺失或属性倍率不唯一，保留区域记录但不计算血量" });
+          gaps.push({ kind: "missing-health", map: scope.map, area, difficulty: scope.difficulty,
+            monster_id: id, quest_id: scope.entrance.quest_id, plan_ids: [q.MonsterPlanID],
+            reason: "基础血量缺失或属性倍率不唯一，保留出场记录但不计算血量" });
           continue;
         }
-        const health = explicitHealth(baseHealth, matches, multipliers[0].MaxHealth)!;
-        if (row.health[scope.difficulty] !== undefined) throw new Error(`Duplicate area ${id}/${scope.map}/${scope.difficulty}/${area}`);
-        row.health[scope.difficulty] = health;
-        row.source_plans[scope.difficulty] = q.MonsterPlanID;
-        records.push({ map: scope.map, difficulty: scope.difficulty, area, plan_id: q.MonsterPlanID, plan_health: matches[0].Health, max_health: multipliers[0].MaxHealth, health });
+        const value = monsterHealth(baseHealth, matches, multipliers[0].MaxHealth, spawn)!;
+        row.health[scope.difficulty] = value.health;
+        if (value.estimated) (row.estimated ??= []).push(scope.difficulty);
+        records.push({ map: scope.map, difficulty: scope.difficulty, area, plan_id: q.MonsterPlanID, ...value });
       }
     }
     for (const quest of QUEST_PRESETS) {
       if (quest.ids.includes(id) && !byArea.has(appearanceKey(quest.map, quest.area))) {
         addArea(quest.map, quest.area, presetEvidence(quest, id));
-      }
-    }
-    if (item && "appearances" in item) {
-      for (const appearance of item.appearances ?? []) {
-        if (!knownMaps.has(appearance.map) || !appearance.area || !appearance.source) throw new Error(`Invalid reviewed appearance ${id}`);
-        addArea(appearance.map, appearance.area, appearance.source);
       }
     }
     for (const scope of scopes) {
@@ -199,23 +234,6 @@ export function collect() {
     if (item && "unknown_area" in item && item.unknown_area && ![...byArea.values()].some(r => r.map === manifest.map)) addArea(manifest.map, item.unknown_area, item.appearance_source!);
     const appearances = [...byArea.values()].sort((a, b) => LC_MAPS.findIndex(m => m.name === a.map) - LC_MAPS.findIndex(m => m.name === b.map));
     if (!appearances.length) throw new Error(`No evidenced appearances ${id}`);
-    for (const row of appearances) {
-      for (const scope of scopes.filter(scope => scope.map === row.map)) {
-        if (row.health[scope.difficulty] !== undefined) continue;
-        const tasks = scope.tasks.filter(q => row.area === "区域待核实" || questArea(q) === row.area);
-        // An area absent from this difficulty is not a missing health calculation.
-        if (!tasks.length) continue;
-        const planIds = [...new Set(tasks.map(q => q.MonsterPlanID))];
-        const hasPlan = plans.some(plan => planIds.includes(plan.MonsterPlanID) && plan.UniqueMonsterID === id);
-        gaps.push({
-          kind: "missing-health", map: row.map, area: row.area, difficulty: scope.difficulty,
-          monster_id: id, quest_id: scope.entrance.quest_id, plan_ids: planIds,
-          reason: hasPlan
-            ? "已找到专属计划，但基础血量、属性倍率或区域关联未完整解析"
-            : "缺少怪物专属计划行；尚未确认原生难度系统的缺行处理，不能假定计划倍率为1",
-        });
-      }
-    }
     let image: string | undefined = `/webp/icons/enemies/npc-${id}.webp`;
     if (!fs.existsSync(path.join(root, "public", image))) {
       const assetPath = identity.MonsterIcon?.AssetPathName?.split(".")[0];
@@ -261,6 +279,7 @@ async function main() {
   console.log(`Exclusions: ${JSON.stringify(evidence.exclusions)}`);
   console.log(`Gaps: ${JSON.stringify(evidence.gaps.filter(gap => gap.kind !== "missing-health"))}`);
   const missingHealth = evidence.gaps.filter(gap => gap.kind === "missing-health");
+  console.log(`Estimated with verified spawns: ${evidence.monsters.flatMap(m => m.records).filter(r => r.estimated).length}`);
   console.log(`Missing health: ${missingHealth.length}; ${entries.filter(entry => !entry.data.appearances.some(row => Object.keys(row.health).length)).length} monsters have no health values. Details: data/enemies/lc/monsters/evidence.json (after --write).`);
   console.log(`${mode}: ${entries.length} unique monsters; ${writes.length} changed files; ${images.length} new portraits; ${evidence.monsters.reduce((n, m) => n + m.records.length, 0)} health values.`);
   if (mode === "--write") {

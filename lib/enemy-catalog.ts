@@ -130,7 +130,7 @@ export function filterEnemies(
   return map ? matches.sort((a, b) => ENEMY_ORDER.indexOf(a.kind) - ENEMY_ORDER.indexOf(b.kind)) : matches;
 }
 
-export type AreaHp = { area: string; health?: number; phase?: string };
+export type AreaHp = { area: string; health?: number; phase?: string; estimated?: boolean };
 
 /** A layout shared with another difficulty does not establish an appearance. */
 export function enemyAreaHealth(entry: EnemyEntry, map: string, difficulty: BossDifficulty): AreaHp[] {
@@ -140,7 +140,8 @@ export function enemyAreaHealth(entry: EnemyEntry, map: string, difficulty: Boss
   if (entry.source === "monsters") {
     for (const row of entry.data.appearances) {
       if (row.map === map && scope.areas.includes(row.area) && hasMonsterAppearance(row, difficulty)) {
-        rows.push({ area: row.area, health: row.health[difficulty] });
+        rows.push({ area: row.area, health: row.health[difficulty],
+          ...(row.estimated?.includes(difficulty) && { estimated: true }) });
       }
     }
   } else {

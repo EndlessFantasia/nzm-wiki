@@ -187,13 +187,13 @@ pnpm exec tsx scripts/import-hunter-monsters.ts --audit
 
 先审阅默认 dry-run，再执行写入；`--check` 只验证已提交文件与导入器输出是否一致，不能证明血量完整。`--audit` 在文件不一致或仍有未解析血量时失败。两者均重新读取正式服参考表。站点运行时只读取已提交的 MDX，不读取参考表。
 
-所有已有地图与区域记录在可用难度下的血量缺失，必须写入 `evidence.json.gaps`，使用 `kind: "missing-health"`，记录怪物 ID、地图、区域、难度、任务 ID、已查询计划 ID 及未解析原因。不存在入口或该难度没有对应区域时，不计作血量缺失。导入摘要分别报告已算出的血量数、缺失数和完全无血量的怪物数，不能以文件零差异宣称导入完整。
+只有同一入口、难度、区域和怪物 ID 已有出场依据，血量仍无法计算时，才在 `evidence.json.gaps` 写入 `kind: "missing-health"`，记录怪物 ID、地图、区域、难度、任务 ID、已查询计划 ID 及未解析原因。导入摘要分别报告血量总数、推算数、缺失数和完全无血量的怪物数。MDX 的 `source_plans` 记录该关查询的计划 ID，计划中可能没有该怪物的专属行。
 
-已审核的出生链可通过 `import-sources.json` 各怪物的 `appearances: [{ map, area, source }]` 补充区域。它只补分布证据，不自动产生血量。例如护士 `18107041` 的黑暗复活节巴黎2区已由 `BP_DarkEaster_Paris_2.SurvivalMissionArray` → 各难度坚守任务的 `FlexibleWaveConfig[].SpawnTaskSettings[].AIProperties` → `RMNurse` → 角色蓝图 `NPCAttributeID` 确认。主任务引用路径中的 `Hard` 不代表最终难度；子任务还会调用 `GetDungeonDifficultyLevel` 选择出生波次。
+没有难度信息的出生预设和 `import-sources.json` 中的 `appearances` 只补充区域证据。按难度核实的波次单列在 `scripts/enemy-quest-presets.ts` 的 `DIFFICULTY_WAVES`。用入口的 `sub_mode_type` 查 `DungeonSubModeTypeDefineTable`，英雄、炼狱、折磨分别对应 `Hero`、`Hell`、`Torture_I`（4、5、6）。`dungeon_monster_level` 用于查属性倍率，不能用来选择波次。
 
-普通怪物缺少专属计划行时不能套用 Boss 的“不适用”策略，也不能假定倍率为 1 或借用父蓝图的怪物 ID：保留该难度血量为空，页面显示“待核实”。已覆盖全部审核范围内的计划行，不等于已证明实际波次的完整出怪名单。骇影等特殊首领的排除原因单独记录。
+波次需要在对应的 `DungeonDifficultyLevels` 下找到正权重预设，或先在任务蓝图中核对难度分支的 `BppQuest` 软引用，再检查目标关卡内对应的任务实例。预设沿 `AICharacterClass` 核对到 `NPCAttributeID`。例如黑暗复活节巴黎2区的折磨波次由 `BP_DarkEaster_Paris_2` 选中 `BPP_Survival_Torture_Template10`。不能用关卡文件名或另一难度的计划推断出场。
 
-当前尚未闭合的链路是原生 `ANZHuntingGroundDifficultySystem::RegisterQuestDifficulty` 对专属计划缺行的处理。基础表存在有效 `Health` 并不能独自证明最终血量；客户端中的相关日志只证明此系统处理基础表与计划表，不证明缺行时的运算。补全这类血量需取得可解释的执行逻辑或运行态证据，不能把日志或表名当成默认倍率的依据。
+专属计划行优先，明确配置为 1 的行照常显示。仅当现役猎场怪物在该难度和区域有独立波次证据、基础值和属性倍率有效、恰好缺少该怪物的计划行时，按区域倍率 1 推算。巴黎2区折磨的巨型丧尸 `18103041` 因此显示为“18,000 推算”（12 × 1 × 1,500）。MDX 的 `estimated` 列出推算难度，`evidence.json` 第 3 版在对应记录写入 `estimated: true` 和 `spawn_source`。此规则不适用于历史入口、首领、场景道具或塔防敌人。原生 `ANZHuntingGroundDifficultySystem::RegisterQuestDifficulty` 缺行时的实际行为仍未核实。
 
 数值沿用现有 `Math.round(base * plan * maxHealth)` 的 JavaScript 计算口径，并非实测值。半整数边界可能受浮点误差影响，例如 `0.7 * 0.75 * 860` 得到 `451.49999999999994`，当前展示为 `451`；实际游戏取整行为仍需实测确认。
 
@@ -260,5 +260,5 @@ pnpm test:enemies
 - 首领按地图、入口、任务、专属计划和阶段 ID 定位。现役值与 MDX 不一致时停止导入。历史入口找不到当期计划或复算不符时只保留旧值，标为 `archived`，缺关卡就放在“区域待核实”。鬼面将军分属城堡和铸剑池，终焉之樱两阶段即使同 ID 也分开。鬼舞樱的扇、伞和磁电双娇的黑、白各用本体 ID 算单体血量。骇影仅有计划证据，触发条件未知。
 - 有 `NZHealthData` 的关卡实例优先用自身 `GPEUniqueID`，未覆写时回查蓝图。空投货箱经投放飞机的类引用核对。`BP_GPE_Unit_HealthBased_BreakableBase` 的 `InitHealthData` 调用 `LoadMonsterAttributeDataV2_WithGlobalData(Self, GPEUniqueID)`。场景编号可跨多个对象共用，不能从编号反推名称、位置或数量。无独立名称的物件用模型或机关功能简称。历史酒瓶的类已不在正式服参考库，仅保留关卡实例记录。未启用的 NPC 身份不因此发布为怪物。
 - 专属计划缺行时只列已证实的基础系数，不能按 1 补倍率。康普尼信标部分关卡只有实名计划，单独标记。技能对象通过技能引用和血量属性字段核对，不能用目录名推断所属首领。绞杀藤蔓是独立 AI，枝条藤蔓取 `HealthAttributeID`。蛛丝节点的拖拽和空战形态分别取 `18803031`、`18803032`。
-- `scripts/enemy-quest-presets.ts` 单列 13 个任务子关卡的正权重刷怪预设。按 `AIPropertiesArray.SpawnRatio` 或 `AIProperties.Value` 大于零的记录，跟到预设的 `AICharacterClass` 和类默认对象的 `NPCAttributeID`。子类未声明时才沿父类回查。还需匹配同图入口提示。仅补区域关联，不按关卡文件名推断难度、血量或必刷波次。
+- `scripts/enemy-quest-presets.ts` 中的 `QUEST_PRESETS` 只补同图入口提示匹配的区域关联。`DIFFICULTY_WAVES` 另按上文核对难度。用 `--verify-levels` 复查关卡中的 `AIPropertiesArray.SpawnRatio` 或 `AIProperties.Value` 大于零，再查预设、角色类和 `NPCAttributeID`。子类未声明时才沿父类回查。任务蓝图选择实例的分支需另查对应版本的字节码。正权重仅表示可能出场。
 - 杰斯石像的表内值单独保留。本地蓝图 `BP_AIChar_JessSculpture` 的 `GetBossHealthValue` 先读 `18422171` 的最大生命，缺失时再读 `18422172`。两者均无效时的常量 1000 不当作实战数值。`ExecuteUbergraph` 内四处将返回值乘 `HealthRatio=0.03` 后调用 `K2_SetMaxHealth`。更新后需按 [Kismet 证据工作流](kismet-evidence.md) 重查函数体及默认值。页面按对应阶段的配置值推算，不能说成实测。

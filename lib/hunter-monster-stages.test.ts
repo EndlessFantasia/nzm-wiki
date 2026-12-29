@@ -16,8 +16,8 @@ test("保留原关卡编号，没有该难度入口时不展示误导性待核�
   const [heroic] = groupMonstersByStage(monsters, "heroic", { map: "冰点源起" });
   const [torment] = groupMonstersByStage(monsters, "torment", { map: "冰点源起" });
   assert.ok(heroic.sections.some(s => s.area === "地下实验室A"));
-  assert.ok(!torment.sections.some(s => s.area === "地下实验室"));
-  assert.equal(torment.sections.find(s => s.area === "英灵殿")?.number, 5);
+  assert.ok(torment.sections.some(s => s.area === "地下实验室"));
+  assert.equal(torment.sections.find(s => s.area === "地下实验室")?.number, 9);
   const [unsupported] = groupMonstersByStage(monsters, "overlimit", { map: "冰点源起" });
   assert.equal(unsupported.supported, false);
   assert.deepEqual(unsupported.sections, []);

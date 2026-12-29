@@ -20,13 +20,13 @@ async function select(filters: Partial<EnemyFilters>, difficulty: BossDifficulty
 
 test("每个敌人只链接一个独立档案，当前地图优先，头像均能读到站内 WebP", async () => {
   const { entries, maps } = await index;
-  assert.equal(entries.length, 283);
+  assert.equal(entries.length, 285);
   assert.equal(new Set(entries.map(entry => entry.href)).size, entries.length);
   assert.equal(maps.hunter.length, 12);
   assert.equal(maps.tower.length, 6);
   assert.equal(maps.hunter[0], "黑暗复活节");
   assert.deepEqual(maps.hunter.filter(historicalMap), ["大都会", "销金之城"]);
-  assert.equal(entries.filter(entry => !entry.image).length, 17);
+  assert.equal(entries.filter(entry => !entry.image).length, 18);
   for (const entry of entries) {
     const pathname = decodeURIComponent(entry.href).replace(/^\/bosses\//, "/enemies/lc/boss/");
     assert.ok(fs.existsSync(path.join("data", pathname + ".mdx")), entry.href);
@@ -40,7 +40,7 @@ test("每个敌人只链接一个独立档案，当前地图优先，头像均�
 
 test("联动地图支持别名，共用首领与不同身份的同名首领各自只计一次", async () => {
   const canonical = await select({ map: "大都会x灵笼" });
-  assert.equal(canonical.length, 11);
+  assert.equal(canonical.length, 14);
   for (const query of ["大都会×灵笼", "灵笼大都会"]) {
     const matches = await select({ query });
     assert.deepEqual(new Set(matches.map(row => row.href)), new Set(canonical.map(row => row.href)));
@@ -51,7 +51,7 @@ test("联动地图支持别名，共用首领与不同身份的同名首领各�
   assert.equal((await select({ query: "金牌打手", map: "丛林魅影" }))[0].data.slug, "金牌打手（丛林魅影）");
   assert.equal((await select({ query: "18413174" }))[0].data.title, "黑暗天使");
   assert.equal((await select({ query: "玛雅神像" }))[0].data.title, "黑暗天使");
-  const dogs = await select({ query: "蛇狗" }, "overlimit");
+  const dogs = await select({ query: "蛇狗" });
   assert.equal(dogs.length, 2);
   assert.ok(dogs.every(row => row.duplicate && row.source === "monsters" && row.data.monster_id));
 });
@@ -127,6 +127,24 @@ test("灵笼折磨队长不混入超限记录，按敌人与按关卡计数一�
   assert.equal((await select({ map, kind: "captain" }, "overlimit")).length, 7);
 });
 
+test("推算值精确绑定身份、难度和区域，选区、摘要和关卡视图保留标记", async () => {
+  const map = "大都会x灵笼";
+  const dogs = await select({ map, area: "花萼兽", query: "蛇狗" });
+  assert.deepEqual(dogs.map(e => e.source === "monsters" && e.data.monster_id), [14507031, 14507033]);
+  assert.deepEqual(dogs.flatMap(e => enemyAreaHealth(e, map, "torment")), [
+    { area: "花萼兽", health: 1031, estimated: true }, { area: "花萼兽", health: 2062, estimated: true },
+  ]);
+  const [dog] = await select({ map, area: "花萼兽", query: "蛇狗" }, "overlimit");
+  assert.deepEqual(enemyAreaHealth(dog, map, "overlimit"), [{ area: "花萼兽", health: 860 }]);
+  const [giant] = await select({ query: "巨型丧尸 巴黎2区" });
+  assert.deepEqual(giant.maps, ["黑暗复活节"]);
+  assert.deepEqual(enemyHealth(giant, "torment"), { title: "血量", label: "18,000", partial: false, estimated: true });
+  const stage = enemyStages([giant], "torment", "黑暗复活节", "巴黎2区").groups[0].sections[0];
+  assert.deepEqual(enemyAreaHealth(stage.entries[0], "黑暗复活节", "torment"),
+    [{ area: "巴黎2区", health: 18000, estimated: true }]);
+  assert.deepEqual(await select({ query: "18104032" }), []);
+});
+
 test("选区只显示本区首领阶段，保留同名变体与区域不明的历史记录", async () => {
   const map = "樱之城";
   for (const [area, phase] of [["城堡", "第 1 阶段"], ["铸剑池", "第 2 阶段"]]) {
@@ -165,7 +183,7 @@ test("逐区筛选覆盖所有已发布血量，单条记录不得重复或串�
       }
     }
   }
-  assert.deepEqual(verified, { monsters: 1642, bosses: 222 });
+  assert.deepEqual(verified, { monsters: 1775, bosses: 222 });
 });
 
 test("塔防同名身份按地图拆分，基础血量不折算为关卡血量", async () => {

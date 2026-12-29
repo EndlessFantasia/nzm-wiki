@@ -9,6 +9,7 @@ import type { Enemy } from "@/types";
 import { useBossDifficulty } from "./BossDifficultyProvider";
 import { EnemyBackLink } from "./EnemyCatalogNav";
 import { EnemyPortrait } from "./EnemyPortrait";
+import { EstimateMark } from "./EstimateMark";
 
 const focus = "focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none";
 const difficulties = [...BOSS_DIFFICULTIES].reverse();
@@ -63,6 +64,7 @@ function RegionHealth({ name, rows, area }: { name: string; rows: MonsterAppeara
                   <td key={value} className={`py-3 pr-1 sm:pr-3 max-[360px]:tracking-tight ${hp == null
                     ? "text-foreground-subtle" : difficulty === value ? "text-accent" : "text-foreground-strong"}`}>
                     {hp?.toLocaleString("zh-CN") ?? (row.source_plans[value] != null ? "待核实" : "—")}
+                    {row.estimated?.includes(value) && <EstimateMark />}
                   </td>
                 );
               })}
@@ -110,6 +112,7 @@ export function HunterMonsterDetail({ monster, children }: { monster: HunterMons
       ))}
       <p className="mt-4 text-xs leading-6 text-foreground-muted">
         {maps.length ? "血量不含额外战斗效果。横线表示该难度暂无对应出场记录。" : "暂无能确认难度和区域的出场记录。"}
+        {appearances.some(row => row.estimated?.length) && "「推算」表示缺少区域倍率，按 1 计算。"}
       </p>
       <div className="prose prose-invert mt-6 text-sm text-foreground-secondary">{children}</div>
     </div>
