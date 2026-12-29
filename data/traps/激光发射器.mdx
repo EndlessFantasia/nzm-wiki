@@ -1,31 +1,15 @@
 ---
 title: 激光发射器
-range: 4.5
-position: 墙壁
-price: 800
-area: 1x1
-description: 向前方持续发射射线。一次喷射持续 2 秒，完整命中可造成 5 段伤害。
+description: 从墙壁向前持续发射激光，攻击范围内的敌人可受到多段伤害。
 profile:
   tower: 11
   role: 输出
   basis: 整轮折算
-  source: AF1:AG8、N35:N38
-  note: 连续喷射 2 秒，测评按 4 秒一轮折算。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: shot
-    damage: [150, 180, 220, 260]
-    hits: 5
-    interval: 4
-    duration: 2
-    cooldown: 2
+  note: 假定开始时立即命中，按攻击时长和检测间隔计段。默认从开火开始计冷却。
 ---
 
-## 连续照射
+## 停留时间
 
-射线每 **0.4 秒**检测一次，完整喷射可命中五段。让激光沿着来敌方向覆盖长直道，比让目标横穿射线更容易打满。
+敌人在射线覆盖区内停留得越久，越有机会吃到后续伤害。恰好落在攻击窗口终点的一次检测不计。
 
-挑战科技「墙垒增压」会改动持续时间参数。额外命中次数和下一轮开始时机仍取决于检测边界，建议按实际命中与周期调整。
-
-{/* 证据：TD_LaserStorm_101/201/301/401 SpellPower；GA_LaserStorm SettlementID=1771003102、CD=4、AttackDuration=2、TickInterval=.4；numerical_config_monsterskill 1771003102_1 HpCalScale=1。 */}
+持续时间科技会延长攻击窗口。首段时机和末段边界仍影响最终段数，试算允许单独填入实际命中次数。

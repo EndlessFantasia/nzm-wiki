@@ -12,14 +12,20 @@ export interface TrapInput {
   ticks?: number;
   beams?: number;
   interval?: number;
+  timing?: "start" | "notify" | "end";
+  scan?: "forward" | "back" | "both";
+  multiplier?: number;
+  includeStartup?: boolean;
   group?: 1 | 2 | 4;
   links?: number;
   poisoned?: boolean;
   layers?: number;
   sustained?: boolean;
+  serial?: boolean;
   shot?: number;
   rpm?: number;
   magazine?: number;
+  reload?: number;
 }
 
 export interface Simulation {
@@ -29,137 +35,197 @@ export interface Simulation {
 }
 
 export type TrapStat = [label: string, value: string | number];
-const bounded = (n: number | undefined, min: number, max: number) =>
-  Number.isInteger(n) && n! >= min && n! <= max ? n! : max;
+const bounded = (n: number | undefined, min: number, max: number, fallback = max) =>
+  n !== undefined && Number.isInteger(n) && n >= min && n <= max ? n : fallback;
 export const validMeasurement = (n: number | undefined): n is number =>
   n !== undefined && Number.isFinite(n) && n >= 0.01 && n <= 1e8;
+
+// Immediate effects use [0, duration). A timer that waits for its first
+// interval uses (0, duration]. Avoid adding a hit for floating point noise.
+const immediate = (duration: number, spacing: number) => Math.ceil(duration / spacing - 1e-8);
+const delayed = (duration: number, spacing: number) => Math.floor(duration / spacing + 1e-8);
+const precise = (value: number) => String(Number(value.toFixed(6)));
 
 export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, input: TrapInput = {}) {
   const profile = trap.profile;
   if (!profile) return null;
-  const at = <T extends number | null>(v: T | T[]): T => Array.isArray(v) ? v[level - 1] : v;
+  const at = (v: number | number[]) => Array.isArray(v) ? v[level - 1] : v;
   const applied = applicableTech(trap, sim.selected, sim.conditions);
   const cost = trapCosts(trap, level, sim.upgrades, applied);
   const model = profile.model;
   const attack = techSum(applied, "attack") + techSum(applied, "conditional");
-  const health = profile.hp ? at(profile.hp) * (1 + techSum(applied, "health")) : null;
+  const health = at(profile.hp) * (1 + techSum(applied, "health"));
   const duration = techSum(applied, "duration");
   const layerLimit = techSum(applied, "poison") || 1;
+  const conflict = profile.source.levelConflict;
+  const warning = conflict?.level === level
+    ? `${level} 级配置有冲突。升级路径指向 ${conflict.row}，对应属性行内写作 ${conflict.embedded}。此处暂按 ${conflict.row} 行试算。`
+    : null;
   const fields: TrapStat[] = [];
   const extra: TrapStat[] = [];
-  const interval = (fallback: number | null) => validMeasurement(input.interval) ? input.interval : fallback;
-  // Duration bonuses do not specify the timer boundaries. Accept a measured
-  // number of hits during the extended window, keeping the ordinary default.
   const extended = duration > 0 && (model.kind === "burn" || (model.kind === "shot" && !!model.duration && !!model.hits));
-  const landedHits = (normal: number) => extended && validMeasurement(input.hits) && Number.isInteger(input.hits)
-    ? input.hits : bounded(input.hits, 1, normal);
-  const links = model.kind === "chain" ? bounded(input.links ?? 0, 0, model.links) : 0;
-  // Worksheet estimates use the sum of the reviewed TD Attack bonuses.
-  // Connection bonuses are also additive here as an explicit simulation assumption.
-  const factor = 1 + attack + (model.kind === "chain" ? links * model.perLink : 0);
+  const activeTime = "duration" in model && model.duration ? model.duration * (1 + duration) : null;
+  const links = model.kind === "chain" ? bounded(input.links, 0, model.bonuses.length, 0) : 0;
+  const linkBonus = model.kind === "chain" && links ? model.bonuses[links - 1] : 0;
+  // Treat tech and connection bonuses as additive. The dynamic beam scale
+  // comes from a native callback, so no curve sample is assumed to be final.
+  const multiplier = (model.kind === "ray" || model.kind === "network") && validMeasurement(input.multiplier)
+    ? input.multiplier : 1;
+  const factor = (1 + attack + linkBonus) * multiplier;
   const hit = (amount: number) => amount * factor;
-  const scale = factor === 1 ? "" : ` × ${formatStat(factor)}`;
+  const scale = factor === 1 ? "" : ` × ${precise(factor)}`;
   let damage: number | null = null;
   let dps: number | null = null;
   let period: number | null = null;
   let healing: number | null = null;
   let formula = "";
   let unit = "单轮伤害";
+  let rateLabel = "对单 DPS";
+  let defaultInterval: number | null = null;
+  let defaultHits = 1;
+  let maxHits = 1;
+  let defaultTicks = 0;
+  let maxTicks = 0;
+  let timing: TrapInput["timing"];
 
-  function cycle(amount: number, time: number | null, expression: string) {
+  function elapsed(normal: number) {
+    defaultInterval = normal;
+    return validMeasurement(input.interval) ? input.interval : normal;
+  }
+
+  function withAnimation(cooldown: number, animation: number, notify: number, initial: "end" | "start") {
+    timing = input.timing === "notify" || input.timing === "start" || input.timing === "end" ? input.timing : initial;
+    fields.push(["冷却", seconds(cooldown)], ["攻击动作", seconds(animation)], ["动作触发点", seconds(notify)]);
+    return cooldown + (timing === "end" ? animation : timing === "notify" ? notify : 0);
+  }
+
+  function cycle(amount: number, time: number, expression: string) {
     damage = hit(amount);
-    period = interval(time);
-    dps = period ? damage / period : null;
-    formula = expression + scale + (period ? ` ÷ ${period}` : "");
+    period = time;
+    dps = damage / time;
+    formula = expression + scale + ` ÷ ${precise(time)}`;
   }
 
   switch (model.kind) {
     case "shot": {
       const base = at(model.damage);
-      const hits = model.hits ?? 1;
-      const landed = landedHits(hits);
-      const time = at(model.interval);
-      fields.push([hits === 1 ? "单次伤害" : "单段伤害", formatStat(hit(base))]);
-      if (hits > 1) fields.push(["全中合计", formatStat(hit(base * hits))]);
-      if (model.slow) fields.push(["减速", percent(at(model.slow))]);
+      maxHits = model.hits ?? 1;
+      // A filtered target check (laser arrow) does not prove repeated damage.
+      defaultHits = model.delay !== undefined ? 1 : maxHits;
+      const landed = bounded(input.hits, 1, extended ? 1e8 : maxHits, defaultHits);
+      let time = at(model.interval);
+      fields.push([maxHits === 1 ? "单次伤害" : "单段伤害", formatStat(hit(base))]);
+      if (maxHits > 1) fields.push([model.delay !== undefined ? "检测次数" : "单轮段数", maxHits],
+        ["计入伤害", formatStat(hit(base * landed))]);
+      if (model.slow) fields.push(["移速修正", percent(-at(model.slow))]);
+      if (model.speedModifier !== undefined) fields.push(["移速修正", percent(model.speedModifier)]);
+      if (model.slowDuration) fields.push(["效果持续", seconds(model.slowDuration)]);
       if (model.knockback) fields.push([model.heavy ? "轻 / 中型力度" : "轻型力度", at(model.knockback)]);
       if (model.heavy) fields.push(["重型力度", at(model.heavy)]);
       if (model.charge) fields.push(["蓄力", seconds(model.charge)]);
-      if (model.duration) fields.push(["攻击时长", seconds(at(model.duration))]);
-      if (model.cooldown) fields.push(["冷却", seconds(at(model.cooldown))]);
-      cycle(base * landed, time, hits > 1 ? `${base} × ${landed}` : String(base));
+      if (model.delay) fields.push(["首次检测", seconds(model.delay)]);
+      if (model.spacing) fields.push(["段间隔", seconds(model.spacing)]);
+      if (activeTime) fields.push(["攻击时长", seconds(activeTime)]);
+      if (model.animation && model.notify !== undefined) {
+        time = withAnimation(model.cooldown ?? time, model.animation, model.notify, model.cooldown ? "end" : "start");
+      } else if (model.cooldown) fields.push(["冷却", seconds(model.cooldown)]);
+      cycle(base * landed, elapsed(time), maxHits > 1 ? `${base} × ${landed}` : String(base));
       break;
     }
     case "burn": {
       const direct = at(model.damage);
       const dot = at(model.tick);
-      const hits = landedHits(model.hits);
-      const ticks = bounded(input.ticks, 0, model.ticks);
-      fields.push(["喷火", `${formatStat(hit(direct))} × ${model.hits}`],
-        ["灼烧", `${formatStat(hit(dot))} × ${model.ticks}`],
-        ["直伤 + 一次灼烧", formatStat(hit(direct + dot))],
-        ["单轮合计", formatStat(hit(direct * model.hits + dot * model.ticks))],
-        ["喷火时长", seconds(model.duration)], ["冷却", seconds(model.cooldown)]);
+      defaultHits = model.spacing ? immediate(model.duration, model.spacing) : 1;
+      maxHits = model.spacing && !extended ? defaultHits : 1e8;
+      const hits = bounded(input.hits, 1, maxHits, defaultHits);
+      // Refreshes extend the same burn, without restarting its period.
+      const last = model.spacing ? Math.min(activeTime!, (hits - 1) * model.spacing) : 0;
+      const time = elapsed(model.cooldown);
+      const window = last + model.dotDuration;
+      maxTicks = immediate((hits > 1 ? activeTime! : 0) + model.dotDuration, model.tickPeriod);
+      defaultTicks = window >= time ? time / model.tickPeriod : immediate(window, model.tickPeriod);
+      const ticks = bounded(input.ticks, 0, maxTicks, defaultTicks);
+      fields.push(["单次直伤", formatStat(hit(direct))], ["单次灼烧", formatStat(hit(dot))],
+        ["喷火命中数", hits], ["灼烧次数", formatStat(ticks)], ["灼烧持续", seconds(model.dotDuration)],
+        ["灼烧间隔", seconds(model.tickPeriod)], ["喷火时长", seconds(activeTime!)], ["技能冷却", seconds(model.cooldown)]);
+      if (model.spacing) fields.push(["喷火间隔", seconds(model.spacing)]);
       extra.push(["直伤 + 一次灼烧", formatStat(hit(direct + dot))]);
-      cycle(direct * hits + dot * ticks, model.duration + model.cooldown,
-        `(${direct} × ${hits} + ${dot} × ${ticks})`);
+      cycle(direct * hits + dot * ticks, time, `(${direct} × ${hits} + ${dot} × ${precise(ticks)})`);
+      fields.push(["单轮合计", formatStat(damage!)]);
       break;
     }
     case "poison": {
       const direct = input.poisoned ? 0 : at(model.damage);
-      const ticks = bounded(input.ticks, 0, model.ticks);
-      const layers = input.poisoned ? bounded(Math.min(input.layers ?? 1, layerLimit), 1, layerLimit) : 1;
       const dot = at(model.tick);
-      fields.push(["首次直伤", formatStat(hit(at(model.damage)))], ["每层毒伤", `${formatStat(hit(dot))} × ${model.ticks}`],
-        ["首轮单层合计", formatStat(hit(at(model.damage) + dot * model.ticks))]);
-      cycle(direct + dot * ticks * layers, model.interval, `(${direct} + ${dot} × ${ticks} × ${layers})`);
+      const time = elapsed(withAnimation(model.cooldown, model.animation, model.notify, "end"));
+      maxTicks = immediate(model.dotDuration, model.tickPeriod);
+      // When a buff is refreshed before expiry its unreset tick clock runs
+      // continuously. Use the mean tick count per cycle, not two full tails.
+      defaultTicks = time < model.dotDuration ? time / model.tickPeriod : maxTicks;
+      const ticks = bounded(input.ticks, 0, maxTicks, defaultTicks);
+      const layers = bounded(input.layers, 1, layerLimit, 1);
+      fields.push(["单次直伤", formatStat(hit(at(model.damage)))], ["每层每跳", formatStat(hit(dot))],
+        ["毒伤持续", seconds(model.dotDuration)], ["毒伤间隔", seconds(model.tickPeriod)],
+        ["单次完整伤害", formatStat(hit(at(model.damage) + dot * maxTicks))],
+        ["每轮计入跳数", formatStat(ticks)]);
+      cycle(direct + dot * ticks * layers, time, `(${direct} + ${dot} × ${precise(ticks)} × ${layers})`);
       break;
     }
     case "scan": {
+      const base = at(model.damage);
       const beams = bounded(input.beams, 1, model.beams);
-      const hits = bounded(input.hits, 1, model.hits);
-      fields.push(["单束单次", formatStat(hit(model.damage))],
-        ["三束全中", formatStat(hit(model.damage * model.hits * model.beams))],
-        ["冷却", seconds(at(model.cooldown))], ["扫描约", seconds(model.duration)]);
-      cycle(model.damage * hits * beams, at(model.cooldown) + model.duration,
-        `${model.damage} × ${beams} × ${hits}`);
+      const forward = delayed(model.forward, model.spacing);
+      const back = delayed(model.back, model.spacing);
+      const go = input.scan !== "back", ret = input.scan !== "forward";
+      maxHits = defaultHits = (go ? forward : 0) + (ret ? back : 0);
+      const hits = bounded(input.hits, 1, maxHits);
+      const wait = model.charge + at(model.cooldown);
+      const time = (go ? wait + model.forward : 0) + (ret ? wait + model.back : 0);
+      fields.push(["单束单次", formatStat(hit(base))], ["光束数量", model.beams], ["检测间隔", seconds(model.spacing)],
+        ["去程扫描", seconds(model.forward)], ["回程扫描", seconds(model.back)],
+        ["每束去程 / 回程", `${forward} / ${back}`], ["每趟蓄力", seconds(model.charge)],
+        ["每趟冷却", seconds(at(model.cooldown))], ["本轮全中", formatStat(hit(base * maxHits * model.beams))]);
+      cycle(base * hits * beams, elapsed(time), `${base} × ${beams} × ${hits}`);
+      unit = go && ret ? "往返伤害" : "单程伤害";
       break;
     }
     case "chain": {
       const base = at(model.damage);
       const first = hit(base);
-      const second = first * model.factor;
-      const third = second * model.factor;
-      fields.push(["首目标", formatStat(first)], ["首跳", formatStat(second)], ["次跳", formatStat(third)],
-        ["三目标合计", formatStat(first + second + third)], ["冷却", seconds(model.cooldown)]);
-      cycle(base, model.interval, String(base));
-      extra.push(["三目标合计 / 秒", formatStat((first + second + third) / period!)]);
+      let total = first;
+      fields.push(["首目标", formatStat(first)]);
+      for (let jump = 1; jump <= model.jumps; jump++) {
+        const amount = first * model.factor ** jump;
+        fields.push([`第 ${jump} 跳`, formatStat(amount)]);
+        total += amount;
+      }
+      fields.push(["多目标合计", formatStat(total)], ["蓄力", seconds(model.charge)], ["冷却", seconds(model.cooldown)]);
+      cycle(base, elapsed(model.interval), String(base));
+      extra.push(["连接加成", percent(linkBonus)], ["多目标合计 / 秒", formatStat(total / period!)]);
       unit = "首目标伤害";
       break;
     }
     case "magnetic": {
-      const repair = health! * model.heal;
+      const repair = health * model.heal;
+      const base = at(model.damage);
       healing = repair / model.tick;
-      fields.push(["单次伤害", formatStat(hit(model.damage))], ["单次修复", formatStat(repair)],
-        ["每秒自修复", formatStat(healing)]);
-      cycle(model.damage, model.interval, String(model.damage));
+      fields.push(["单次伤害", formatStat(hit(base))], ["单次修复", formatStat(repair)],
+        ["开始恢复前", seconds(model.delay)], ["恢复间隔", seconds(model.tick)],
+        ["每秒自修复", formatStat(healing)], ["动作冷却", seconds(model.animCD)]);
+      cycle(base, elapsed(withAnimation(model.interval, model.animation, model.notify, "start")), String(base));
       extra.push(["每秒自修复", formatStat(healing)]);
       break;
     }
     case "mine": {
       const base = at(model.damage);
-      const supply = model.refill / model.slots;
-      const time = interval(model.interval)!;
-      fields.push(["单枚伤害", formatStat(hit(base))], ["生成时间", seconds(model.refill)],
-        ["雷位数", model.slots]);
-      cycle(base, model.interval, String(base));
-      const sustainable = hit(base) / Math.max(supply, time);
-      extra.push(["有雷时 / 秒", formatStat(dps!)], ["并行恢复上限 / 秒", formatStat(sustainable)]);
-      if (input.sustained && supply > time) {
-        period = supply;
-        dps = sustainable;
-        formula = `${base}${scale} × ${model.slots} ÷ ${model.refill}`;
-      }
+      const time = elapsed(model.interval);
+      const parallel = Math.max(model.refill / model.slots, time);
+      const serial = Math.max(model.refill, time);
+      fields.push(["单枚伤害", formatStat(hit(base))], ["攻击窗口", seconds(model.interval)],
+        ["补雷时间", seconds(model.refill)], ["雷位数", model.slots]);
+      cycle(base, input.serial ? serial : input.sustained ? parallel : time, String(base));
+      extra.push(["有雷时 / 秒", formatStat(hit(base) / time)], ["并行补雷 / 秒", formatStat(hit(base) / parallel)],
+        ["依次补雷 / 秒", formatStat(hit(base) / serial)]);
       break;
     }
     case "missiles": {
@@ -169,42 +235,66 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       const bullets = shot / model.interval;
       const salvo = missile * count;
       const volleyRate = salvo / model.charge;
-      fields.push(["机枪单发", formatStat(hit(shot))], ["机枪 / 秒", formatStat(hit(bullets))],
-        ["导弹单枚", formatStat(hit(missile))], ["两枚合计", formatStat(hit(missile * model.count))]);
+      fields.push(["机枪单发", formatStat(hit(shot))], ["机枪间隔", seconds(model.interval)],
+        ["机枪 / 秒", formatStat(hit(bullets))], ["导弹单枚", formatStat(hit(missile))],
+        ["导弹全中", formatStat(hit(missile * model.count))]);
       extra.push(["机枪 / 秒", formatStat(hit(bullets))], ["导弹 / 秒", formatStat(hit(volleyRate))]);
       period = model.charge;
       damage = hit(bullets * model.charge + salvo);
-      dps = hit(bullets + volleyRate);
+      dps = damage / period;
       unit = `${model.charge} 秒伤害`;
       formula = `(${shot} ÷ ${model.interval} + ${missile} × ${count} ÷ ${model.charge})${scale}`;
       break;
     }
+    case "ray": {
+      const base = at(model.damage);
+      const spacing = elapsed(model.interval);
+      fields.push(["单束单次", formatStat(hit(base))], ["光束上限", at(model.beams)],
+        ["启动等待", seconds(model.charge)], ["单束间隔", seconds(spacing)]);
+      if (activeTime) {
+        fields.push(["照射时长", seconds(activeTime)]);
+        extra.push(["照射时长", seconds(activeTime)]);
+      }
+      if (activeTime && input.includeStartup) {
+        const hits = delayed(activeTime, spacing);
+        cycle(base * hits, model.charge + activeTime, `${base} × ${hits}`);
+        rateLabel = "含启动单束 DPS";
+        unit = "本轮单束伤害";
+      } else {
+        cycle(base, spacing, String(base));
+        rateLabel = "单束 DPS";
+        unit = "单束单次";
+      }
+      break;
+    }
     case "network": {
       const base = at(model.damage);
-      fields.push(["单次射线", formatStat(hit(base))], ["小球爆炸", formatStat(hit(base * model.pair))],
-        ["大球爆炸", formatStat(hit(base * model.quad))], ["爆炸冷却", seconds(model.cooldown)]);
-      cycle(base, model.interval, String(base));
+      fields.push(["单次射线", formatStat(hit(base))], ["小球爆炸", formatStat(hit(base * model.pair) / multiplier)],
+        ["大球爆炸", formatStat(hit(base * model.quad) / multiplier)], ["爆炸冷却", seconds(model.cooldown)]);
+      cycle(base, elapsed(model.interval), String(base));
       unit = "单台射线伤害";
-      const group = input.group ?? 1;
-      if (group > 1) {
-        const burst = hit(base * (group === 2 ? model.pair : model.quad)) / model.cooldown;
+      rateLabel = "单台射线 DPS";
+      const group = input.group;
+      if (group === 2 || group === 4) {
+        const burst = hit(base * (group === 2 ? model.pair : model.quad)) / multiplier / model.cooldown;
         extra.push(["整组爆炸 / 秒", formatStat(burst)],
           [`${group} 台全中 / 秒`, formatStat(dps! * group + burst)]);
       }
       break;
     }
     case "copy": {
-      const multiplier = at(model.multiplier);
-      fields.push(["武器倍率", percent(multiplier)], ["换弹", seconds(model.reload)]);
-      formula = "填入武器数据后，按整匣伤害除以射击与换弹总时间估算。";
+      const ratio = at(model.multiplier);
+      const reload = input.reload === 0 || validMeasurement(input.reload) ? input.reload : model.reload;
+      fields.push(["武器倍率", percent(ratio)], ["弹空冷却", seconds(model.reload)]);
+      formula = "填入武器数据后，按整匣伤害除以射击与停火总时间估算。";
       const { shot, rpm, magazine } = input;
       if (validMeasurement(shot) && validMeasurement(rpm) && validMeasurement(magazine) && Number.isInteger(magazine)) {
-        period = magazine * 60 / rpm + model.reload;
-        damage = hit(shot * multiplier * magazine);
+        period = magazine * 60 / rpm + reload;
+        damage = hit(shot * ratio * magazine);
         dps = damage / period;
         unit = "整匣伤害";
-        formula = `${shot} × ${multiplier} × ${magazine}${scale} ÷ (${magazine} × 60 ÷ ${rpm} + ${model.reload})`;
-        extra.push(["单发伤害", formatStat(hit(shot * multiplier))]);
+        formula = `${shot} × ${ratio} × ${magazine}${scale} ÷ (${magazine} × 60 ÷ ${rpm} + ${reload})`;
+        extra.push(["单发伤害", formatStat(hit(shot * ratio))]);
       }
       break;
     }
@@ -218,36 +308,32 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
     case "repair": {
       const bonus = techSum(applied, "repair");
       healing = at(model.rate) * (1 + bonus);
-      fields.push(["每秒维修", formatStat(healing)]);
-      formula = `${at(model.rate)} × ${formatStat(1 + bonus)}`;
+      fields.push(["单次维修", formatStat(healing)]);
+      if (validMeasurement(input.interval)) extra.push(["每秒维修", formatStat(healing / input.interval)]);
+      formula = `${at(model.rate)} × ${formatStat(1 + bonus)} = ${formatStat(healing)} 耐久 / 次`;
       break;
     }
     case "slow": {
-      const slow = at(model.slow);
-      const speed = 1 - slow;
-      fields.push(["减速", percent(slow)], ["剩余移速", percent(speed)], ["基础持续", seconds(model.duration)]);
-      extra.push(["通过时间", `${formatStat(1 / speed)} 倍`]);
-      formula = `原移速 × (1 − ${percent(slow)}) = 原移速 × ${percent(speed)}`;
+      const reduction = percent(-at(model.slow));
+      fields.push(["移速修正", reduction], ["检查间隔", seconds(model.check)], ["效果持续", seconds(model.slowDuration)]);
+      formula = `每 ${seconds(model.check)} 检查一次，移速修正 ${reduction}，单次效果持续 ${seconds(model.slowDuration)}。`;
       break;
     }
   }
-  if (health !== null) fields.push([profile.hpSource ? "配置耐久" : "耐久", formatStat(health)]);
-  if (period !== null || (model.kind === "shot" && at(model.interval) === null)) {
-    fields.push([model.kind === "copy" ? "整匣周期" : model.kind === "missiles" ? "蓄能周期" : "折算间隔",
-      period === null ? "未记录" : seconds(period)]);
-  }
-  if (dps !== null || model.kind === "shot") {
-    fields.push([model.kind === "network" ? "单台射线 DPS" : "对单 DPS", dps === null ? "—" : formatStat(dps)]);
-  }
-  fields.push(["本级花费", cost.current], ["累计金币", cost.total]);
 
-  const summary: TrapStat = dps !== null ? [model.kind === "network" ? "单台射线 DPS" : "对单 DPS", formatStat(dps)]
-    : model.kind === "slow" ? ["减速", percent(at(model.slow))]
-    : model.kind === "repair" ? ["每秒维修", formatStat(healing!)]
+  if (period !== null) {
+    fields.push([model.kind === "copy" ? "整匣周期" : model.kind === "missiles" ? "导弹冷却" : "折算间隔", seconds(period)]);
+  }
+  if (dps !== null) fields.push([rateLabel, formatStat(dps)]);
+  if (at(profile.power) > 0) fields.push(["基础攻击力", at(profile.power)]);
+  fields.push(["配置耐久", formatStat(health)], ["本级花费", cost.current], ["累计金币", cost.total]);
+  const summary: TrapStat = dps !== null ? [rateLabel, formatStat(dps)]
+    : model.kind === "slow" ? ["移速修正", percent(-at(model.slow))]
+    : model.kind === "repair" ? ["单次维修", formatStat(healing!)]
     : model.kind === "copy" ? ["武器倍率", percent(at(model.multiplier))]
     : [unit, damage === null ? "—" : formatStat(damage)];
   return { applied, cost, attack, health, duration, extended, layerLimit, fields, extra, damage, dps, period,
-    healing, formula, unit, summary };
+    healing, formula, unit, summary, warning, timing, defaultHits, maxHits, defaultTicks, maxTicks, defaultInterval };
 }
 
 export type TrapResult = NonNullable<ReturnType<typeof simulateTrap>>;

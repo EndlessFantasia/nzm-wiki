@@ -1,31 +1,18 @@
 ---
 title: 修理站
 nickname: 维修
-range: 2
-position: 地面
-price: 800
-area: 1x1
-description: 部署在地面的修理站，为附近受损的陷阱和自身恢复耐久。
+description: 在地面部署维修装置，为覆盖范围内受损的陷阱恢复耐久。
 profile:
   tower: 5
   role: 维修
   basis: 辅助
-  source: F1:G8、O30
-  note: 维修量受目标缺失耐久和范围限制。
-  hp: [90, 110, 130, 150]
-  model:
-    kind: repair
-    rate: [10, 12, 15, 20]
+  note: 按每次基础维修量乘以维修效率加成。配置没有给出可确认的维修间隔。
 ---
 
-## 维修范围
+## 维修量与覆盖
 
-修理站可以修复附近受损的陷阱，也能修理自身。优先放在持续承伤的陷阱旁，让目标保持在约 **2 格**范围内。
+升级提高维修量和修理站自身的耐久。先看哪些受损陷阱处于维修范围内，再考虑科技对每次维修的提升。
 
-连续维修量按每秒维修量乘以有效时间计算，最多补到满耐久。四级修理站连续维修 5 秒，普通塔防最多恢复 **100** 点耐久。
-
-基础技能配置的金币参数为每秒 1 金币，具体触发条件仍需实测。挑战科技「团队激励」只在修理站正在维修时生效。
-
-{/* refs: TowerDefenseTowerLevelConfig TD_RepairStation_101/201/301/401; GA_TrapRepair LevelRepairValues=[10,12,15,20], LevelAddCoinEverySeconds=[1,1,1,1]; BP_AIChar_17712031_TrapRepair RepairRange_GEN_VARIABLE.BoxExtent=(380,380,200). */}
+每个目标实际能恢复的耐久受已损失耐久限制。满耐久目标不会得到额外收益，表中也不把多个目标的维修量合并。
 
 <Credit platform="bilibili" author="冷风影_" url="https://www.bilibili.com/video/BV1p8zTBWEKR" title="BV1p8zTBWEKR" />

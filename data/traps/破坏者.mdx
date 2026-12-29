@@ -1,32 +1,17 @@
 ---
 title: 破坏者
-range: 6
-position: 地面
-price: 2500
-area: 2x2
-description: 架设在地面的大型火炮，可以锁定单个敌人发射强力火炮，并造成范围伤害。
+description: 地面重炮对锁定位置连续进行范围结算，适合攻击聚集的敌人。
 profile:
   tower: 9
   role: 输出
   basis: 整轮折算
-  source: K1:M8、Q30:Q32
-  note: 同一落点连续结算两次，命中数可以分别调整。
-  hp: 400
-  model:
-    kind: shot
-    damage: [500, 600, 700, 900]
-    interval: [3.75, 2.5, 2.5, 2.5]
-    hits: 2
+  note: 默认两次结算落在同一目标上，周期采用各级冷却。可切换动画起算点。
 ---
 
-## 两次范围结算
+## 同一落点的两次结算
 
-破坏者锁定地面目标后，在同一位置先后触发两次范围伤害，每次爆炸半径为 **256 游戏单位**，各按单次结算倍率 1 计算。移动中的目标可能只吃到一次。
+技能在同一目标位置发起两次范围伤害。对单试算按实际覆盖目标的次数计伤，不能再按爆炸范围内的敌人数叠乘。
 
-升到二级后攻击间隔缩短，后续升级继续提高每次命中的伤害。
-
-{/* refs: TowerDefenseTowerLevelConfig TD_Moratr_101/201/301/401; 17708031_DestroyerTurret/Ability/GA_DestoryerTurrent_Shoot Damage.SkillId=1770903101, CoolDownLevel=[3.25,2,2,2], SphereRadius=256; numerical_config_monsterskill 1770903101_1 HpCalScale=1/HpCalBase=0. */}
-
-{/* Bytecode audit: GA_DestoryerTurrent_Shoot ExecuteUbergraph @446 PushExecutionFlow(942), @483 DoNZAOEAction, @905 Activate, @941 PopExecutionFlow, @974 second identical DoNZAOEAction, @1396 Activate. Both use TargetLoc, AOEId=1770803101 (NZAOEGlobalConfigTable AOERadius=256), GetCurLevelNumericalID. Fresh installed-game export CDO matches refs exactly. +.5s remains observational. */}
+攻击动作先开始，随后才触发发射通知。若想确认两轮间隔，可在连续攻击同一目标时记录多次发射，避开转向时间。
 
 <Credit platform="bilibili" author="冷风影_" url="https://www.bilibili.com/video/BV1EAzCBmExu" title="BV1EAzCBmExu" />

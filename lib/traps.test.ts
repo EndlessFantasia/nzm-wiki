@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import test from "node:test";
 import { getMDXDetail } from "./mdx";
 import { getAllTraps, getTrapBySlug } from "./traps";
-import { trapSchema } from "./trap-schema";
+import { resolveTrap, trapSchema } from "./trap-schema";
 import { formatStat, simulateTrap, TRAP_LEVELS, type TrapInput, type TrapLevel } from "./trap-combat";
 import { canLearn, restoreTech, toggleTech, type TechConditions } from "./trap-tech";
 import { trapTechTree as tree } from "./trap-tech-data";
@@ -23,7 +23,7 @@ test("四级数据、图标、正文和模式互不依赖游戏导出", async ()
   const { mdxOptions } = await import("./mdx-options");
   const catalog = await traps;
   const live = catalog.filter(t => t.profile);
-  assert.deepEqual(live.map(t => t.profile!.tower).sort((a, b) => a - b), Array.from({ length: 28 }, (_, i) => i + 1));
+  assert.deepEqual(live.map(t => t.profile!.tower).sort((a, b) => a - b), Array.from({ length: 29 }, (_, i) => i + 1));
   for (const trap of catalog) {
     assert.ok(existsSync(`public/webp/icons/traps/${trap.title}.webp`));
     const { content } = getMDXDetail("traps", trap.slug);
@@ -35,6 +35,9 @@ test("四级数据、图标、正文和模式互不依赖游戏导出", async ()
     }
     assert.doesNotMatch(content, /<LevelTable|本页面数值并非解包/);
     assert.ok(trap.profile.hp, trap.title);
+    assert.deepEqual((await getTrapBySlug(trap.slug)), trap);
+    assert.doesNotMatch(content + trap.profile.note, /工作表|测评表|Excel|\.xlsx|按表/);
+    assert.ok(existsSync(`public/icons/traps/${trap.title}.png`));
     for (const plan of [base, full]) {
       const levels = TRAP_LEVELS.map(level => simulateTrap(trap, level, plan)!);
       for (const row of levels) {
@@ -77,52 +80,106 @@ test("三路前置按已激活节点数判断，重放存档不会让分支互�
   assert.equal(restoreTech(tree, null).size, 0);
 });
 
-test("测评表标准口径复算，未记录的歼灭者一级间隔保持空缺", async () => {
+test("正式页面只声明身份和说明，拒绝覆盖价格、模型和来源", async () => {
+  const page = (await traps).find(t => t.title === "死亡光线")!;
+  const { tower, role, basis, note } = page.profile!;
+  const { slug, title, description } = page;
+  const content = { slug, title, description, profile: { tower, role, basis, note } };
+  const trap = resolveTrap(content);
+  assert.equal(trap.price, 1500);
+  assert.equal(trap.position, "天花板");
+  assert.deepEqual(trap.profile?.power, [79, 98, 124, 144]);
+  for (const patch of [{ price: 1 }, { position: "地面" }, { area: "2x2" }, { range: 2 }]) {
+    assert.throws(() => resolveTrap({ ...content, ...patch }));
+  }
+  for (const patch of [{ tower: 15 }, { tower: 30 }, { source: "A1" }, { model: page.profile!.model }, { hp: 1 }]) {
+    assert.throws(() => resolveTrap({ ...content, profile: { ...content.profile, ...patch } }));
+  }
+  assert.deepEqual((await Promise.all(["地刺", "毒刺", "泡泡陷阱"].map(getTrapBySlug))).map(t => t!.price), [600, 600, 500]);
+});
+
+test("各级技能按单次结算、命中数和耗时复算，异常输入恢复到配置周期", async () => {
   const expected: Record<string, number[]> = {
-    破坏者: [266.67, 480, 560, 720], 地刺: [102.27, 125, 147.73, 181.82],
-    防空导弹: [200, 285.71, 400, 600], 战防炮: [175, 210, 253, 308],
-    激光发射器: [187.5, 225, 275, 325], 泡泡陷阱: [64.29, 75, 90, 112.5],
-    聚能炮: [116.67, 133.33, 154.17, 175], 毒刺: [162.5, 187.5, 225, 275],
-    净水大炮: [224, 320, 384, 448], 岗哨机枪: [150, 180, 225, 275],
+    破坏者: [307.69, 600, 700, 900], 地刺: [112.5, 137.5, 162.5, 200],
+    防空导弹: [200, 285.71, 400, 600], 战防炮: [175, 210, 252, 308],
+    激光发射器: [206.25, 243.75, 300, 350], 泡泡陷阱: [84.91, 102.27, 121.62, 150],
+    聚能炮: [127.27, 145.45, 168.18, 190.91], 毒刺: [211.25, 243.75, 292.5, 357.5],
+    净水大炮: [224, 320, 384, 448], 岗哨机枪: [115, 140, 170, 210],
+    歼灭者: [300, 576, 720, 864], 死亡光线: [158, 196, 248, 288],
   };
   for (const [name, rates] of Object.entries(expected)) {
     for (const level of TRAP_LEVELS) assert.equal(formatStat((await result(name, level)).dps!), String(rates[level - 1]), name);
   }
-  assert.equal((await result("歼灭者", 1)).dps, null);
-  assert.equal((await result("歼灭者", 1, { interval: 0 })).dps, null);
-  assert.equal((await result("歼灭者", 1, { interval: 0.001 })).dps, null);
+  for (const interval of [0, 0.001, -1, Infinity, NaN]) assert.equal((await result("歼灭者", 1, { interval })).dps, 300);
   assert.equal((await result("歼灭者", 1, { interval: 4, hits: 2 })).dps, 200);
-  assert.equal((await result("歼灭者", 4, { hits: 1 })).dps, 240);
+  assert.equal((await result("歼灭者", 4, { hits: 1 })).dps, 288);
+  assert.equal((await result("歼灭者", 4, { timing: "end" })).period, 4.1);
+  assert.equal((await result("地刺", 4, { timing: "start" })).period, 3);
+  assert.equal((await result("地刺", 4, { timing: "notify" })).period, 3 + 0.28791264);
   assert.equal((await result("战防炮", 4, { hits: 0 })).dps, 220);
+  assert.match((await result("战防炮")).warning!, /401.*402/);
+  assert.equal((await result("战防炮", 3)).warning, null);
+  assert.equal((await result("激光箭")).damage, 750);
+  assert.equal((await result("激光箭", 4, { hits: 4 })).damage, 3000);
+  assert.equal((await result("激光箭", 4, { hits: 5 })).damage, 750);
 });
 
-test("射线、联动、扫射、灼烧、毒伤、连锁和供弹分开计数", async () => {
+test("照射、启动、联动和往返扫描各自按对应窗口计时", async () => {
   const net = await result("天网", 4, { group: 4 });
-  assert.equal(net.dps, 144);
-  assert.deepEqual(net.extra.map(s => s[1]), ["144", "720"]);
-  assert.equal((await result("天网", 4, { group: 2 })).extra[1][1], "345.6");
-  assert.equal((await result("高能激光")).damage, 16500);
-  assert.equal((await result("高能激光", 4, { beams: 1, hits: 6, interval: 10 })).dps, 300);
-  assert.equal((await result("火墙")).damage, 2030);
+  assert.equal(net.dps, 72 / 0.65);
+  assert.deepEqual(net.extra.map(s => s[1]), ["144", "587.08"]);
+  assert.equal((await result("天网", 4, { group: 2 })).extra[1][1], "279.14");
+  assert.equal((await result("天网", 4, { group: 4, multiplier: 2 })).extra[0][1], "144");
+  assert.equal((await result("天启")).dps, 138);
+  assert.equal((await result("天启", 4, { multiplier: 2 })).dps, 276);
+  const ray = await result("死亡光线", 4, { includeStartup: true });
+  assert.equal(ray.period, 10.1);
+  assert.equal(ray.damage, 144 * 14);
+  assert.equal(ray.dps, 144 * 14 / 10.1);
+  const enhanced = await result("死亡光线", 4, { includeStartup: true }, {});
+  assert.equal(enhanced.duration, 0.3);
+  assert.equal(formatStat(enhanced.period!), "12.23");
+  assert.equal(formatStat(enhanced.damage!), formatStat(144 * 18 * 1.17));
+  assert.ok(enhanced.applied.some(n => n.targets?.includes(29) && n.effect === "duration"));
+  const total = await result("高能激光");
+  const go = await result("高能激光", 4, { scan: "forward" });
+  const back = await result("高能激光", 4, { scan: "back" });
+  assert.equal(go.damage, 3 * 400 * 10);
+  assert.equal(back.damage, 3 * 400 * 11);
+  assert.equal(total.damage, go.damage! + back.damage!);
+  assert.equal(total.period, go.period! + back.period!);
+  assert.equal((await result("高能激光", 4, { beams: 1, hits: 6, interval: 10 })).dps, 240);
+});
+
+test("持续效果只计一个刷新周期，未知直伤段数默认一次", async () => {
+  assert.equal((await result("火墙")).damage, 350 * 5 + 140 * 4);
+  assert.equal((await result("火墙", 4, { hits: 1 })).damage, 350 + 140 * 2);
   assert.equal((await result("火焰炮台")).period, 7.5);
-  assert.equal((await result("火焰炮台", 4, { ticks: 0 })).damage, 1680);
-  assert.equal((await result("毒刺", 4, { poisoned: true })).damage, 550);
-  assert.equal((await result("毒刺", 4, { poisoned: true, layers: 3 })).damage, 550);
-  assert.equal((await result("毒刺", 4, { layers: 3 }, {})).damage, (await result("毒刺", 4, {}, {})).damage);
-  assert.equal(formatStat((await result("毒刺", 4, { poisoned: true, layers: 3 }, {})).damage!), "2095.5");
+  assert.equal((await result("火焰炮台")).damage, 175 + 70 * 4);
+  assert.equal((await result("火焰炮台", 4, { hits: 6, ticks: 7 })).damage, 175 * 6 + 70 * 7);
+  assert.equal((await result("毒刺", 4, { poisoned: true })).damage, 880);
+  assert.equal((await result("毒刺", 4, { poisoned: true, layers: 3 })).damage, 880);
+  assert.equal((await result("毒刺", 4, { interval: 6 })).damage, 550 + 220 * 5);
+  assert.equal((await result("毒刺", 4, { poisoned: true, interval: 3.6 })).dps, 220);
+  assert.equal(formatStat((await result("毒刺", 4, { poisoned: true, layers: 3 }, {})).damage!), "3352.8");
+});
+
+test("连锁、补雷、维修与复制武器按各自的条件估算", async () => {
   assert.equal(formatStat((await result("暴风之眼", 4, { links: 4 })).damage!), "1540");
   assert.equal((await result("暴风之眼")).fields[3][1], "1925");
-  assert.equal(formatStat((await result("浮游雷", 4, { sustained: true })).dps!), "184.03");
-  assert.equal((await result("诱捕")).dps, null);
-  assert.equal((await result("减速")).dps, null);
-  assert.equal((await result("智能枪塔")).dps, null);
+  assert.equal((await result("浮游雷", 4, { sustained: true })).dps, 795 / 3.6);
+  assert.equal((await result("浮游雷", 4, { interval: 1, sustained: true })).dps, 795 / (12 / 5));
+  assert.equal((await result("浮游雷", 4, { serial: true })).dps, 795 / 12);
+  assert.equal((await result("修理站", 4, { interval: 2 })).extra[0][1], "10");
+  for (const name of ["诱捕", "减速", "修理站", "智能枪塔"]) assert.equal((await result(name)).dps, null);
   assert.equal((await result("智能枪塔", 4, { shot: 100, rpm: 600, magazine: 3.5 })).dps, null);
-  assert.equal((await result("智能枪塔", 4, { shot: 100, rpm: 600, magazine: 50 })).dps, 725);
+  assert.equal((await result("智能枪塔", 4, { shot: 100, rpm: 600, magazine: 50 })).dps, 750);
+  assert.equal((await result("智能枪塔", 4, { shot: 100, rpm: 600, magazine: 50, reload: 0 })).dps, 1500);
 });
 
 test("满科技按位置、名单和触发条件应用，造价和维修独立处理", async () => {
-  for (const [name, expected] of Object.entries({ 破坏者: "842.4", 战防炮: "360.36", 防空导弹: "822",
-    激光发射器: "380.25", 激光箭: "250.66", 火墙: "296.89" })) {
+  for (const [name, expected] of Object.entries({ 破坏者: "1053", 战防炮: "360.36", 防空导弹: "822",
+    激光发射器: "409.5", 激光箭: "238.13", 火墙: "337.84" })) {
     assert.equal(formatStat((await result(name, 4, {}, {})).dps!), expected, name);
   }
   const spikes = tree.nodes.find(n => n.id === 20212)!;
@@ -135,9 +192,9 @@ test("满科技按位置、名单和触发条件应用，造价和维修独立�
   assert.ok(!(await result("高能激光", 4, {}, {})).applied.some(n => n.effect === "repair"));
   assert.equal(formatStat((await result("自修复磁暴塔", 4, {}, {})).health!), "1856");
   assert.equal(formatStat((await result("自修复磁暴塔", 4, {}, {})).healing!), "111.36");
-  assert.equal((await result("地刺", 4)).cost.total, 21400);
-  assert.equal((await result("地刺", 4, {}, {})).cost.total, 21250);
-  assert.equal((await result("地刺", 4, {}, { firstUpgrades: true })).cost.total, 19250);
+  assert.equal((await result("地刺", 4)).cost.total, 21600);
+  assert.equal((await result("地刺", 4, {}, {})).cost.total, 21450);
+  assert.equal((await result("地刺", 4, {}, { firstUpgrades: true })).cost.total, 19450);
 });
 
 test("持续时间加成不自动给伤害加段，可按实测段数和周期核算", async () => {
@@ -145,9 +202,9 @@ test("持续时间加成不自动给伤害加段，可按实测段数和周期�
   const laser = await result("激光发射器", 4, measured, {});
   assert.equal(laser.extended, true);
   assert.equal(laser.duration, 0.3);
-  assert.equal(formatStat(laser.dps!), "396.78");
-  assert.equal((await result("激光发射器", 4, measured)).damage, 1300);
-  assert.equal(formatStat((await result("火墙", 4, { hits: 6 }, {})).damage!), "2784.6");
+  assert.equal(formatStat(laser.dps!), "427.3");
+  assert.equal((await result("激光发射器", 4, measured)).damage, 1400);
+  assert.equal(formatStat((await result("火墙", 4, { hits: 6 }, {})).damage!), formatStat((350 * 6 + 140 * 4) * 1.17));
   assert.equal((await result("天网", 4, {}, {})).extended, false);
   assert.equal((await result("天启", 4, {}, {})).duration, 0);
   assert.equal(formatStat((await result("防空导弹", 4, { hits: 6 }, {})).dps!), "822");

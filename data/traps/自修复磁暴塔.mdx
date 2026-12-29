@@ -1,33 +1,17 @@
 ---
 title: 自修复磁暴塔
-range: 4
-position: 地面
-price: 2500
-area: 2x2
-description: 部署于地面的大型装置，可蓄力攻击敌人，能够有效阻挡并攻击多个敌人，同时在受损时自动修复自身。
+description: 阻挡敌人并释放磁暴，受损后可按自身最大耐久恢复。
 profile:
   tower: 8
   role: 阻挡
   basis: 持续命中
-  source: B1:E8、N30:N33
-  note: 攻击伤害不随等级变化。自修复按最大耐久计算。
-  hp: [800, 1000, 1400, 1600]
-  model:
-    kind: magnetic
-    damage: 550
-    interval: 3.2
-    heal: 0.03
-    tick: 0.5
+  note: 磁暴默认按技能冷却折算。自修复按最大耐久的比例计算，恢复延迟另列。
 ---
 
-## 受损与自修复
+## 攻击和自修复
 
-自修复延迟配置为 **1 秒**。开始修复时立即恢复一次，之后每 **0.5 秒**恢复最大耐久的 **3%**，直到修复停止或达到满耐久。表中的每秒速率不含启动时立即恢复的那一次。
+磁暴在攻击动画的通知点结算。动作时长、动作冷却和技能冷却分开列出，避免把它们全都加进同一个周期。
 
-提升耐久也会提高每次恢复量。需要挡住连续冲击时，优先升级承伤位置的磁暴塔。
-
-{/* refs: TowerDefenseTowerLevelConfig TD_Trapselfhealing_101/201/301/401; GA_MagneticStormTower LevelDamageId=1770703101, AnimCD=.3, TriggerInterval=.5, CD=7; numerical_config_monsterskill 1770703101_1 HpCalScale=1/HpCalBase=0; GA_PassiveRecoverHealth DelayRecoverTime=1. */}
-
-{/* Recovery chain: CommonGA/GA_PassiveRecoverHealth_Base CDO RecoverHealthValue=.03, RecoverHealthPeriod=.5; ExecuteUbergraph @3108 loops ApplyRecoverHealth on RecoverHealthPeriod and @3192 immediately invokes it; @4407 reads MaxHealth, @4534 multiplies by RecoverHealthValue, @4580 assigns SetByCaller.Attribute.Health, @4653 applies GE_RecoverHealth_Tower (Health additive SetByCaller). Magnetic attack montage SequenceLength=2.6666667, AttackNotify LinkValue=2.0899978. */}
+自修复有独立的延迟和恢复间隔。提高最大耐久会增加单次恢复量。持续受击时，能否稳定进入恢复阶段会影响实际收益。
 
 <Credit platform="github" author="yihegf" url="https://github.com/qiekn/nzm-wiki/issues/1" title="nzm-wiki/issues/1" />

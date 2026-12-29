@@ -1,32 +1,15 @@
 ---
 title: 聚能炮
-range: 5
-position: 天花板
-price: 1500
-area: 1x1
-description: 部署在天花板上的蓄力炮，瞄准地面敌人后发射能量弹，在命中位置造成范围伤害。
+description: 装在天花板上的蓄力炮，向目标发射能量弹，在落点造成范围伤害。
 profile:
   tower: 4
   role: 输出
   basis: 整轮折算
-  source: AD1:AE8、V30:V32
-  note: 蓄力 1.5 秒，按测评表 6 秒整轮折算。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: shot
-    damage: [700, 800, 925, 1050]
-    interval: 6
-    cooldown: 4.5
-    charge: 1.5
+  note: 一轮包含蓄力和发射后的冷却。只计一次爆炸对同一目标的伤害。
 ---
 
-## 蓄力与爆炸
+## 蓄力与落点
 
-聚能炮蓄力后向地面目标发射能量弹，在命中位置造成半径约 **0.5 格**的范围伤害。把落点安排在怪物行进路线重合的位置，更容易击中多个敌人。
+蓄力完成后发射弹体，再开始计算冷却。持续射击时，两发之间要留出下一轮蓄力的时间。
 
-每个命中目标各受一份伤害。对单计算采用整轮时间，不能把同一次爆炸命中的怪物数量当成对单倍率。
-
-{/* 来源：TowerDefenseTrapParamTable TD_Plasm_100 → Tower_Plasma → BP_AIChar_17715031_Plasma TowerKey=TD_Plasm → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_PlasmaShoot ChargeTime=1.5 CoolDownLevel=[4,4,4,4]；BP_Proj_Plasma Enemy_SettleConfig_0 → numerical_config_monsterskill 1770503101_1 HpCalScale=1 HpCalBase=0；ApplyEffectsRadially ValidRadius=200。 */}
-
-{/* 字节码补证：GA_PlasmaShoot ExecuteUbergraph@995 WaitDelay(ChargeTime)、完成回调进入发射点数组循环、@644 DoSpawnProjectile；蓝图未展示父类GPAbility_TowerMissileBase的全部冷却计时。 */}
+试算假定能及时锁定目标，且弹体每次都命中。实际输出还会受到索敌和目标移动的影响。

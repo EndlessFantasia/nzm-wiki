@@ -1,27 +1,15 @@
 ---
 title: 净水大炮
-range: 8
-position: 地面
-price: 2000
-area: 2x2
-description: 发射水弹造成范围伤害，并清理污染区域的大型地面陷阱。水弹存在飞行过程，移动较快的目标可能躲过攻击。
+description: 锁定地面目标发射水弹，在命中位置造成范围伤害。
 profile:
   tower: 28
   role: 输出
   basis: 持续命中
-  source: M17:O24、R19:S24
-  note: 仅估算自动射击，水弹飞行、转向和落空会降低实际输出。
-  hp: 400
-  model:
-    kind: shot
-    damage: [560, 800, 960, 1120]
-    interval: 2.5
+  note: 按各级射击冷却连续发射，默认每发水弹都覆盖同一目标。
 ---
 
-## 水弹与清污
+## 水弹的落点
 
-自动射击的索敌半径为 **2048 游戏单位**，约 8 格。水弹命中时在半径 **400 游戏单位**内造成范围伤害。弹道有飞行时间，移速过快的敌人可能躲开。
+水弹从炮口飞到目标附近后才发生爆炸。移动较快的敌人可能在这段时间内离开原来的落点。
 
-水弹能清理约 **2 格**污染。污染值以 100 为基准，单次参考清除量约为 **13**。清除效果受白线位置影响，后续清除量和污染伤害都不固定。
-
-{/* 来源：TD_WaterCannon_340 → Tower_WaterCannon → BP_AIChar_17733031_WaterCannon TowerKey=TD_WaterCannon → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_WaterCannon_AutoShoot CoolDownLevel2.5；BP_Proj_WaterCannon_AutoShootProj NamedThrowableSettlementConfig1773303101 → numerical_config_monsterskill 1773303101_1 HpCalScale1 HpCalBase0；ApplyEffectsRadially ValidRadius400；ApplyRadiallyClearPollution LevelClearAmounts=[50,50,50,50]。 */}
+连续命中同一目标时，弹体飞行主要影响首次伤害出现的时间。频繁转火或落空时，可以用实际命中间隔重新估算。

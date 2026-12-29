@@ -118,7 +118,7 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
           </label>
         </div>}
         <p className="text-xs leading-5 text-foreground-muted">
-          每台陷阱独立估算，每千金币 DPS 按累计花费折算。默认命中所有分段，射线只算单台。条件触发和攻击期间的数值不能代表整场平均。
+          按正式服配置估算，每千金币 DPS 按累计花费折算。射线默认计单台单束，激光箭和火焰炮台默认只计一次直伤。选中陷阱后可调整命中和计时条件。
           {state.sim.selected.length > 0 && "科技按同类攻击力增幅相加，不计其他词缀、抗性和目标减伤。"}
         </p>
       </div>
@@ -150,7 +150,9 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
             <tbody className="divide-y divide-line-subtle bg-surface-2">
               {picked.map(row => <tr key={row.trap.slug}>
                 <th scope="row" className="text-left font-medium">
-                  <a href={`#tower-${row.trap.profile!.tower}`} className="block px-2 py-3 text-accent-prose hover:underline">{row.trap.title}</a>
+                  <a href={`#tower-${row.trap.profile!.tower}`} className="block px-2 py-3 text-accent-prose hover:underline">
+                    {row.trap.title}{row.result?.warning && " *"}
+                  </a>
                 </th>
                 <td className="p-1">{row.level}</td>
                 <td className="p-1 text-accent">{stat(row.dps)}</td>
@@ -199,7 +201,9 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
                     <span className="group-hover:underline">
                       {trap.title}
                       <span className="mt-0.5 block text-xs font-normal text-foreground-muted">
-                        <span className="hidden @min-[480px]:inline">{trap.position} · </span>{trap.profile?.basis ?? trap.tag}
+                        {result?.warning ? <span className="text-accent">等级键冲突</span> : <>
+                          <span className="hidden @min-[480px]:inline">{trap.position} · </span>{trap.profile?.basis ?? trap.tag}
+                        </>}
                       </span>
                     </span>
                   </Link>

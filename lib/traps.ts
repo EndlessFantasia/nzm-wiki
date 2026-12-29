@@ -3,17 +3,17 @@ import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
 import { getMDXList } from "@/lib/mdx";
-import { trapSchema } from "@/lib/trap-schema";
+import { resolveTrap } from "@/lib/trap-schema";
+import { trapProjections } from "@/lib/trap-projection";
 import type { Trap } from "@/types";
 
-function parseTrap(item: { slug: string; [key: string]: unknown }): Trap {
-  const parsed = trapSchema.safeParse(item);
-  if (!parsed.success) throw new Error(`data/traps/${item.slug}.mdx: ${parsed.error.message}`);
-  return parsed.data;
-}
-
 export async function getAllTraps(): Promise<Trap[]> {
-  return getMDXList("traps").map(parseTrap);
+  const traps = getMDXList("traps").map(resolveTrap);
+  const ids = new Set(traps.flatMap(trap => trap.profile ? [trap.profile.tower] : []));
+  for (const [id, row] of Object.entries(trapProjections)) {
+    if (!ids.has(Number(id))) throw new Error(`缺少正式陷阱页面：${row.slug} (TowerId ${id})`);
+  }
+  return traps;
 }
 
 // Metadata and the article share the same single-file read within a render.
@@ -24,7 +24,7 @@ export const getTrapArticle = cache((slug: string) => {
   if (!fs.existsSync(file)) return null;
   const { content, data } = matter.read(file);
   if (data.draft && process.env.NODE_ENV !== "development") return null;
-  return { trap: parseTrap({ ...data, slug: name }), content };
+  return { trap: resolveTrap({ ...data, slug: name }), content };
 });
 
 export async function getTrapBySlug(slug: string): Promise<Trap | null> {

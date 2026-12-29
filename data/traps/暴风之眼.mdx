@@ -1,34 +1,17 @@
 ---
 title: 暴风之眼
-range: 5
-position: 天花板
-price: 1500
-area: 1x1
-description: 部署在天花板上的闪电陷阱，蓄力攻击地面目标并向附近敌人连锁。相邻的暴风之眼可提供连接增幅。
+description: 蓄力发射闪电，从首个目标向附近敌人连锁。相邻陷阱还能提供连接增幅。
 profile:
   tower: 22
   role: 输出
   basis: 整轮折算
-  source: K17:L24、X35:X38
-  note: 冷却记录为 4.5 秒，按测评公式中 6 秒一轮折算。连锁总量单列。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: chain
-    damage: [600, 750, 950, 1100]
-    cooldown: 4.5
-    interval: 6
-    factor: 0.5
-    perLink: 0.1
-    links: 4
+  note: 主结果只计首目标。连锁按逐跳衰减试算，连接增幅与科技攻击力按相加估算。
 ---
 
-## 连锁与连接
+## 连锁与相邻连接
 
-首目标受击后，闪电可再连锁两次，每跳在约 **2 格**内寻找尚未命中的敌人，伤害逐跳减半。三目标合计是首目标的 **1.75 倍**，同一个敌人只吃一份。
+连锁需要附近还有未被这一轮闪电命中的目标。每次跳转沿用衰减修正，多目标合计只能用于估算整群伤害。
 
-相邻暴风之眼每个提供 **10%** 连接增幅，最多计算四个。阵列边缘通常连接较少，摆放时还要兼顾对地覆盖。连接与科技共同生效的叠加方式尚未实测，计算时按同区相加估算。
-
-{/* 字节码补证：BP_Proj_StormEye ExecuteUbergraph@565首目标结算，@274计数1、@221比较<=ConnectTime、@152累加；Make Line Connect Attack@102向SopcedModifierIDs Array_Add、@288查询排除已命中者、@1075 TDCommonApplyNumericalSettlementMultiModifiers。GetModifierIDByTowerLevel按TowerLevel-1取数组，未按连锁次数换ID。BeginPlay读取StormEyeAddAttactConnectTime并累加ConnectTime，故2次为无科技基线。同包新导出CDO与refs一致。 */}
+相邻连接改变首击和后续各跳的伤害。根据实际相邻数量选择对应的加成档位，阵列边缘和中心可能不同。
 
 <Credit platform="bilibili" author="冷风影_" url="https://www.bilibili.com/video/BV1SEktBAEpj" title="BV1SEktBAEpj" />

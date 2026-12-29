@@ -1,28 +1,15 @@
 ---
 title: 泡泡陷阱
-range: 0.5
-position: 地面
-price: 400
-area: 1x1
-description: 周期性生成泡泡的地面陷阱，泡泡破裂时造成范围伤害并清理附近污染。升级缩短攻击间隔。
+description: 周期性生成泡泡，泡泡破裂时在周围造成范围伤害。
 profile:
   tower: 27
   role: 输出
   basis: 条件触发
-  source: P17:S24
-  note: 按持续触发且每次都命中同一目标计算。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: shot
-    damage: 450
-    interval: [7, 6, 5, 4]
+  note: 按各级充能时间折算，每轮计一次爆炸。生成后等待破裂的时间未计入。
 ---
 
-## 泡泡破裂与清污
+## 充能与破裂
 
-触发范围的球形半径为 **130 游戏单位**，约 0.5 格。泡泡破裂时的伤害半径为 **256 游戏单位**，比触发区更大。
+升级主要缩短下一次充能的等待时间。每次爆炸对同一目标的基础伤害可直接在等级表对照。
 
-可以清理周围约一格污染，单次参考清除量为 **8**（污染值按 100 计）。尽量避开污染区正中，摆放位置会影响清污覆盖。污染状态下记录到的 30% 减伤缺少作用对象和持续时间依据，不计为常驻效果。
-
-{/* 来源：TD_TrapBubble_330 → Tower_TrapBubble → BP_AIChar_17734031_TrapBubble TowerKey=TD_TrapBubble → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_TrapBubble ChargeTimes5.3/4.4/3.7/3 AttackDuration.2；BP_Proj_Bubble NamedThrowableSettlementConfig1770503101 → numerical_config_monsterskill 1770503101_1 HpCalScale1 HpCalBase0；ApplyEffectsRadiallyExtraCheck ValidRadius256；ApplyRadiallyClearPollution LevelClearAmounts40。 */}
+泡泡生成和伤害结算发生在不同时间。目标没有进入爆炸范围时，这一轮不会贡献对单伤害。

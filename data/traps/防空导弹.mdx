@@ -1,30 +1,17 @@
 ---
 title: 防空导弹
-range: 10
-position: 地面
-price: 600
-area: 1x1
-description: 部署在地面的防空导弹，专门针对飞行敌人设计，可以锁定敌人发射追踪飞弹，是空中突袭怪的克星，但无法攻击地面目标。
+description: 锁定空中目标后发射导弹，弹体在命中位置产生范围伤害。
 profile:
   tower: 7
   role: 对空
   basis: 整轮折算
-  source: H1:J8、P30:P32
-  note: 仅攻击空中目标。按冷却作为整轮间隔，两枚导弹均命中。
-  hp: 100
-  model:
-    kind: shot
-    damage: [500, 500, 500, 600]
-    interval: [5, 3.5, 2.5, 2]
-    hits: 2
+  note: 默认同一目标吃到整轮导弹。若只有一枚命中，减少单轮命中数即可。
 ---
 
-## 双发追踪
+## 防空齐射
 
-同一轮两枚导弹相隔约 **1 秒**发射，弹体还需要飞到目标处。计算时不把发射间隔重复加在整轮冷却上。若目标在第二发到达前死亡，可把命中数调到 1。
+每枚导弹有独立的发射点和爆炸结算。升级除了影响单枚伤害，也会改变两轮发射之间的冷却。
 
-一级到三级主要缩短冷却，四级还会提高单枚伤害。对地面敌人不会开火。
-
-{/* refs: TowerDefenseTowerLevelConfig TD_Antiairmissile_101/201/301/401; GA_TowerMissile_Shoot ProjSpawnInfos=2, CoolDownLevel=[5,3.5,2.5,2], Duration=.8, ProjectileConfig.SpawnTime=.21, TargetAreaType=Air; BP_Proj_MissileTurret -> numerical_config_monsterskill 1770503101_1 HpCalScale=1/HpCalBase=0. */}
+导弹追踪和爆炸需要时间。目标提前被消灭或离开爆炸范围时，发射出去的导弹未必都会产生有效伤害。
 
 <Credit platform="bilibili" author="冷风影_" url="https://www.bilibili.com/video/BV1JqkjBnEvo" title="BV1JqkjBnEvo" />

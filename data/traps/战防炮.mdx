@@ -1,32 +1,17 @@
 ---
 title: 战防炮
-range: 8
-position: 地面
-price: 1000
-area: 1x1
-description: 在地面部署的陷阱，大范围、持续精准地使用机枪攻击，并间歇发射导弹。
+description: 机枪持续射击，导弹按独立的冷却周期发射。
 profile:
   tower: 21
   role: 输出
   basis: 持续命中
-  source: T1:Y8、T30:T32
-  note: 机枪持续射击，每蓄满一次能量发射两枚导弹。默认导弹不打断机枪。
-  hp: 50
-  model:
-    kind: missiles
-    damage: [25, 30, 36, 44]
-    interval: 0.2
-    missile: [250, 300, 365, 440]
-    count: 2
-    charge: 10
+  note: 按机枪持续命中、导弹独立循环估算。若发射导弹时机枪停火，实际输出会降低。
 ---
 
-## 机枪蓄能与导弹
+## 机枪与导弹
 
-机枪射程约 **8 格**，导弹约 **10 格**。机枪持续攻击怪物时每秒增加一点能量，停火时每秒减少一点。蓄满十点才会发射一轮导弹，导弹冷却为 10 秒。
+机枪按单发伤害和射击间隔折算。每轮导弹按实际命中枚数合计，再除以导弹冷却。两部分都换成每秒伤害后相加。
 
-机枪能持续锁定目标时，两种伤害按各自的频率相加。怪物频繁断档、能量攒不满时，应只看机枪输出。
-
-{/* refs：TD_TrapSentryGun91 SpellPower25/30/36/44；机枪 Settlement1771403101 倍率1、导弹 Settlement1771403102 倍率10；GA_TrapSentryGun91_Shoot ProjSpawnInfos2、CoolDownLevel10。 */}
+第四级的升级路径与属性行内编号有冲突，试算采用升级路径所指的属性行。判断四级收益时，应先核验实战中的伤害和耐久。
 
 <Credit platform="bilibili" author="冷风影_" url="https://www.bilibili.com/video/BV1XCrSBhENM" title="BV1XCrSBhENM" />

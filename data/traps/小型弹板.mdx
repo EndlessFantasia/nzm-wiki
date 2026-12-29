@@ -1,28 +1,15 @@
 ---
 title: 小型弹板
-position: 地面
-price: 400
-area: 1x1
-description: 敌人经过时触发的小型弹板，可将轻型敌人弹向指定方向，控制效果取决于敌人的重量类别。
+description: 轻型敌人经过时触发弹板，受到伤害并被弹向指定方向。
 profile:
   tower: 13
   role: 控制
   basis: 条件触发
-  source: AC9:AD16
-  note: 按冷却结束就有目标踩中计算，环境击杀不计入。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: shot
-    damage: [200, 250, 300, 400]
-    interval: 6
-    knockback: [0.75, 0.85, 1, 1]
+  note: 按每轮都有合适的目标触发估算。弹射力度单列，不参与伤害相乘。
 ---
 
-## 轻型击飞
+## 弹射方向
 
-小型弹板只能弹飞**轻型敌人**。升级会提高伤害和轻型目标的击飞力度，冷却保持不变。四级的中型目标伤害映射没有改变击飞重量上限。
+优先考虑能被弹起的敌人，以及它们落地后要重新经过的火力区。弹射力度描述的是对相应重量类别的作用。
 
-无法弹飞时有 **1 秒**眩晕分支，控制免疫目标不保证生效。力度系数只用于击飞，不能直接换算伤害或落地距离。
-
-{/* 来源：TowerDefenseTrapParamTable TD_Springboard_130 → Tower_SpringBoardSmall → BP_AIChar_17718031_SpringBoardSmall TowerKey=TD_Springboard_130 → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_SpringBoardSmall LevelConfigs CD=6 CanKnockWeightType=Light，力度.75/.85/1/1；伤害映射1771003102_1 HpCalScale=1 HpCalBase=0。 */}
+弹板本身的伤害按技能结算。其他陷阱在敌人被弹回后补上的伤害，归各自的攻击计算。

@@ -1,34 +1,15 @@
 ---
 title: 火墙
-range: 4.5
-position: 墙壁
-price: 800
-area: 1x1
-description: 墙壁上的火焰发射器，连续喷火并附加持续灼烧，直接命中与灼烧需分开计伤。
+description: 向墙前连续喷火。火焰直接命中和附着后的灼烧分别结算。
 profile:
   tower: 3
   role: 输出
   basis: 整轮折算
-  source: D9:I16、P35:P38
-  note: 喷火 2 秒，按 5 段直伤和 4 次灼烧、每轮 8 秒估算。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: burn
-    damage: [200, 240, 290, 350]
-    hits: 5
-    tick: [40, 48, 58, 70]
-    ticks: 4
-    duration: 2
-    cooldown: 6
+  note: 假定起喷立即命中，冷却从起喷开始。灼烧随命中续时，按原节奏跳伤。
 ---
 
-## 喷火与灼烧
+## 灼烧怎么算
 
-让火焰顺着怪物的行进路线喷射，目标站满整个喷火区才有机会吃满五段。每次灼烧相当于单段直伤的 **20%**，部分跳字会同时包含一段直伤和一次灼烧。
+直伤按喷火窗口和检测间隔计数，恰好落在窗口终点的一次不计。灼烧首次附着就结算，后续命中延长持续时间，不额外开启新的计时器。
 
-灼烧每秒结算一次。技能施加时将持续时间设为 **2 秒**，命中刷新持续时间。目标已经着火时，连续喷火期间的灼烧可能翻倍。基础估算只计四次普通灼烧，避免把合并跳字再次算入。
-
-{/* 字节码：NZM/Content/AIBehavior/ZhanQiBehavior/17710031_FlameTurret/Ability/GA_FlameTurret ExecuteUbergraph@1129直伤、@1177 AddBuffByName(TargetActor,CurLevelBuff,1,2.0,...)明确覆盖Duration=2。 */}
-
-{/* 证据：TD_Flamethrower 等级 SpellPower；GA_FlameTurret CD=8、AttackDuration=2、TickInterval=.4、BuffConfig=TrapFire；BuffConfigDatatableNew TrapFire Duration=4、Period=1、bExecOnApplied=true、刷新时不重置周期；numerical_config_monsterskill 1771003101_1 HpCalScale=.2、1771003102_1=1，ElementType均Normal。 */}
+默认按连续命中计算。敌人中途离开时，可以分别减少喷火命中数和灼烧次数。只有灼烧留在目标身上时，仍可能继续跳伤。

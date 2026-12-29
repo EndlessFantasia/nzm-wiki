@@ -1,26 +1,15 @@
 ---
 title: 诱捕
-range: 3
-position: 地面
-price: 800
-area: 1x1
-description: 部署在地面的诱捕陷阱，利用全息影像吸引敌人，当陷阱被摧毁时触发范围爆炸，对周围敌人造成一次性伤害。
+description: 用诱饵吸引敌人，被摧毁时在周围造成一次爆炸伤害。
 profile:
   tower: 12
   role: 阻挡
   basis: 单次事件
-  source: AB1:AC8
-  note: 被摧毁时结算一次爆炸，没有固定循环。
-  hp: 75
-  model:
-    kind: decoy
-    damage: [800, 950, 1150, 1400]
+  note: 只计算一次摧毁爆炸。存活时间取决于受到的攻击，不折算固定 DPS。
 ---
 
-## 诱敌与爆炸
+## 摧毁爆炸
 
-全息影像吸引敌人，**被摧毁时**才触发爆炸。升级提高爆炸伤害，耐久保持不变。多个敌人进入爆炸范围时，各承受一份伤害。
+诱捕在场时主要承担吸引和阻挡作用。爆炸能否打到敌人，取决于它被摧毁时周围还有哪些目标。
 
-测评记录的约 3 格范围没有区分诱敌距离和爆炸半径。下一次爆炸需要重新部署并再次被摧毁，无法用技能冷却推算持续输出。
-
-{/* refs: TowerDefenseTowerLevelConfig TD_Dummy_101/201/301/401; 17717031_Dummy/Ability/GA_DummyBoom SettlementID=1771203101, TriggerPreCondition=PassiveSkillPreCondition_AIDied, SkillCoolDownTime=9999; numerical_config_monsterskill 1771203101_1 HpCalScale=1/HpCalBase=0. */}
+升级时可分别查看配置耐久与爆炸伤害。估算一波的总收益，应按实际被摧毁的诱捕数量和各次命中情况统计。

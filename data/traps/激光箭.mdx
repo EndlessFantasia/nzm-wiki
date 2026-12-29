@@ -1,35 +1,15 @@
 ---
 title: 激光箭
-range: 4
-position: 地面
-price: 600
-area: 1x1
-description: 部署在地面的激光陷阱，周期性攻击上方区域，可命中地面敌人及低空飞行目标。
+description: 向上方区域发射激光，延迟后开始按固定间隔检查目标。
 profile:
   tower: 25
   role: 输出
   basis: 条件触发
-  source: AE9:AF16、U35:U38
-  note: 每次触发计一次伤害，目标检测次数不重复计伤。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: shot
-    damage: [400, 500, 600, 750]
-    interval: 3.8
+  note: 每轮默认同一目标命中一次。检测次数只用于界定命中上限，不能直接当作伤害段数。
 ---
 
-## 对地与低空
+## 检测窗口
 
-伤害区在陷阱上方，能够击中经过的**低空飞行怪**。让怪物路线穿过伤害区，触发间隔内路过的敌人可能不会受击。
+激光箭起动后要先等待一段时间，才进入反复检测的窗口。目标进入和离开区域的时机会影响它能被检测到几次。
 
-「地刺锐化」的适用名单包含激光箭。「制空灼痕」只在伤害命中飞行目标时附加减速。
-
-{/* 正式服证据：TowerDefenseTowerLevelConfig TD_TrapLaserArrow_101/201/301/401；角色目录17727031_TrapLaserArrow但NPCAttributeID=17729031，不能据目录套浮游雷数据。GA_TrapLaserArrow SettlementID=1771003102，CD=4，AttackDuration=2，TickInterval=TickDelay=0.4，bTickCheckTarget=true，FilterTickTargetActor调用；numerical_config_monsterskill 1771003102_1 HpCalScale=1/HpCalBase=0。MontageNotifyTags只列通知名，AnimProxy数据未提供有效攻击Montage，不能据此证明伤害次数或1.2秒。 */}
-
-<Credit
-  platform="bilibili"
-  author="冷风影_"
-  url="https://www.bilibili.com/video/BV1K8DLB1EGB"
-  title="BV1K8DLB1EGB"
-/>
+技能会过滤每次检测的目标。若能确认同一敌人重复受到伤害，可在试算中提高单轮命中数。

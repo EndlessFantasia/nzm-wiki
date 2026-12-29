@@ -76,8 +76,7 @@ export function applicableTech(trap: Trap, selected: TechNode[], conditions: Tec
     if (node.effect === "conditional" && !conditions.debuffed) return false;
     if (node.effect === "upgrade" && !conditions.firstUpgrades) return false;
     if (node.effect === "repair") return profile.model.kind === "repair";
-    if (node.effect === "health" && !profile.hp) return false;
-    if (node.effect === "attack" || node.effect === "conditional") return profile.basis !== "辅助";
+    if (node.effect === "attack" || node.effect === "conditional") return "damage" in profile.model || profile.model.kind === "copy";
     return true;
   });
 }

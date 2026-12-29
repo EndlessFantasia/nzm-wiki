@@ -1,27 +1,15 @@
 ---
 title: 天启
-range: 7
-position: 地面
-price: 2500
-area: 2x2
-description: 在地面部署的大型激光陷阱，持续攻击地面目标，伤害随照射过程变化。
+description: 锁定地面敌人，以多束激光持续照射。单束伤害受照射过程中的倍率影响。
 profile:
   tower: 15
   role: 输出
   basis: 攻击期间
-  source: Q1:S8
-  note: 单跳伤害和间隔均为参考值。未计持续照射中的伤害变化。
-  hp: 200
-  model:
-    kind: shot
-    damage: [46, 55, 65, 83]
-    interval: 0.5
+  note: 默认按一束、倍率为一估算照射期间的输出。曲线如何换算成最终倍率仍待实测。
 ---
 
-## 持续照射
+## 单束与多束
 
-天启会锁定地面目标并持续照射。目标停留越久，越容易观察到照射过程中伤害的变化。
+可以同时发出的光束数量，不能直接当作同一敌人受到的命中数。比较单个目标时，先用单束基础伤害和结算间隔。
 
-这里按单跳伤害和间隔折算，供比较四个等级。完整照射的平均输出、最高倍率及转火损失仍需结合实际战斗判断。
-
-{/* refs：TD_LaserCannon SpellPower=38/46/54/69；GA_LaserCannon LaserCD=.5、LaserWaitSpawnTime=1.2，DamageCurve Keys=(0,约0),(5,5)；191110106 修正 DamageRatio B1 Base0 Coef1；native StartLaserLogic 生成 DmageScale，曲线值不能直接作最终倍率。 */}
+技能把照射倍率传给伤害修正。下方解包依据列出了曲线采样点，尚不能从采样值直接推断最终倍率。已知某一阶段的实际倍率时可手动填入。

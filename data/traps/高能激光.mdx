@@ -1,34 +1,15 @@
 ---
 title: 高能激光
-position: 天花板
-price: 2000
-area: 2x2
-description: 天花板上的大型激光陷阱，经过蓄力后攻击下方敌人，升级主要缩短冷却参数。
+description: 天花板上的多束激光往返扫过下方区域，升级主要缩短冷却。
 profile:
   tower: 10
   role: 输出
   basis: 整轮折算
-  source: B9:C16、O35:O39
-  note: 按测评的冷却加约 3 秒扫描折算。完整循环受蓄力和动画影响，可改用实测周期。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: scan
-    damage: 500
-    beams: 3
-    hits: 11
-    cooldown: [5.6, 4.9, 4.5, 3.9]
-    duration: 3
+  note: 默认算一次往返。每趟分别计入冷却、蓄力和扫描，首个检测点取一个检测间隔后。
 ---
 
-## 三束激光的覆盖
+## 去程与回程
 
-三束激光**独立检测**。表中的完整总伤要求同一目标站在三束重叠区内，且每束都命中 11 次。只扫到一束、敌人提前离开时，按实际束数和每束命中次数计算。
+两个方向的动画时长不同。相同的检测间隔在去程和回程会形成不同的检测次数，往返试算分别计数再相加。
 
-## 为什么周期需要单独看
-
-测评以四级 **6.9 秒**为分母。技能会先等等级冷却，再蓄力，接着播放正向或反向扫描动画，结束后才重新开始。两段扫描动画的长度略有差异。测评的分母适合作横向参考，不能据此把扫描时间或冷却单独当成循环时间。
-
-{/* 字节码补证：GA_LaserTrap_Attack ExecuteUbergraph@1849/1940取等级CD并WaitDelay，OnFinish进入@10等待ChargeTime，@899播放动画；@1457循环检测，@1621/@1648/@1675分别Trace Target Hand1/2/3；OnCompleted进入@789、@837清计时器、@857重启。GetMontage@14/131对应AI.Boss.Skill.1/2 -> RailsLaser01_AO_GoMontage Length3.284、AO_BackMontage Length3.3826666。 */}
-
-{/* 证据：TD_Highenergylasers 四等级 SpellPower=400；GA_LaserTrap_Attack ChargeTime=3、TraceInterval=.3、CDConfig=2/1.5/1/.5；numerical_config_monsterskill 1771103101_1、1771103102_1 HpCalScale=1。 */}
+激光扫过目标的时间通常比完整动画短。可以选定单程，再调整实际扫到目标的束数和每束命中数。多束全中只代表理想覆盖。

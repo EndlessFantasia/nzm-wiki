@@ -18,6 +18,7 @@ import { getStatusEffectCatalog, getStatusEffectSearchDocuments } from "../lib/s
 import { getSummonSearchDocuments } from "../lib/summons";
 import summonData from "../data/summons.json";
 import towerTech from "../data/tower-defense/technology.json";
+import { resolveTrap } from "../lib/trap-schema";
 import { SURVIVAL_CODEX } from "../lib/survival-codex";
 import { getAllResolvedWeapons } from "../lib/weapons";
 import { catalogs, itemGroup, itemHref, itemKeywords, type CatalogKind } from "../lib/collection-catalog";
@@ -259,8 +260,10 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
       }
 
       if (category === "陷阱") {
-        keywords.push("塔防", data.position, data.profile?.role, data.profile?.basis);
-        subtitle = joinSubtitle([data.position, data.profile?.role, data.area?.replace("x", "×")]);
+        const trap = resolveTrap({ ...data, slug: fileName });
+        keywords.push("塔防", trap.position);
+        if (trap.profile) keywords.push(trap.profile.role, trap.profile.basis);
+        subtitle = joinSubtitle([trap.position, trap.profile?.role, trap.area.replace("x", "×")]);
       }
 
       // 添加文件名作为关键词

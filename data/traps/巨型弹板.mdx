@@ -1,29 +1,15 @@
 ---
 title: 巨型弹板
-position: 地面
-price: 3000
-area: 3x3
-description: 占地较大的弹板，可将重型及以下敌人弹向指定方向。升级会提升伤害和击飞力度，四级还会缩短冷却。
+description: 占地较大的弹板，可对轻型、中型和重型敌人施加不同力度的弹射。
 profile:
   tower: 14
   role: 控制
   basis: 条件触发
-  source: AA9:AB16
-  note: 按冷却结束就有目标踩中计算。触发区在中间四格。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: shot
-    damage: [400, 450, 500, 600]
-    interval: [9, 9, 9, 8]
-    knockback: [0.8, 0.9, 1, 1]
-    heavy: [0.2, 0.4, 0.8, 1]
+  note: 按同一目标每轮触发一次估算。不同重量的弹射力度与单次伤害分列。
 ---
 
-## 触发区与重量
+## 重量与力度
 
-占地 **3 × 3**，触发区只在中间四格。摆放时让怪物路线穿过中心，擦过外缘可能不会触发。
+轻型和中型目标共用同一组力度，重型目标有单独的等级配置。对付重型敌人时，重点看对应一行。
 
-轻型、中型和重型敌人都可以被弹飞，升级对重型目标的力度提升尤其明显。超重型目标有 **1 秒**眩晕分支，控制免疫仍可能使其失效。表内力度只代表配置系数，落点和地形击杀另计。
-
-{/* 来源：TowerDefenseTrapParamTable TD_Springboard_150 → Tower_SpringBoardBig → BP_AIChar_17720031_SpringboardBig TowerKey=TD_Springboard_150 → TowerDefenseTowerLevelConfig *_101/201/301/401。仅 GA_SpringBoardBig（排除GA_SpringBoardBig_JTD）：LevelConfigs CD=9/9/9/8，轻中力度.8/.9/1/1，重型.2/.4/.8/1，DelayKnockTIme=.5。映射1771003102_1 HpCalScale=1 HpCalBase=0。 */}
+弹射方向影响目标后续的路线。表中的冷却决定连续触发的理论间隔，实际还要等下一个可触发的敌人进入范围。

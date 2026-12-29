@@ -1,33 +1,15 @@
 ---
 title: 天网
-range: 5
-position: 墙壁
-price: 1100
-area: 1x1
-description: 墙壁激光陷阱，可通过两个或四个陷阱联动生成范围爆炸。
+description: 墙壁射线陷阱。多台连接后可额外产生范围爆炸。
 profile:
   tower: 16
   role: 输出
   basis: 攻击期间
-  source: J9:N16、Q35:Q37
-  note: 射线与间隔为参考值。联动爆炸按每组一次计算，不能重复分给每台。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: network
-    damage: [40, 48, 60, 72]
-    interval: 0.5
-    pair: 8
-    quad: 20
-    cooldown: 10
+  note: 主结果只算单台射线，联动另列整组伤害。默认射线倍率为一。
 ---
 
-## 射线与联动
+## 射线与联动爆炸
 
-两个天网联动产生小球，爆炸范围约 **1.5 格**。四个天网联动产生大球，爆炸范围约 **3 格**。同一台天网不能同时参与两组联动。
+两台联动与四台联动使用不同的爆炸倍率。爆炸有自己的冷却，整组折算时只计一份爆炸，再加上各台射线的伤害。
 
-射线输出按持续命中的时间折算。联动另按每组每 10 秒成功爆炸一次计算。只有各台射线与爆炸都击中同一个目标时，才能相加得到该组的对单输出。
-
-{/* 字节码：NZM/Content/AIBehavior/ZhanQiBehavior/17723031_TrapSkyNet/Ability/GA_SkyNetAttack ExecuteUbergraph@289 GetConnectAttackRatio(2.0)，@391 ApplyNumericalSettlementWithHitResultAndModifier，ModifierID191110106、系数=查询结果；numerical_modifier_config 191110106_1_0 DamageRatio B1 BaseValue0 CoefValue1。 */}
-
-{/* 证据：TD_SkyNet 四等级；GA_SkyNetAttack TickInterval=.65、CD=.5、AttackDuration=2；GA_SkyNetAttackAOE_Pair AOEDamageRatio=8、CDTime=10；Quad=20、10；1772303101_1 HpCalScale=1。 */}
+试算假定每台射线都能持续命中同一目标。连接状态还会经由技能传入射线修正，实际倍率可单独调整。

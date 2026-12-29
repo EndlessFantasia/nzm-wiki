@@ -1,27 +1,15 @@
 ---
 title: 减速
-position: 地面
-price: 400
-area: 1x1
-description: 地面控制陷阱，周期性向范围内敌人施加减速，离开后效果仍可短暂保留。
+description: 周期性检查地面区域，给经过的敌人施加移速修正。
 profile:
   tower: 1
   role: 控制
   basis: 辅助
-  source: R9:S16
-  note: 同类减速刷新持续时间，按单层计算。
-  hp: 1000
-  hpSource: 配置
-  model:
-    kind: slow
-    slow: [0.3, 0.4, 0.5, 0.55]
-    duration: 3
+  note: 表中列出各级移速修正和单次效果时长。重复检测不按次数叠加减速。
 ---
 
-## 减速覆盖
+## 经过与离开
 
-每隔 **0.25 秒** 检测一次。敌人还在减速区时，重新施加会刷新持续时间。同类状态在同一目标身上只保留一层。多铺几块可以延长覆盖路段，减速幅度不会逐块相加。
+敌人留在覆盖区内时，陷阱可以反复检查目标。离开后，最后一次施加的效果仍有自己的持续时间。
 
-在四级减速全程生效、没有其他移速效果时，敌人通过同一段路约需原来的 **2.22 倍**时间。优先覆盖炮台的集中火力区，注意控制免疫和攻击空档。离场后的实际持续时间还受最后一次检测时点影响。
-
-{/* 证据：TD_Decelerate SpellPower=0；GA_TrapSlowDown TickInterval=.25、Buffs=TrapSlowDown；BuffConfigDatatableNew TrapSlowDown/_2/_3/_4 Duration=3、StackLimitCount=1、RefreshOnSuccessfulApplication；GPModifyIDs 170000001/2/3/4 -> numerical_modifier_config 170000001_1_0、170000002_2_0、170000003_3_0、170000004_4_0：SpeedScale B4=-.3/-.4/-.5/-.55，CoefValue=0。 */}
+判断能多争取多少输出时间，还要看敌人的移速、路线和减速抗性。这里单列移速修正，不把控制收益折成伤害。

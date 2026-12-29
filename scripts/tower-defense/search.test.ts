@@ -25,4 +25,6 @@ test("全站搜索按塔防入口、科技节点、摆放位置和对比用途�
   assert.equal(searchIndex(index, "塔防 DPS")[0]?.path, "/tower-defense/compare");
   assert.equal(searchIndex(index, "挑战科技")[0]?.path, "/tower-defense/tech");
   assert.deepEqual(paths("墙壁 天网", "陷阱"), ["/traps/天网"]);
+  assert.deepEqual(paths("天花板 死亡光线", "陷阱"), ["/traps/死亡光线"]);
+  assert.equal(items.filter(item => item.category === "陷阱" && item.path.startsWith("/traps/")).length, 29);
 });

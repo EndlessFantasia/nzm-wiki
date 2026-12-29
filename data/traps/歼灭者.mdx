@@ -1,32 +1,17 @@
 ---
 title: 歼灭者
-range: 8
-position: 地面
-price: 3000
-area: 2x2
-description: 在地面部署的大型陷阱，向锁定敌人方向发射三枚较分散的强力火炮，命中时造成小范围溅射伤害。
+description: 沿目标方向布置多处爆炸落点，覆盖一段区域。
 profile:
   tower: 20
   role: 输出
   basis: 整轮折算
-  source: N1:P8、R30:R32
-  note: 默认三处落点全部命中。一级间隔未记录，需填入实测值才能折算。
-  hp: 400
-  model:
-    kind: shot
-    damage: [400, 480, 600, 720]
-    hits: 3
-    interval: [null, 3, 3, 3]
+  note: 各级都按对应的冷却折算。默认目标处在所有爆炸的重叠区，可下调命中数。
 ---
 
-## 三个落点
+## 多个落点的重叠
 
-沿炮台到目标的水平方向，三段分别落在**目标前方 245 游戏单位、目标位置和后方 245 游戏单位**。每个落点的爆炸半径为 256 游戏单位。
+技能以目标位置为中心，向前后偏移生成多个落点。落点间距与爆炸半径会影响同一个敌人能吃到几次伤害。
 
-站在中心附近的敌人可能吃满三段。目标移动、转弯或离开覆盖区时，可把单轮命中数改成一段或两段。
-
-{/* refs: TowerDefenseTowerLevelConfig TD_MoratrTurret_101/201/301/401; GA_Mortar_Shoot Damage.SkillId=1770903101, CoolDownLevel=[4,2.5,2.5,2.5], IntervalDistance=245, SphereRadius=256; numerical_config_monsterskill 1770903101_1 HpCalScale=1/HpCalBase=0. */}
-
-{/* Bytecode audit: GA_Mortar_Shoot ExecuteUbergraph @990 i=-1, @1013 i<=1, @1062 i*IntervalDistance, @1108 Direction*offset, @1154 TargetLoc+offset, @1250 SpawnLoc assignment, @1486 Jump15 (AOE @90, Activate @512), @1491 increment, @1560 Jump1013. AOEId=1770803101 in NZAOEGlobalConfigTable has AOERadius=256. Fresh installed-game export CDO matches refs exactly. */}
+只被其中一处爆炸覆盖时，把单轮命中数调为一。若实际发射节奏还包含部分攻击动作，可切换冷却起算点再比较。
 
 <Credit platform="bilibili" author="冷风影_" url="https://www.bilibili.com/video/BV1z9rrBQE1a" title="BV1z9rrBQE1a" />

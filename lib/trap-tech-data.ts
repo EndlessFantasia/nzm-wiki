@@ -67,7 +67,7 @@ function resolveNode(node: typeof snapshot.nodes[number]): TechNode {
       const n = read("GPAttributeSetTower.AttackDurationRatio");
       return result("duration", n, source.position
         ? `墙壁陷阱攻击持续时间比例 +${percent(n)}。实际命中次数需另计。`
-        : `死亡光线攻击持续时间比例 +${percent(n)}。目标尚未收录，天启和天网均不套用此效果。`);
+        : `死亡光线攻击持续时间比例 +${percent(n)}。只延长照射时间，单束基础伤害不变。`);
     }
     case "1505501001": {
       const n = tech("ExtraCoin");

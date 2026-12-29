@@ -4,10 +4,55 @@ import Link from "next/link";
 import { useState } from "react";
 import { TrapImage } from "@/components/TrapCard";
 import { formatStat, percent, seconds, simulateTrap, TRAP_LEVELS, type TrapInput, type TrapLevel } from "@/lib/trap-combat";
+import type { TrapProfile } from "@/lib/trap-schema";
 import type { TechTree } from "@/lib/trap-tech";
 import type { Trap } from "@/types";
 import { action, active, idle, LevelPicker, TechControls, useTechPlan, useTrapChoices } from "./TrapControls";
 import { TrapFormula, TrapScenario } from "./TrapScenario";
+
+function TrapEvidence({ profile }: { profile: TrapProfile }) {
+  const { source, model } = profile;
+  const rows = [
+    ["陷阱参数", `${profile.tower} · ${source.param}`],
+    ["生成预设", source.preset],
+    ["角色", source.actor],
+    ["角色属性", String(source.npc)],
+    ["等级表", source.towerKey],
+    ["技能与弹体", source.skills.join(" · ")],
+    ...source.settlements.map(row => [
+      row.td ? "塔防结算" : "通用结算",
+      `${row.row} · 攻击力 × ${row.scale}${row.base ? ` + ${row.base}` : ""}`,
+    ]),
+    ["效果", source.buffs.join(" · ")],
+    ["属性修正", source.modifiers.join(" · ")],
+    ["攻击动作", source.montage],
+    ["曲线", source.curve],
+    ["时间 → 曲线值", model.kind === "ray" ? model.curve.map(([t, v]) => `${t}s → ${v}`).join(" · ") : null],
+    ["球形组件半径", source.radius ? String(source.radius) : null],
+    ["等级配置范围", source.levelRange],
+    ["范围盒尺寸", source.box && `${source.boxName} · ${source.box.join(" × ")}`],
+    ["爆炸半径", source.blastRadius],
+    ["落点偏移", source.offsets?.join(" / ")],
+  ];
+  return (
+    <details className="mt-3 rounded-card border border-line bg-surface-2 text-sm">
+      <summary className="cursor-pointer px-3 py-3 font-medium text-foreground-secondary hover:text-foreground focus-visible:underline">
+        正式服解包依据
+      </summary>
+      <dl className="divide-y divide-line-subtle px-3 text-xs leading-5">
+        {rows.map(([label, value], index) => value != null && value !== "" && (
+          <div key={index} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-2">
+            <dt className="text-foreground-muted">{label}</dt>
+            <dd className="break-all tabular-nums text-foreground-secondary">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="px-3 pb-3 text-xs leading-5 text-foreground-muted">
+        范围沿用游戏配置单位。组件尺寸、索敌范围和实际命中范围可能不同。
+      </p>
+    </details>
+  );
+}
 
 export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
   const [level, setLevel] = useState<TrapLevel>(4);
@@ -25,7 +70,7 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
   const attributes = [
     ["建造", `${trap.price} 金币`],
     ["占地", trap.area.replace("x", " × ")],
-    ...(trap.range ? [["范围约", `${trap.range} 格`]] : []),
+    ...(profile?.source.blastRadius ? [["爆炸半径", `${profile.source.blastRadius} 单位`]] : []),
     ...(profile?.limit ? [["限放", `${profile.limit} 台`]] : []),
   ];
   return (
@@ -86,8 +131,7 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
               {state.sim.selected.length > 0 && (
                 <p className="mt-2 text-sm text-foreground-muted">
                   基础{base.summary[0]} {base.summary[1]}{result.attack > 0 && ` · 科技攻击力 +${percent(result.attack)}`}
-                  {result.health !== null && result.health !== base.health &&
-                    ` · ${profile.hpSource ? "配置耐久" : "耐久"} ${formatStat(result.health)}`}
+                  {result.health !== base.health && ` · 配置耐久 ${formatStat(result.health)}`}
                 </p>
               )}
             </div>
@@ -120,7 +164,7 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
                       <th scope="col" key={n} className="p-0">
                         <button type="button" aria-pressed={n === level} onClick={() => setLevel(n)}
                           className={`min-h-11 w-full px-2 font-medium hover:bg-surface-hover focus-visible:underline focus-visible:outline-none sm:px-3 ${n === level ? "bg-surface-active text-accent" : "text-foreground-secondary"}`}>
-                          {n} 级
+                          {n} 级{profile.source.levelConflict?.level === n && " *"}
                         </button>
                       </th>
                     ))}
@@ -141,9 +185,14 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
               </table>
             </div>
             <p className="mt-3 text-xs leading-5 text-foreground-muted">
-              按测评记录和技能配置整理。DPS 为指定条件下的推算，改动试算条件不会改写基础表。
-              {profile.hpSource && "配置耐久取自等级表，能否被敌人选中或受伤需另行确认。"}
+              采用正式服等级和技能配置。DPS 按默认条件估算，调整试算不改变此表。配置耐久不能说明陷阱是否会被敌人攻击。
             </p>
+            {profile.source.levelConflict && (
+              <p className="mt-1 text-xs leading-5 text-accent">
+                * 第 {profile.source.levelConflict.level} 级暂用 {profile.source.levelConflict.row} 行，行内等级键为 {profile.source.levelConflict.embedded}。
+              </p>
+            )}
+            <TrapEvidence profile={profile} />
           </section>
         </div>
       )}
