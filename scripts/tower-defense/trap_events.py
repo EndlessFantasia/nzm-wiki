@@ -5,21 +5,23 @@ import json
 from pathlib import Path
 
 from trap_sources import (CONTENT, DATA, DEATH_PRESET, asset, default, montage, objects,
-                          passive_skills, publish, read, require, tower_actors)
+                          parent, passive_skills, publish, read, require, tower_actors)
 
 # These names select the normal abilities, never a similarly named JTD or skin.
 SCRIPTS = {
     2: "GA_TrapSpike", 3: "GA_FlameTurret", 4: "GA_PlasmaShoot", 6: "GA_TrapSentryGun_Shoot",
     8: "GA_MagneticStormTower",
     9: "GA_DestoryerTurrent_Shoot", 10: "GA_LaserTrap_Attack", 11: "GA_LaserStorm",
+    12: "GA_DummyBoom", 13: "GA_SpringBoardSmall", 14: "GA_SpringBoardBig",
     15: "GA_LaserCannon", 16: "GA_SkyNetAttack", 17: "GA_TrapStorm",
     19: "GA_TrapStinger", 20: "GA_Mortar_Shoot", 21: "GA_TrapSentryGun91_Shoot",
     22: "GA_StormEyeShoot", 23: "GA_TrapGunTower",
-    25: "GA_TrapLaserArrow", 26: "GA_TrapFlameTower", 29: "GA_DeathRay",
+    25: "GA_TrapLaserArrow", 26: "GA_TrapFlameTower", 28: "GA_WaterCannon_AutoShoot", 29: "GA_DeathRay",
 }
+CALLBACKS = {**SCRIPTS, "recovery": "GA_PassiveRecoverHealth_Base"}
 MELEE = "AbilityType.NPC.MeleeAttack.Normal"
 SKILL = "AI.Boss.Skill."
-ANIMATIONS = {2: MELEE, 8: MELEE, 9: SKILL + "1", 10: SKILL + "1", 19: MELEE, 20: SKILL + "1"}
+ANIMATIONS = {2: MELEE, 8: MELEE, 9: SKILL + "1", 10: SKILL + "1", 19: MELEE, 20: SKILL + "1", 28: SKILL + "1"}
 RAYS = (15, 29)
 
 
@@ -28,6 +30,10 @@ def select(death_ray):
     blueprints = {}
     for n, name in SCRIPTS.items():
         blueprints[n], = (path for path in passive_skills(actors[n]) if path.endswith("/" + name))
+    health, = (path for path in passive_skills(actors[8]) if path.endswith("/GA_PassiveRecoverHealth"))
+    blueprints["recovery"] = parent(health)
+    require(blueprints["recovery"].endswith("/" + CALLBACKS["recovery"]), health)
+    require(default(objects(blueprints[28]))["ShootAnimTag"]["TagName"] == ANIMATIONS[28], "Water cannon montage")
     animations = {str(n): montage(actors[n], tag) for n, tag in ANIMATIONS.items()}
     animations["back"] = montage(actors[10], SKILL + "2")
     curves = {str(n): asset(default(objects(blueprints[n]))["LaserDamageCurve"]) for n in RAYS}
@@ -70,7 +76,7 @@ def event_data(functions):
     # Code locations belong to the verified exports. Refuse a changed control flow
     # instead of silently counting calls in mutually exclusive branches.
     entry = {2: "GetGPEffects", 8: "GetGPEffects", 19: "GetBuffs"}
-    bodies = {n: {t["StatementIndex"]: t for t in items[entry.get(n, "ExecuteUbergraph_" + SCRIPTS[n])]}
+    bodies = {n: {t["StatementIndex"]: t for t in items[entry.get(n, "ExecuteUbergraph_" + CALLBACKS[n])]}
               for n, items in functions.items()}
     offsets = {n: set() for n in functions}
 
@@ -85,7 +91,7 @@ def event_data(functions):
         fn = expr["Function"]
         if isinstance(fn, dict):
             fn = fn["ObjectName"].rsplit(":", 1)[-1].rstrip("'")
-        require(fn == name, f"{SCRIPTS[n]} @{offset}: {fn}")
+        require(fn == name, f"{CALLBACKS[n]} @{offset}: {fn}")
         return expr["Parameters"]
 
     def callback(n, offset):
@@ -103,6 +109,32 @@ def event_data(functions):
         args(n, 102, "GetTowerLevelIndex")
         require(member(args(n, 130, "Array_Get")[0]) == "LevelDamageId", SCRIPTS[n])
     require("TrapStingerBuff" in json.dumps(node(19, 0)) and "GetGPEffects" not in functions[19], "Stinger buff")
+
+    delay = args("recovery", 671, "K2_SetTimerDelegate")
+    repeat = args("recovery", 3093, "K2_SetTimerDelegate")
+    require(member(delay[1]) == "DelayRecoverTime" and delay[2]["Token"] == "EX_False"
+            and member(repeat[1]) == "RecoverHealthPeriod" and repeat[2]["Token"] == "EX_True", "Repair timer")
+    args("recovery", 3177, "ApplyRecoverHealth")
+    maximum = args("recovery", 4392, "GetFloatAttributeFromAbilitySystemComponent")
+    require("MaxHealth" in json.dumps(maximum[1])
+            and member(args("recovery", 4519, "GetTowerTechAttributeValue")[1]) == "TowerRepairedHealAddRatioTag"
+            and member(args("recovery", 4607, "Multiply_FloatFloat")[1]) == "RecoverHealthValue"
+            and member(args("recovery", 4653, "Multiply_FloatFloat")[1]) ==
+            "CallFunc_GetFloatAttributeFromAbilitySystemComponent_ReturnValue_1", "Repair formula")
+
+    require(member(args(12, 780, "GetSettlementIDByEnableTowewElement")[1]) == "SettlementID", "Decoy")
+    decoy = args(12, 827, "DoNZAOEAction")
+    require(member(decoy[4]) == "CallFunc_GetSettlementIDByEnableTowewElement_ReturnValue", "Decoy damage")
+    stuns = {}
+    for n, knock, stun in [(13, 843, 1892), (14, 2546, 2869)]:
+        args(n, knock, "DoKnockUpInRangeActors")
+        effect = args(n, stun, "AddBuffByName")
+        require(effect[1]["Value"] == "Stun" and effect[2]["Value"] == 1, "Springboard stun")
+        stuns[str(n)] = {"buff": effect[1]["Value"], "duration": effect[3]["Value"]}
+    require(member(args(14, 1812, "WaitDelay")[1]) == "DelayKnockTIme", "Large springboard")
+    require(args(28, 602, "NotEqual_TagTag")[1]["Value"] == "AbilityType.NPC.Projectile", "Water cannon notify")
+    args(28, 820, "CheckAmmoAndDoSpawnProjectile")
+    require(args(28, 1790, "NZCreatePlayMontageAndWaitProxy")[3]["Value"] == 1, "Water cannon play rate")
 
     require(member(args(21, 403, "Array_Length")[0]) == "ProjSpawnInfos" and node(21, 1213)["CodeOffset"] == 403,
             "Sentry missile loop")
@@ -158,9 +190,10 @@ def event_data(functions):
     return {
         "fireDuration": fire[3]["Value"], "turretBuff": turret[1]["Value"], "turretDuration": turret[3]["Value"],
         "area": mortar[3]["Value"], "destroyerHits": len(aoe), "mortarOffsets": positions,
+        "decoyArea": decoy[3]["Value"], "stuns": stuns,
         "scanSockets": sockets, "stormDelays": storm, "rayModifiers": ray_modifiers,
-        "callbacks": {str(n): {"skill": SCRIPTS[n], "function": entry.get(n, "ExecuteUbergraph"),
-                               "offsets": sorted(locations)} for n, locations in sorted(offsets.items())},
+        "callbacks": {str(n): {"skill": name, "function": entry.get(n, "ExecuteUbergraph"),
+                               "offsets": sorted(offsets[n])} for n, name in CALLBACKS.items()},
     }
 
 
@@ -178,7 +211,7 @@ def capture(directory, snapshots):
         require(segment["AnimPlayRate"] == segment["LoopingCount"] == montage_obj.get("RateScale", 1) == 1, path)
         entry = {"asset": path.rsplit("/", 1)[1], "length": montage_obj["SequenceLength"]}
         if key not in ("10", "back"):
-            name = "ProjectileNotify" if key in ("9", "20") else "AttackNotify"
+            name = "ProjectileNotify" if key in ("9", "20", "28") else "AttackNotify"
             notify, = (v for v in montage_obj["Notifies"] if v["NotifyName"] == name)
             entry["notify"] = notify["LinkValue"]
             require(0 <= entry["notify"] < entry["length"], path)

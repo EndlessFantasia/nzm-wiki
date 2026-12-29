@@ -50,6 +50,11 @@ def default(items):
     return cdo["Properties"]
 
 
+def parent(path):
+    cls, = (obj for obj in objects(path) if obj["Type"] == "BlueprintGeneratedClass")
+    return asset(cls["SuperStruct"])
+
+
 def actor_path(preset, supplement):
     """The live export can lack this one preset. The companion capture follows its actual class."""
     path = CONTENT / (preset + ".json")

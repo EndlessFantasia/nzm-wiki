@@ -3,16 +3,14 @@ import argparse
 import math
 
 from trap_events import SCRIPTS, select
-from trap_sources import (DATA, LEVELS, ROOT, TD, asset, default, objects, passive_skills,
+from trap_sources import (DATA, LEVELS, ROOT, TD, asset, default, objects, parent, passive_skills,
                           publish, read, require, table, tower_actors, uniform)
 
 # Skill identities and Wiki aliases only. No authored stats or fallback values.
 SKILLS = {
     **SCRIPTS, 1: "GA_TrapSlowDown", 5: "GA_TrapRepair",
-    7: "GA_TowerMissile_Shoot", 12: "GA_DummyBoom",
-    13: "GA_SpringBoardSmall", 14: "GA_SpringBoardBig", 18: "GA_TrapElectric",
-    24: "GA_TrapMineDispenser",
-    27: "GA_TrapBubble", 28: "GA_WaterCannon_AutoShoot",
+    7: "GA_TowerMissile_Shoot", 18: "GA_TrapElectric",
+    24: "GA_TrapMineDispenser", 27: "GA_TrapBubble",
 }
 ALIASES = {"突刺陷阱": "地刺", "火焰发射器": "火墙", "泡泡陷阱": "泡泡陷阱"}
 POSITION = {"GROUND": "地面", "CEILING": "天花板", "WALL": "墙壁"}
@@ -21,11 +19,6 @@ POSITION = {"GROUND": "地面", "CEILING": "天花板", "WALL": "墙壁"}
 def frames(duration, interval):
     # A half-open active window with an initial hit at t=0.
     return math.ceil(round(duration / interval, 7))
-
-
-def parent(path):
-    cls, = (obj for obj in objects(path) if obj["Type"] == "BlueprintGeneratedClass")
-    return asset(cls["SuperStruct"])
 
 
 class Projector:
@@ -122,8 +115,15 @@ class Projector:
 
         def dot(row, duration):
             require(row["bExecOnApplied"] and row["StackPeriod"].endswith("::NeverReset")
+                    and row["StackDuration"].endswith("::RefreshOnSuccessfulApplication")
+                    and row["StackingType"].endswith("::AggregateByTarget")
                     and row["StackLimitCount"] == 1 and row["Period"] > 0, key)
             return dict(tick=settle(row["NumericalID"]), dotDuration=duration, tickPeriod=row["Period"])
+
+        def area(aoe):
+            row = table("NZAOEGlobalConfigTable")[str(aoe)]
+            require(row["AOEId"] == aoe, key)
+            source.update(areaId=aoe, blastRadius=row["AOERadius"])
 
         def projectile():
             path = asset(ga["ProjectileClass"])
@@ -158,6 +158,7 @@ class Projector:
             return dict(animation=animation["length"], notify=animation["notify"])
 
         events = self.events
+        zone = ga
         if n == 1:
             model = dict(kind="slow", check=ga["TickInterval"], **slow())
         elif n in (2, 19):
@@ -165,7 +166,7 @@ class Projector:
             spike = ga
             if n == 19:
                 require(parent(skill).endswith("/GA_TrapSpike") and "LevelDamageId" not in ga, skill)
-                spike = use(parent(skill))
+                zone = spike = use(parent(skill))
             damage = settle(uniform(spike["LevelDamageId"]))
             anim = timing()
             interval = spike["AnimCD"] + anim["animation"]
@@ -174,6 +175,12 @@ class Projector:
             else:
                 poison = buff(ga["TrapStingerBuff"])
                 require(ga["FixedBuffLevel"] == 1, key)
+                talent = buff("TrapStinger_Talent")
+                require(all(talent[k] == poison[k] for k in (
+                    "NumericalID", "Duration", "Period", "bExecOnApplied", "StackPeriod",
+                    "StackDuration", "StackingType", "bMagnitudesFactorInStackCount"
+                )) and not talent["bMagnitudesFactorInStackCount"]
+                        and talent["StackLimitCount"] == self.tech["effects"]["1505990012"]["flat"], key)
                 model = dict(kind="poison", damage=damage, interval=interval, cooldown=spike["AnimCD"],
                              **anim, **dot(poison, poison["Duration"]))
         elif n in (3, 26):
@@ -212,16 +219,19 @@ class Projector:
             model = shot(identity(), ga["CoolDownLevel"], hits=len(ga["ProjSpawnInfos"]))
         elif n in (7, 28):
             model = shot(projectile(), ga["CoolDownLevel"], hits=len(ga["ProjSpawnInfos"]))
+            if n == 28:
+                model.update(timing())
         elif n == 8:
             child = ability("GA_PassiveRecoverHealth")
             recovery = {**use(parent(child)), **use(child)}
+            require(recovery["TowerRepairedHealAddRatioTag"]["AttributeName"] == "PassiveRecoverHealthRatioAdd", key)
             anim = timing()
             model = dict(kind="magnetic", damage=settle(uniform(ga["LevelDamageId"])), interval=ga["CD"],
                          heal=recovery["RecoverHealthValue"], tick=recovery["RecoverHealthPeriod"],
                          delay=recovery["DelayRecoverTime"], animCD=ga["AnimCD"], **anim)
         elif n in (9, 20):
             require(all(v == 1 for v in ga.get("AttackMontagePlayRate", [])[:4]), key)
-            source["blastRadius"] = table("NZAOEGlobalConfigTable")[str(events["area"])]["AOERadius"]
+            area(events["area"])
             hits = events["destroyerHits"] if n == 9 else len(events["mortarOffsets"])
             if n == 20:
                 source["offsets"] = [x * ga["IntervalDistance"] for x in events["mortarOffsets"]]
@@ -243,16 +253,21 @@ class Projector:
             model = shot(identity(), ga["CD"], duration=ga["AttackDuration"], spacing=ga["TickInterval"],
                          hits=frames(ga["AttackDuration"], ga["TickInterval"]))
         elif n == 12:
+            area(events["decoyArea"])
             model = dict(kind="decoy", damage=identity())
         elif n in (13, 14):
             boards = ga["LevelConfigs"]
             forces = [{v["Key"].split("::")[-1]: v["Value"] for v in r["CanKnockWeightTypeForceRatioMap"]}
                       for r in boards]
             damage_id, = {v["Value"] for r in boards for v in r["CanKnockWeightTypeNumericalSettlmentIDMap"]}
-            model = shot(settle(damage_id), [r["CD"] for r in boards], knockback=[f["Light"] for f in forces])
+            stun = events["stuns"][str(n)]
+            buff(stun["buff"])
+            model = shot(settle(damage_id), [r["CD"] for r in boards], knockback=[f["Light"] for f in forces],
+                         stun=stun["duration"])
             if n == 14:
                 require(all(f["Light"] == f["Middle"] for f in forces), key)
                 model["heavy"] = [f["Heavy"] for f in forces]
+                model["knockDelay"] = ga["DelayKnockTIme"]
         elif n in (15, 16, 29):
             ratio = modifier(events["rayModifiers"][str(n)], "GPAttributeSetGiveDamageRatio.DamageRatio",
                              "B1", coefficient=1)
@@ -262,7 +277,8 @@ class Projector:
                 require(pair["SettlementID"] == quad["SettlementID"] == ga["SettlementID"]
                         and pair["CDTime"] == quad["CDTime"], key)
                 model = dict(kind="network", damage=identity(), interval=ga["TickInterval"],
-                             pair=pair["AOEDamageRatio"], quad=quad["AOEDamageRatio"], cooldown=pair["CDTime"])
+                             pair=pair["AOEDamageRatio"], quad=quad["AOEDamageRatio"], cooldown=pair["CDTime"],
+                             duration=ga["AttackDuration"])
             else:
                 source["curve"] = events["curves"][str(n)]["asset"]
                 beams = ga["MaxLaserNum"]
@@ -294,7 +310,7 @@ class Projector:
             model = dict(kind="copy", multiplier=ratios, reload=uniform(ga["CoolDownLevel"]) + ga["ExtraReloadCDTime"])
         elif n == 24:
             model = dict(kind="mine", damage=projectile(), interval=ga["AttackDuration"],
-                         slots=len(ga["ProjSpawnInfos"]), refill=ga["ChargeTime"])
+                         cooldown=ga["CD"], slots=len(ga["ProjSpawnInfos"]), refill=ga["ChargeTime"])
         elif n == 25:
             require(ga["bTickCheckTarget"], key)
             model = shot(identity(), ga["CD"], spacing=ga["TickInterval"], delay=ga["TickDelay"],
@@ -305,6 +321,11 @@ class Projector:
             raise ValueError(f"Unmodelled ordinary tower {tower}")
 
         require(passive <= used, f"Review new passive skills: {passive - used}")
+        if "AreaHalfSize" in zone:
+            require(zone.get("AreaShape", "").endswith("::Box") or (n == 8 and "AreaShape" not in zone), key)
+            source["skillHalfSize"] = [zone["AreaHalfSize"][axis] for axis in "XYZ"]
+        if "TriggerInterval" in zone:
+            source["triggerInterval"] = zone["TriggerInterval"]
         components = {o["Name"].removesuffix("_GEN_VARIABLE"): o.get("Properties", {}) for o in objects(actor)}
         # The sphere component and the per-level range are distinct inputs. The
         # sentry gun actually has different values, so do not pick a winner.

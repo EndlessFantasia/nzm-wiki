@@ -42,8 +42,13 @@ test("四级数据、图标、正文和模式互不依赖游戏导出", async ()
       const levels = TRAP_LEVELS.map(level => simulateTrap(trap, level, plan)!);
       for (const row of levels) {
         assert.deepEqual(row.fields.map(f => f[0]), levels[0].fields.map(f => f[0]));
+        assert.equal(new Set(row.fields.map(f => f[0])).size, row.fields.length, trap.title);
         assert.doesNotMatch(JSON.stringify(row), /Infinity|NaN|undefined/);
         assert(row.dps === null || Number.isFinite(row.dps) && row.dps > 0);
+        if (row.dps !== null) {
+          assert.ok(row.period && row.period > 0 && row.damage !== null, trap.title);
+          assert.equal(row.dps, row.damage / row.period, trap.title);
+        }
         assert.equal(row.cost.total - row.cost.current >= 0, true);
       }
     }
@@ -116,6 +121,7 @@ test("各级技能按单次结算、命中数和耗时复算，异常输入恢�
   assert.equal((await result("歼灭者", 4, { timing: "end" })).period, 4.1);
   assert.equal((await result("地刺", 4, { timing: "start" })).period, 3);
   assert.equal((await result("地刺", 4, { timing: "notify" })).period, 3 + 0.28791264);
+  assert.equal((await result("地刺", 4, { timing: "notify", interval: 4.2 })).period, 4.2);
   assert.equal((await result("战防炮", 4, { hits: 0 })).dps, 220);
   assert.match((await result("战防炮")).warning!, /401.*402/);
   assert.equal((await result("战防炮", 3)).warning, null);
@@ -130,6 +136,7 @@ test("照射、启动、联动和往返扫描各自按对应窗口计时", async
   assert.deepEqual(net.extra.map(s => s[1]), ["144", "587.08"]);
   assert.equal((await result("天网", 4, { group: 2 })).extra[1][1], "279.14");
   assert.equal((await result("天网", 4, { group: 4, multiplier: 2 })).extra[0][1], "144");
+  assert.equal((await result("天网", 4, {}, {})).extra.at(-1)?.[1], "2.6 秒");
   assert.equal((await result("天启")).dps, 138);
   assert.equal((await result("天启", 4, { multiplier: 2 })).dps, 276);
   const ray = await result("死亡光线", 4, { includeStartup: true });
@@ -149,6 +156,20 @@ test("照射、启动、联动和往返扫描各自按对应窗口计时", async
   assert.equal(total.damage, go.damage! + back.damage!);
   assert.equal(total.period, go.period! + back.period!);
   assert.equal((await result("高能激光", 4, { beams: 1, hits: 6, interval: 10 })).dps, 240);
+});
+
+test("动作通知、作用范围与眩晕取自实际技能分支", async () => {
+  const decoy = (await getTrapBySlug("诱捕"))!.profile!.source;
+  assert.equal(decoy.areaId, 1771203102);
+  assert.equal(decoy.blastRadius, 512);
+  const spike = (await getTrapBySlug("毒刺"))!.profile!.source;
+  assert.deepEqual(spike.skillHalfSize, [128, 128, 128]);
+  assert.deepEqual(spike.buffs, ["TrapStinger", "TrapStinger_Talent"]);
+  const water = await result("净水大炮", 4, { timing: "notify" });
+  assert.equal(water.period, 2.5 + 0.32643095);
+  for (const name of ["小型弹板", "巨型弹板"]) {
+    assert.equal((await result(name)).fields.find(([label]) => label === "触发眩晕时")?.[1], "0.5 秒");
+  }
 });
 
 test("持续效果只计一个刷新周期，未知直伤段数默认一次", async () => {

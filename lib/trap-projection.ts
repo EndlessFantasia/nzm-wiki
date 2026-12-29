@@ -21,6 +21,7 @@ const model = z.discriminatedUnion("kind", [
     animation: positive.optional(), notify: nonnegative.optional(),
     slow: slow.optional(), slowDuration: positive.optional(), speedModifier: z.number().optional(),
     knockback: values.optional(), heavy: values.optional(),
+    stun: positive.optional(), knockDelay: positive.optional(),
   }),
   z.strictObject({ kind: z.literal("repair"), rate: values }),
   z.strictObject({ kind: z.literal("slow"), slow, slowDuration: positive, check: positive }),
@@ -30,7 +31,9 @@ const model = z.discriminatedUnion("kind", [
     tick: positive, delay: nonnegative, animCD: positive, ...animation,
   }),
   z.strictObject({ kind: z.literal("copy"), multiplier: values, reload: positive }),
-  z.strictObject({ kind: z.literal("mine"), damage: values, interval: positive, slots: count, refill: positive }),
+  z.strictObject({
+    kind: z.literal("mine"), damage: values, interval: positive, cooldown: positive, slots: count, refill: positive,
+  }),
   z.strictObject({ kind: z.literal("missiles"), damage: values, interval: positive, missile: values, count, charge: positive }),
   z.strictObject({
     kind: z.literal("poison"), damage: values, interval: positive, cooldown: positive, ...animation, ...dot,
@@ -47,7 +50,8 @@ const model = z.discriminatedUnion("kind", [
     cooldown: values, forward: positive, back: positive,
   }),
   z.strictObject({
-    kind: z.literal("network"), damage: values, interval: positive, pair: positive, quad: positive, cooldown: positive,
+    kind: z.literal("network"), damage: values, interval: positive, duration: positive,
+    pair: positive, quad: positive, cooldown: positive,
   }),
   z.strictObject({
     kind: z.literal("ray"), damage: values, interval: positive, beams: four(count), charge: positive,
@@ -64,6 +68,8 @@ const source = z.strictObject({
   montage: name.optional(), curve: name.optional(),
   radius: nonnegative.optional(), levelRange: positive.optional(), blastRadius: positive.optional(),
   boxName: name.optional(), box: z.tuple([positive, positive, positive]).optional(),
+  skillHalfSize: z.tuple([positive, positive, positive]).optional(),
+  areaId: count.optional(), triggerInterval: positive.optional(),
   offsets: z.array(z.number()).optional(),
   levelConflict: z.strictObject({ level: count.max(4), row: count, embedded: count }).optional(),
 });
@@ -92,7 +98,8 @@ export const trapProjection = z.strictObject({ slug: name, ...placement, ...trap
         }
       }
     }
-    if ("animation" in m && (m.notify == null || m.animation == null || m.notify >= m.animation || !evidence.montage)) {
+    if (("animation" in m || "notify" in m) &&
+        (m.notify == null || m.animation == null || m.notify >= m.animation || !evidence.montage)) {
       ctx.addIssue({ code: "custom", message: "攻击动画与通知不匹配" });
     }
     if (m.kind === "ray" && (!evidence.curve || m.curve.some(([x], i) => i > 0 && x <= m.curve[i - 1][0]))) {

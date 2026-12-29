@@ -71,7 +71,8 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
   // comes from a native callback, so no curve sample is assumed to be final.
   const multiplier = (model.kind === "ray" || model.kind === "network") && validMeasurement(input.multiplier)
     ? input.multiplier : 1;
-  const factor = (1 + attack + linkBonus) * multiplier;
+  const bonusFactor = 1 + attack + linkBonus;
+  const factor = bonusFactor * multiplier;
   const hit = (amount: number) => amount * factor;
   const scale = factor === 1 ? "" : ` × ${precise(factor)}`;
   let damage: number | null = null;
@@ -122,6 +123,8 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       if (model.slowDuration) fields.push(["效果持续", seconds(model.slowDuration)]);
       if (model.knockback) fields.push([model.heavy ? "轻 / 中型力度" : "轻型力度", at(model.knockback)]);
       if (model.heavy) fields.push(["重型力度", at(model.heavy)]);
+      if (model.stun) fields.push(["触发眩晕时", seconds(model.stun)]);
+      if (model.knockDelay) fields.push(["弹射延迟", seconds(model.knockDelay)]);
       if (model.charge) fields.push(["蓄力", seconds(model.charge)]);
       if (model.delay) fields.push(["首次检测", seconds(model.delay)]);
       if (model.spacing) fields.push(["段间隔", seconds(model.spacing)]);
@@ -221,7 +224,7 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       const time = elapsed(model.interval);
       const parallel = Math.max(model.refill / model.slots, time);
       const serial = Math.max(model.refill, time);
-      fields.push(["单枚伤害", formatStat(hit(base))], ["攻击窗口", seconds(model.interval)],
+      fields.push(["单枚伤害", formatStat(hit(base))], ["攻击窗口", seconds(model.interval)], ["技能冷却", seconds(model.cooldown)],
         ["补雷时间", seconds(model.refill)], ["雷位数", model.slots]);
       cycle(base, input.serial ? serial : input.sustained ? parallel : time, String(base));
       extra.push(["有雷时 / 秒", formatStat(hit(base) / time)], ["并行补雷 / 秒", formatStat(hit(base) / parallel)],
@@ -269,17 +272,20 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
     }
     case "network": {
       const base = at(model.damage);
-      fields.push(["单次射线", formatStat(hit(base))], ["小球爆炸", formatStat(hit(base * model.pair) / multiplier)],
-        ["大球爆炸", formatStat(hit(base * model.quad) / multiplier)], ["爆炸冷却", seconds(model.cooldown)]);
+      const explosion = (ratio: number) => base * bonusFactor * ratio;
+      fields.push(["单次射线", formatStat(hit(base))], ["攻击时长", seconds(activeTime!)],
+        ["小球爆炸", formatStat(explosion(model.pair))], ["大球爆炸", formatStat(explosion(model.quad))],
+        ["爆炸冷却", seconds(model.cooldown)]);
       cycle(base, elapsed(model.interval), String(base));
       unit = "单台射线伤害";
       rateLabel = "单台射线 DPS";
       const group = input.group;
       if (group === 2 || group === 4) {
-        const burst = hit(base * (group === 2 ? model.pair : model.quad)) / multiplier / model.cooldown;
+        const burst = explosion(group === 2 ? model.pair : model.quad) / model.cooldown;
         extra.push(["整组爆炸 / 秒", formatStat(burst)],
           [`${group} 台全中 / 秒`, formatStat(dps! * group + burst)]);
       }
+      if (duration > 0) extra.push(["攻击时长", seconds(activeTime!)]);
       break;
     }
     case "copy": {
@@ -321,7 +327,7 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
     }
   }
 
-  if (period !== null) {
+  if (period !== null && (model.kind !== "ray" || input.includeStartup)) {
     fields.push([model.kind === "copy" ? "整匣周期" : model.kind === "missiles" ? "导弹冷却" : "折算间隔", seconds(period)]);
   }
   if (dps !== null) fields.push([rateLabel, formatStat(dps)]);

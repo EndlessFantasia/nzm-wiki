@@ -30,6 +30,11 @@
       "length": 1.6,
       "notify": 0.77151334
     },
+    "28": {
+      "asset": "SM_TD_TrapWaterCannon01_H_Attack_Montage",
+      "length": 0.8333333,
+      "notify": 0.32643095
+    },
     "back": {
       "asset": "SM_GamePlay_TD_RailsLaser01_AO_BackMontage",
       "length": 3.3826666
@@ -101,6 +106,17 @@
     0,
     1
   ],
+  "decoyArea": 1771203102,
+  "stuns": {
+    "13": {
+      "buff": "Stun",
+      "duration": 0.5
+    },
+    "14": {
+      "buff": "Stun",
+      "duration": 0.5
+    }
+  },
   "scanSockets": [
     "Hand1",
     "Hand2",
@@ -187,6 +203,31 @@
       "function": "ExecuteUbergraph",
       "offsets": [
         336
+      ]
+    },
+    "12": {
+      "skill": "GA_DummyBoom",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        780,
+        827
+      ]
+    },
+    "13": {
+      "skill": "GA_SpringBoardSmall",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        843,
+        1892
+      ]
+    },
+    "14": {
+      "skill": "GA_SpringBoardBig",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        1812,
+        2546,
+        2869
       ]
     },
     "15": {
@@ -285,11 +326,33 @@
         316
       ]
     },
+    "28": {
+      "skill": "GA_WaterCannon_AutoShoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        602,
+        820,
+        1790
+      ]
+    },
     "29": {
       "skill": "GA_DeathRay",
       "function": "ExecuteUbergraph",
       "offsets": [
         444
+      ]
+    },
+    "recovery": {
+      "skill": "GA_PassiveRecoverHealth_Base",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        671,
+        3093,
+        3177,
+        4392,
+        4519,
+        4607,
+        4653
       ]
     }
   }

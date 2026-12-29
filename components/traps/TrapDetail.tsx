@@ -18,19 +18,22 @@ function TrapEvidence({ profile }: { profile: TrapProfile }) {
     ["角色", source.actor],
     ["角色属性", String(source.npc)],
     ["等级表", source.towerKey],
-    ["技能与弹体", source.skills.join(" · ")],
+    ["技能与弹体", source.skills],
     ...source.settlements.map(row => [
       row.td ? "塔防结算" : "通用结算",
       `${row.row} · 攻击力 × ${row.scale}${row.base ? ` + ${row.base}` : ""}`,
     ]),
-    ["效果", source.buffs.join(" · ")],
-    ["属性修正", source.modifiers.join(" · ")],
+    ["效果", source.buffs.length ? source.buffs : null],
+    ["属性修正", source.modifiers.length ? source.modifiers : null],
     ["攻击动作", source.montage],
     ["曲线", source.curve],
-    ["时间 → 曲线值", model.kind === "ray" ? model.curve.map(([t, v]) => `${t}s → ${v}`).join(" · ") : null],
+    ["时间 → 曲线值", model.kind === "ray" ? model.curve.map(([t, v]) => `${t} 秒 → ${v}`) : null],
+    ["触发检测间隔", source.triggerInterval ? seconds(source.triggerInterval) : null],
+    ["技能区域半尺寸", source.skillHalfSize?.join(" × ")],
     ["球形组件半径", source.radius ? String(source.radius) : null],
     ["等级配置范围", source.levelRange],
-    ["范围盒尺寸", source.box && `${source.boxName} · ${source.box.join(" × ")}`],
+    ["组件范围盒尺寸", source.box && `${source.boxName} · ${source.box.join(" × ")}`],
+    ["范围效果编号", source.areaId],
     ["爆炸半径", source.blastRadius],
     ["落点偏移", source.offsets?.join(" / ")],
   ];
@@ -40,10 +43,16 @@ function TrapEvidence({ profile }: { profile: TrapProfile }) {
         正式服解包依据
       </summary>
       <dl className="divide-y divide-line-subtle px-3 text-xs leading-5">
-        {rows.map(([label, value], index) => value != null && value !== "" && (
+        {rows.map(([label, value], index) => value != null && (
           <div key={index} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-2 py-2">
             <dt className="text-foreground-muted">{label}</dt>
-            <dd className="break-all tabular-nums text-foreground-secondary">{value}</dd>
+            <dd className="min-w-0 tabular-nums text-foreground-secondary [overflow-wrap:anywhere]">
+              {Array.isArray(value) ? (
+                <span className="flex flex-wrap gap-x-3 gap-y-1">
+                  {value.map((text, i) => <span key={i} className="max-w-full">{text}</span>)}
+                </span>
+              ) : value}
+            </dd>
           </div>
         ))}
       </dl>
