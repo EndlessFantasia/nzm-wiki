@@ -44,6 +44,11 @@ def audit(root):
         if not key.startswith("TD_"):
             continue
         preset_path = asset_file(root, row["TrapSpawnPresetData"]["AssetPathName"])
+        if not preset_path.is_file():
+            # Keep incomplete candidates visible without losing the other identities.
+            result.append({"paramKey": key, "name": row["FriendlyName"]["SourceString"],
+                           "missingPreset": preset_path.relative_to(root).as_posix()})
+            continue
         preset = read(preset_path)[0]["Properties"]["AISpawnProperty"]
         character_path = asset_file(root, preset["AICharacterClass"]["ObjectPath"])
         character = default_properties(character_path)
