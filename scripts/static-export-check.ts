@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import matter from "gray-matter";
 import { getPageExtensions, isS4SeasonTalentDraft } from "./static-build-config";
 
 // On Windows Next may leave route separators inside a segment filename.
@@ -42,6 +43,15 @@ export function assertStaticExport(root = process.cwd()): number {
   const requiredPages = catalog.withdrawn === true ? [] : catalog.cards.map(card => `/overlimit/${card.id}`);
   if (fs.existsSync(path.join(root, "data/collections"))) {
     requiredPages.push("/characters", "/weapons/skins", "/traps/skins", "/drops");
+  }
+  if (fs.existsSync(path.join(root, "data/tower-defense/technology.json"))) {
+    requiredPages.push("/tower-defense", "/tower-defense/tech", "/tower-defense/compare", "/traps");
+    const directory = path.join(root, "data/traps");
+    for (const name of fs.readdirSync(directory)) {
+      if (name.endsWith(".mdx") && !matter.read(path.join(directory, name)).data.draft) {
+        requiredPages.push(`/traps/${name.slice(0, -4)}`);
+      }
+    }
   }
   if (fs.existsSync(path.join(root, "data/enemies"))) {
     requiredPages.push("/enemies", "/bosses", "/enemies/lc/monsters", "/enemies/td", "/enemies/lc/shooting-range");

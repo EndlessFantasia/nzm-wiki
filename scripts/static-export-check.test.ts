@@ -142,6 +142,18 @@ test("collection catalogs require exported HTML including both skin sections", t
   assert.equal(assertStaticExport(root), 4);
 });
 
+test("塔防工具、陷阱列表与所有非草稿详情都需要导出 HTML", t => {
+  const { root, write } = fixture(t, { withdrawn: true, draft: true });
+  write("data/tower-defense/technology.json", {});
+  write("data/traps/天网.mdx", "天网");
+  fs.writeFileSync(path.join(root, "data/traps/草稿.mdx"), "---\ndraft: true\n---\n");
+  assert.throws(() => assertStaticExport(root), /missing 5 published pages.*tech.*compare.*天网/);
+  for (const route of ["tower-defense", "tower-defense/tech", "tower-defense/compare", "traps", "traps/天网"]) {
+    write(`out/${route}.html`, route);
+  }
+  assert.equal(assertStaticExport(root), 5);
+});
+
 test("敌人图鉴入口和搜索索引收录的每份档案都需要导出 HTML", t => {
   const { root, write } = fixture(t, { withdrawn: true, draft: true });
   write("data/enemies/lc/boss/order.json", {});
