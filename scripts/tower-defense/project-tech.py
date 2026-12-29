@@ -111,7 +111,7 @@ def project():
         require(ids or 'flat' in result, mge)
         effects[mge] = result
 
-    # Prices are owned by the individual MDX. The three upgrade fees are common to
+    # Prices come from the trap parameter rows. The three upgrade fees are common to
     # every normal tower in this season, independent of the construction cost.
     upgrades = set()
     for name, trap in params.items():

@@ -8,6 +8,9 @@ import argparse
 import json
 from pathlib import Path
 
+REPO = Path(__file__).resolve().parents[1]
+LIVE = REPO / "refs/Exports/NZM/Content"
+
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
@@ -44,14 +47,22 @@ def audit(root):
         if not key.startswith("TD_"):
             continue
         preset_path = asset_file(root, row["TrapSpawnPresetData"]["AssetPathName"])
-        if not preset_path.is_file():
+        capture = None
+        if preset_path.is_file():
+            preset = read(preset_path)[0]["Properties"]["AISpawnProperty"]
+            character_path = asset_file(root, preset["AICharacterClass"]["ObjectPath"])
+        elif (root.resolve() == LIVE.resolve() and key == "TD_DeathRay_360"
+              and preset_path == root / "AIBehavior/ZhanQiBehavior/EnemyPreset/Tower_DeathRay.json"):
+            capture = "data/tower-defense/trap-events.json"
+            character_path = asset_file(root, read(REPO / capture)["deathRayActor"])
+        else:
             # Keep incomplete candidates visible without losing the other identities.
             result.append({"paramKey": key, "name": row["FriendlyName"]["SourceString"],
                            "missingPreset": preset_path.relative_to(root).as_posix()})
             continue
-        preset = read(preset_path)[0]["Properties"]["AISpawnProperty"]
-        character_path = asset_file(root, preset["AICharacterClass"]["ObjectPath"])
         character = default_properties(character_path)
+        if capture and character["TrapParamKey"] != key:
+            raise ValueError(f"Preset capture mismatch: {key}")
         tower_key = character.get("TowerKey")
         abilities = []
         for path in sorted(character_path.parent.rglob("*.json")):
@@ -69,6 +80,7 @@ def audit(root):
             "coinCost": row["CoinCost"],
             "placeType": row["PlaceTypeRestrict"],
             "presetSource": str(preset_path.relative_to(root)),
+            "presetCapture": capture,
             "characterSource": str(character_path.relative_to(root)),
             "towerKey": tower_key,
             "npcAttributeId": character.get("NPCAttributeID"),
@@ -87,7 +99,7 @@ def audit(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1] / "refs/Exports/NZM/Content")
+    parser.add_argument("--root", type=Path, default=LIVE)
     parser.add_argument("--output", type=Path, help="Optional local evidence JSON; otherwise stdout")
     args = parser.parse_args()
     records = audit(args.root)

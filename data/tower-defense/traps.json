@@ -1,0 +1,1835 @@
+{
+  "1": {
+    "slug": "减速",
+    "position": "地面",
+    "price": 400,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "model": {
+      "kind": "slow",
+      "check": 0.25,
+      "slow": [
+        0.3,
+        0.4,
+        0.5,
+        0.55
+      ],
+      "slowDuration": 3.0
+    },
+    "source": {
+      "param": "TD_Decelerate_10",
+      "preset": "Tower_TrapSlowDown",
+      "actor": "BP_AIChar_17701031_TrapSlowDown",
+      "towerKey": "TD_Decelerate",
+      "npc": 17701031,
+      "skills": [
+        "GA_TrapSlowDown"
+      ],
+      "settlements": [],
+      "modifiers": [
+        "170000001_1_0",
+        "170000002_2_0",
+        "170000003_3_0",
+        "170000004_4_0"
+      ],
+      "buffs": [
+        "TrapSlowDown",
+        "TrapSlowDown_2",
+        "TrapSlowDown_3",
+        "TrapSlowDown_4"
+      ],
+      "radius": 200.0
+    }
+  },
+  "2": {
+    "slug": "地刺",
+    "position": "地面",
+    "price": 600,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      450,
+      550,
+      650,
+      800
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        450.0,
+        550.0,
+        650.0,
+        800.0
+      ],
+      "interval": 4.0,
+      "cooldown": 3.0,
+      "animation": 1.0,
+      "notify": 0.28791264
+    },
+    "source": {
+      "param": "TD_Spikestrap_20",
+      "preset": "Tower_TrapSpike",
+      "actor": "BP_AIChar_17703031_TrapSpike",
+      "towerKey": "TD_Spikestrap",
+      "npc": 17703031,
+      "skills": [
+        "GA_TrapSpike"
+      ],
+      "settlements": [
+        {
+          "row": "1770303101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "montage": "SM_GamePlay_TD_TrapSting01_Attack001_Montage",
+      "radius": 180.0
+    }
+  },
+  "3": {
+    "slug": "火墙",
+    "position": "墙壁",
+    "price": 800,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      200,
+      240,
+      290,
+      350
+    ],
+    "model": {
+      "kind": "burn",
+      "damage": [
+        200.0,
+        240.0,
+        290.0,
+        350.0
+      ],
+      "duration": 2.0,
+      "cooldown": 8.0,
+      "tick": [
+        80.0,
+        96.0,
+        116.0,
+        140.0
+      ],
+      "dotDuration": 2.0,
+      "tickPeriod": 1.0,
+      "spacing": 0.4
+    },
+    "source": {
+      "param": "TD_Flamethrower_60",
+      "preset": "Tower_FlameTurret",
+      "actor": "BP_AIChar_17710031_FlameTurret",
+      "towerKey": "TD_Flamethrower",
+      "npc": 17710031,
+      "skills": [
+        "GA_FlameTurret"
+      ],
+      "settlements": [
+        {
+          "row": "1771003102_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        },
+        {
+          "row": "1771003101_1",
+          "scale": 0.4,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [
+        "TrapFire"
+      ],
+      "radius": 0.0,
+      "boxName": "FireAttackRange",
+      "box": [
+        256.0,
+        256.0,
+        1200.0
+      ]
+    }
+  },
+  "4": {
+    "slug": "聚能炮",
+    "position": "天花板",
+    "price": 1500,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      700,
+      800,
+      925,
+      1050
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        700.0,
+        800.0,
+        925.0,
+        1050.0
+      ],
+      "interval": 5.5,
+      "cooldown": 4.0,
+      "charge": 1.5
+    },
+    "source": {
+      "param": "TD_Plasm_100",
+      "preset": "Tower_Plasma",
+      "actor": "BP_AIChar_17715031_Plasma",
+      "towerKey": "TD_Plasm",
+      "npc": 17715031,
+      "skills": [
+        "GA_PlasmaShoot",
+        "BP_Proj_Plasma"
+      ],
+      "settlements": [
+        {
+          "row": "1770503101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 200.0,
+      "radius": 1536.0
+    }
+  },
+  "5": {
+    "slug": "修理站",
+    "position": "地面",
+    "price": 800,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      90,
+      110,
+      130,
+      150
+    ],
+    "power": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "model": {
+      "kind": "repair",
+      "rate": [
+        10.0,
+        12.0,
+        15.0,
+        20.0
+      ]
+    },
+    "source": {
+      "param": "TD_RepairStation_80",
+      "preset": "Tower_TrapRepair",
+      "actor": "BP_AIChar_17712031_TrapRepair",
+      "towerKey": "TD_RepairStation",
+      "npc": 17712031,
+      "skills": [
+        "GA_TrapRepair"
+      ],
+      "settlements": [],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 180.0,
+      "boxName": "RepairRange",
+      "box": [
+        760.0,
+        760.0,
+        400.0
+      ]
+    }
+  },
+  "6": {
+    "slug": "岗哨机枪",
+    "position": "地面",
+    "price": 1000,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "power": [
+      23,
+      28,
+      34,
+      42
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        23.0,
+        28.0,
+        34.0,
+        42.0
+      ],
+      "interval": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "hits": 1
+    },
+    "source": {
+      "param": "TD_TrapSentryGun_90",
+      "preset": "Tower_TrapSentryGun",
+      "actor": "BP_AIChar_17713031_TrapSentryGun",
+      "towerKey": "TD_TrapSentryGun",
+      "npc": 17713031,
+      "skills": [
+        "GA_TrapSentryGun_Shoot"
+      ],
+      "settlements": [
+        {
+          "row": "1771303101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 1536.0
+    }
+  },
+  "7": {
+    "slug": "防空导弹",
+    "position": "地面",
+    "price": 600,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "power": [
+      500,
+      500,
+      500,
+      600
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        500.0,
+        500.0,
+        500.0,
+        600.0
+      ],
+      "interval": [
+        5.0,
+        3.5,
+        2.5,
+        2.0
+      ],
+      "hits": 2
+    },
+    "source": {
+      "param": "TD_Antiairmissile_30",
+      "preset": "Tower_MissileTurret",
+      "actor": "BP_AIChar_17705031_MissileTurret",
+      "towerKey": "TD_Antiairmissile",
+      "npc": 17705031,
+      "skills": [
+        "GA_TowerMissile_Shoot",
+        "BP_Proj_MissileTurret"
+      ],
+      "settlements": [
+        {
+          "row": "1770503101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 200.0,
+      "radius": 2560.0
+    }
+  },
+  "8": {
+    "slug": "自修复磁暴塔",
+    "position": "地面",
+    "price": 2500,
+    "area": "2x2",
+    "limit": 0,
+    "hp": [
+      800,
+      1000,
+      1400,
+      1600
+    ],
+    "power": [
+      550,
+      550,
+      550,
+      550
+    ],
+    "model": {
+      "kind": "magnetic",
+      "damage": [
+        550.0,
+        550.0,
+        550.0,
+        550.0
+      ],
+      "interval": 7.0,
+      "heal": 0.03,
+      "tick": 0.5,
+      "delay": 1.0,
+      "animCD": 0.3,
+      "animation": 2.6666667,
+      "notify": 2.0899978
+    },
+    "source": {
+      "param": "TD_Trapselfhealing_40",
+      "preset": "Tower_MagneticStormTurret",
+      "actor": "BP_AIChar_17707031_MagneticStormTurret",
+      "towerKey": "TD_Trapselfhealing",
+      "npc": 17707031,
+      "skills": [
+        "GA_MagneticStormTower",
+        "GA_PassiveRecoverHealth_Base",
+        "GA_PassiveRecoverHealth"
+      ],
+      "settlements": [
+        {
+          "row": "1770703101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "montage": "SM_GamePlay_TD_TrapSelfHealing_Attack001_Montage",
+      "radius": 500.0,
+      "boxName": "AttackRangeBox",
+      "box": [
+        1000.0,
+        1000.0,
+        500.0
+      ]
+    }
+  },
+  "9": {
+    "slug": "破坏者",
+    "position": "地面",
+    "price": 2500,
+    "area": "2x2",
+    "limit": 0,
+    "hp": [
+      400,
+      400,
+      400,
+      400
+    ],
+    "power": [
+      500,
+      600,
+      700,
+      900
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        500.0,
+        600.0,
+        700.0,
+        900.0
+      ],
+      "interval": [
+        3.25,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "hits": 2,
+      "animation": 1.6,
+      "notify": 0.6121072
+    },
+    "source": {
+      "param": "TD_Moratr_50",
+      "preset": "Tower_DestroyerTurret",
+      "actor": "BP_AIChar_17708031_DestroyerTurret",
+      "towerKey": "TD_Moratr",
+      "npc": 17708031,
+      "skills": [
+        "GA_DestoryerTurrent_Shoot"
+      ],
+      "settlements": [
+        {
+          "row": "1770903101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 256.0,
+      "montage": "SM_GamePlay_TD_TrapMortar01_Attack001_Montage",
+      "radius": 1536.0
+    }
+  },
+  "10": {
+    "slug": "高能激光",
+    "position": "天花板",
+    "price": 2000,
+    "area": "2x2",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      400,
+      400,
+      400,
+      400
+    ],
+    "model": {
+      "kind": "scan",
+      "damage": [
+        400.0,
+        400.0,
+        400.0,
+        400.0
+      ],
+      "beams": 3,
+      "spacing": 0.3,
+      "charge": 3.0,
+      "cooldown": [
+        2.0,
+        1.5,
+        1.0,
+        0.5
+      ],
+      "forward": 3.284,
+      "back": 3.3826666
+    },
+    "source": {
+      "param": "TD_Highenergylasers_70",
+      "preset": "Tower_LaserTrap",
+      "actor": "BP_AIChar_17711031_LaserTrap",
+      "towerKey": "TD_Highenergylasers",
+      "npc": 17711031,
+      "skills": [
+        "GA_LaserTrap_Attack"
+      ],
+      "settlements": [
+        {
+          "row": "1771103101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        },
+        {
+          "row": "1771103102_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "montage": "SM_GamePlay_TD_RailsLaser01_AO_GoMontage / SM_GamePlay_TD_RailsLaser01_AO_BackMontage",
+      "radius": 1000.0,
+      "boxName": "LaserAttackRange",
+      "box": [
+        1024.0,
+        1024.0,
+        1200.0
+      ]
+    }
+  },
+  "11": {
+    "slug": "激光发射器",
+    "position": "墙壁",
+    "price": 800,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      165,
+      195,
+      240,
+      280
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        165.0,
+        195.0,
+        240.0,
+        280.0
+      ],
+      "interval": 4.0,
+      "duration": 2.0,
+      "spacing": 0.4,
+      "hits": 5
+    },
+    "source": {
+      "param": "TD_LaserStorm_110",
+      "preset": "Tower_LaserStorm",
+      "actor": "BP_AIChar_17716031_LaserStorm",
+      "towerKey": "TD_LaserStorm",
+      "npc": 17716031,
+      "skills": [
+        "GA_LaserStorm"
+      ],
+      "settlements": [
+        {
+          "row": "1771003102_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 0.0,
+      "boxName": "FireAttackRange",
+      "box": [
+        256.0,
+        256.0,
+        1200.0
+      ]
+    }
+  },
+  "12": {
+    "slug": "诱捕",
+    "position": "地面",
+    "price": 800,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      75,
+      75,
+      75,
+      75
+    ],
+    "power": [
+      800,
+      950,
+      1150,
+      1400
+    ],
+    "model": {
+      "kind": "decoy",
+      "damage": [
+        800.0,
+        950.0,
+        1150.0,
+        1400.0
+      ]
+    },
+    "source": {
+      "param": "TD_Dummy_120",
+      "preset": "Tower_Dummy",
+      "actor": "BP_AIChar_17717031_Dummy",
+      "towerKey": "TD_Dummy",
+      "npc": 17717031,
+      "skills": [
+        "GA_DummyBoom"
+      ],
+      "settlements": [
+        {
+          "row": "1771203101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 800.0
+    }
+  },
+  "13": {
+    "slug": "小型弹板",
+    "position": "地面",
+    "price": 400,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      200,
+      250,
+      300,
+      400
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        200.0,
+        250.0,
+        300.0,
+        400.0
+      ],
+      "interval": [
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "knockback": [
+        0.75,
+        0.85,
+        1.0,
+        1.0
+      ]
+    },
+    "source": {
+      "param": "TD_Springboard_130",
+      "preset": "Tower_SpringBoardSmall",
+      "actor": "BP_AIChar_17718031_SpringBoardSmall",
+      "towerKey": "TD_Springboard_130",
+      "npc": 17718031,
+      "skills": [
+        "GA_SpringBoardSmall"
+      ],
+      "settlements": [
+        {
+          "row": "1771003102_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 100.0
+    }
+  },
+  "14": {
+    "slug": "巨型弹板",
+    "position": "地面",
+    "price": 3000,
+    "area": "3x3",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      400,
+      450,
+      500,
+      600
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        400.0,
+        450.0,
+        500.0,
+        600.0
+      ],
+      "interval": [
+        9.0,
+        9.0,
+        9.0,
+        8.0
+      ],
+      "knockback": [
+        0.8,
+        0.9,
+        1.0,
+        1.0
+      ],
+      "heavy": [
+        0.2,
+        0.4,
+        0.8,
+        1.0
+      ]
+    },
+    "source": {
+      "param": "TD_Springboard_150",
+      "preset": "Tower_SpringBoardBig",
+      "actor": "BP_AIChar_17720031_SpringboardBig",
+      "towerKey": "TD_Springboard_150",
+      "npc": 17720031,
+      "skills": [
+        "GA_SpringBoardBig"
+      ],
+      "settlements": [
+        {
+          "row": "1771003102_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 275.29184
+    }
+  },
+  "15": {
+    "slug": "天启",
+    "position": "地面",
+    "price": 2500,
+    "area": "2x2",
+    "limit": 0,
+    "hp": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "power": [
+      38,
+      46,
+      54,
+      69
+    ],
+    "model": {
+      "kind": "ray",
+      "damage": [
+        38.0,
+        46.0,
+        54.0,
+        69.0
+      ],
+      "interval": 0.5,
+      "charge": 1.2,
+      "curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          5.0
+        ]
+      ],
+      "beams": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "source": {
+      "param": "TD_TrapLaserCannon_160",
+      "preset": "Tower_LaserCannon",
+      "actor": "BP_AIChar_17722031_LaserCannon",
+      "towerKey": "TD_LaserCannon",
+      "npc": 17722031,
+      "skills": [
+        "GA_LaserCannon"
+      ],
+      "settlements": [
+        {
+          "row": "1772203101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [
+        "191110106_1_0"
+      ],
+      "buffs": [],
+      "curve": "DamageCurve",
+      "radius": 1892.0
+    }
+  },
+  "16": {
+    "slug": "天网",
+    "position": "墙壁",
+    "price": 1100,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      40,
+      48,
+      60,
+      72
+    ],
+    "model": {
+      "kind": "network",
+      "damage": [
+        40.0,
+        48.0,
+        60.0,
+        72.0
+      ],
+      "interval": 0.65,
+      "pair": 8.0,
+      "quad": 20.0,
+      "cooldown": 10.0
+    },
+    "source": {
+      "param": "TD_TrapSkyNet_170",
+      "preset": "Tower_TrapSkyNet",
+      "actor": "BP_AIChar_17723031_TrapSkyNet",
+      "towerKey": "TD_SkyNet",
+      "npc": 17723031,
+      "skills": [
+        "GA_SkyNetAttack",
+        "GA_SkyNetAttackAOE_Pair",
+        "GA_SkyNetAttackAOE_Quad"
+      ],
+      "settlements": [
+        {
+          "row": "1772303101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [
+        "191110106_1_0"
+      ],
+      "buffs": [],
+      "radius": 0.0,
+      "boxName": "FireAttackRange",
+      "box": [
+        256.0,
+        256.0,
+        1200.0
+      ]
+    }
+  },
+  "17": {
+    "slug": "狂风",
+    "position": "墙壁",
+    "price": 600,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      80,
+      100,
+      120,
+      120
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        80.0,
+        100.0,
+        120.0,
+        120.0
+      ],
+      "interval": [
+        4.5,
+        4.5,
+        4.5,
+        3.5
+      ],
+      "hits": 3,
+      "spacing": 0.6,
+      "duration": 2.0,
+      "speedModifier": -0.5,
+      "slowDuration": 3.0
+    },
+    "source": {
+      "param": "TD_TrapStorm_180",
+      "preset": "Tower_TrapStorm",
+      "actor": "BP_AIChar_17721031_TrapStorm",
+      "towerKey": "TD_TrapStorm",
+      "npc": 17721031,
+      "skills": [
+        "GA_TrapStorm"
+      ],
+      "settlements": [
+        {
+          "row": "1772103101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [
+        "170000005_1_0"
+      ],
+      "buffs": [
+        "TrapStorm"
+      ],
+      "radius": 0.0,
+      "boxName": "FireAttackRange",
+      "box": [
+        256.0,
+        256.0,
+        2048.0
+      ]
+    }
+  },
+  "18": {
+    "slug": "电击",
+    "position": "地面",
+    "price": 400,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      8,
+      10,
+      13,
+      17
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        8.0,
+        10.0,
+        13.0,
+        17.0
+      ],
+      "interval": 0.25,
+      "slow": [
+        0.2,
+        0.25,
+        0.3,
+        0.35
+      ],
+      "slowDuration": 3.0
+    },
+    "source": {
+      "param": "TD_Electric_190",
+      "preset": "Tower_TrapElectric",
+      "actor": "BP_AIChar_17702031_TrapElectric",
+      "towerKey": "TD_Electric",
+      "npc": 17702031,
+      "skills": [
+        "GA_TrapElectric"
+      ],
+      "settlements": [
+        {
+          "row": "1770203101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [
+        "170000006_1_0",
+        "170000007_2_0",
+        "170000008_3_0",
+        "170000009_4_0"
+      ],
+      "buffs": [
+        "TrapSlowDownBranch",
+        "TrapSlowDownBranch_2",
+        "TrapSlowDownBranch_3",
+        "TrapSlowDownBranch_4"
+      ],
+      "radius": 200.0
+    }
+  },
+  "19": {
+    "slug": "毒刺",
+    "position": "地面",
+    "price": 600,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      325,
+      375,
+      450,
+      550
+    ],
+    "model": {
+      "kind": "poison",
+      "damage": [
+        325.0,
+        375.0,
+        450.0,
+        550.0
+      ],
+      "interval": 4.0,
+      "cooldown": 3.0,
+      "animation": 1.0,
+      "notify": 0.24604352,
+      "tick": [
+        130.0,
+        150.0,
+        180.0,
+        220.0
+      ],
+      "dotDuration": 5.0,
+      "tickPeriod": 1.0
+    },
+    "source": {
+      "param": "TD_Stingertrap_200",
+      "preset": "Tower_TrapStinger",
+      "actor": "BP_AIChar_17704031_TrapStinger",
+      "towerKey": "TD_Stingertrap",
+      "npc": 17704031,
+      "skills": [
+        "GA_TrapStinger",
+        "GA_TrapSpike"
+      ],
+      "settlements": [
+        {
+          "row": "1770303101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        },
+        {
+          "row": "1770403102_1",
+          "scale": 0.4,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [
+        "TrapStinger"
+      ],
+      "montage": "SM_GamePlay_TD_TrapSting02_Attack001_Montage",
+      "radius": 180.0
+    }
+  },
+  "20": {
+    "slug": "歼灭者",
+    "position": "地面",
+    "price": 3000,
+    "area": "2x2",
+    "limit": 0,
+    "hp": [
+      400,
+      400,
+      400,
+      400
+    ],
+    "power": [
+      400,
+      480,
+      600,
+      720
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        400.0,
+        480.0,
+        600.0,
+        720.0
+      ],
+      "interval": [
+        4.0,
+        2.5,
+        2.5,
+        2.5
+      ],
+      "hits": 3,
+      "animation": 1.6,
+      "notify": 0.77151334
+    },
+    "source": {
+      "param": "TD_MortarTurret_230",
+      "preset": "Tower_MortarTurret",
+      "actor": "BP_AIChar_17709031_MortarTurret",
+      "towerKey": "TD_MoratrTurret",
+      "npc": 17709031,
+      "skills": [
+        "GA_Mortar_Shoot"
+      ],
+      "settlements": [
+        {
+          "row": "1770903101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 256.0,
+      "offsets": [
+        -245.0,
+        0.0,
+        245.0
+      ],
+      "montage": "SM_GamePlay_TD_TrapMortar02_Attack001_Montage",
+      "radius": 2048.0
+    }
+  },
+  "21": {
+    "slug": "战防炮",
+    "position": "地面",
+    "price": 1000,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      50,
+      50,
+      50,
+      50
+    ],
+    "power": [
+      25,
+      30,
+      36,
+      44
+    ],
+    "model": {
+      "kind": "missiles",
+      "damage": [
+        25.0,
+        30.0,
+        36.0,
+        44.0
+      ],
+      "interval": 0.2,
+      "missile": [
+        250.0,
+        300.0,
+        360.0,
+        440.0
+      ],
+      "count": 2,
+      "charge": 10.0
+    },
+    "source": {
+      "param": "TD_TrapSentryGun91_220",
+      "preset": "Tower_TrapSentryGun91",
+      "actor": "BP_AIChar_17714031_TrapSentryGun91",
+      "towerKey": "TD_TrapSentryGun91",
+      "npc": 17714031,
+      "skills": [
+        "GA_TrapSentryGun91_Shoot",
+        "GA_TrapSentryGun_Shoot",
+        "GA_TrapSentryGun91_NormalShoot",
+        "BP_Proj_TrapSentryGun91"
+      ],
+      "settlements": [
+        {
+          "row": "1771403101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        },
+        {
+          "row": "1771403102_1",
+          "scale": 10.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "levelConflict": {
+        "level": 4,
+        "row": 401,
+        "embedded": 402
+      },
+      "blastRadius": 200.0,
+      "radius": 1536.0,
+      "levelRange": 2048.0
+    }
+  },
+  "22": {
+    "slug": "暴风之眼",
+    "position": "天花板",
+    "price": 1500,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      600,
+      750,
+      950,
+      1100
+    ],
+    "model": {
+      "kind": "chain",
+      "damage": [
+        600.0,
+        750.0,
+        950.0,
+        1100.0
+      ],
+      "interval": 5.5,
+      "cooldown": 4.0,
+      "charge": 1.5,
+      "factor": 0.5,
+      "jumps": 2,
+      "bonuses": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ]
+    },
+    "source": {
+      "param": "TD_TrapStormEye_260",
+      "preset": "Tower_TrapStormEye",
+      "actor": "BP_AIChar_17726031_TrapStormEye",
+      "towerKey": "TD_TrapStormEye",
+      "npc": 17726031,
+      "skills": [
+        "GA_StormEyeShoot",
+        "BP_Proj_StormEye",
+        "GA_StormEyeAddModifier"
+      ],
+      "settlements": [
+        {
+          "row": "1772603101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [
+        "191110108_1_0",
+        "191110109_1_0",
+        "191110110_1_0",
+        "191110112_1_0",
+        "191110107_1_0",
+        "191110107_2_1",
+        "191110107_3_2",
+        "191110107_4_3"
+      ],
+      "buffs": [],
+      "radius": 1536.0
+    }
+  },
+  "23": {
+    "slug": "智能枪塔",
+    "position": "地面",
+    "price": 3000,
+    "area": "2x2",
+    "limit": 1,
+    "hp": [
+      350,
+      350,
+      350,
+      350
+    ],
+    "power": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "model": {
+      "kind": "copy",
+      "multiplier": [
+        0.85,
+        1.0,
+        1.2,
+        1.5
+      ],
+      "reload": 5.0
+    },
+    "source": {
+      "param": "TD_TrapGunTower_240",
+      "preset": "Tower_TrapGunTower",
+      "actor": "BP_AIChar_17724031_TrapGunTower",
+      "towerKey": "TD_TrapGunTower",
+      "npc": 17724031,
+      "skills": [
+        "GA_TrapGunTower"
+      ],
+      "settlements": [],
+      "modifiers": [
+        "170000014_1_0",
+        "170000015_1_0",
+        "170000016_1_0",
+        "170000017_1_0"
+      ],
+      "buffs": [],
+      "radius": 2560.0
+    }
+  },
+  "24": {
+    "slug": "浮游雷",
+    "position": "地面",
+    "price": 600,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      460,
+      552,
+      662,
+      795
+    ],
+    "model": {
+      "kind": "mine",
+      "damage": [
+        460.0,
+        552.0,
+        662.0,
+        795.0
+      ],
+      "interval": 3.6,
+      "slots": 5,
+      "refill": 12.0
+    },
+    "source": {
+      "param": "TD_TrapMineDispenser_270",
+      "preset": "Tower_TrapMineDispenser",
+      "actor": "BP_AIChar_17727031_TrapMineDispenser",
+      "towerKey": "TD_TrapMineDispenser",
+      "npc": 17727031,
+      "skills": [
+        "GA_TrapMineDispenser",
+        "BP_Proj_MineDispenser"
+      ],
+      "settlements": [
+        {
+          "row": "1770503101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 200.0,
+      "radius": 200.0
+    }
+  },
+  "25": {
+    "slug": "激光箭",
+    "position": "地面",
+    "price": 600,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      400,
+      500,
+      600,
+      750
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        400.0,
+        500.0,
+        600.0,
+        750.0
+      ],
+      "interval": 4.0,
+      "spacing": 0.4,
+      "delay": 0.4,
+      "duration": 2.0,
+      "hits": 4
+    },
+    "source": {
+      "param": "TD_TrapLaserArrow_290",
+      "preset": "Tower_TrapLaserArrow",
+      "actor": "BP_AIChar_17727031_TrapLaserArrow",
+      "towerKey": "TD_TrapLaserArrow",
+      "npc": 17729031,
+      "skills": [
+        "GA_TrapLaserArrow"
+      ],
+      "settlements": [
+        {
+          "row": "1771003102_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "radius": 200.0,
+      "boxName": "LaserAttackRange",
+      "box": [
+        256.0,
+        256.0,
+        1024.0
+      ]
+    }
+  },
+  "26": {
+    "slug": "火焰炮台",
+    "position": "地面",
+    "price": 1000,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      225,
+      225,
+      225,
+      225
+    ],
+    "power": [
+      100,
+      120,
+      145,
+      175
+    ],
+    "model": {
+      "kind": "burn",
+      "damage": [
+        100.0,
+        120.0,
+        145.0,
+        175.0
+      ],
+      "duration": 4.0,
+      "cooldown": 7.5,
+      "tick": [
+        40.0,
+        48.0,
+        58.0,
+        70.0
+      ],
+      "dotDuration": 4.0,
+      "tickPeriod": 1.0
+    },
+    "source": {
+      "param": "TD_TrapFlameTower_320",
+      "preset": "Tower_TrapFlameTower",
+      "actor": "BP_AIChar_17732031_TrapFlameTower",
+      "towerKey": "TD_TrapFlameTower",
+      "npc": 17732031,
+      "skills": [
+        "GA_TrapFlameTower"
+      ],
+      "settlements": [
+        {
+          "row": "1773203101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        },
+        {
+          "row": "1773203102_1",
+          "scale": 0.4,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [
+        "TrapFlameTower_dot"
+      ],
+      "radius": 1280.0,
+      "boxName": "FireAttackRange",
+      "box": [
+        853.3333,
+        256.0,
+        256.0
+      ]
+    }
+  },
+  "27": {
+    "slug": "泡泡陷阱",
+    "position": "地面",
+    "price": 500,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      450,
+      450,
+      450,
+      450
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        450.0,
+        450.0,
+        450.0,
+        450.0
+      ],
+      "interval": [
+        5.3,
+        4.4,
+        3.7,
+        3.0
+      ],
+      "duration": 0.2
+    },
+    "source": {
+      "param": "TD_TrapBubble_330",
+      "preset": "Tower_TrapBubble",
+      "actor": "BP_AIChar_17734031_TrapBubble",
+      "towerKey": "TD_TrapBubble",
+      "npc": 17734031,
+      "skills": [
+        "GA_TrapBubble",
+        "BP_Proj_Bubble"
+      ],
+      "settlements": [
+        {
+          "row": "1770503101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 256.0,
+      "radius": 130.0
+    }
+  },
+  "28": {
+    "slug": "净水大炮",
+    "position": "地面",
+    "price": 2000,
+    "area": "2x2",
+    "limit": 0,
+    "hp": [
+      400,
+      400,
+      400,
+      400
+    ],
+    "power": [
+      560,
+      800,
+      960,
+      1120
+    ],
+    "model": {
+      "kind": "shot",
+      "damage": [
+        560.0,
+        800.0,
+        960.0,
+        1120.0
+      ],
+      "interval": [
+        2.5,
+        2.5,
+        2.5,
+        2.5
+      ],
+      "hits": 1
+    },
+    "source": {
+      "param": "TD_WaterCannon_340",
+      "preset": "Tower_WaterCannon",
+      "actor": "BP_AIChar_17733031_WaterCannon",
+      "towerKey": "TD_WaterCannon",
+      "npc": 17733031,
+      "skills": [
+        "GA_WaterCannon_AutoShoot",
+        "BP_Proj_WaterCannon_AutoShootProj"
+      ],
+      "settlements": [
+        {
+          "row": "1773303101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [],
+      "buffs": [],
+      "blastRadius": 400.0,
+      "radius": 2048.0
+    }
+  },
+  "29": {
+    "slug": "死亡光线",
+    "position": "天花板",
+    "price": 1500,
+    "area": "1x1",
+    "limit": 0,
+    "hp": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "power": [
+      79,
+      98,
+      124,
+      144
+    ],
+    "model": {
+      "kind": "ray",
+      "damage": [
+        79.0,
+        98.0,
+        124.0,
+        144.0
+      ],
+      "interval": 0.5,
+      "charge": 3.0,
+      "curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          0.5
+        ],
+        [
+          0.6,
+          0.5
+        ],
+        [
+          0.9,
+          1.0
+        ],
+        [
+          1.1,
+          1.0
+        ],
+        [
+          1.4,
+          1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          1.9,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ],
+      "beams": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "duration": 7.1
+    },
+    "source": {
+      "param": "TD_DeathRay_360",
+      "preset": "Tower_DeathRay",
+      "actor": "BP_AIChar_17735031_DeathRay",
+      "towerKey": "TD_DeathRay",
+      "npc": 17737031,
+      "skills": [
+        "GA_DeathRay"
+      ],
+      "settlements": [
+        {
+          "row": "1773703101_1",
+          "scale": 1.0,
+          "base": 0.0,
+          "td": false
+        }
+      ],
+      "modifiers": [
+        "191110106_1_0"
+      ],
+      "buffs": [],
+      "curve": "DamageCurve_Deathray",
+      "radius": 1536.0
+    }
+  }
+}

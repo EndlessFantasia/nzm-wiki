@@ -1,0 +1,296 @@
+{
+  "deathRayActor": "AIBehavior/ZhanQiBehavior/17735031_DeathRay/BP_AIChar_17735031_DeathRay",
+  "animations": {
+    "2": {
+      "asset": "SM_GamePlay_TD_TrapSting01_Attack001_Montage",
+      "length": 1.0,
+      "notify": 0.28791264
+    },
+    "8": {
+      "asset": "SM_GamePlay_TD_TrapSelfHealing_Attack001_Montage",
+      "length": 2.6666667,
+      "notify": 2.0899978
+    },
+    "9": {
+      "asset": "SM_GamePlay_TD_TrapMortar01_Attack001_Montage",
+      "length": 1.6,
+      "notify": 0.6121072
+    },
+    "10": {
+      "asset": "SM_GamePlay_TD_RailsLaser01_AO_GoMontage",
+      "length": 3.284
+    },
+    "19": {
+      "asset": "SM_GamePlay_TD_TrapSting02_Attack001_Montage",
+      "length": 1.0,
+      "notify": 0.24604352
+    },
+    "20": {
+      "asset": "SM_GamePlay_TD_TrapMortar02_Attack001_Montage",
+      "length": 1.6,
+      "notify": 0.77151334
+    },
+    "back": {
+      "asset": "SM_GamePlay_TD_RailsLaser01_AO_BackMontage",
+      "length": 3.3826666
+    }
+  },
+  "curves": {
+    "15": {
+      "asset": "DamageCurve",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          5.0,
+          5.0
+        ]
+      ]
+    },
+    "29": {
+      "asset": "DamageCurve_Deathray",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          0.5
+        ],
+        [
+          0.6,
+          0.5
+        ],
+        [
+          0.9,
+          1.0
+        ],
+        [
+          1.1,
+          1.0
+        ],
+        [
+          1.4,
+          1.5
+        ],
+        [
+          1.6,
+          1.5
+        ],
+        [
+          1.9,
+          2.0
+        ],
+        [
+          2.0,
+          2.0
+        ]
+      ]
+    }
+  },
+  "fireDuration": 2.0,
+  "turretBuff": "TrapFlameTower_dot",
+  "turretDuration": 4.0,
+  "area": 1770803101,
+  "destroyerHits": 2,
+  "mortarOffsets": [
+    -1,
+    0,
+    1
+  ],
+  "scanSockets": [
+    "Hand1",
+    "Hand2",
+    "Hand3"
+  ],
+  "stormDelays": [
+    0.6,
+    0.6,
+    0.6
+  ],
+  "rayModifiers": {
+    "15": 191110106,
+    "16": 191110106,
+    "29": 191110106
+  },
+  "callbacks": {
+    "2": {
+      "skill": "GA_TrapSpike",
+      "function": "GetGPEffects",
+      "offsets": [
+        102,
+        130
+      ]
+    },
+    "3": {
+      "skill": "GA_FlameTurret",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        1129,
+        1177
+      ]
+    },
+    "4": {
+      "skill": "GA_PlasmaShoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        1042,
+        1515
+      ]
+    },
+    "6": {
+      "skill": "GA_TrapSentryGun_Shoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        597
+      ]
+    },
+    "8": {
+      "skill": "GA_MagneticStormTower",
+      "function": "GetGPEffects",
+      "offsets": [
+        102,
+        130
+      ]
+    },
+    "9": {
+      "skill": "GA_DestoryerTurrent_Shoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        446,
+        483,
+        947,
+        980
+      ]
+    },
+    "10": {
+      "skill": "GA_LaserTrap_Attack",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        10,
+        83,
+        1082,
+        1434,
+        1457,
+        1621,
+        1648,
+        1675,
+        1940,
+        2013
+      ]
+    },
+    "11": {
+      "skill": "GA_LaserStorm",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        336
+      ]
+    },
+    "15": {
+      "skill": "GA_LaserCannon",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        648
+      ]
+    },
+    "16": {
+      "skill": "GA_SkyNetAttack",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        391
+      ]
+    },
+    "17": {
+      "skill": "GA_TrapStorm",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        15,
+        29,
+        94,
+        191,
+        256,
+        452,
+        457,
+        522,
+        619,
+        994,
+        1008,
+        3882,
+        3896
+      ]
+    },
+    "19": {
+      "skill": "GA_TrapStinger",
+      "function": "GetBuffs",
+      "offsets": [
+        0
+      ]
+    },
+    "20": {
+      "skill": "GA_Mortar_Shoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        456,
+        479,
+        513,
+        523,
+        528,
+        1029,
+        1494,
+        1563
+      ]
+    },
+    "21": {
+      "skill": "GA_TrapSentryGun91_Shoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        297,
+        403,
+        1118,
+        1213
+      ]
+    },
+    "22": {
+      "skill": "GA_StormEyeShoot",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        1220,
+        1594
+      ]
+    },
+    "23": {
+      "skill": "GA_TrapGunTower",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        421,
+        450
+      ]
+    },
+    "25": {
+      "skill": "GA_TrapLaserArrow",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        101,
+        465
+      ]
+    },
+    "26": {
+      "skill": "GA_TrapFlameTower",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        268,
+        316
+      ]
+    },
+    "29": {
+      "skill": "GA_DeathRay",
+      "function": "ExecuteUbergraph",
+      "offsets": [
+        444
+      ]
+    }
+  }
+}
