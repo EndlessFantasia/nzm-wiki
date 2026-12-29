@@ -21,7 +21,7 @@
 | pak 更新概览、容器条目或前版对比 | [Toolkit 接入与 pak 分析入口](workflows/nzm-toolkit.md) | 已安装 Toolkit 的 `nzm-assets` | active |
 | Lua 脚本行为或函数版本差异 | [Toolkit 接入与 Lua 分析入口](workflows/nzm-toolkit.md) | 已安装 Toolkit 的 `nzm-assets` | active |
 | Kismet 字节码导出、读取或参考库维护 | [`workflows/kismet-evidence.md`](workflows/kismet-evidence.md)、[Toolkit 接入](workflows/nzm-toolkit.md) | 已安装 Toolkit 的 `nzm-uasset` | active |
-| 塔防陷阱详情、伤害及实测对照维护 | [`workflows/trap-content-audit.md`](workflows/trap-content-audit.md) | 无 | active |
+| 塔防陷阱、挑战科技树、DPS 对比与实测核验 | [`workflows/trap-content-audit.md`](workflows/trap-content-audit.md) | [属性与修正值](architecture/num-modifier-v2.md)、[字节码参考库](workflows/kismet-evidence.md) | active |
 | 生存战图鉴数据与页面（技能、升级、被动、特殊增益） | [`workflows/survival-codex.md`](workflows/survival-codex.md) | [`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |
 | 猎场 Buff 数据导入、图标或图鉴维护 | [`workflows/status-effect-import.md`](workflows/status-effect-import.md) | [`standards/weapon-numerical-v2.md`](standards/weapon-numerical-v2.md) | active |
 | 灯塔保卫战卡池、羁绊与图鉴维护 | [`architecture/lighthouse-catalog.md`](architecture/lighthouse-catalog.md)、[`standards/perk-data.md`](standards/perk-data.md) | [`workflows/kismet-evidence.md`](workflows/kismet-evidence.md) | active |
