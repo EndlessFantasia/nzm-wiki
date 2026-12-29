@@ -1,0 +1,4 @@
+{
+  "buildCommand": "pnpm build && pnpm exec tsx scripts/prepare-edgeone.ts",
+  "outputDirectory": "out"
+}
