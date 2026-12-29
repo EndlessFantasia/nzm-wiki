@@ -348,17 +348,7 @@ export interface Boss {
 
 export type TrapType = "地面" | "墙壁" | "天花板";
 
-export interface Trap {
-  slug: string;
-  title: string;
-  position?: TrapType;
-  attack?: number | string;
-  range?: number | string;
-  hp?: number | string;
-  price?: number | string;
-  area?: number | string;
-  description?: string;
-}
+export type { TrapData as Trap } from "@/lib/trap-schema";
 
 // ------------------------------------------------------------
 // 统一敌人类型

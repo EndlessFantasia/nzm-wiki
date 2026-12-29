@@ -1,19 +1,20 @@
-import { getMDXList, getMDXDetail } from "@/lib/mdx";
-import { getTrapBySlug } from "@/lib/traps";
+import { notFound } from "next/navigation";
+import { getAllTraps, getTrapArticle, getTrapBySlug } from "@/lib/traps";
 import { itemHref } from "@/lib/collection-catalog";
 import { getAssetPath } from "@/lib/path";
 import Link from "next/link";
 import { FadeInImage } from "@/components/FadeInImage";
 import { SkinList } from "@/components/SkinList";
 import trapSkins from "@/data/collections/trap-skins.json";
-import { TrapDetailCard } from "@/components/TrapCard";
+import { TrapDetail } from "@/components/traps/TrapDetail";
+import { trapTechTree } from "@/lib/trap-tech-data";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
-  const items = getMDXList("traps");
+  const items = await getAllTraps();
   return items.map((item) => ({
     slug: item.slug,
   }));
@@ -25,12 +26,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const { metadata } = getMDXDetail("traps", slug);
-  const title = metadata.title || slug;
+  const trap = await getTrapBySlug(slug);
+  if (!trap) notFound();
   return {
-    title,
-    description: `${title} — 逆战未来陷阱详情`,
-    alternates: { canonical: `/traps/${slug}` },
+    title: trap.title,
+    description: `${trap.title}的等级属性、造价与塔防机制。${trap.description}`,
+    alternates: { canonical: `/traps/${trap.slug}` },
   };
 }
 
@@ -41,25 +42,23 @@ export default async function TrapDetailPage({
 }) {
   const { slug } = await params;
 
-  const trap = await getTrapBySlug(slug);
-
-  if (!trap) {
-    return (
-      <div className="mx-auto max-w-3xl py-6 sm:p-10">
-        <p className="text-foreground-subtle">陷阱不存在</p>
-      </div>
-    );
-  }
-
-  const { content } = getMDXDetail("traps", slug);
+  const article = getTrapArticle(slug);
+  if (!article) notFound();
+  const { trap, content } = article;
   const skins = trapSkins.filter(skin => skin.trap === trap.slug);
 
   return (
-    <div className="mx-auto max-w-3xl py-6 sm:p-10">
-      <TrapDetailCard trap={trap} />
+    <div className="@container mx-auto max-w-6xl">
+      <TrapDetail key={trap.slug} trap={trap} tree={trapTechTree} />
+
+      {content.trim() && (
+        <article className="prose prose-invert mt-6 max-w-none border-t border-line pt-1">
+          <MDXRemote source={content} components={mdxComponents} options={mdxOptions} />
+        </article>
+      )}
 
       {skins.length > 0 && (
-        <section aria-labelledby="trap-skins" className="mt-6 space-y-3 text-sm">
+        <section aria-labelledby="trap-skins" className="mt-8 space-y-3 border-t border-line pt-6 text-sm">
           <div className="flex items-center gap-4">
             <h2 id="trap-skins" className="font-semibold text-foreground-secondary">涂装
               <span className="ml-2 text-xs font-normal text-foreground-muted">{skins.length} 款</span>
@@ -80,15 +79,6 @@ export default async function TrapDetailPage({
         </section>
       )}
 
-      {content.trim() && (
-        <article className="prose prose-lg prose-invert mt-8 max-w-none">
-          <MDXRemote
-            source={content}
-            components={mdxComponents}
-            options={mdxOptions}
-          />
-        </article>
-      )}
     </div>
   );
 }

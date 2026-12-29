@@ -1,4 +1,4 @@
-import type { TrapData as Trap } from "./trap-schema";
+import type { Trap } from "@/types";
 
 export type TechEffect = "attack" | "conditional" | "health" | "repair" | "cost" | "upgrade"
   | "poison" | "duration" | "other";

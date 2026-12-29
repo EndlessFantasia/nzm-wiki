@@ -2,37 +2,27 @@
 title: 泡泡陷阱
 range: 0.5
 position: 地面
-attack: ''
-hp: 1000
 price: 400
 area: 1x1
 description: 周期性生成泡泡的地面陷阱，泡泡破裂时造成范围伤害并清理附近污染。升级缩短攻击间隔。
+profile:
+  tower: 27
+  role: 输出
+  basis: 条件触发
+  source: P17:S24
+  note: 按持续触发且每次都命中同一目标计算。
+  hp: 1000
+  hpSource: 配置
+  model:
+    kind: shot
+    damage: 450
+    interval: [7, 6, 5, 4]
 ---
 
-<Callout color="yellow">本页面数值并非解包得来，仅供参考</Callout>
+## 泡泡破裂与清污
 
-## 等级数据
+触发范围的球形半径为 **130 游戏单位**，约 0.5 格。泡泡破裂时的伤害半径为 **256 游戏单位**，比触发区更大。
 
-DPS 按单次伤害除以攻击间隔计算。
-
-<LevelTable headers={["等级", "单次伤害", "间隔（秒）", "DPS（推算）"]} data={[
-  [1, 450, 7, 64.29],
-  [2, 450, 6, 75],
-  [3, 450, 5, 90],
-  [4, 450, 4, 112.5],
-]} />
-
-四个等级伤害均为 **450**，建造价格为 **400**。升级主要提高攻击频率。
-
-## 泡泡与污染
-
-- 触发范围的球形半径为 **130 游戏单位**，约 **0.5 格**。破裂伤害半径为 **256 游戏单位**，不要与触发范围混用。
-- 可清理周围约 **1 格**污染，单次清除量约为 **8**（污染值以100为基准）。
-- 不建议将泡泡陷阱放在污染区域正中，清污覆盖会受摆放影响，不表示固定清污半径会在中心位置减半。
-- 污染状态下可能出现 **30% 减伤**；其作用对象和持续时间未明确，不将它外推为全队常驻减伤。
-
-## 周期与计算口径
-
-四级按 `450 ÷ 4 = 112.5` 计算 DPS，适用于持续触发且每次命中同一目标的情况。清污效果还受摆放与污染状态影响，不能用单次清除量推算固定清场次数。
+可以清理周围约一格污染，单次参考清除量为 **8**（污染值按 100 计）。尽量避开污染区正中，摆放位置会影响清污覆盖。污染状态下记录到的 30% 减伤缺少作用对象和持续时间依据，不计为常驻效果。
 
 {/* 来源：TD_TrapBubble_330 → Tower_TrapBubble → BP_AIChar_17734031_TrapBubble TowerKey=TD_TrapBubble → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_TrapBubble ChargeTimes5.3/4.4/3.7/3 AttackDuration.2；BP_Proj_Bubble NamedThrowableSettlementConfig1770503101 → numerical_config_monsterskill 1770503101_1 HpCalScale1 HpCalBase0；ApplyEffectsRadiallyExtraCheck ValidRadius256；ApplyRadiallyClearPollution LevelClearAmounts40。 */}

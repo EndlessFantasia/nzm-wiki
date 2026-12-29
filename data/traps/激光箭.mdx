@@ -2,38 +2,28 @@
 title: 激光箭
 range: 4
 position: 地面
-attack: ''
-hp: ''
 price: 600
 area: 1x1
 description: 部署在地面的激光陷阱，周期性攻击上方区域，可命中地面敌人及低空飞行目标。
+profile:
+  tower: 25
+  role: 输出
+  basis: 条件触发
+  source: AE9:AF16、U35:U38
+  note: 每次触发计一次伤害，目标检测次数不重复计伤。
+  hp: 1000
+  hpSource: 配置
+  model:
+    kind: shot
+    damage: [400, 500, 600, 750]
+    interval: 3.8
 ---
 
-<Callout color="yellow">本页面数值并非解包得来，仅供参考</Callout>
+## 对地与低空
 
-## 等级数据
+伤害区在陷阱上方，能够击中经过的**低空飞行怪**。让怪物路线穿过伤害区，触发间隔内路过的敌人可能不会受击。
 
-<LevelTable
-  headers={["等级", "单次伤害", "攻击间隔（秒）", "DPS（推算）"]}
-  data={[
-    [1, 400, 3.8, 105.26],
-    [2, 500, 3.8, 131.58],
-    [3, 600, 3.8, 157.89],
-    [4, 750, 3.8, 197.37],
-  ]}
-/>
-
-## 攻击机制
-
-- 伤害区域位于陷阱上方，可攻击低空飞行怪。
-- 一次攻击计一份伤害；目标检测次数不额外乘入总伤。
-
-## 计算口径
-
-按 `DPS = 单次伤害 ÷ 3.8秒` 计算。四级为 `750 ÷ 3.8 ≈ 197.37 DPS`，以每次攻击均命中目标为条件。
-
-四级叠加全体攻击8%、地面攻击9%和激光剑专属10%后，按相加计算为 `750 × 1.27 ÷ 3.8 ≈ 250.66 DPS`。实际输出随自身增益和命中情况变化。
-
+「地刺锐化」的适用名单包含激光箭。「制空灼痕」只在伤害命中飞行目标时附加减速。
 
 {/* 正式服证据：TowerDefenseTowerLevelConfig TD_TrapLaserArrow_101/201/301/401；角色目录17727031_TrapLaserArrow但NPCAttributeID=17729031，不能据目录套浮游雷数据。GA_TrapLaserArrow SettlementID=1771003102，CD=4，AttackDuration=2，TickInterval=TickDelay=0.4，bTickCheckTarget=true，FilterTickTargetActor调用；numerical_config_monsterskill 1771003102_1 HpCalScale=1/HpCalBase=0。MontageNotifyTags只列通知名，AnimProxy数据未提供有效攻击Montage，不能据此证明伤害次数或1.2秒。 */}
 

@@ -1,49 +1,32 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
+import { cache } from "react";
+import { getMDXList } from "@/lib/mdx";
+import { trapSchema } from "@/lib/trap-schema";
 import type { Trap } from "@/types";
-const TRAPS_DIR = path.join(process.cwd(), "data/traps");
 
-/**
- * 从 MDX frontmatter 获取所有陷阱数据
- */
-export async function getAllTraps(): Promise<Trap[]> {
-  if (!fs.existsSync(TRAPS_DIR)) {
-    console.warn(`Traps directory not found: ${TRAPS_DIR}`);
-    return [];
-  }
-
-  const files = fs.readdirSync(TRAPS_DIR).filter((f) => f.endsWith(".mdx"));
-
-  return files.map((file) => {
-    const filePath = path.join(TRAPS_DIR, file);
-    const content = fs.readFileSync(filePath, "utf-8");
-    const { data } = matter(content);
-    const slug = file.replace(/\.mdx$/, "");
-
-    return {
-      slug,
-      ...data,
-    } as Trap;
-  });
+function parseTrap(item: { slug: string; [key: string]: unknown }): Trap {
+  const parsed = trapSchema.safeParse(item);
+  if (!parsed.success) throw new Error(`data/traps/${item.slug}.mdx: ${parsed.error.message}`);
+  return parsed.data;
 }
 
-/**
- * 根据 slug 获取单个陷阱数据
- */
+export async function getAllTraps(): Promise<Trap[]> {
+  return getMDXList("traps").map(parseTrap);
+}
+
+// Metadata and the article share the same single-file read within a render.
+export const getTrapArticle = cache((slug: string) => {
+  const name = decodeURIComponent(slug);
+  if (!name || /[\\/:]/.test(name)) return null;
+  const file = path.join(process.cwd(), "data/traps", name + ".mdx");
+  if (!fs.existsSync(file)) return null;
+  const { content, data } = matter.read(file);
+  if (data.draft && process.env.NODE_ENV !== "development") return null;
+  return { trap: parseTrap({ ...data, slug: name }), content };
+});
+
 export async function getTrapBySlug(slug: string): Promise<Trap | null> {
-  const decodedSlug = decodeURIComponent(slug);
-  const filePath = path.join(TRAPS_DIR, `${decodedSlug}.mdx`);
-
-  if (!fs.existsSync(filePath)) {
-    return null;
-  }
-
-  const content = fs.readFileSync(filePath, "utf-8");
-  const { data } = matter(content);
-
-  return {
-    slug: decodedSlug,
-    ...data,
-  } as Trap;
+  return getTrapArticle(slug)?.trap ?? null;
 }

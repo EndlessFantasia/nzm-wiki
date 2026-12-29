@@ -2,32 +2,28 @@
 title: 防空导弹
 range: 10
 position: 地面
-attack: ''
-hp: 100
 price: 600
 area: 1x1
 description: 部署在地面的防空导弹，专门针对飞行敌人设计，可以锁定敌人发射追踪飞弹，是空中突袭怪的克星，但无法攻击地面目标。
+profile:
+  tower: 7
+  role: 对空
+  basis: 整轮折算
+  source: H1:J8、P30:P32
+  note: 仅攻击空中目标。按冷却作为整轮间隔，两枚导弹均命中。
+  hp: 100
+  model:
+    kind: shot
+    damage: [500, 500, 500, 600]
+    interval: [5, 3.5, 2.5, 2]
+    hits: 2
 ---
-<Callout color="yellow">本页面数值并非解包得来，仅供参考</Callout>
 
-## 等级数据
+## 双发追踪
 
-<LevelTable headers={["等级", "单枚伤害", "两枚全中合计", "CD / 秒"]} data={[
-  [1, 500, 1000, 5],
-  [2, 500, 1000, 3.5],
-  [3, 500, 1000, 2.5],
-  [4, 600, 1200, 2],
-]} />
+同一轮两枚导弹相隔约 **1 秒**发射，弹体还需要飞到目标处。计算时不把发射间隔重复加在整轮冷却上。若目标在第二发到达前死亡，可把命中数调到 1。
 
-各等级耐久均为 **100**。前三级主要缩短冷却，四级同时提高单枚伤害。
-
-## 导弹攻击
-
-仅锁定空中目标，一轮发射 **2 枚**导弹。射程约 **10 格**、两枚间隔约 **1 秒**；这是发射间隔，不是弹体飞行时间。
-
-## 计算口径
-
-一轮两枚均命中同一目标时，合计为 **单枚伤害 × 2**。按CD作为整轮间隔推算，各级 DPS 为 **200 / 285.71 / 400 / 600**；两枚间的发射间隔不再重复加进这个公式。该值不计弹体落空或索敌等待。
+一级到三级主要缩短冷却，四级还会提高单枚伤害。对地面敌人不会开火。
 
 {/* refs: TowerDefenseTowerLevelConfig TD_Antiairmissile_101/201/301/401; GA_TowerMissile_Shoot ProjSpawnInfos=2, CoolDownLevel=[5,3.5,2.5,2], Duration=.8, ProjectileConfig.SpawnTime=.21, TargetAreaType=Air; BP_Proj_MissileTurret -> numerical_config_monsterskill 1770503101_1 HpCalScale=1/HpCalBase=0. */}
 

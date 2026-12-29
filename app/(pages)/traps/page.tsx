@@ -4,7 +4,7 @@ import TrapsClient from "./client";
 
 export const metadata: Metadata = {
   title: "陷阱图鉴",
-  description: "逆战未来塔防陷阱图鉴，收录各陷阱的属性与效果。",
+  description: "按位置、用途和价格查找塔防陷阱，查看等级属性、攻击周期与挑战科技效果。",
   alternates: { canonical: "/traps" },
 };
 

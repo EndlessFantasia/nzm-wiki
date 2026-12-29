@@ -1,35 +1,27 @@
 ---
 title: 净水大炮
-range: '8 格'
+range: 8
 position: 地面
-attack: ''
-hp: 400
 price: 2000
 area: 2x2
 description: 发射水弹造成范围伤害，并清理污染区域的大型地面陷阱。水弹存在飞行过程，移动较快的目标可能躲过攻击。
+profile:
+  tower: 28
+  role: 输出
+  basis: 持续命中
+  source: M17:O24、R19:S24
+  note: 仅估算自动射击，水弹飞行、转向和落空会降低实际输出。
+  hp: 400
+  model:
+    kind: shot
+    damage: [560, 800, 960, 1120]
+    interval: 2.5
 ---
 
-<Callout color="yellow">本页面数值并非解包得来，仅供参考</Callout>
+## 水弹与清污
 
-## 等级数据
+自动射击的索敌半径为 **2048 游戏单位**，约 8 格。水弹命中时在半径 **400 游戏单位**内造成范围伤害。弹道有飞行时间，移速过快的敌人可能躲开。
 
-以下数值不含科技、词缀及目标减伤。
-
-<LevelTable headers={["等级", "单发伤害", "间隔（秒）", "基础 DPS"]} data={[
-  [1, 560, 2.5, 224],
-  [2, 800, 2.5, 320],
-  [3, 960, 2.5, 384],
-  [4, 1120, 2.5, 448],
-]} />
-
-## 水弹攻击
-
-- 伤害结算为当前等级攻击力的 **1 倍**。自动射击间隔为 **2.5 秒**，DPS 按单发伤害除以 2.5 计算。
-- 索敌球形半径 **2048 游戏单位**，对应 **8 格**；伤害爆炸半径配置为 **400 游戏单位**。索敌射程、伤害范围和清污范围需分开看。
-- DPS 假定持续自动射击且全部命中，不包含转向、弹道飞行与目标移动造成的空档，也不代表手动操作的输出。
-
-## 清除污染
-
-水弹可清除约 **2 格**污染，单次清除量约 **13**（污染值以100为基准）。清除效果会受到白线位置影响，后续清除量和污染伤害并不固定；13 是参考值，不代表任何污染状态下都固定清除13。
+水弹能清理约 **2 格**污染。污染值以 100 为基准，单次参考清除量约为 **13**。清除效果受白线位置影响，后续清除量和污染伤害都不固定。
 
 {/* 来源：TD_WaterCannon_340 → Tower_WaterCannon → BP_AIChar_17733031_WaterCannon TowerKey=TD_WaterCannon → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_WaterCannon_AutoShoot CoolDownLevel2.5；BP_Proj_WaterCannon_AutoShootProj NamedThrowableSettlementConfig1773303101 → numerical_config_monsterskill 1773303101_1 HpCalScale1 HpCalBase0；ApplyEffectsRadially ValidRadius400；ApplyRadiallyClearPollution LevelClearAmounts=[50,50,50,50]。 */}

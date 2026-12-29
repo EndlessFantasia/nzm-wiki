@@ -1,36 +1,28 @@
 ---
 title: 小型弹板
-range: ''
 position: 地面
-attack: ''
-hp: 1000
 price: 400
 area: 1x1
-description: 敌人经过时触发的小型弹板，可将轻型敌人弹向指定方向；控制效果取决于敌人的重量类别。
+description: 敌人经过时触发的小型弹板，可将轻型敌人弹向指定方向，控制效果取决于敌人的重量类别。
+profile:
+  tower: 13
+  role: 控制
+  basis: 条件触发
+  source: AC9:AD16
+  note: 按冷却结束就有目标踩中计算，环境击杀不计入。
+  hp: 1000
+  hpSource: 配置
+  model:
+    kind: shot
+    damage: [200, 250, 300, 400]
+    interval: 6
+    knockback: [0.75, 0.85, 1, 1]
 ---
 
-<Callout color="yellow">本页面数值并非解包得来，仅供参考</Callout>
+## 轻型击飞
 
-## 等级数据
+小型弹板只能弹飞**轻型敌人**。升级会提高伤害和轻型目标的击飞力度，冷却保持不变。四级的中型目标伤害映射没有改变击飞重量上限。
 
-<LevelTable headers={["等级", "单次基础伤害", "冷却（秒）", "轻型击飞力度系数"]} data={[
-  [1, 200, 6, 0.75],
-  [2, 250, 6, 0.85],
-  [3, 300, 6, 1],
-  [4, 400, 6, 1],
-]} />
-
-伤害按等级攻击力乘 **1 倍结算系数**计算；力度系数影响击飞，不乘进伤害。
-
-## 触发与控制
-
-- 配置允许击飞的重量上限是 **轻型**。
-- 升级提升伤害和轻型敌人的击飞力度，**不缩短冷却**。四级虽然另有中型目标的伤害映射，击飞重量上限仍写作轻型，不能据此宣称四级可以弹飞中型敌人。
-- 配置还引用眩晕效果，无法弹飞时眩晕 **1 秒**；它不代表所有重量和所有控制免疫目标都能被眩晕。
-
-## 计算口径
-
-这是由敌人进入范围触发的控制陷阱。持续有可触发目标时，以伤害除以 6 秒得到 **33.33 / 41.67 / 50 / 66.67** 的基础伤害频率参考值；击飞后的落点、脱离路线及环境击杀不计入该值，也不应把它当作稳定对单 DPS。
+无法弹飞时有 **1 秒**眩晕分支，控制免疫目标不保证生效。力度系数只用于击飞，不能直接换算伤害或落地距离。
 
 {/* 来源：TowerDefenseTrapParamTable TD_Springboard_130 → Tower_SpringBoardSmall → BP_AIChar_17718031_SpringBoardSmall TowerKey=TD_Springboard_130 → TowerDefenseTowerLevelConfig *_101/201/301/401。GA_SpringBoardSmall LevelConfigs CD=6 CanKnockWeightType=Light，力度.75/.85/1/1；伤害映射1771003102_1 HpCalScale=1 HpCalBase=0。 */}
-

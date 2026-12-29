@@ -1,4 +1,4 @@
-import type { TrapData as Trap } from "./trap-schema";
+import type { Trap } from "@/types";
 import { applicableTech, techSum, trapCosts, type TechConditions, type TechNode } from "./trap-tech";
 
 export const TRAP_LEVELS = [1, 2, 3, 4] as const;
