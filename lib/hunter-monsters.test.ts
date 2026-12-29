@@ -12,15 +12,16 @@ import { LC_MAPS } from "./lc-maps";
 
 type HealthRecord = (typeof evidence.monsters)[number]["records"][number];
 
-test("血量摘要保留区域差异，不把缺失值当零或不出现", () => {
+test("血量摘要保留区域差异，仅统计该难度有出场证据的行", () => {
   const rows: MonsterAppearance[] = [
     { map: "大都会", area: "下水道", health: { overlimit: 1548 }, source_plans: { overlimit: 40171 } },
     { map: "大都会", area: "工厂", health: { overlimit: 2064 }, source_plans: { overlimit: 40173 } },
     { map: "大都会", area: "未知区域", health: {}, source_plans: {} },
   ];
-  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: true });
+  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: false });
   assert.deepEqual(summarizeMonsterHealth(rows, "heroic"), { label: "待核实", partial: false });
-  assert.deepEqual(summarizeMonsterHealth(rows.slice(0, 1), "overlimit"), { label: "1,548", partial: false });
+  rows[2].source_plans.overlimit = 40174;
+  assert.deepEqual(summarizeMonsterHealth(rows, "overlimit"), { label: "1,548–2,064", partial: true });
 });
 
 test("发布血量匹配已审核证据，怪物身份和区域不能重复", () => {

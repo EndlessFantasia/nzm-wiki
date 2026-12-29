@@ -5,10 +5,10 @@ import { getHunterMonsters } from "./hunter-monsters";
 
 test("大都会按关卡顺序呈现，同一怪物显示该关血量", () => {
   const [map] = groupMonstersByStage(getHunterMonsters(), "overlimit", { map: "大都会" });
-  assert.deepEqual(map.sections.map(s => s.area), ["下水道", "博物馆", "工厂", "Z博士", "区域待核实"]);
+  assert.deepEqual(map.sections.map(s => s.area), ["下水道", "博物馆", "工厂", "Z博士"]);
   const health = map.sections.slice(0, 4).map(s => s.entries.find(e => e.monster.monster_id === 18164031)?.row.health.overlimit);
   assert.deepEqual(health, [2975, 2975, 4165, 5950]);
-  assert.ok(map.sections.at(-1)?.entries.some(e => e.monster.monster_id === 18102031));
+  assert.ok(!map.sections.some(s => s.entries.some(e => e.monster.monster_id === 18102031)));
 });
 
 test("保留原关卡编号，没有该难度入口时不展示误导性待核实列表", () => {
@@ -16,8 +16,8 @@ test("保留原关卡编号，没有该难度入口时不展示误导性待核�
   const [heroic] = groupMonstersByStage(monsters, "heroic", { map: "冰点源起" });
   const [torment] = groupMonstersByStage(monsters, "torment", { map: "冰点源起" });
   assert.ok(heroic.sections.some(s => s.area === "地下实验室A"));
-  assert.ok(torment.sections.some(s => s.area === "地下实验室"));
-  assert.equal(torment.sections.find(s => s.area === "地下实验室")?.number, 9);
+  assert.ok(!torment.sections.some(s => s.area === "地下实验室"));
+  assert.equal(torment.sections.find(s => s.area === "英灵殿")?.number, 5);
   const [unsupported] = groupMonstersByStage(monsters, "overlimit", { map: "冰点源起" });
   assert.equal(unsupported.supported, false);
   assert.deepEqual(unsupported.sections, []);

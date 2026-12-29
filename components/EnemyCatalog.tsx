@@ -8,7 +8,8 @@ import type { HunterMonster } from "@/lib/hunter-monster-health";
 import { BOSS_DIFFICULTIES } from "@/lib/boss-health";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
 import {
-  ENEMY_KINDS, ENEMY_ORDER, enemyHealth, enemyLayout, enemyStages, filterEnemies, historicalMap, makeEnemyIndex,
+  ENEMY_KINDS, ENEMY_ORDER, enemyAreaHealth, enemyAreaOptions, enemyHealth, enemyLayout, enemyStages,
+  filterEnemies, historicalMap, makeEnemyIndex,
   type EnemyEntry, type EnemyScope,
 } from "@/lib/enemy-catalog";
 import { useBossDifficulty } from "./BossDifficultyProvider";
@@ -29,46 +30,68 @@ function EnemyRow({ entry, map, area, source }: {
   entry: EnemyEntry; map: string; area: string; source: EnemyScope | "tower";
 }) {
   const { withDifficulty, difficulty } = useBossDifficulty();
-  const health = enemyHealth(entry, difficulty);
+  const regional = map ? enemyAreaHealth(entry, map, difficulty) : [];
   const params = new URLSearchParams();
-  if (entry.source === "monsters") {
+  if (entry.source !== "td") {
     if (map) params.set("map", map);
     if (area) params.set("area", area);
   }
   if (source === "all" || source === "tower") params.set("from", source);
   const href = params.size ? `${entry.href}?${params}` : entry.href;
-  const maps = entry.maps;
   const id = entry.source !== "bosses" && entry.duplicate ? entry.data.monster_id : undefined;
-  const location = map && entry.source === "monsters"
-    ? entry.data.appearances.map(row => row.area) : maps;
-  const info = location.length > 2 ? `${location[0]}等 ${location.length} ${location === maps ? "图" : "区"}` : location.join("、");
   const isTower = entry.source === "td";
 
   return (
     <CatalogLink href={isTower ? href : withDifficulty(href)} prefetch={false}
       className="group flex min-w-0 items-center gap-3 border-b border-line-subtle py-3 hover:bg-surface-2 focus-visible:outline-none">
       <EnemyPortrait image={entry.image} />
-      <span className="grid min-w-0 grow items-center gap-y-1 @max-[32rem]:grid-cols-[1fr_auto] @max-[32rem]:gap-x-1">
+      <span className={`grid min-w-0 grow items-center gap-y-1 ${regional.length ? "" : "@max-[32rem]:grid-cols-[1fr_auto] @max-[32rem]:gap-x-1"}`}>
         <span className="flex flex-wrap items-baseline gap-x-2">
           <strong className="text-base text-foreground-strong group-hover:text-accent-prose group-focus-visible:underline group-focus-visible:underline-offset-4">
             {entry.data.title}
           </strong>
           {id && <span className="text-xs tabular-nums text-foreground-subtle">{id}</span>}
+          {regional.length > 0 && <span className={`text-xs ${kindClass[entry.kind]}`}>{ENEMY_KINDS[entry.kind]}</span>}
         </span>
-        <span className="block text-xs leading-5 text-foreground-muted @max-[32rem]:col-start-1">
-          <span className={kindClass[entry.kind]}>{isTower && source === "all" && "塔防"}{ENEMY_KINDS[entry.kind]}</span>
-          {info && !area && <span title={location.join("、")}> · {info}</span>}
-        </span>
-        <span className="text-xs leading-5 tabular-nums text-foreground-muted @max-[32rem]:col-start-2 @max-[32rem]:row-span-2 @max-[32rem]:row-start-1 @max-[32rem]:max-w-28 @max-[32rem]:text-right">
-          <span className="@max-[32rem]:block">{health.title} <span className="text-foreground-secondary">{health.label}</span>
-            {health.partial && <span title="仅部分区域有血量数据" aria-label="仅部分区域有血量数据"> *</span>}
+        {regional.length ? (
+          <span className="grid gap-y-0.5 text-sm leading-5 tabular-nums @min-[32rem]:max-w-44">
+            {regional.map(row => (
+              <span key={`${row.area}/${row.phase ?? ""}`}
+                className={`flex items-baseline gap-2 ${!area || regional.length > 1 ? "justify-between" : ""}`}>
+                <span className="text-foreground-muted">
+                  {area ? row.phase ?? "血量" : [row.area, row.phase].filter(Boolean).join(" · ")}
+                </span>
+                <span className={row.health == null ? "shrink-0 text-xs text-foreground-muted" : "shrink-0 text-foreground"}>
+                  {(!area || row.phase) && <span className="sr-only">血量 </span>}{row.health?.toLocaleString("zh-CN") ?? "待核实"}
+                </span>
+              </span>
+            ))}
           </span>
-          {isTower && entry.data.attack != null && Number(entry.data.attack) >= 0 && (
-            <span className="ml-3">攻击 <span className="text-foreground-secondary">{entry.data.attack}</span></span>
-          )}
-        </span>
+        ) : <EnemySummary entry={entry} showMode={source === "all"} />}
       </span>
     </CatalogLink>
+  );
+}
+
+function EnemySummary({ entry, showMode }: { entry: EnemyEntry; showMode: boolean }) {
+  const { difficulty } = useBossDifficulty();
+  const health = enemyHealth(entry, difficulty);
+  const info = entry.maps.length > 2 ? `${entry.maps[0]}等 ${entry.maps.length} 图` : entry.maps.join("、");
+  return (
+    <>
+      <span className="block text-xs leading-5 text-foreground-muted @max-[32rem]:col-start-1">
+        <span className={kindClass[entry.kind]}>{entry.source === "td" && showMode && "塔防"}{ENEMY_KINDS[entry.kind]}</span>
+        {info && <span title={entry.maps.join("、")}> · {info}</span>}
+      </span>
+      <span className="text-xs leading-5 tabular-nums text-foreground-muted @max-[32rem]:col-start-2 @max-[32rem]:row-span-2 @max-[32rem]:row-start-1 @max-[32rem]:max-w-28 @max-[32rem]:text-right">
+        <span className="@max-[32rem]:block">{health.title} <span className="text-foreground-secondary">{health.label}</span>
+          {health.partial && <span title="仅部分区域有血量数据" aria-label="仅部分区域有血量数据"> *</span>}
+        </span>
+        {entry.source === "td" && entry.data.attack != null && Number(entry.data.attack) >= 0 && (
+          <span className="ml-3">攻击 <span className="text-foreground-secondary">{entry.data.attack}</span></span>
+        )}
+      </span>
+    </>
   );
 }
 
@@ -104,16 +127,16 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
   const supports = (name: string, type: string) => !name || entries.some(entry => entry.kind === type && entry.maps.includes(name));
   const kind = kinds.find(item => item === params.get("kind") && supports(map, item)) ?? "";
   const selectMap = (name: string) => setFilters({ map: name, area: "", kind: supports(name, kind) ? kind : "" });
-  const seen = new Set(map ? monsters.flatMap(m => m.appearances.filter(row => row.map === map).map(row => row.area)) : []);
-  const ordered = enemyLayout(map, difficulty)?.areas ?? [];
-  const areas = [...new Set([...ordered.filter(name => seen.has(name)), ...seen])];
   const requestedArea = params.get("area") ?? "";
-  const area = kind !== "boss" && seen.has(requestedArea) ? requestedArea : "";
+  const areas = enemyAreaOptions(entries, map, difficulty, requestedArea);
+  const area = areas.includes(requestedArea) ? requestedArea : "";
   const byStage = scope === "monsters" && params.get("view") === "stages";
-  const results = filterEnemies(entries, { query, map, area, kind });
+  const results = filterEnemies(entries, { query, map, area, kind }, difficulty);
   const stages = byStage ? enemyStages(results, difficulty, map, area) : null;
-  const hasHunter = scope !== "td" && !maps.tower.includes(map) && (!results.length || results.some(entry => entry.source !== "td"));
-  const oldDifficulty = !historicalMap(map) && enemyLayout(map, difficulty)?.historical;
+  const hasHunter = scope !== "td" && !maps.tower.includes(map);
+  const layout = enemyLayout(map, difficulty);
+  const noEntrance = maps.hunter.includes(map) && !layout;
+  const oldDifficulty = !historicalMap(map) && layout?.historical;
   useEffect(() => { if (!embedded) restoreCatalogNavigation(); }, [embedded]);
 
   return (
@@ -134,27 +157,31 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
               {maps.hunter.length > 0 && <optgroup label="猎场">{maps.hunter.map(name => <option key={name} value={name}>{name}{historicalMap(name) && " 历史"}</option>)}</optgroup>}
               {maps.tower.length > 0 && <optgroup label="塔防">{maps.tower.map(name => <option key={name}>{name}</option>)}</optgroup>}
             </select>
-            {areas.length > 0 && kind !== "boss" && (
-              <select aria-label="区域" value={area} onChange={e => setFilters({ area: e.target.value })}
-                className={`${option} w-full @min-[38rem]:w-32 @min-[52rem]:w-40`}>
-                <option value="">全部区域</option>
-                {areas.map(name => <option key={name}>{name}</option>)}
-              </select>
-            )}
           </div>
           <div role="group" aria-label="敌人类型" className="grid auto-cols-fr grid-flow-col gap-2">
             {kinds.map(item => (
               <button key={item} type="button" className={`${option} disabled:cursor-default disabled:opacity-50`}
                 aria-pressed={kind === item} disabled={!supports(map, item)}
-                onClick={() => setFilters({ kind: kind === item ? "" : item, ...(item === "boss" && { area: "" }) })}>{ENEMY_KINDS[item]}</button>
+                onClick={() => setFilters({ kind: kind === item ? "" : item })}>{ENEMY_KINDS[item]}</button>
             ))}
           </div>
         </div>
         <MapOptions label="猎场" names={maps.hunter} map={map} onSelect={selectMap} />
         <MapOptions label="塔防" names={maps.tower} map={map} onSelect={selectMap} />
+        {areas.length > 0 && (
+          <div role="group" aria-label="区域" className="flex items-start gap-3 border-t border-line-subtle pt-2">
+            <span className="hidden w-9 shrink-0 text-base font-medium leading-[2.75rem] text-foreground-secondary @min-[38rem]:block">区域</span>
+            <div className="flex flex-wrap gap-x-3 @min-[38rem]:gap-x-5">
+              {["", ...areas].map(name => (
+                <button type="button" key={name} className={textOption} aria-pressed={area === name}
+                  onClick={() => setFilters({ area: name })}>{name || "全部区域"}</button>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
       <div className="my-2 flex min-h-11 flex-wrap items-center gap-x-4 text-sm text-foreground-muted">
-        <p role="status">共 {stages?.count ?? results.length} 个敌人</p>
+        <p role="status">{area && `${area} · `}共 {noEntrance ? 0 : stages?.count ?? results.length} 个敌人</p>
         {oldDifficulty && <span className="text-xs text-foreground-muted">历史超限入口</span>}
         {(query || kind || map) && (
           <button type="button" className={textOption} onClick={() => setFilters({ q: "", map: "", area: "", kind: "" })}>重置筛选</button>
@@ -175,8 +202,12 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
           </div>
         )}
       </div>
-      {!results.length ? (
-        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">没有符合条件的敌人</p>
+      {noEntrance ? (
+        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">该地图没有此难度的入口，请切换难度</p>
+      ) : !results.length ? (
+        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">
+          {area && !query && !kind ? "当前难度下，该区域暂无已确认的出场记录" : "没有符合条件的敌人"}
+        </p>
       ) : stages && !stages.groups.length ? (
         <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">当前难度没有对应关卡，请切换难度或区域</p>
       ) : stages ? (
@@ -203,8 +234,8 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
           {results.map(entry => <EnemyRow key={entry.href} source={embedded ? "tower" : scope} entry={entry} map={map} area={area} />)}
         </div>
       )}
-      {hasHunter && <p className="mt-6 text-xs leading-6 text-foreground-subtle">
-        猎场血量按所选难度计算。多阶段首领用斜线分隔，区域差异显示为范围。* 表示仅部分区域有数据。
+      {hasHunter && !noEntrance && results.length > 0 && <p className="mt-6 text-xs leading-6 text-foreground-subtle">
+        {map || byStage ? "仅列出当前难度有出场依据的敌人。" : "选择猎场地图可查看各区域血量。多阶段首领用斜线分隔。"}
       </p>}
     </div>
   );

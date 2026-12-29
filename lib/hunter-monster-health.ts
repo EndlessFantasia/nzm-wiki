@@ -18,8 +18,13 @@ export interface HunterMonster {
   appearances: MonsterAppearance[];
 }
 
+export function hasMonsterAppearance(row: MonsterAppearance, difficulty: BossDifficulty) {
+  return row.health[difficulty] != null || row.source_plans[difficulty] != null;
+}
+
 export function summarizeMonsterHealth(rows: MonsterAppearance[], difficulty: BossDifficulty) {
-  const values = rows.flatMap(row => {
+  const visible = rows.filter(row => hasMonsterAppearance(row, difficulty));
+  const values = visible.flatMap(row => {
     const value = row.health[difficulty];
     return typeof value === "number" && Number.isFinite(value) ? [value] : [];
   });
@@ -27,5 +32,8 @@ export function summarizeMonsterHealth(rows: MonsterAppearance[], difficulty: Bo
   const min = Math.min(...values);
   const max = Math.max(...values);
   const format = (n: number) => n.toLocaleString("zh-CN");
-  return { label: min === max ? format(min) : `${format(min)}–${format(max)}`, partial: values.length < rows.length };
+  return {
+    label: min === max ? format(min) : `${format(min)}–${format(max)}`,
+    partial: values.length < visible.length,
+  };
 }

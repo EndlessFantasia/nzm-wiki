@@ -241,6 +241,7 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
         const kind = category === "首领" ? "首领" : ENEMY_KINDS[(data.kind ?? data.type) as EnemyKind];
         const maps = new Set<string>([data.map ?? []].flat());
         for (const appearance of data.appearances ?? []) {
+          if (category === "猎场怪物" && !Object.keys(appearance.source_plans ?? {}).length) continue;
           maps.add(appearance.map);
           keywords.push(appearance.area);
         }

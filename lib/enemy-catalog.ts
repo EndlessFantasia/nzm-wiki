@@ -1,10 +1,12 @@
 import type { Boss, BossDifficulty, Enemy } from "@/types";
-import { formatBossHealthSummary } from "./boss-health";
+import { DEFAULT_BOSS_DIFFICULTY, formatBossHealthSummary, getBossPhaseCount } from "./boss-health";
+import { UNCONFIRMED_AREA, type AreaSupplement } from "./enemy-area-health";
 import { LC_MAPS } from "./lc-maps";
-import { MONSTER_KINDS, summarizeMonsterHealth, type HunterMonster } from "./hunter-monster-health";
+import { hasMonsterAppearance, MONSTER_KINDS, summarizeMonsterHealth, type HunterMonster } from "./hunter-monster-health";
 import { groupMonstersByStage } from "./hunter-monster-stages";
 import layout from "@/data/enemies/lc/monsters/map-layout.json";
 import bossSources from "@/data/enemies/lc/boss/health-sources.json";
+import areaHealth from "@/data/enemies/lc/area-health.json";
 
 export const ENEMY_KINDS = { boss: "首领", ...MONSTER_KINDS };
 export const ENEMY_ORDER = ["boss", "elite", "captain", "normal"] as const;
@@ -12,12 +14,14 @@ export type EnemyKind = typeof ENEMY_ORDER[number];
 export type EnemyScope = "all" | "monsters" | "td";
 export type EnemyFilters = { query: string; map: string; area: string; kind: string };
 
+const bossStages = (areaHealth as AreaSupplement[]).filter(row => row.origin === "boss");
+
 export function bossStageIds(slug: string) {
   return bossSources[slug as keyof typeof bossSources]?.stages ?? [];
 }
 
 type Identity =
-  | { source: "bosses"; data: Boss }
+  | { source: "bosses"; data: Boss; stages: AreaSupplement[] }
   | { source: "monsters"; data: HunterMonster }
   | { source: "td"; data: Enemy };
 export type EnemyEntry = Identity & {
@@ -50,7 +54,8 @@ export function enemyMaps(monsters: HunterMonster[], tower: Enemy[]) {
 export function makeEnemyIndex(bosses: Boss[], monsters: HunterMonster[], tower: Enemy[]) {
   const entries: EnemyEntry[] = [];
   for (const data of bosses) {
-    entries.push({ source: "bosses", data, kind: "boss", maps: [data.map].flat(), duplicate: false,
+    entries.push({ source: "bosses", data, stages: bossStages.filter(row => row.slug === data.slug),
+      kind: "boss", maps: [data.map].flat(), duplicate: false,
       href: `/bosses/${encodeURIComponent(data.slug)}`, image: `/icons/enemies/lc/boss/${data.slug}.png` });
   }
   for (const data of monsters) {
@@ -88,33 +93,79 @@ function normalize(value: string) {
 
 const mapTerms = new Map(LC_MAPS.map(m => [m.name, [m.name, ...(m.aliases ?? [])].join(" ")]));
 
-export function filterEnemies(entries: EnemyEntry[], { query, kind, map, area }: EnemyFilters) {
+export function filterEnemies(
+  entries: EnemyEntry[],
+  { query, kind, map, area }: EnemyFilters,
+  difficulty: BossDifficulty = DEFAULT_BOSS_DIFFICULTY,
+) {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
-  if (!terms.length && !map && !kind && !area) return entries;
   const matches = entries.flatMap((entry): EnemyEntry[] => {
     if ((kind && kind !== entry.kind) || (map && !entry.maps.includes(map))) return [];
-    if (area && entry.source !== "monsters") return [];
+    if (area && entry.source === "td") return [];
     const data = entry.data;
     const subject = normalize([data.title, "nickname" in data && data.nickname, data.slug,
       ENEMY_KINDS[entry.kind], entry.source === "td" ? "塔防" : "猎场",
       ...(entry.source === "bosses" ? ["boss", ...bossStageIds(data.slug), ...(entry.data.phaseNames ?? [])] : []),
       "monster_id" in data ? data.monster_id : "", data.description].filter(Boolean).join(" "));
     const remaining = terms.filter(term => !subject.includes(term));
-    if (!map && !area && !remaining.length) return [entry];
     const locationMatches = (name: string, region = "") => {
       if ((map && map !== name) || (area && area !== region)) return false;
       const location = normalize(`${mapTerms.get(name) ?? name} ${region}`);
       return remaining.every(term => location.includes(term));
     };
     if (entry.source === "monsters") {
-      const appearances = entry.data.appearances.filter(row => locationMatches(row.map, row.area));
+      const appearances = entry.data.appearances.filter(row => hasMonsterAppearance(row, difficulty)
+        && locationMatches(row.map, row.area));
       return appearances.length ? [{ ...entry, maps: entry.maps.filter(name => appearances.some(a => a.map === name)),
         data: { ...entry.data, appearances } }] : [];
+    }
+    if (entry.source === "bosses") {
+      const stages = entry.stages.filter(row => row.values[difficulty] && locationMatches(row.map, row.area));
+      const maps = entry.maps.filter(name => stages.some(row => row.map === name));
+      return maps.length ? [{ ...entry, maps, stages }] : [];
     }
     const maps = entry.maps.filter(name => locationMatches(name));
     return maps.length ? [{ ...entry, maps }] : [];
   });
   return map ? matches.sort((a, b) => ENEMY_ORDER.indexOf(a.kind) - ENEMY_ORDER.indexOf(b.kind)) : matches;
+}
+
+export type AreaHp = { area: string; health?: number; phase?: string };
+
+/** A layout shared with another difficulty does not establish an appearance. */
+export function enemyAreaHealth(entry: EnemyEntry, map: string, difficulty: BossDifficulty): AreaHp[] {
+  const scope = enemyLayout(map, difficulty);
+  if (!scope || entry.source === "td") return [];
+  const rows: AreaHp[] = [];
+  if (entry.source === "monsters") {
+    for (const row of entry.data.appearances) {
+      if (row.map === map && scope.areas.includes(row.area) && hasMonsterAppearance(row, difficulty)) {
+        rows.push({ area: row.area, health: row.health[difficulty] });
+      }
+    }
+  } else {
+    for (const stage of entry.stages) {
+      const value = stage.values[difficulty];
+      if (stage.map !== map || !value) continue;
+      const phase = stage.variant ?? (stage.phase && getBossPhaseCount(entry.data) > 1
+        ? entry.data.phaseNames?.[stage.phase - 1] ?? `第 ${stage.phase} 阶段` : undefined);
+      rows.push({ area: stage.area, health: value.health, phase });
+    }
+  }
+  const order = [...scope.areas, UNCONFIRMED_AREA];
+  return rows.sort((a, b) => order.indexOf(a.area) - order.indexOf(b.area));
+}
+
+export function enemyAreaOptions(entries: EnemyEntry[], map: string, difficulty: BossDifficulty, selected = "") {
+  const scope = enemyLayout(map, difficulty);
+  if (!scope) return [];
+  const seen = new Set(entries.filter(entry => entry.maps.includes(map))
+    .flatMap(entry => enemyAreaHealth(entry, map, difficulty).map(row => row.area)));
+  const options = [...scope.areas, UNCONFIRMED_AREA].filter(area => seen.has(area));
+  // Keep a real selection even when switching to a difficulty with no records there.
+  if (selected && !seen.has(selected) && (layout.some(row => row.map === map && row.areas.includes(selected))
+    || bossStages.some(row => row.map === map && row.area === selected))) options.push(selected);
+  return options;
 }
 
 export function enemyStages(results: EnemyEntry[], difficulty: BossDifficulty, map: string, area: string) {
@@ -150,7 +201,7 @@ export function enemyHealth(entry: EnemyEntry, difficulty: BossDifficulty) {
   }
   const rows = entry.data.appearances.filter(row => {
     const scope = enemyLayout(row.map, difficulty);
-    return scope && (row.area === "区域待核实" || scope.areas.includes(row.area));
+    return scope?.areas.includes(row.area) && hasMonsterAppearance(row, difficulty);
   });
   return rows.length
     ? { title: "血量", ...summarizeMonsterHealth(rows, difficulty) }

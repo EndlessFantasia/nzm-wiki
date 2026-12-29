@@ -99,6 +99,7 @@ test("S4 official content replaces archived S3 and indexes only published previe
   const dogs = captured.filter(item => item.title === "蛇狗" && item.category === "猎场怪物");
   assert.equal(dogs.length, 2);
   assert.equal(new Set(dogs.map(item => item.subtitle)).size, 2);
+  assert.ok(!captured.some(item => item.category === "猎场怪物" && item.keywords.includes("区域待核实")));
   assert.ok(dogs.every(item => item.keywords.includes("灵笼大都会") && item.keywords.includes("大都会×灵笼")));
   assert.ok(captured.some(item => item.title === "IO量产型" && item.keywords.includes("13113041") && item.subtitle?.includes("失落游轮")));
   assert.ok(captured.some(item => item.title === "护士" && item.category === "猎场怪物" && item.keywords.includes("下水道")));

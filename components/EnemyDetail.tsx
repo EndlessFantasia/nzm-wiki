@@ -57,13 +57,12 @@ function RegionHealth({ name, rows, area }: { name: string; rows: MonsterAppeara
           {[...rows].sort((a, b) => rank(a) - rank(b)).map(row => (
             <tr key={row.area} className={`border-b border-line-subtle ${area === row.area ? "bg-surface-active" : "hover:bg-surface-2"}`}>
               <th scope="row" className="py-3 pl-1 text-left font-normal text-foreground-secondary sm:pl-3">{row.area}</th>
-              {columns.map(({ value, layout }) => {
+              {columns.map(({ value }) => {
                 const hp = row.health[value];
-                const supported = layout && (row.area === "区域待核实" || layout.areas.includes(row.area));
                 return (
                   <td key={value} className={`py-3 pr-1 sm:pr-3 max-[360px]:tracking-tight ${hp == null
                     ? "text-foreground-subtle" : difficulty === value ? "text-accent" : "text-foreground-strong"}`}>
-                    {hp?.toLocaleString("zh-CN") ?? (supported ? "待核实" : "—")}
+                    {hp?.toLocaleString("zh-CN") ?? (row.source_plans[value] != null ? "待核实" : "—")}
                   </td>
                 );
               })}
@@ -77,7 +76,8 @@ function RegionHealth({ name, rows, area }: { name: string; rows: MonsterAppeara
 
 export function HunterMonsterDetail({ monster, children }: { monster: HunterMonster; children: React.ReactNode }) {
   const params = useEnemyQuery();
-  const maps = [...new Set(monster.appearances.map(row => row.map))];
+  const appearances = monster.appearances.filter(row => Object.keys(row.source_plans).length > 0);
+  const maps = [...new Set(appearances.map(row => row.map))];
   const map = maps.find(name => name === params.get("map")) ?? "";
   const { difficulty, setDifficulty } = useBossDifficulty();
   return (
@@ -106,9 +106,11 @@ export function HunterMonsterDetail({ monster, children }: { monster: HunterMons
         </nav>
       )}
       {maps.filter(name => !map || name === map).map(name => (
-        <RegionHealth key={name} name={name} area={params.get("area") ?? ""} rows={monster.appearances.filter(row => row.map === name)} />
+        <RegionHealth key={name} name={name} area={params.get("area") ?? ""} rows={appearances.filter(row => row.map === name)} />
       ))}
-      <p className="mt-4 text-xs leading-6 text-foreground-muted">血量按区域配置推算，不含额外战斗效果。横线表示该难度没有对应入口或区域。「待核实」表示血量未确认。</p>
+      <p className="mt-4 text-xs leading-6 text-foreground-muted">
+        {maps.length ? "血量不含额外战斗效果。横线表示该难度暂无对应出场记录。" : "暂无能确认难度和区域的出场记录。"}
+      </p>
       <div className="prose prose-invert mt-6 text-sm text-foreground-secondary">{children}</div>
     </div>
   );
