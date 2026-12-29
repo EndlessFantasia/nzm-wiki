@@ -1,0 +1,728 @@
+{
+  "season": 4,
+  "upgrades": [
+    4000,
+    7000,
+    10000
+  ],
+  "nodes": [
+    {
+      "id": 20101,
+      "branch": 1,
+      "step": 1,
+      "size": 1,
+      "name": "战备资金",
+      "previous": 0,
+      "minimum": 0,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501001"
+    },
+    {
+      "id": 20102,
+      "branch": 1,
+      "step": 2,
+      "size": 2,
+      "name": "火力增幅",
+      "previous": 20101,
+      "minimum": 0,
+      "cost": 300,
+      "icon": "atlas-11",
+      "effect": "1505501006"
+    },
+    {
+      "id": 20103,
+      "branch": 1,
+      "step": 3,
+      "size": 1,
+      "name": "生命提升",
+      "previous": 20102,
+      "minimum": 3,
+      "cost": 300,
+      "icon": "atlas-05",
+      "effect": "1505990005"
+    },
+    {
+      "id": 20104,
+      "branch": 1,
+      "step": 4,
+      "size": 1,
+      "name": "护盾强化",
+      "previous": 20103,
+      "minimum": 3,
+      "cost": 300,
+      "icon": "atlas-06",
+      "effect": "1505990006"
+    },
+    {
+      "id": 20105,
+      "branch": 1,
+      "step": 5,
+      "size": 3,
+      "name": "节能模组",
+      "previous": 20104,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-17",
+      "effect": "1505501037"
+    },
+    {
+      "id": 20106,
+      "branch": 1,
+      "step": 6,
+      "size": 1,
+      "name": "战备资金",
+      "previous": 20105,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501001"
+    },
+    {
+      "id": 20107,
+      "branch": 1,
+      "step": 7,
+      "size": 2,
+      "name": "协战激励",
+      "previous": 20106,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501002"
+    },
+    {
+      "id": 20108,
+      "branch": 1,
+      "step": 8,
+      "size": 1,
+      "name": "生命提升",
+      "previous": 20107,
+      "minimum": 12,
+      "cost": 300,
+      "icon": "atlas-05",
+      "effect": "1505990005"
+    },
+    {
+      "id": 20109,
+      "branch": 1,
+      "step": 9,
+      "size": 1,
+      "name": "护盾强化",
+      "previous": 20108,
+      "minimum": 12,
+      "cost": 300,
+      "icon": "atlas-06",
+      "effect": "1505990006"
+    },
+    {
+      "id": 20110,
+      "branch": 1,
+      "step": 10,
+      "size": 3,
+      "name": "自动火力",
+      "previous": 20109,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-11",
+      "effect": "1505501027"
+    },
+    {
+      "id": 20111,
+      "branch": 1,
+      "step": 11,
+      "size": 1,
+      "name": "战备资金",
+      "previous": 20110,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501001"
+    },
+    {
+      "id": 20112,
+      "branch": 1,
+      "step": 12,
+      "size": 2,
+      "name": "战损回收",
+      "previous": 20111,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-17",
+      "effect": "1505990008"
+    },
+    {
+      "id": 20113,
+      "branch": 1,
+      "step": 13,
+      "size": 1,
+      "name": "生命提升",
+      "previous": 20112,
+      "minimum": 22,
+      "cost": 300,
+      "icon": "atlas-05",
+      "effect": "1505990005"
+    },
+    {
+      "id": 20114,
+      "branch": 1,
+      "step": 14,
+      "size": 1,
+      "name": "护盾强化",
+      "previous": 20113,
+      "minimum": 22,
+      "cost": 300,
+      "icon": "atlas-06",
+      "effect": "1505990006"
+    },
+    {
+      "id": 20115,
+      "branch": 1,
+      "step": 15,
+      "size": 3,
+      "name": "抗扰回路",
+      "previous": 20114,
+      "minimum": 26,
+      "cost": 300,
+      "icon": "atlas-20",
+      "effect": "1505501055"
+    },
+    {
+      "id": 20201,
+      "branch": 2,
+      "step": 1,
+      "size": 1,
+      "name": "壁阱强攻",
+      "previous": 0,
+      "minimum": 0,
+      "cost": 300,
+      "icon": "atlas-08",
+      "effect": "1505501008"
+    },
+    {
+      "id": 20202,
+      "branch": 2,
+      "step": 2,
+      "size": 2,
+      "name": "毒性沉积",
+      "previous": 20201,
+      "minimum": 0,
+      "cost": 300,
+      "icon": "29",
+      "effect": "1505990012"
+    },
+    {
+      "id": 20203,
+      "branch": 2,
+      "step": 3,
+      "size": 1,
+      "name": "地火核心",
+      "previous": 20202,
+      "minimum": 3,
+      "cost": 300,
+      "icon": "atlas-09",
+      "effect": "1505501009"
+    },
+    {
+      "id": 20204,
+      "branch": 2,
+      "step": 4,
+      "size": 1,
+      "name": "穹顶威能",
+      "previous": 20203,
+      "minimum": 3,
+      "cost": 300,
+      "icon": "atlas-10",
+      "effect": "1505501010"
+    },
+    {
+      "id": 20205,
+      "branch": 2,
+      "step": 5,
+      "size": 3,
+      "name": "强韧堡垒",
+      "previous": 20204,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-12",
+      "effect": "1505501014"
+    },
+    {
+      "id": 20206,
+      "branch": 2,
+      "step": 6,
+      "size": 1,
+      "name": "壁阱强攻",
+      "previous": 20205,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-08",
+      "effect": "1505501008"
+    },
+    {
+      "id": 20207,
+      "branch": 2,
+      "step": 7,
+      "size": 2,
+      "name": "重型增幅",
+      "previous": 20206,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-18",
+      "effect": "1505501069"
+    },
+    {
+      "id": 20208,
+      "branch": 2,
+      "step": 8,
+      "size": 1,
+      "name": "地火核心",
+      "previous": 20207,
+      "minimum": 12,
+      "cost": 300,
+      "icon": "atlas-09",
+      "effect": "1505501009"
+    },
+    {
+      "id": 20209,
+      "branch": 2,
+      "step": 9,
+      "size": 1,
+      "name": "穹顶威能",
+      "previous": 20208,
+      "minimum": 12,
+      "cost": 300,
+      "icon": "atlas-10",
+      "effect": "1505501010"
+    },
+    {
+      "id": 20210,
+      "branch": 2,
+      "step": 10,
+      "size": 3,
+      "name": "光束续能",
+      "previous": 20209,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "30",
+      "effect": "1505501056"
+    },
+    {
+      "id": 20211,
+      "branch": 2,
+      "step": 11,
+      "size": 1,
+      "name": "壁阱强攻",
+      "previous": 20210,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-08",
+      "effect": "1505501008"
+    },
+    {
+      "id": 20212,
+      "branch": 2,
+      "step": 12,
+      "size": 2,
+      "name": "地刺锐化",
+      "previous": 20211,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "11",
+      "effect": "1505501060"
+    },
+    {
+      "id": 20213,
+      "branch": 2,
+      "step": 13,
+      "size": 1,
+      "name": "地火核心",
+      "previous": 20212,
+      "minimum": 22,
+      "cost": 300,
+      "icon": "atlas-09",
+      "effect": "1505501009"
+    },
+    {
+      "id": 20214,
+      "branch": 2,
+      "step": 14,
+      "size": 1,
+      "name": "穹顶威能",
+      "previous": 20213,
+      "minimum": 22,
+      "cost": 300,
+      "icon": "atlas-10",
+      "effect": "1505501010"
+    },
+    {
+      "id": 20215,
+      "branch": 2,
+      "step": 15,
+      "size": 3,
+      "name": "异常增幅",
+      "previous": 20214,
+      "minimum": 26,
+      "cost": 300,
+      "icon": "31",
+      "effect": "1505501059"
+    },
+    {
+      "id": 20301,
+      "branch": 3,
+      "step": 1,
+      "size": 1,
+      "name": "助战佣金",
+      "previous": 0,
+      "minimum": 0,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501003"
+    },
+    {
+      "id": 20302,
+      "branch": 3,
+      "step": 2,
+      "size": 2,
+      "name": "凌空击破",
+      "previous": 20301,
+      "minimum": 0,
+      "cost": 300,
+      "icon": "atlas-11",
+      "effect": "1505501033"
+    },
+    {
+      "id": 20303,
+      "branch": 3,
+      "step": 3,
+      "size": 1,
+      "name": "资源精炼",
+      "previous": 20302,
+      "minimum": 3,
+      "cost": 300,
+      "icon": "atlas-17",
+      "effect": "None"
+    },
+    {
+      "id": 20304,
+      "branch": 3,
+      "step": 4,
+      "size": 1,
+      "name": "高效维修",
+      "previous": 20303,
+      "minimum": 3,
+      "cost": 300,
+      "icon": "atlas-13",
+      "effect": "1505501019"
+    },
+    {
+      "id": 20305,
+      "branch": 3,
+      "step": 5,
+      "size": 3,
+      "name": "制空灼痕",
+      "previous": 20304,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "32",
+      "effect": "1505501058"
+    },
+    {
+      "id": 20306,
+      "branch": 3,
+      "step": 6,
+      "size": 1,
+      "name": "助战佣金",
+      "previous": 20305,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501003"
+    },
+    {
+      "id": 20307,
+      "branch": 3,
+      "step": 7,
+      "size": 2,
+      "name": "团队激励",
+      "previous": 20306,
+      "minimum": 6,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501005"
+    },
+    {
+      "id": 20308,
+      "branch": 3,
+      "step": 8,
+      "size": 1,
+      "name": "资源精炼",
+      "previous": 20307,
+      "minimum": 12,
+      "cost": 300,
+      "icon": "atlas-17",
+      "effect": "None"
+    },
+    {
+      "id": 20309,
+      "branch": 3,
+      "step": 9,
+      "size": 1,
+      "name": "高效维修",
+      "previous": 20308,
+      "minimum": 12,
+      "cost": 300,
+      "icon": "atlas-13",
+      "effect": "1505501019"
+    },
+    {
+      "id": 20310,
+      "branch": 3,
+      "step": 10,
+      "size": 3,
+      "name": "陷阱扩容",
+      "previous": 20309,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-19",
+      "effect": "1505501007"
+    },
+    {
+      "id": 20311,
+      "branch": 3,
+      "step": 11,
+      "size": 1,
+      "name": "助战佣金",
+      "previous": 20310,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-07",
+      "effect": "1505501003"
+    },
+    {
+      "id": 20312,
+      "branch": 3,
+      "step": 12,
+      "size": 2,
+      "name": "凌空击破",
+      "previous": 20311,
+      "minimum": 16,
+      "cost": 300,
+      "icon": "atlas-11",
+      "effect": "1505501033"
+    },
+    {
+      "id": 20313,
+      "branch": 3,
+      "step": 13,
+      "size": 1,
+      "name": "资源精炼",
+      "previous": 20312,
+      "minimum": 22,
+      "cost": 300,
+      "icon": "atlas-17",
+      "effect": "None"
+    },
+    {
+      "id": 20314,
+      "branch": 3,
+      "step": 14,
+      "size": 1,
+      "name": "高效维修",
+      "previous": 20313,
+      "minimum": 22,
+      "cost": 300,
+      "icon": "atlas-13",
+      "effect": "1505501019"
+    },
+    {
+      "id": 20315,
+      "branch": 3,
+      "step": 15,
+      "size": 3,
+      "name": "墙垒增压",
+      "previous": 20314,
+      "minimum": 26,
+      "cost": 300,
+      "icon": "33",
+      "effect": "1505501057"
+    }
+  ],
+  "effects": {
+    "1505501001": {
+      "rows": [
+        "191110113_1_0"
+      ]
+    },
+    "1505501006": {
+      "rows": [
+        "191110118_1_0"
+      ]
+    },
+    "1505990005": {
+      "rows": [
+        "111010132_1_0"
+      ]
+    },
+    "1505990006": {
+      "rows": [
+        "111010133_1_0"
+      ]
+    },
+    "1505501037": {
+      "rows": [
+        "191110132_1_0",
+        "191110149_1_0"
+      ]
+    },
+    "1505501002": {
+      "rows": [
+        "191110114_1_0"
+      ]
+    },
+    "1505501027": {
+      "targets": [
+        23
+      ],
+      "rows": [
+        "191110143_1_0"
+      ]
+    },
+    "1505990008": {
+      "rows": [
+        "191400009_1_0"
+      ]
+    },
+    "1505501055": {
+      "rows": [
+        "191400013_1_0"
+      ]
+    },
+    "1505501008": {
+      "position": "墙壁",
+      "rows": [
+        "191110120_1_0"
+      ]
+    },
+    "1505990012": {
+      "targets": [
+        19
+      ],
+      "child": 1505990112,
+      "flat": 3
+    },
+    "1505501009": {
+      "position": "地面",
+      "rows": [
+        "191110122_1_0"
+      ]
+    },
+    "1505501010": {
+      "position": "天花板",
+      "rows": [
+        "191110123_1_0"
+      ]
+    },
+    "1505501014": {
+      "targets": [
+        8
+      ],
+      "rows": [
+        "191110127_1_0"
+      ]
+    },
+    "1505501069": {
+      "cells": 4,
+      "rows": [
+        "191110127_1_0"
+      ]
+    },
+    "1505501056": {
+      "targets": [
+        29
+      ],
+      "rows": [
+        "191400014_1_0"
+      ]
+    },
+    "1505501060": {
+      "targets": [
+        2,
+        13,
+        18,
+        19,
+        25,
+        27,
+        24
+      ],
+      "rows": [
+        "191110124_1_0"
+      ]
+    },
+    "1505501059": {
+      "cells": 4,
+      "child": 1505016011,
+      "affix": 20376,
+      "affixCells": 1,
+      "buffs": [
+        "TrapFire",
+        "TrapFlameTower_dot",
+        "TrapSlowDownBranch",
+        "TrapSlowDown",
+        "TrapStorm",
+        "TrapStinger",
+        "TrapStinger_Talent"
+      ],
+      "tag": "TowerDefense.Belt.ConstantForce",
+      "rows": [
+        "191110144_1_0"
+      ]
+    },
+    "1505501003": {
+      "rows": [
+        "191110115_1_0"
+      ]
+    },
+    "1505501033": {
+      "targets": [
+        7
+      ],
+      "rows": [
+        "191110145_1_0"
+      ]
+    },
+    "None": {
+      "flat": -50
+    },
+    "1505501019": {
+      "rows": [
+        "191110134_1_0"
+      ]
+    },
+    "1505501058": {
+      "targets": [
+        25
+      ],
+      "child": 1505016009,
+      "duration": 3.0,
+      "rows": [
+        "170000006_1_0"
+      ]
+    },
+    "1505501005": {
+      "rows": [
+        "191110117_1_0"
+      ]
+    },
+    "1505501007": {
+      "rows": [
+        "191110119_1_0"
+      ]
+    },
+    "1505501057": {
+      "position": "墙壁",
+      "rows": [
+        "191400015_1_0"
+      ]
+    }
+  }
+}
