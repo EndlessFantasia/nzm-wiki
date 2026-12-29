@@ -17,6 +17,7 @@ import { getOriginRuneHref, ORIGIN_RUNE_QUALITY_STYLES, type OriginRune } from "
 import { getStatusEffectCatalog, getStatusEffectSearchDocuments } from "../lib/status-effects";
 import { getSummonSearchDocuments } from "../lib/summons";
 import summonData from "../data/summons.json";
+import towerTech from "../data/tower-defense/technology.json";
 import { SURVIVAL_CODEX } from "../lib/survival-codex";
 import { getAllResolvedWeapons } from "../lib/weapons";
 import { catalogs, itemGroup, itemHref, itemKeywords, type CatalogKind } from "../lib/collection-catalog";
@@ -255,6 +256,11 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
           maps.size > 2 ? `${[...maps][0]}等 ${maps.size} 图` : [...maps].join("、"),
           id,
         ]);
+      }
+
+      if (category === "陷阱") {
+        keywords.push("塔防", data.position, data.profile?.role, data.profile?.basis);
+        subtitle = joinSubtitle([data.position, data.profile?.role, data.area?.replace("x", "×")]);
       }
 
       // 添加文件名作为关键词
@@ -740,6 +746,18 @@ export function generateSearchIndex(
     title: "战绩面板", slug: "records", path: "/records", category: "工具",
     keywords: recordKeywords, pinyin: buildPinyin(recordKeywords, ["战绩面板"]),
   });
+  for (const { title, slug, category, keywords } of [
+    { title: "塔防图鉴", slug: "tower-defense", category: "塔防图鉴",
+      keywords: ["塔防", "塔防陷阱", "塔防敌人"] },
+    { title: "陷阱图鉴", slug: "traps", category: "陷阱",
+      keywords: ["塔防陷阱", "陷阱列表", "造价", "摆放位置"] },
+    { title: "塔防挑战科技树", slug: "tower-defense/tech", category: "工具",
+      keywords: ["塔防", "挑战", "科技树", "天赋", "加点", ...new Set(towerTech.nodes.map(n => n.name))] },
+    { title: "陷阱 DPS 对比", slug: "tower-defense/compare", category: "工具",
+      keywords: ["塔防", "陷阱", "DPS", "伤害", "计算器", "对比", "金币效率"] },
+  ]) {
+    items.push({ title, slug, path: `/${slug}`, category, keywords, pinyin: buildPinyin(keywords, [title]) });
+  }
   const release = getReleasePreview();
   if (release) {
     const addPreview = (title: string, route: string, keywords: string[], category = release.label) => items.push({
