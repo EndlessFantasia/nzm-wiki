@@ -103,6 +103,7 @@ export default function TechPlanner({ tree, traps }: { tree: TechTree; traps: To
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 whitespace-nowrap text-sm tabular-nums text-foreground-secondary @max-[330px]:text-xs">
                 <span>已点亮 <strong className="text-xl text-accent">{learned.size}</strong> / {tree.nodes.length}</span>
                 <span><span className="@max-[330px]:hidden">消耗 </span>{spent} 科技值</span>
+                <Link href="/tower-defense/compare" className="text-accent-prose hover:underline focus-visible:underline @min-[840px]:hidden">对比 DPS →</Link>
               </div>
               <div className="flex gap-2">
                 <button type="button" className={`${action} ${idle}`} disabled={!last}
@@ -183,6 +184,7 @@ export default function TechPlanner({ tree, traps }: { tree: TechTree; traps: To
             {message && <p role="status" className="hidden text-foreground-secondary @min-[840px]:block">{message}</p>}
             {plan.mode !== "custom" && learned.size > 0 &&
               <button type="button" onClick={() => update({ mode: "custom" })} className={`${action} ${idle} w-full`}>应用我的科技</button>}
+            <Link href="/tower-defense/compare" className={`${action} ${active} w-full`}>对比陷阱 DPS →</Link>
           </div>
         </aside>
       </div>

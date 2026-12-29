@@ -6,13 +6,17 @@ import { TrapImage } from "@/components/TrapCard";
 import { formatStat, percent, seconds, simulateTrap, TRAP_LEVELS, type TrapInput, type TrapLevel } from "@/lib/trap-combat";
 import type { TechTree } from "@/lib/trap-tech";
 import type { Trap } from "@/types";
-import { LevelPicker, TechControls, useTechPlan } from "./TrapControls";
+import { action, active, idle, LevelPicker, TechControls, useTechPlan, useTrapChoices } from "./TrapControls";
 import { TrapFormula, TrapScenario } from "./TrapScenario";
 
 export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
   const [level, setLevel] = useState<TrapLevel>(4);
   const [input, setInput] = useState<TrapInput>({});
   const state = useTechPlan(tree);
+  const { choices, save, remove } = useTrapChoices(tree.season);
+  const choice = choices.get(trap.slug);
+  const same = choice?.level === level && JSON.stringify(choice.input) === JSON.stringify(input);
+  const full = !choice && choices.size >= 4;
   const { profile } = trap;
   const ordinary = { ...state.sim, selected: [] };
   const result = simulateTrap(trap, level, state.sim, input);
@@ -28,6 +32,10 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm text-accent-prose">
         <Link href="/tower-defense#traps" className="hover:underline focus-visible:underline">← 塔防陷阱</Link>
+        <Link href={choices.size ? "/tower-defense/compare#selected" : "/tower-defense/compare"}
+          className="hover:underline focus-visible:underline">
+          {choices.size ? `查看对比（${choices.size}/4）` : "对比陷阱 DPS"} →
+        </Link>
       </div>
       <header className="flex flex-col-reverse gap-4 border-b border-line pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
@@ -86,6 +94,15 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
             <div className="space-y-3">
               <TrapScenario model={profile.model} result={result} value={input} onChange={setInput} />
               <TrapFormula result={result} note={profile.note} />
+              <div className="flex flex-wrap items-center gap-3 border-t border-line-subtle pt-3">
+                <button type="button" disabled={full}
+                  className={`${action} ${same ? active : idle}`}
+                  onClick={() => same ? remove(trap.slug) : save({ slug: trap.slug, input, level })}>
+                  {full ? "已选满 4 个陷阱" : same ? "移出对比" : choice ? "更新对比条件" : "加入对比"}
+                </button>
+                {choices.size > 0 && <Link href="/tower-defense/compare#selected"
+                  className="text-sm text-accent-prose hover:underline focus-visible:underline">查看对比（{choices.size}/4）→</Link>}
+              </div>
             </div>
           </section>
 

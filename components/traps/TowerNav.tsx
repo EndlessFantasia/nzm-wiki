@@ -8,6 +8,7 @@ const modules = [
   { id: "traps", label: "塔防陷阱", href: "/tower-defense#traps" },
   { id: "enemies", label: "塔防敌人", href: "/tower-defense#enemies" },
   { id: "tech", label: "挑战科技", href: "/tower-defense/tech" },
+  { id: "compare", label: "DPS 对比", href: "/tower-defense/compare" },
 ] as const;
 
 export function TowerNav({ current, switchPanels = false }: { current: typeof modules[number]["id"]; switchPanels?: boolean }) {

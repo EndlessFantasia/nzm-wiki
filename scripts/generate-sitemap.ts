@@ -130,6 +130,7 @@ function generateSitemap() {
     ...(overlimitPreview ? [{ url: "/overlimit/preview", lastmod: overlimitPreview.season.updatedAt }] : []),
     { url: "/tower-defense" },
     { url: "/tower-defense/tech" },
+    { url: "/tower-defense/compare" },
     { url: "/traps" },
     { url: "/enemies" },
     { url: "/bosses" },

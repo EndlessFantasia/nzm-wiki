@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useSyncExternalStore } from "react";
-import { TRAP_LEVELS, type TrapLevel } from "@/lib/trap-combat";
+import { TRAP_LEVELS, type TrapInput, type TrapLevel } from "@/lib/trap-combat";
 import { restoreTech, type TechConditions, type TechTree } from "@/lib/trap-tech";
 
 const change = "nzm:td-change";
@@ -56,6 +56,37 @@ export function useTechPlan(tree: TechTree) {
     write({ ...plan, ...patch });
   }
   return { plan, learned, update, sim: { upgrades: tree.upgrades, selected, conditions: plan } };
+}
+
+type Choice = { slug: string; level: TrapLevel; input: TrapInput };
+
+// Preserve each scenario while looking up another trap in the same tab.
+export function useTrapChoices(season: number) {
+  const [value, write] = useTowerValue("nzm:td-compare:" + season, "sessionStorage");
+  const choices = useMemo(() => {
+    const saved = new Map<string, Choice>();
+    try {
+      const data = JSON.parse(value);
+      if (Array.isArray(data)) for (const row of data) {
+        if (typeof row?.slug !== "string" || !TRAP_LEVELS.includes(row.level)
+          || !row.input || typeof row.input !== "object") continue;
+        saved.set(row.slug, row);
+        if (saved.size === 4) break;
+      }
+    } catch { /* No saved comparison. */ }
+    return saved;
+  }, [value]);
+  function save(row: Choice) {
+    if (!choices.has(row.slug) && choices.size >= 4) return;
+    write([...new Map(choices).set(row.slug, row).values()]);
+  }
+  function remove(slug: string) {
+    write([...choices.values()].filter(row => row.slug !== slug));
+  }
+  function changeLevel(level: TrapLevel) {
+    write([...choices.values()].map(row => ({ ...row, level })));
+  }
+  return { choices, save, remove, changeLevel, clear: () => write([]) };
 }
 
 export const action = "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control border px-3 py-2 text-sm font-medium transition-colors focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none disabled:cursor-not-allowed disabled:text-foreground-faint";
