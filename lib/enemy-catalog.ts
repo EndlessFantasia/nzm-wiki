@@ -29,7 +29,6 @@ export type EnemyEntry = Identity & {
   maps: string[];
   href: string;
   image?: string;
-  duplicate: boolean;
 };
 
 export function enemyLayout(map: string, difficulty: BossDifficulty) {
@@ -55,30 +54,22 @@ export function makeEnemyIndex(bosses: Boss[], monsters: HunterMonster[], tower:
   const entries: EnemyEntry[] = [];
   for (const data of bosses) {
     entries.push({ source: "bosses", data, stages: bossStages.filter(row => row.slug === data.slug),
-      kind: "boss", maps: [data.map].flat(), duplicate: false,
+      kind: "boss", maps: [data.map].flat(),
       href: `/bosses/${encodeURIComponent(data.slug)}`, image: `/icons/enemies/lc/boss/${data.slug}.png` });
   }
   for (const data of monsters) {
-    entries.push({ source: "monsters", data, kind: data.kind, duplicate: false, image: data.image,
+    entries.push({ source: "monsters", data, kind: data.kind, image: data.image,
       maps: [...new Set(data.appearances.map(row => row.map))],
       href: `/enemies/lc/monsters/${encodeURIComponent(data.slug)}` });
   }
   for (const data of tower) {
-    entries.push({ source: "td", data, kind: data.type, maps: [data.map ?? []].flat(), duplicate: false,
+    entries.push({ source: "td", data, kind: data.type, maps: [data.map ?? []].flat(),
       href: `${data.linkPrefix}/${encodeURIComponent(data.slug)}`, image: `/icons/enemies/${data.iconPrefix}/${data.slug}.png` });
   }
   const catalogMaps = enemyMaps(monsters, tower);
   const order = [...catalogMaps.hunter, ...catalogMaps.tower];
-  const titles = new Map<string, number>();
   for (const row of entries) {
     row.maps.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    for (const map of row.maps) {
-      const key = `${row.data.title}/${map}`;
-      titles.set(key, (titles.get(key) ?? 0) + 1);
-    }
-  }
-  for (const row of entries) {
-    row.duplicate = row.maps.some(map => (titles.get(`${row.data.title}/${map}`) ?? 0) > 1);
   }
   // 地图内先列首领，首领之间保留各地图原有的出场顺序。
   entries.sort((a, b) => order.indexOf(a.maps[0]) - order.indexOf(b.maps[0])

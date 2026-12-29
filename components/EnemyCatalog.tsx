@@ -27,9 +27,19 @@ const noMonsters: HunterMonster[] = [];
 const noBosses: Boss[] = [];
 const noTower: Enemy[] = [];
 
-function EnemyRow({ entry, map, area, source }: {
-  entry: EnemyEntry; map: string; area: string; source: EnemyScope | "tower";
-}) {
+type RowContext = { map: string; area: string; source: EnemyScope | "tower" };
+
+function EnemyRows({ entries, ...context }: RowContext & { entries: EnemyEntry[] }) {
+  // 同一组可见卡片里仍有同名、同类的敌人时，才在悬停提示中区分身份。
+  const key = (entry: EnemyEntry) => `${entry.kind}/${entry.data.title}`;
+  const counts = new Map<string, number>();
+  for (const entry of entries) counts.set(key(entry), (counts.get(key(entry)) ?? 0) + 1);
+  return entries.map(entry => (
+    <EnemyRow key={entry.href} entry={entry} duplicate={counts.get(key(entry))! > 1} {...context} />
+  ));
+}
+
+function EnemyRow({ entry, map, area, source, duplicate }: RowContext & { entry: EnemyEntry; duplicate: boolean }) {
   const { withDifficulty, difficulty } = useBossDifficulty();
   const regional = map ? enemyAreaHealth(entry, map, difficulty) : [];
   const params = new URLSearchParams();
@@ -39,11 +49,12 @@ function EnemyRow({ entry, map, area, source }: {
   }
   if (source === "all" || source === "tower") params.set("from", source);
   const href = params.size ? `${entry.href}?${params}` : entry.href;
-  const id = entry.source !== "bosses" && entry.duplicate ? entry.data.monster_id : undefined;
+  const id = entry.source !== "bosses" && duplicate ? entry.data.monster_id : undefined;
   const isTower = entry.source === "td";
 
   return (
     <CatalogLink href={isTower ? href : withDifficulty(href)} prefetch={false}
+      title={id ? `${entry.data.title} · ID ${id}` : undefined}
       className="group flex min-w-0 items-center gap-3 border-b border-line-subtle py-3 hover:bg-surface-2 focus-visible:outline-none">
       <EnemyPortrait image={entry.image} />
       <span className={`grid min-w-0 grow items-center gap-y-1 ${regional.length ? "" : "@max-[32rem]:grid-cols-[1fr_auto] @max-[32rem]:gap-x-1"}`}>
@@ -51,7 +62,6 @@ function EnemyRow({ entry, map, area, source }: {
           <strong className="text-base text-foreground-strong group-hover:text-accent-prose group-focus-visible:underline group-focus-visible:underline-offset-4">
             {entry.data.title}
           </strong>
-          {id && <span className="text-xs tabular-nums text-foreground-subtle">{id}</span>}
           {regional.length > 0 && <span className={`text-xs ${kindClass[entry.kind]}`}>{ENEMY_KINDS[entry.kind]}</span>}
         </span>
         {regional.length ? (
@@ -226,9 +236,7 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
               <section key={section.area} className="mt-4">
                 <h3 className="mb-1 text-base font-semibold text-foreground-secondary">{section.number && `第 ${section.number} 关 · `}{section.area}</h3>
                 <div className={grid}>
-                  {section.entries.map(entry => (
-                    <EnemyRow key={entry.href} source={scope} map={group.name} area={section.area} entry={entry} />
-                  ))}
+                  <EnemyRows source={scope} map={group.name} area={section.area} entries={section.entries} />
                 </div>
               </section>
             ))}
@@ -236,7 +244,7 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
         ))
       ) : (
         <div className={`${grid} border-t border-line`}>
-          {results.map(entry => <EnemyRow key={entry.href} source={embedded ? "tower" : scope} entry={entry} map={map} area={area} />)}
+          <EnemyRows source={embedded ? "tower" : scope} entries={results} map={map} area={area} />
         </div>
       )}
       {hasHunter && !noEntrance && results.length > 0 && <p className="mt-6 text-xs leading-6 text-foreground-subtle">

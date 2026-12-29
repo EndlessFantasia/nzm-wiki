@@ -53,7 +53,24 @@ test("联动地图支持别名，共用首领与不同身份的同名首领各�
   assert.equal((await select({ query: "玛雅神像" }))[0].data.title, "黑暗天使");
   const dogs = await select({ query: "蛇狗" });
   assert.equal(dogs.length, 2);
-  assert.ok(dogs.every(row => row.duplicate && row.source === "monsters" && row.data.monster_id));
+  assert.ok(dogs.every(row => row.source === "monsters" && row.data.monster_id));
+  assert.equal(new Set(dogs.map(row => row.href)).size, 2);
+});
+
+test("达摩寺的分裂达达按难度区分身份，保留按 ID 直查的能力", async () => {
+  const filter = { map: "樱之渊", area: "达摩寺", query: "分裂达达" };
+  const torment = await select(filter, "torment");
+  assert.equal(torment.length, 1);
+  assert.equal(torment[0].kind, "elite");
+  assert.equal(enemyHealth(torment[0], "torment").label, "44,100");
+  const overlimit = await select(filter, "overlimit");
+  assert.deepEqual(overlimit.map(row => row.kind), ["elite", "captain", "captain"]);
+  assert.equal(new Set(overlimit.map(row => row.href)).size, 3);
+  for (const entry of overlimit) {
+    assert.ok(entry.source === "monsters");
+    const byId = await select({ ...filter, query: String(entry.data.monster_id) }, "overlimit");
+    assert.deepEqual(byId.map(row => row.href), [entry.href]);
+  }
 });
 
 test("地图、区域、难度和多个关键词必须落在同一条出现记录", async () => {

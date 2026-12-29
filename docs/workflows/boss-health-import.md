@@ -199,7 +199,7 @@ pnpm exec tsx scripts/import-hunter-monsters.ts --audit
 
 ## 塔防敌人与总览
 
-`/enemies` 按独立档案汇总猎场首领、猎场怪物与塔防敌人。多阶段首领共享一个档案。同一地图内有重名时，列表同时显示 ID。猎场怪物页可以按关卡展开，同一身份在不同关卡分别显示该关血量，计数仍按身份去重。
+`/enemies` 按独立档案汇总猎场首领、猎场怪物与塔防敌人。多阶段首领共享一个档案。卡片标题不显示怪物 ID。同组筛选结果中同名且同类的怪物可悬停查看 ID，也可在详情页查看或按 ID 搜索。猎场怪物页可以按关卡展开，同一身份在不同关卡分别显示该关血量，计数仍按身份去重。
 
 塔防以正式服 `TDMapListTable` 开放的六张非训练地图为范围。合并普通、挑战和自由挑战入口，核对 `NewEntranceInfoTable` 的地图名与模式，再按 `DungeonMonsterTipsTable` 的三组 ID 查 `MonsterUniqueIDTable` 和 `TowerDefenseAIParamTable`。靶场预设不能证明地图归属。巨猩赛博格、巨型异形、脉冲和爆破手均有正式地图提示，已恢复收录。失落游轮的 IO量产型与空间站、20号星港的同名单位分开维护。
 
