@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
+import { pruneExportedPngs } from "./prune-exported-pngs";
 import { isS4SeasonTalentDraft } from "./static-build-config";
 import { assertStaticExport, normalizeExportedSegments } from "./static-export-check";
 
@@ -48,6 +49,8 @@ try {
     if (!draftAssets.startsWith(`${outputDir}${path.sep}`)) throw new Error("Invalid static asset output path");
     fs.rmSync(draftAssets, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
+  const { removed, bytes } = pruneExportedPngs();
+  console.log(`[EXPORT] Omitted ${removed} PNG copies with WebP mirrors (${(bytes / 1024 / 1024).toFixed(1)} MiB).`);
   console.log("[SUCCESS] Build completed successfully.");
 } catch (error) {
   console.error("\n[ERROR] Build failed.");
