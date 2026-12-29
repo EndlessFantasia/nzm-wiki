@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useEnemyQuery } from "@/hooks/useEnemyQuery";
 import { canReturnToCatalog } from "@/lib/catalog-navigation";
@@ -40,12 +41,12 @@ export function EnemyBackLink({ section }: { section: "bosses" | "monsters" | "t
   );
 }
 
-export function EnemyCatalogNav({ active }: { active: EnemyCatalogSection }) {
+export function EnemyCatalogNav({ active, children }: { active: EnemyCatalogSection; children?: ReactNode }) {
   const { withDifficulty } = useBossDifficulty();
   return (
-    <header className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mb-6">
+    <header className={`mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 ${children ? "@max-[38rem]:gap-x-3" : "sm:mb-6"}`}>
       <h1 className="text-2xl font-bold text-foreground-strong sm:text-3xl">敌人图鉴</h1>
-      <nav aria-label="敌人图鉴模块" className="flex gap-1.5 text-sm max-sm:w-full sm:gap-2">
+      <nav aria-label="敌人图鉴模块" className={`flex gap-1.5 text-sm max-sm:w-full sm:gap-2 ${children ? "@max-[54rem]:order-last @max-[54rem]:w-full" : ""}`}>
         {sections.map(item => (
           <Link key={item.id} aria-label={item.title}
             href={item.id === "td" || item.id === "shooting-range" ? item.href : withDifficulty(item.href)}
@@ -57,6 +58,7 @@ export function EnemyCatalogNav({ active }: { active: EnemyCatalogSection }) {
           </Link>
         ))}
       </nav>
+      {children}
     </header>
   );
 }

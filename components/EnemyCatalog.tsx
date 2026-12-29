@@ -1,26 +1,29 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, RotateCcw, Search, X } from "lucide-react";
 import { setFilters, useEnemyQuery } from "@/hooks/useEnemyQuery";
 import type { Boss, Enemy } from "@/types";
 import type { HunterMonster } from "@/lib/hunter-monster-health";
-import { BOSS_DIFFICULTIES } from "@/lib/boss-health";
+import { getLcMapImagePath } from "@/lib/lc-maps";
+import { getAssetPath } from "@/lib/path";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
 import {
   ENEMY_KINDS, ENEMY_ORDER, enemyAreaHealth, enemyAreaOptions, enemyHealth, enemyLayout, enemyStages,
   filterEnemies, historicalMap, makeEnemyIndex,
   type EnemyEntry, type EnemyScope,
 } from "@/lib/enemy-catalog";
+import { BossDifficultyControl } from "./BossDifficultyControl";
 import { useBossDifficulty } from "./BossDifficultyProvider";
 import { CatalogLink } from "./CatalogLink";
 import { EnemyCatalogNav } from "./EnemyCatalogNav";
 import { EnemyPortrait } from "./EnemyPortrait";
 import { EstimateMark } from "./EstimateMark";
+import { FadeInImage } from "./FadeInImage";
 
 const focus = "focus-visible:outline-none focus-visible:underline focus-visible:underline-offset-4";
-const option = `min-h-11 cursor-pointer rounded-control border border-line bg-surface-3 px-1 text-sm text-foreground-secondary hover:border-line-strong aria-pressed:border-line-active aria-pressed:bg-surface-active aria-pressed:text-foreground-strong ${focus}`;
-const textOption = `min-h-11 px-1 text-sm text-foreground-muted hover:text-foreground-strong aria-pressed:font-semibold aria-pressed:text-accent ${focus}`;
+const option = `min-h-11 touch-manipulation rounded-control border border-line bg-surface-3 px-2 text-sm text-foreground-secondary transition-colors hover:border-line-strong hover:text-foreground-strong aria-pressed:border-line-active aria-pressed:bg-surface-active aria-pressed:font-medium aria-pressed:text-foreground-strong ${focus}`;
+const textOption = `min-h-11 min-w-11 px-1 text-sm text-foreground-muted hover:text-foreground-strong aria-pressed:font-semibold aria-pressed:text-foreground-strong ${focus}`;
 const kindClass = {
   boss: "text-accent", elite: "text-rarity-epic brightness-125",
   captain: "text-rarity-rare brightness-125", normal: "text-foreground-muted",
@@ -137,11 +140,11 @@ function MapOptions({ label, names, map, onSelect }: {
 }) {
   if (!names.length) return null;
   return (
-    <div role="group" aria-label={label + "地图"} className="hidden items-start gap-3 @min-[38rem]:flex">
-      <span className="w-9 shrink-0 text-base font-medium leading-[2.75rem] text-foreground-secondary">{label}</span>
+    <div role="group" aria-label={label + "地图"} className="flex items-start gap-3">
+      <span className="w-9 shrink-0 text-base leading-[2.75rem] font-semibold text-foreground-secondary">{label}</span>
       <div className="grid min-w-0 grow grid-cols-6 gap-2 @max-[45rem]:gap-x-1">
         {names.map(name => (
-          <button key={name} type="button" aria-pressed={map === name} className={`${option} @max-[45rem]:px-0`}
+          <button key={name} type="button" aria-pressed={map === name} className={`${option} @max-[48rem]:px-0`}
             onClick={() => onSelect(map === name ? "" : name)}>
             {name}{historicalMap(name) && <span className="text-xs text-foreground-subtle @max-[41rem]:block @min-[41rem]:ml-1">历史</span>}
           </button>
@@ -155,7 +158,7 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
   scope: EnemyScope; bosses?: Boss[]; monsters?: HunterMonster[]; tower?: Enemy[]; embedded?: boolean;
 }) {
   const { entries, maps } = useMemo(() => makeEnemyIndex(bosses, monsters, tower), [bosses, monsters, tower]);
-  const { difficulty, setDifficulty } = useBossDifficulty();
+  const { difficulty } = useBossDifficulty();
   const params = useEnemyQuery();
   const query = params.get("q") ?? "";
   const requestedMap = params.get("map") ?? "";
@@ -168,79 +171,135 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
   const areas = enemyAreaOptions(entries, map, difficulty, requestedArea);
   const area = areas.includes(requestedArea) ? requestedArea : "";
   const byStage = scope === "monsters" && params.get("view") === "stages";
-  const results = filterEnemies(entries, { query, map, area, kind }, difficulty);
+  const matches = filterEnemies(entries, { query, map, area, kind: "" }, difficulty);
+  const results = kind ? matches.filter(entry => entry.kind === kind) : matches;
   const stages = byStage ? enemyStages(results, difficulty, map, area) : null;
   const hasEstimates = results.some(entry => entry.source === "monsters"
     && entry.data.appearances.some(row => row.estimated?.includes(difficulty)));
   const hasHunter = scope !== "td" && !maps.tower.includes(map);
+  const image = getLcMapImagePath(map);
   const layout = enemyLayout(map, difficulty);
   const noEntrance = maps.hunter.includes(map) && !layout;
   const oldDifficulty = !historicalMap(map) && layout?.historical;
   useEffect(() => { if (!embedded) restoreCatalogNavigation(); }, [embedded]);
 
-  return (
-    <div className="@container/catalog">
-      {!embedded && <EnemyCatalogNav active={scope} />}
-      <section aria-label="筛选敌人" className="grid gap-3 rounded-panel border border-line bg-surface-2 p-3 sm:p-4">
-        <div className="grid gap-2 @min-[38rem]:grid-cols-2 @min-[38rem]:gap-x-5">
-          <div className="flex min-w-0 flex-wrap gap-2 @max-[21rem]:flex-col">
-            <label className="flex min-h-11 min-w-0 flex-1 items-center gap-1.5 rounded-control border border-line bg-surface-inset px-2 has-[:focus-visible]:border-line-active @min-[45rem]:gap-2 @min-[45rem]:px-3">
-              <Search size={17} aria-hidden className="shrink-0 text-foreground-muted" />
-              <input type="search" value={query} onChange={event => setFilters({ q: event.target.value })}
-                aria-label="搜索敌人" placeholder="名称、地图、ID"
-                className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-foreground-subtle @max-[45rem]:placeholder:text-sm" />
-            </label>
-            <select aria-label="地图" value={map} onChange={e => selectMap(e.target.value)}
-              className={`${option} w-2/5 shrink-0 @max-[21rem]:w-full @min-[38rem]:hidden`}>
-              <option value="">全部地图</option>
-              {maps.hunter.length > 0 && <optgroup label="猎场">{maps.hunter.map(name => <option key={name} value={name}>{name}{historicalMap(name) && " 历史"}</option>)}</optgroup>}
-              {maps.tower.length > 0 && <optgroup label="塔防">{maps.tower.map(name => <option key={name}>{name}</option>)}</optgroup>}
-            </select>
-          </div>
-          <div role="group" aria-label="敌人类型" className="grid auto-cols-fr grid-flow-col gap-2">
-            {kinds.map(item => (
-              <button key={item} type="button" className={`${option} disabled:cursor-default disabled:opacity-50`}
-                aria-pressed={kind === item} disabled={!supports(map, item)}
-                onClick={() => setFilters({ kind: kind === item ? "" : item })}>{ENEMY_KINDS[item]}</button>
-            ))}
-          </div>
-        </div>
-        <MapOptions label="猎场" names={maps.hunter} map={map} onSelect={selectMap} />
-        <MapOptions label="塔防" names={maps.tower} map={map} onSelect={selectMap} />
-        {areas.length > 0 && (
-          <div role="group" aria-label="区域" className="flex items-start gap-3 border-t border-line-subtle pt-2">
-            <span className="hidden w-9 shrink-0 text-base font-medium leading-[2.75rem] text-foreground-secondary @min-[38rem]:block">区域</span>
-            <div className="flex flex-wrap gap-x-3 @min-[38rem]:gap-x-5">
-              {["", ...areas].map(name => (
-                <button type="button" key={name} className={textOption} aria-pressed={area === name}
-                  onClick={() => setFilters({ area: name })}>{name || "全部区域"}</button>
-              ))}
-            </div>
-          </div>
-        )}
-      </section>
-      <div className="my-2 flex min-h-11 flex-wrap items-center gap-x-4 text-sm text-foreground-muted">
-        <p role="status">{area && `${area} · `}共 {noEntrance ? 0 : stages?.count ?? results.length} 个敌人</p>
-        {oldDifficulty && <span className="text-xs text-foreground-muted">历史超限入口</span>}
-        {(query || kind || map) && (
-          <button type="button" className={textOption} onClick={() => setFilters({ q: "", map: "", area: "", kind: "" })}>重置筛选</button>
-        )}
-        {scope === "monsters" && (
-          <div role="group" aria-label="列表排列" className="flex gap-1">
-            <button type="button" aria-pressed={!byStage} onClick={() => setFilters({ view: "" })} className={textOption}>按敌人</button>
-            <button type="button" aria-pressed={byStage} onClick={() => setFilters({ view: "stages" })} className={textOption}>按关卡</button>
-          </div>
-        )}
-        {hasHunter && (
-          <div role="group" aria-label="猎场血量难度" className="flex items-center gap-1 @min-[32rem]:ml-auto">
-            <span className="mr-1">猎场血量</span>
-            {BOSS_DIFFICULTIES.map(({ value, label }) => (
-              <button type="button" key={value} aria-pressed={difficulty === value} className={`${textOption} min-w-11`}
-                onClick={() => setDifficulty(value)}>{label}</button>
-            ))}
-          </div>
+  const search = (
+    <div className={`flex min-w-0 items-center gap-1 ${embedded ? "mb-3" : "ml-auto max-w-80 flex-1"}`}>
+      <div className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-control border border-line-subtle bg-surface-inset pl-2 text-foreground-muted transition-colors hover:border-line has-[:focus-visible]:border-line-active @min-[38rem]:pl-3">
+        <Search size={17} aria-hidden className="shrink-0 @max-[19.5rem]:hidden" />
+        <input type="search" value={query} onChange={event => setFilters({ q: event.target.value })}
+          aria-label="搜索敌人" placeholder="名称、地图、ID"
+          className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-foreground-subtle @max-[45rem]:placeholder:text-sm" />
+        {query && (
+          <button type="button" aria-label="清空搜索" className="flex size-10 shrink-0 items-center justify-center rounded-control hover:text-foreground-strong focus-visible:bg-surface-3 focus-visible:outline-none"
+            onClick={() => setFilters({ q: "" })}><X size={16} aria-hidden /></button>
         )}
       </div>
+      {(query || kind || map) && (
+        <button type="button" aria-label="重置筛选" title="重置筛选"
+          className={`${textOption} inline-flex items-center justify-center gap-1 rounded-control focus-visible:bg-surface-3 focus-visible:text-foreground-strong`}
+          onClick={() => setFilters({ q: "", map: "", area: "", kind: "" })}>
+          <RotateCcw aria-hidden size={16} /><span className="hidden @min-[62rem]:inline">重置</span>
+        </button>
+      )}
+    </div>
+  );
+  const mapPicker = (
+    <div className={`relative flex-1 @min-[19.5rem]:max-w-40 @min-[38rem]:hidden ${map ? "min-w-26" : "min-w-20"}`}>
+      <select aria-label="地图" value={map} onChange={e => selectMap(e.target.value)}
+        className={`${option} w-full appearance-none pr-6 focus-visible:border-line-active @max-[22rem]:pr-4 @max-[22rem]:pl-1 @max-[22rem]:text-[13px]`}>
+        <option value="">全部地图</option>
+        {maps.hunter.length > 0 && (
+          <optgroup label="猎场">
+            {maps.hunter.map(name => <option key={name} value={name}>{name}{historicalMap(name) && " 历史"}</option>)}
+          </optgroup>
+        )}
+        {maps.tower.length > 0 && (
+          <optgroup label="塔防">
+            {maps.tower.map(name => <option key={name}>{name}</option>)}
+          </optgroup>
+        )}
+      </select>
+      <ChevronDown size={14} aria-hidden className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 text-foreground-muted @max-[22rem]:right-0.5" />
+    </div>
+  );
+  const difficultyControl = hasHunter && (
+    <BossDifficultyControl compact label="猎场血量难度" bossOnly={!!layout && !enemyLayout(map, "overlimit")}
+      className="ml-auto flex shrink-0 @max-[19.5rem]:grow" />
+  );
+
+  return (
+    <div className="@container/catalog">
+      {embedded ? search : <EnemyCatalogNav active={scope}>{search}</EnemyCatalogNav>}
+      <section aria-label="筛选敌人">
+        <div className="hidden gap-2 rounded-panel border border-line bg-surface-2 p-4 @min-[38rem]:grid">
+          <MapOptions label="猎场" names={maps.hunter} map={map} onSelect={selectMap} />
+          <MapOptions label="塔防" names={maps.tower} map={map} onSelect={selectMap} />
+        </div>
+        {image && (
+          <div className="relative isolate overflow-hidden rounded-panel border border-line bg-surface-2 px-2 py-2 @min-[38rem]:mt-3 @min-[38rem]:px-5 @min-[38rem]:py-3">
+            <FadeInImage key={image} src={getAssetPath(image)} alt="" fill sizes="(max-width: 1280px) 100vw, 1280px"
+              className="-z-20 object-cover object-[center_45%]" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-surface-1/90 via-surface-1/20 to-surface-1/55" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-surface-1/95 to-transparent" />
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <h2 className="hidden text-2xl font-bold text-foreground-strong @min-[38rem]:block">
+                {map}
+                {(historicalMap(map) || oldDifficulty) && <span className="ml-2 text-sm font-normal text-foreground-secondary">{oldDifficulty ? "历史超限入口" : "历史地图"}</span>}
+              </h2>
+              {mapPicker}
+              {difficultyControl}
+            </div>
+            {oldDifficulty && <p className="mt-1 text-xs text-foreground-secondary @min-[38rem]:hidden">历史超限入口</p>}
+            {areas.length > 0 && (
+              <div role="group" aria-label="区域" className={`-mb-2 flex flex-wrap gap-x-3 @min-[38rem]:-mb-3 @min-[38rem]:gap-x-5 ${
+                areas.length === 5 ? "@max-[24rem]:grid @max-[24rem]:grid-cols-3 @max-[24rem]:justify-items-center" : "@max-[20rem]:gap-x-1.5"
+              }`}>
+                {["", ...areas].map(name => (
+                  <button type="button" key={name} aria-label={name || "全部区域"} aria-pressed={area === name}
+                    className={`min-h-11 min-w-11 border-b-2 border-transparent text-sm text-foreground-secondary hover:text-foreground-strong aria-pressed:border-accent aria-pressed:font-semibold aria-pressed:text-accent @max-[22rem]:text-[13px] ${focus}`}
+                    onClick={() => setFilters({ area: name })}>
+                    {name || <>全部<span className="@max-[22rem]:hidden">区域</span></>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        <div className="my-3 flex flex-wrap items-center gap-2 @max-[19.5rem]:gap-x-1 @min-[38rem]:gap-x-4">
+          {!image && (
+            <div className={`flex flex-wrap items-center gap-2 @min-[38rem]:ml-auto ${hasHunter ? "basis-full @min-[38rem]:basis-auto" : "@min-[38rem]:hidden"}`}>
+              {mapPicker}
+              {difficultyControl}
+            </div>
+          )}
+          <div role="group" aria-label="敌人类型" className="flex gap-1 @max-[19.5rem]:gap-0.5 @min-[38rem]:-order-1 @min-[38rem]:gap-2">
+            {(["", ...kinds] as const).map(item => {
+              const count = item ? matches.filter(entry => entry.kind === item).length : matches.length;
+              const name = item ? ENEMY_KINDS[item] : "全部";
+              return (
+                <button key={item} type="button" aria-label={name} aria-pressed={kind === item}
+                  disabled={!!item && !supports(map, item)}
+                  className={`${option} min-w-11 disabled:cursor-default disabled:opacity-50 @max-[38rem]:px-1 @min-[38rem]:px-3`}
+                  onClick={() => setFilters({ kind: kind === item ? "" : item })}>
+                  {name}<span className={`ml-1 text-xs text-foreground-muted tabular-nums ${kind !== item ? "@max-[38rem]:hidden" : "@max-[19.5rem]:hidden"}`}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p role="status" className="sr-only">{area && `${area} · `}共 {noEntrance ? 0 : stages?.count ?? results.length} 个敌人</p>
+          {scope === "monsters" && (
+            <div role="group" aria-label="列表排列" className={`ml-auto flex gap-1 @max-[19.5rem]:gap-0 ${image ? "" : "@min-[38rem]:-order-1 @min-[38rem]:ml-0"}`}>
+              <button type="button" aria-label="按敌人" aria-pressed={!byStage} onClick={() => setFilters({ view: "" })} className={textOption}>
+                <span className="@max-[19.5rem]:hidden">按</span>敌人
+              </button>
+              <button type="button" aria-label="按关卡" aria-pressed={byStage} onClick={() => setFilters({ view: "stages" })} className={textOption}>
+                <span className="@max-[19.5rem]:hidden">按</span>关卡
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
       {noEntrance ? (
         <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">该地图没有此难度的入口，请切换难度</p>
       ) : !results.length ? (
@@ -252,9 +311,9 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
       ) : stages ? (
         stages.groups.map(group => (
           <section key={group.id} className="mb-8">
-            <h2 className="border-b border-line pb-2 text-xl font-bold text-foreground-strong">
+            {!map && <h2 className="border-b border-line pb-2 text-xl font-bold text-foreground-strong">
               {group.name}{historicalMap(group.name) && <span className="ml-2 text-sm font-normal text-foreground-muted">历史地图</span>}
-            </h2>
+            </h2>}
             {!group.supported && <p className="py-4 text-sm text-foreground-muted">该地图没有此难度的入口</p>}
             {group.sections.map(section => (
               <section key={section.area} className="mt-4">
