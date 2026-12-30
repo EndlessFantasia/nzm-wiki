@@ -282,7 +282,8 @@ class Projector:
             else:
                 source["curve"] = events["curves"][str(n)]["asset"]
                 beams = ga["MaxLaserNum"]
-                model = dict(kind="ray", damage=identity(), interval=ga["LaserCD"], charge=ga["LaserWaitSpawnTime"],
+                # LaserCD and the native LaserDamagePeriod are separate properties.
+                model = dict(kind="ray", damage=identity(), charge=ga["LaserWaitSpawnTime"],
                              curve=events["curves"][str(n)]["points"], beams=beams * 4 if len(beams) == 1 else beams[:4])
                 if "AttackDuration" in ga:
                     model["duration"] = ga["AttackDuration"]

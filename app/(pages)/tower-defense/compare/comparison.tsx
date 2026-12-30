@@ -118,7 +118,7 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
           </label>
         </div>}
         <p className="text-xs leading-5 text-foreground-muted">
-          按正式服配置估算，每千金币 DPS 按累计花费折算。射线默认计单台单束，激光箭和火焰炮台默认只计一次直伤。选中陷阱后可调整命中和计时条件。
+          按正式服配置估算，每千金币 DPS 按累计花费折算。天启和死亡光线的单束 DPS 需填入实测间隔和倍率。天网默认计单台射线，激光箭和火焰炮台默认只计一次直伤。
           {state.sim.selected.length > 0 && "科技按同类攻击力增幅相加，不计其他词缀、抗性和目标减伤。"}
         </p>
       </div>

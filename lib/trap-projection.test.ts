@@ -46,4 +46,5 @@ test("不接受残缺的动画、曲线、周期或等级向量", () => {
   assert.throws(() => trapProjection.parse({ ...spike, model: { ...spike.model, interval: [1, 2, 3, null] } }));
   assert.throws(() => trapProjection.parse({ ...spike, hp: [10, 20] }));
   assert.throws(() => trapProjection.parse({ ...ray, model: { ...ray.model, curve: [[0, 1], [0, 2]] } }), /曲线/);
+  assert.throws(() => trapProjection.parse({ ...ray, model: { ...ray.model, interval: 0.5 } }));
 });

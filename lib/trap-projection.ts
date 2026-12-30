@@ -54,7 +54,7 @@ const model = z.discriminatedUnion("kind", [
     pair: positive, quad: positive, cooldown: positive,
   }),
   z.strictObject({
-    kind: z.literal("ray"), damage: values, interval: positive, beams: four(count), charge: positive,
+    kind: z.literal("ray"), damage: values, beams: four(count), charge: positive,
     duration: positive.optional(), curve: z.array(z.tuple([nonnegative, z.number()])).min(2),
   }),
 ]);

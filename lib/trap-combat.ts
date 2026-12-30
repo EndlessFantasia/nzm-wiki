@@ -15,7 +15,6 @@ export interface TrapInput {
   timing?: "start" | "notify" | "end";
   scan?: "forward" | "back" | "both";
   multiplier?: number;
-  includeStartup?: boolean;
   group?: 1 | 2 | 4;
   links?: number;
   poisoned?: boolean;
@@ -251,22 +250,21 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
     }
     case "ray": {
       const base = at(model.damage);
-      const spacing = elapsed(model.interval);
-      fields.push(["单束单次", formatStat(hit(base))], ["光束上限", at(model.beams)],
-        ["启动等待", seconds(model.charge)], ["单束间隔", seconds(spacing)]);
+      const spacing = validMeasurement(input.interval) ? input.interval : null;
+      unit = "单束单次伤害";
+      rateLabel = "单束 DPS";
+      fields.push(["单束基础伤害", base], ["光束上限", at(model.beams)], ["启动等待", seconds(model.charge)],
+        ["单束间隔", spacing === null ? "—" : seconds(spacing)], ["首跳时机", "—"]);
+      extra.push(["单束基础伤害", base], ["启动等待", seconds(model.charge)]);
       if (activeTime) {
-        fields.push(["照射时长", seconds(activeTime)]);
-        extra.push(["照射时长", seconds(activeTime)]);
+        fields.push(["配置持续时间", seconds(activeTime)], ["有效照射时长", "—"]);
+        extra.push(["配置持续时间", seconds(activeTime)]);
       }
-      if (activeTime && input.includeStartup) {
-        const hits = delayed(activeTime, spacing);
-        cycle(base * hits, model.charge + activeTime, `${base} × ${hits}`);
-        rateLabel = "含启动单束 DPS";
-        unit = "本轮单束伤害";
-      } else {
+      if (spacing !== null && validMeasurement(input.multiplier)) {
         cycle(base, spacing, String(base));
-        rateLabel = "单束 DPS";
-        unit = "单束单次";
+      } else {
+        fields.push([rateLabel, "—"]);
+        formula = "填入实测间隔和伤害倍率后，可试算该阶段的单束 DPS。";
       }
       break;
     }
@@ -327,13 +325,14 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
     }
   }
 
-  if (period !== null && (model.kind !== "ray" || input.includeStartup)) {
+  if (period !== null && model.kind !== "ray") {
     fields.push([model.kind === "copy" ? "整匣周期" : model.kind === "missiles" ? "导弹冷却" : "折算间隔", seconds(period)]);
   }
   if (dps !== null) fields.push([rateLabel, formatStat(dps)]);
   if (at(profile.power) > 0) fields.push(["基础攻击力", at(profile.power)]);
   fields.push(["配置耐久", formatStat(health)], ["本级花费", cost.current], ["累计金币", cost.total]);
   const summary: TrapStat = dps !== null ? [rateLabel, formatStat(dps)]
+    : model.kind === "ray" ? [rateLabel, "—"]
     : model.kind === "slow" ? ["移速修正", percent(-at(model.slow))]
     : model.kind === "repair" ? ["单次维修", formatStat(healing!)]
     : model.kind === "copy" ? ["武器倍率", percent(at(model.multiplier))]

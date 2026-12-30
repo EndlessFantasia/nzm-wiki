@@ -46,8 +46,7 @@ export function TrapScenario({ model, result, value, onChange }: InputProps) {
   }
   const hasChanges = Object.values(value).some(v => v !== undefined);
   if (model.kind === "decoy" || model.kind === "slow") return null;
-  const intervalLabel = model.kind === "network" ? "射线间隔" : model.kind === "mine" ? "发射间隔"
-    : model.kind === "ray" ? "单束间隔" : "实测周期";
+  const intervalLabel = model.kind === "network" ? "射线间隔" : model.kind === "mine" ? "发射间隔" : "实测周期";
   return (
     <div className="space-y-2">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] items-end gap-2">
@@ -127,23 +126,15 @@ export function TrapScenario({ model, result, value, onChange }: InputProps) {
             </select>
           </label>
         )}
-        {(model.kind === "network" || model.kind === "ray") && numeric("射线伤害倍率", "multiplier", "默认 1")}
-        {model.kind === "ray" && model.duration && (
-          <label className="min-w-0 text-xs text-foreground-muted">
-            计时范围
-            <select value={Number(!!value.includeStartup)} className={field}
-              onChange={e => set({ includeStartup: e.target.value === "1" })}>
-              <option value="0">仅照射期间</option>
-              <option value="1">含启动等待</option>
-            </select>
-          </label>
-        )}
+        {model.kind === "network" && numeric("射线伤害倍率", "multiplier", "默认 1")}
+        {model.kind === "ray" && <>
+          {numeric("射线伤害倍率", "multiplier", "待实测")}
+          {numeric("单束间隔（秒）", "interval", "待实测")}
+        </>}
         {result.defaultInterval !== null && numeric(`${intervalLabel}（秒）`, "interval", `默认 ${formatStat(result.defaultInterval)}`)}
       </div>
       {model.kind === "poison" && result.layerLimit > 1 &&
         <p className="text-xs leading-5 text-foreground-muted">多层毒伤暂按层数相乘。自动跳数按连续攻击的平均值计算。</p>}
-      {model.kind === "ray" && model.duration && value.includeStartup &&
-        <p className="text-xs leading-5 text-foreground-muted">从启动到本轮照射结束计时。每经过一个完整的照射间隔计一次伤害。</p>}
       {hasChanges && (
         <button type="button" onClick={() => onChange({})}
           className="min-h-8 text-xs text-accent-prose hover:underline focus-visible:underline">恢复默认条件</button>

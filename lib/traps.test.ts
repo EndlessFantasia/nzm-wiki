@@ -110,7 +110,7 @@ test("各级技能按单次结算、命中数和耗时复算，异常输入恢�
     激光发射器: [206.25, 243.75, 300, 350], 泡泡陷阱: [84.91, 102.27, 121.62, 150],
     聚能炮: [127.27, 145.45, 168.18, 190.91], 毒刺: [211.25, 243.75, 292.5, 357.5],
     净水大炮: [224, 320, 384, 448], 岗哨机枪: [115, 140, 170, 210],
-    歼灭者: [300, 576, 720, 864], 死亡光线: [158, 196, 248, 288],
+    歼灭者: [300, 576, 720, 864],
   };
   for (const [name, rates] of Object.entries(expected)) {
     for (const level of TRAP_LEVELS) assert.equal(formatStat((await result(name, level)).dps!), String(rates[level - 1]), name);
@@ -130,24 +130,47 @@ test("各级技能按单次结算、命中数和耗时复算，异常输入恢�
   assert.equal((await result("激光箭", 4, { hits: 5 })).damage, 750);
 });
 
-test("照射、启动、联动和往返扫描各自按对应窗口计时", async () => {
+test("天启与死亡光线保留基础结算，实测间隔和倍率齐全时才计算单束 DPS", async () => {
+  for (const name of ["天启", "死亡光线"]) {
+    for (const level of TRAP_LEVELS) {
+      for (const input of [{}, { multiplier: 2 }, { interval: 0.5 }, { interval: 0, multiplier: 2 }, { interval: 1, multiplier: NaN }]) {
+        const ray = await result(name, level, input);
+        assert.equal(ray.defaultInterval, null);
+        assert.equal(ray.period, null);
+        assert.equal(ray.damage, null);
+        assert.equal(ray.dps, null);
+        assert.deepEqual(ray.summary, ["单束 DPS", "—"]);
+        assert.equal(Object.fromEntries(ray.fields)["首跳时机"], "—");
+      }
+    }
+  }
+  const tianqi = Object.fromEntries((await result("天启")).fields);
+  assert.equal(tianqi["单束基础伤害"], 69);
+  assert.equal(tianqi["启动等待"], "1.2 秒");
+  assert.equal(tianqi["单束间隔"], "—");
+  const ray = Object.fromEntries((await result("死亡光线")).fields);
+  assert.equal(ray["单束基础伤害"], 144);
+  assert.equal(ray["启动等待"], "3 秒");
+  assert.equal(ray["配置持续时间"], "7.1 秒");
+  assert.equal(ray["有效照射时长"], "—");
+  assert.equal(ray["单束 DPS"], "—");
+  const enhanced = await result("死亡光线", 4, {}, {});
+  assert.equal(enhanced.duration, 0.3);
+  assert.equal(Object.fromEntries(enhanced.extra)["配置持续时间"], "9.23 秒");
+  assert.equal(enhanced.dps, null);
+  assert.ok(enhanced.applied.some(n => n.targets?.includes(29) && n.effect === "duration"));
+  const measured = { interval: 0.4, multiplier: 2 };
+  assert.equal((await result("天启", 4, measured)).dps, 69 * 2 / 0.4);
+  assert.equal((await result("死亡光线", 4, measured, {})).dps, 144 * 1.17 * 2 / 0.4);
+});
+
+test("天网联动和往返扫描各自按对应窗口计时", async () => {
   const net = await result("天网", 4, { group: 4 });
   assert.equal(net.dps, 72 / 0.65);
   assert.deepEqual(net.extra.map(s => s[1]), ["144", "587.08"]);
   assert.equal((await result("天网", 4, { group: 2 })).extra[1][1], "279.14");
   assert.equal((await result("天网", 4, { group: 4, multiplier: 2 })).extra[0][1], "144");
   assert.equal((await result("天网", 4, {}, {})).extra.at(-1)?.[1], "2.6 秒");
-  assert.equal((await result("天启")).dps, 138);
-  assert.equal((await result("天启", 4, { multiplier: 2 })).dps, 276);
-  const ray = await result("死亡光线", 4, { includeStartup: true });
-  assert.equal(ray.period, 10.1);
-  assert.equal(ray.damage, 144 * 14);
-  assert.equal(ray.dps, 144 * 14 / 10.1);
-  const enhanced = await result("死亡光线", 4, { includeStartup: true }, {});
-  assert.equal(enhanced.duration, 0.3);
-  assert.equal(formatStat(enhanced.period!), "12.23");
-  assert.equal(formatStat(enhanced.damage!), formatStat(144 * 18 * 1.17));
-  assert.ok(enhanced.applied.some(n => n.targets?.includes(29) && n.effect === "duration"));
   const total = await result("高能激光");
   const go = await result("高能激光", 4, { scan: "forward" });
   const back = await result("高能激光", 4, { scan: "back" });
