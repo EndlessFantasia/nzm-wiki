@@ -85,7 +85,7 @@ function AccountForm({ mode, run, cancel, link }: {
       )}
       {(login || register) && (
         <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground-secondary">
-          <input type="checkbox" name="remember" className="size-4 accent-accent" /> 保持登录 30 天
+          <input type="checkbox" name="remember" /> 保持登录 30 天
         </label>
       )}
       {error && <p role="alert" className="text-sm text-red-400">{error}</p>}

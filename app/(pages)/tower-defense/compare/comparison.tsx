@@ -191,7 +191,7 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
               return <tr key={trap.slug} className={chosen ? "bg-surface-active" : "hover:bg-surface-hover"}>
                 <td className="text-center">
                   <label className="inline-flex min-h-11 w-10 cursor-pointer items-center justify-center">
-                    <input type="checkbox" className="size-4 accent-accent" aria-label={`对比${trap.title}`}
+                    <input type="checkbox" aria-label={`对比${trap.title}`}
                       disabled={!result || (!chosen && picked.length >= 4)} checked={chosen} onChange={() => toggle(trap.slug)} />
                   </label>
                 </td>

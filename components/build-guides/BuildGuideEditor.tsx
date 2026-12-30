@@ -399,7 +399,6 @@ export function BuildGuideEditor({
                     type="checkbox"
                     checked={source.draft}
                     onChange={(event) => updateSource("draft", event.target.checked)}
-                    className="h-4 w-4 accent-[#d1ac69]"
                   />
                   草稿
                 </label>

@@ -112,8 +112,7 @@ export function TechControls({ state }: { state: ReturnType<typeof useTechPlan> 
   const saving = selected.some(n => n.effect === "upgrade");
   const checkbox = (id: keyof TechConditions, text: string) => (
     <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 text-sm text-foreground-secondary">
-      <input type="checkbox" checked={!!plan[id]} onChange={e => update({ [id]: e.target.checked })}
-        className="size-4 accent-accent" />
+      <input type="checkbox" checked={!!plan[id]} onChange={e => update({ [id]: e.target.checked })} />
       {text}
     </label>
   );

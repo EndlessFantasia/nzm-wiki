@@ -44,7 +44,7 @@ export function PerkGuideDialog({ currentLabel, previewLabel, version }: {
         <p className="mt-4 text-xs leading-6 text-foreground-muted">预览中的上下线状态以预览配置为准，不代表当前正式服状态。</p>
         <form method="dialog" className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
-            <input type="checkbox" className="h-4 w-4 accent-foreground-secondary" onChange={event => {
+            <input type="checkbox" onChange={event => {
               try { setPerkGuideDismissed(window.localStorage, version, event.target.checked); } catch { /* Storage is optional. */ }
             }} />
             不再提醒
