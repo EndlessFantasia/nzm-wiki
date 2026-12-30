@@ -51,3 +51,105 @@
     }
   }
 }
+
+/* 单选下拉沿用所在页面的表面和尺寸。自带独立箭头的选择器由组件绘制。 */
+:where(select:not([multiple], [size], .appearance-none)) {
+  appearance: none;
+  color-scheme: dark;
+  cursor: pointer;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-inline-end: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 39%, var(--foreground-secondary) 40% 60%, transparent 61%),
+    linear-gradient(-45deg, transparent 39%, var(--foreground-secondary) 40% 60%, transparent 61%);
+  background-size: 5px 5px;
+  background-position: right 1rem center, right calc(1rem - 5px) center;
+  background-repeat: no-repeat;
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--line-active);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--foreground-faint);
+  }
+
+  & option {
+    color: var(--foreground);
+    background-color: var(--surface-2);
+  }
+}
+
+/* 支持自定义选择器的桌面浏览器同时绘制弹层。触屏保留系统选择器。 */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  @supports (appearance: base-select) {
+    :where(select:not([multiple], [size], .appearance-none)) {
+      position: relative;
+
+      &, &::picker(select) {
+        appearance: base-select;
+      }
+
+      /* base-select 的内部文本可能溢出右内边距，给箭头单独留出遮挡区域。 */
+      &::picker-icon {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 2rem;
+        background: inherit;
+        mask-image: linear-gradient(to right, transparent, black 30%);
+      }
+
+      &::picker(select) {
+        max-height: min(22rem, 45dvh);
+        max-width: calc(100vw - 1rem);
+        margin-block: 0.25rem;
+        padding: 0.25rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--site-radius-card);
+        background: var(--surface-2);
+        overscroll-behavior: contain;
+      }
+
+      & option {
+        min-height: 2.25rem;
+        padding: 0.375rem 0.625rem;
+        border-radius: var(--site-radius-control);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+
+        &:hover {
+          background: var(--surface-hover);
+        }
+
+        &:checked {
+          color: var(--accent);
+          background: var(--surface-active);
+        }
+
+        &:focus-visible {
+          outline: none;
+          text-decoration: underline;
+          text-underline-offset: 0.25rem;
+        }
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  :where(select:not([multiple], [size], .appearance-none)) {
+    appearance: auto;
+    background-image: none;
+  }
+}
