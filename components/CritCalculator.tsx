@@ -199,7 +199,7 @@ function InputField({
         <div className="relative flex-1">
           <input
             type="number"
-            className="w-full appearance-none rounded-control border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [-moz-appearance:textfield]"
+            className="w-full rounded-control border border-line-strong bg-surface-3 py-1.5 pl-3 pr-7 text-sm tabular-nums text-foreground outline-none transition-colors focus:border-line-active"
             value={draft ?? value}
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commit}

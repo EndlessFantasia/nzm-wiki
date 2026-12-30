@@ -153,3 +153,14 @@
     background-image: none;
   }
 }
+
+/* 保留数值校验和方向键步进，隐藏浏览器绘制的步进按钮。 */
+input[type="number"] {
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
