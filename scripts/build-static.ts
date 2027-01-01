@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import { pruneExportedPngs } from "./prune-exported-pngs";
+import { runContentSync } from "./sync-content";
 import { isS4SeasonTalentDraft } from "./static-build-config";
 import { assertStaticExport, normalizeExportedSegments } from "./static-export-check";
 
@@ -15,22 +16,18 @@ function resolveSiteVersion() {
 }
 
 try {
+  // Child processes must always use published content, even from a dev shell.
+  process.env.NODE_ENV = "production";
   const siteVersion = resolveSiteVersion();
   console.log("[START] Preparing for static build...");
-  execSync("pnpm overlimit check", { stdio: "inherit" });
-  execSync("pnpm perks:check", { stdio: "inherit" });
-  execSync("pnpm num-modifier:check", { stdio: "inherit" });
-  execSync("pnpm multiplier-index:check", { stdio: "inherit" });
-  execSync("pnpm weapon-mode-diff:check", { stdio: "inherit" });
-
-  console.log("[INDEX] Generating search index and sitemap...");
-  execSync("pnpm exec tsx scripts/generate-search-index.ts", { stdio: "inherit" });
-  execSync("pnpm exec tsx scripts/generate-sitemap.ts", { stdio: "inherit" });
+  runContentSync();
+  execSync("tsx scripts/check-published.ts", { stdio: "inherit" });
+  execSync("tsx scripts/generate-sitemap.ts", { stdio: "inherit" });
 
   // Next cleans production output and types itself, retaining .next/cache.
   // tsconfig.build.json excludes dev route validators; no source directories move.
   console.log("[BUILD] Running Next.js static export...");
-  execSync("pnpm exec next build", {
+  execSync("next build", {
     stdio: "inherit",
     env: { ...process.env, NEXT_PUBLIC_SITE_VERSION: siteVersion },
   });

@@ -35,13 +35,13 @@ function runRefresh(): void {
 function runCheck(): void {
   const lock = readWeaponDataLock();
   const result = checkWeaponDataLock({ lock });
-  printList("Warnings", result.warnings);
+  if (result.warnings.length) console.log(`${result.warnings.length} 条 Lock 记录未被正式内容使用（含草稿预留）。`);
   if (!result.ok) {
     printList("Errors", result.issues);
     process.exitCode = 1;
     return;
   }
-  console.log("Weapon Data Lock is consistent with all V2 MDX references.");
+  console.log("Weapon Data Lock covers published V2 MDX references.");
 }
 
 try {

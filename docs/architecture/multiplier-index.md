@@ -1,7 +1,7 @@
 # 增伤类型双向索引
 
 > 状态：active  
-> Schema：`data/guides/multiplier.json` V12，`data/modifier-providers.json` V1，`data/guides/multiplier-providers-runtime.json` V1
+> Schema：`data/guides/multiplier.json` V12，`data/modifier-providers.json` V1，`data/modifier-index-runtime.json` V1
 
 ## 统一链路
 
@@ -24,7 +24,7 @@ Settlement / 元素 / 许可标记 -> 伤害画像 -> 可用增伤类型 -> 乘�
 - 灯塔保卫战使用 `lighthouse-card:<season>:<id>`、`lighthouse-bond:<season>:<name>:<count>` 独立来源。`scripts/lighthouse/providers.ts` 从同版已审选定 Numerical 派生分面，未具备增伤属性链的卡片与羁绊档位明确排除。灯塔 Resolver 不回退正式或其他预览行；索引深链进入 `/lighthouse`，不复用同 ID 超限落点。细节见 [灯塔图鉴](lighthouse-catalog.md)。
 - S0/S1 五条已确认分支按 Basic → 对应等级的 Passive → MGEConfig/MGE → Numerical 审核，不能直接以技能 ID 查同名 Config。`scripts/s0s1-season-talents/providers.ts` 从 `valueReview.applications` 和独立审计的 `provider-supplements.ts` 生成来源；后者核验 `audit.json.valueEvidence` 中机械威能三级各自的 Config 与 Modifier 身份，以 `unknown` 接收者登记全伤害属性，不推断运行时范围。未连通的节点登记 `unverified-evidence`，不据名称或描述 Token 推断乘区。当前数值不等同于历史实测值。
 - S2 使用 `data/season-talents/s2/provider-evidence.json` 的历史证据快照，来源为 `refs/Exports/NZM/Content_S2`。三棵树的节点和被动逐项注册或明确排除；通过 Basic/Passive → MGE → Modifier 的结构化链，或维护者明确审核的天赋到 Modifier 映射登记来源。人工映射须记录审核依据，不能自动由描述模板推定，也不表示蓝图执行链已验证。各树使用自己的节点和被动身份，来源深链无需跨树归一。
-- S2 来源的 `lc:` 仍表示猎场模式，但由来源的 `season: s2` 选择历史 Lock；投影、离线检查和审计统一通过 `scripts/num-modifier/provider-resolver.ts` 解析，缺失行报错，不回退当前 Lock。属性分类复用公共语义目录，历史证据内容哈希纳入投影新鲜度检查。
+- S2 来源的 `lc:` 仍表示猎场模式，但由来源的 `season: s2` 选择历史 Lock；投影、离线检查和审计统一通过 `scripts/num-modifier/provider-resolver.ts` 解析，缺失行报错，不回退当前 Lock。属性分类复用公共语义目录，历史证据由专项审计核对。
 - S2 已连通 ModifierID 但缺少动态等级执行证据时，仅引用历史 Level 1 基准行识别增伤分面，不据天赋等级推定传入的 Numerical.Level，也不由索引发布实际增伤数值。蓝图默认属性的显式 Buff 引用、或成对的技能 ID 与 Buff 配置可以证明属性身份，接收者保持 `unknown`，不宣称实际加载对象与叠层已验证。当前纳入「火焰赋能」「技能强化」「谐波共振」「效能增幅」「群集算法」。
 - S2 匿踪按维护者于 2026-09-12 确认的 Numerical 映射登记：「遁形」160303001、「暗影之刺I」160303005、「暗影之刺III」160303004、「暗影之刺II」160303006。前后两项由射击/爆炸伤害属性归入大稀释乘区，中间两项由暴击伤害属性归入暴伤乘区；命中弱点的触发条件不改变暗影之刺II的属性归属。数值仍读取历史 Numerical，接收者保持 `unknown`，不声称蓝图执行或叠层已验证。
 - S2「强化射击」在三棵树分别登记被动入口，引用历史 `lc:111030011_1_0.coefficient`。该行 `BaseValue=0`、`CoefValue=0.003`，按每层系数识别正向武器增伤，归入大稀释乘区；不能用零基础值漏掉来源，也不因触发条件涉及元素异常归入元素乘区。
@@ -42,7 +42,7 @@ Settlement / 元素 / 许可标记 -> 伤害画像 -> 可用增伤类型 -> 乘�
 
 增伤来源必须直连本地预览 Numerical，不能用其他仓库的分类或描述维持 `reviewed-override`。无法核实的链路明确登记为 `unverified-evidence`，不能伪装成已验证的无增伤。纯属性的直连行保存在排除项的 `evidence.applications`，不作为伤害乘区来源。光暗冷焰按当前 MGE 的 `121400043`、`121400044` 分别登记爆炸和全伤害通道。驰射淬锋显示暴伤和大稀释两个徽标；图鉴中分居左右上角。同乘区的多个通道仍合并成一个徽标。
 
-维护命令：`pnpm exec tsx scripts/project-s4-perk-index.ts --content-root <预载Content目录>` 默认只校验本地身份与已审定 Numerical 行；加 `--write` 才更新这 82 项注册，不覆盖其他插件、通道、MDX 或正式 Lock。数值漂移或缺行会报错，先复核并维护 `data/perk-preview-modifiers.json`，再重新运行。完成后执行 `pnpm num-modifier:project`；若技能索引已启用，再执行 `pnpm num-skills:project`。导入生成器会保留索引引用的预览行。
+维护命令：`pnpm exec tsx scripts/project-s4-perk-index.ts --content-root <预载Content目录>` 默认只校验本地身份与已审定 Numerical 行；加 `--write` 才更新这 82 项注册，不覆盖其他插件、通道、MDX 或正式 Lock。数值漂移或缺行会报错，先复核并维护 `data/perk-preview-modifiers.json`，再重新运行。完成后执行 `pnpm num-modifier:project`。导入生成器会保留索引引用的预览行。
 
 纯白之光（20703040540）使用本地 `1400090107_1_0.base`（WeaknessDamageRatio，B1，+70%），与其他来源一起在本地清单维护，不再使用测试或生成器中的 ItemID 分类例外。证据记录区分默认属性、实际调用、配置数值与描述语义；已解析行只证明对应属性，不自动证明作用对象、动态系数或全部执行分支。
 
@@ -68,9 +68,9 @@ S1 人工复核的精确技能 Token 映射由 `s1ReviewedApplications()` 登记
 - 直接证据保存精确 `{ row, field, scale }`，按 `ItemID → PassiveSkill_ID → MGE GPModifier → resolveEffect() → facet → factor` 派生。
 - 没有直连 Num 表达式的效果才使用 `reviewed-override`，并保留人工分面和完整机制依据。
 - 竞速卡片禁止使用 `reviewed-override`；无法解析出伤害分面的表达式不进入乘区投影。
-- `data/modifier-index-runtime.json` 是通用轻量投影；`data/guides/multiplier-providers-runtime.json` 从其中筛选伤害分面生成。客户端不导入完整 Lock。
+- `lib/multiplier-data.ts` 根据通道的 `facetId` 从 `data/modifier-index-runtime.json` 取对应来源。武器标签按 `modifier_sources` 关联当下的技能展示名，客户端不导入完整 Lock。
 
-原点强化的来源条目由 `pnpm origin-runes:multiplier:project` 从当前 `runes.json`、正式服 `MGEPassiveMainTable` 和已提交的 Num Lock 重建；原始 Numerical 表与 Lock 的一致性用 `pnpm num-modifier:audit` 核对。已核实的跨来源编号冲突使用精确 ModifierID 约束：「一击秒杀」保留 `130044210`，「极限单发」保留 `130045111`；「蓄势待发」保留 `130044380`，「直击榴弹」保留 `130044410`，「换弹增强」保留 `130045120`。「暴击飞弹」同编号段的 `130044311` 属于超限「暴力切换」，不登记增伤来源。`pnpm origin-runes:multiplier:check` 只审计，不写入。站点运行时与常规构建仍只读取已提交的来源及投影，不访问 `refs/`。来源数据更新后依次运行 `pnpm num-modifier:project` 和 `pnpm num-skills:project`。无同身份增伤行的卡片保留 `unverified-evidence`，不得按描述推定乘区。
+原点强化的来源条目由 `pnpm origin-runes:multiplier:project` 从当前 `runes.json`、正式服 `MGEPassiveMainTable` 和已提交的 Num Lock 重建；原始 Numerical 表与 Lock 的一致性用 `pnpm num-modifier:audit` 核对。已核实的跨来源编号冲突使用精确 ModifierID 约束：「一击秒杀」保留 `130044210`，「极限单发」保留 `130045111`；「蓄势待发」保留 `130044380`，「直击榴弹」保留 `130044410`，「换弹增强」保留 `130045120`。「暴击飞弹」同编号段的 `130044311` 属于超限「暴力切换」，不登记增伤来源。`pnpm origin-runes:multiplier:check` 只审计，不写入。站点运行时与常规构建仍只读取已提交的来源及投影，不访问 `refs/`。来源数据更新后可执行 `pnpm num-modifier:project` 预览。无同身份增伤行的卡片保留 `unverified-evidence`，不得按描述推定乘区。
 
 原点词条的来源条目由 `pnpm origin-affixes:multiplier:project` 重建，`pnpm origin-affixes:multiplier:check` 只审计。两个脚本都读取 `MGEPassiveMainTable`，worktree 中用 `NZM_REFS` 指向主仓库的 `refs/`。同编号段的跨来源行用精确 ModifierID 约束：「毒皇·腐蚀」只保留 `130040030`（`130040031`～`130040039` 属 S5 返厂），「火神炎帝」只保留 `130040040`，霰化改装Ⅰ/Ⅱ 只保留 `130040340`、`130040350`。「攻击加成」四档的 `WeaponHit/ExplodeDamageRatio` 使用 B2，语义未建模，因此只由 B1 `DamageRatio` 归入游戏模式乘区。
 
@@ -164,15 +164,6 @@ S4 预览已核验四个来源：原生会心属性卡 `1317115001 / 1317116001 
 
 S2 证据维护：`pnpm exec tsx scripts/s2-season-talents/providers.ts --refresh` 从历史导出刷新证据，`--audit` 核对历史导出与快照；`pnpm project:s2-talents` 离线同步来源注册表并重建运行时投影。常规构建和页面均不访问历史导出目录。
 
-```text
-pnpm test:multiplier-data
-pnpm test:overlimit-cards
-pnpm overlimit-effects:audit
-pnpm test:weapon-base-damage
-pnpm multiplier-index:check
-pnpm multiplier-providers:audit
-pnpm num-modifier:check
-pnpm test:s2-talents
-```
-
-测试覆盖基础伤害模式配置、全量白值索引、超限镜像、双乘区、Settlement 匹配和路由。`multiplier-index:check` 不依赖 `refs/`，验证所有发布插件、147 张卡片、武器技能和 S3 天赋均已映射或明确排除，并检查路由、镜像和双向一致性。`overlimit-effects:audit` 在存在 `refs/` 时重建身份链，但 Numerical 数值统一读取 Num Modifier Lock；`multiplier-providers:audit` 通过 Resolver 核对 ItemID、MGE token、表达式和已锁定属性描述。`num-modifier:check` 离线检查语义覆盖、来源引用和投影新鲜度，构建前固定执行。
+- 日常改名保留已有来源 ID。需要跨页预览时运行 `pnpm num-modifier:project`，正式构建自动处理。
+- `pnpm multiplier-index:check` 检查投影中的发布来源引用、插件 ItemID、超限关联和分面。构建包含此项。双向查询逻辑变动时运行 `pnpm test:multiplier-data`。
+- `pnpm audit:content` 检查来源覆盖及历史登记。需要复核原始证据时，按范围选择 `pnpm overlimit-effects:audit`、`pnpm multiplier-providers:audit`。

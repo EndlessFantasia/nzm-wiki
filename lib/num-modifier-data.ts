@@ -60,7 +60,12 @@ export function createPerkModifierResolverSelector(
   };
 }
 
-export const getPerkModifierResolver = createPerkModifierResolverSelector(rawPerkPreview);
+let previewResolver: ReturnType<typeof createPerkModifierResolverSelector> | undefined;
+export function getPerkModifierResolver(season: unknown) {
+  if (!isPreviewSeason(season)) return NUM_MODIFIER_RESOLVER;
+  previewResolver ??= createPerkModifierResolverSelector(rawPerkPreview);
+  return previewResolver(season);
+}
 
 /** The mode and season must match; a missing Lighthouse row never falls back to another mode. */
 export function createLighthouseModifierResolverSelector(evidence: unknown) {
@@ -75,4 +80,8 @@ export function createLighthouseModifierResolverSelector(evidence: unknown) {
   };
 }
 
-export const getLighthouseModifierResolver = createLighthouseModifierResolverSelector(rawLighthouse);
+let lighthouseResolver: ReturnType<typeof createLighthouseModifierResolverSelector> | undefined;
+export function getLighthouseModifierResolver(season: string) {
+  lighthouseResolver ??= createLighthouseModifierResolverSelector(rawLighthouse);
+  return lighthouseResolver(season);
+}

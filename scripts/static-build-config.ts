@@ -18,7 +18,7 @@ export function isS4SeasonTalentDraft(root = process.cwd()): boolean {
 // Source files stay in place, including when a build fails or dev is running.
 export function getPageExtensions(isDev: boolean, root = process.cwd()): string[] {
   const buildsDir = path.join(root, "data/builds");
-  const hasBuildGuides = fs.existsSync(buildsDir) && fs.readdirSync(buildsDir)
+  const hasBuildGuides = !isDev && fs.existsSync(buildsDir) && fs.readdirSync(buildsDir)
     .filter(file => file.endsWith(".mdx"))
     .some(file => matter(fs.readFileSync(path.join(buildsDir, file), "utf8")).data.draft !== true);
   const routes = {

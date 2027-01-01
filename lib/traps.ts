@@ -8,7 +8,15 @@ import { trapProjections } from "@/lib/trap-projection";
 import type { Trap } from "@/types";
 
 export async function getAllTraps(): Promise<Trap[]> {
-  const traps = getMDXList("traps").map(resolveTrap);
+  const traps = getMDXList("traps").flatMap(entry => {
+    try { return [resolveTrap(entry)]; }
+    catch (error) {
+      if (process.env.NODE_ENV !== "development") throw error;
+      console.warn(`[陷阱目录] ${entry.slug} 暂不可用`, error);
+      return [];
+    }
+  });
+  if (process.env.NODE_ENV === "development") return traps;
   const ids = new Set(traps.flatMap(trap => trap.profile ? [trap.profile.tower] : []));
   for (const [id, row] of Object.entries(trapProjections)) {
     if (!ids.has(Number(id))) throw new Error(`缺少正式陷阱页面：${row.slug} (TowerId ${id})`);

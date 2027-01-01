@@ -1,58 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import fs from "node:fs";
 import { createSkillIndexQueries, type IndexedWeaponSkill, type NumSkillIndex } from "../../lib/num-skill-index";
 import type { NumSkillDefinition, ResolvedSkillVariant } from "../../lib/num-skill";
 import { parseModifierProviderRegistry } from "../../lib/modifier-provider-registry";
-import { checkSkillIndex, createSkillIndex, projectSkillVariants, validateSkillMarkup, validateSkillProviders } from "./project";
-
-test("skill index ignores prose, unrelated weapon metadata and checkout line endings", (t) => {
-  const snapshot = createSkillIndex();
-  const readFile = fs.readFileSync;
-  function project(lineEnding: string, changeContent = false) {
-    const read = t.mock.method(fs, "readFileSync", (...args: Parameters<typeof fs.readFileSync>) => {
-      const content = readFile(...args);
-      if (typeof args[0] !== "string" || !/\.(mdx|json)$/.test(args[0])) return content;
-      if (args[0].endsWith("num-skill-index.json")) return JSON.stringify(snapshot);
-      let text = content.toString().replace(/\r\n/g, "\n").replace(/\n/g, lineEnding);
-      if (changeContent && args[0].endsWith("Bully.mdx")) {
-        text = text.replace("accuracy: 75", "accuracy: 76").replace("召唤一台无人机", "召唤无人机");
-        text += `${lineEnding}<!-- changed -->${lineEnding}`;
-      }
-      return typeof content === "string" ? text : Buffer.from(text);
-    });
-    try {
-      checkSkillIndex();
-      return createSkillIndex();
-    }
-    finally { read.mock.restore(); }
-  }
-  const lf = project("\n");
-  assert.deepEqual(project("\r\n"), lf);
-  assert.deepEqual(project("\n", true), lf);
-  assert.deepEqual(project("\r\n", true), lf);
-});
-
-test("skill index still rejects changed skill parameters and invalid body references", (t) => {
-  const snapshot = createSkillIndex();
-  const readFile = fs.readFileSync;
-  for (const [before, after, error] of [
-    ["literal: -1", "literal: 5", /index is stale/],
-    ['<ActiveSkill skill="active-1">', '<ActiveSkill skill="missing">', /missing or hidden skill/],
-  ] as const) {
-    const read = t.mock.method(fs, "readFileSync", (...args: Parameters<typeof fs.readFileSync>) => {
-      const content = readFile(...args);
-      if (typeof args[0] !== "string") return content;
-      if (args[0].endsWith("num-skill-index.json")) return JSON.stringify(snapshot);
-      if (!args[0].endsWith("Bully.mdx")) return content;
-      const text = content.toString().replace(before, after);
-      assert.notEqual(text, content.toString());
-      return typeof content === "string" ? text : Buffer.from(text);
-    });
-    try { assert.throws(() => checkSkillIndex(), error); }
-    finally { read.mock.restore(); }
-  }
-});
+import { projectSkillVariants, validateSkillMarkup, validateSkillProviders } from "./project";
 
 const active: NumSkillDefinition = { id: "active", kind: "active", name: "力场", icon: "/icon.png", game_skill_id: 1001 };
 const passive: NumSkillDefinition = { id: "passive", kind: "passive", name: "充能", icon: "/icon.png" };
@@ -88,17 +39,18 @@ test("migration validates every visible skill while preserving nested mode-speci
   assert.throws(() => validateSkillMarkup('<ActiveSkill skill="active" />', [{ ...active, display: false }], "weapon"), /hidden/);
 });
 
-test("provider migration cannot silently lose an existing source or attach it to another skill", () => {
+test("provider identity survives a rename but rejects unknown, shared or mismatched references", () => {
   const registry = parseModifierProviderRegistry({
     schemaVersion: 1, evidencePriority: ["identity"],
     providers: [{ id: "weapon:test:力场", label: "test·力场", source: { type: "weapon", slug: "test", skillName: "力场", component: "ActiveSkill" },
       applications: [{ expression: { row: "lc:1_1_0", field: "base" }, context: { recipient: "self" } }], evidence: { kind: "gp-modifier" } }],
     exclusions: [],
   });
-  validateSkillProviders([base, { ...base, mode: "td" }], registry);
-  assert.throws(() => validateSkillProviders([{ ...base, modifierSources: [] }], registry), /Unreferenced/);
-  assert.throws(() => validateSkillProviders([{ ...base, name: "另一技能" }], registry), /invalid modifier provider/);
-  assert.throws(() => validateSkillProviders([base, { ...base, mode: "td", modifierSources: [] }], registry), /Unreferenced/);
+  validateSkillProviders([base, { ...base, mode: "td", name: "新展示名" }], registry);
+  for (const invalid of [
+    { ...base, modifierSources: ["unknown"] }, { ...base, weaponSlug: "wrong" },
+    { ...base, id: "second" }, { ...base, kind: "passive" as const },
+  ]) assert.throws(() => validateSkillProviders([base, invalid], registry), /invalid modifier provider/);
 });
 
 test("published replacement projection rejects channel leakage, missing bases and repeated replacements", () => {

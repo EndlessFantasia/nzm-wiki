@@ -450,7 +450,7 @@ function parsePreviewChange(value: unknown, channel: PerkChannel, filePath: stri
   return value;
 }
 
-export function getPerkSourceEntries(channel: PerkChannel = "current"): PerkSourceEntry[] {
+export function getPerkSourceEntries(channel: PerkChannel = "current", requestedSlug?: string): PerkSourceEntry[] {
   const PERKS_DATA_DIR = path.join(process.cwd(), channel === "preview" ? "data/perk-preview" : "data/perks");
   if (!fs.existsSync(PERKS_DATA_DIR)) return [];
 
@@ -465,65 +465,72 @@ export function getPerkSourceEntries(channel: PerkChannel = "current"): PerkSour
     const files = fs.readdirSync(slotDir).filter((f) => f.endsWith(".mdx"));
     for (const file of files) {
       const filePath = path.join(slotDir, file);
-      const content = fs.readFileSync(filePath, "utf-8");
-      const { data, content: body } = matter(content);
-      if (data.replacement_skill !== undefined) throw new Error(`replacement_skill is retired; use skill_variants: ${filePath}`);
-      if (data.draft && process.env.NODE_ENV !== "development") continue;
-      if (data.independent_damage_snapshot !== undefined) {
-        if (channel !== "preview") throw new Error(`independent_damage_snapshot is preview-only: ${filePath}`);
-        parsePerkIndependentDamageSnapshot(data.independent_damage_snapshot);
-      }
-      const active = getActivePreview();
-      if (channel === "preview" ? !active || data.season !== getPreviewSeasonKey(active) : isPreviewSeason(data.season)) {
-        throw new Error(`Perk source does not match ${channel} channel: ${filePath}`);
-      }
-      const resolver = getPerkModifierResolver(data.season);
-      const numModifierValues = parseNumModifierValues(
-        data.num_modifier_values,
-        filePath,
-        resolver,
-      );
-      const description = resolveDescription(
-        data.description,
-        filePath,
-        numModifierValues,
-        resolver,
-      );
-      const independentDamageSources = parseIndependentDamageSources(
-        data.independent_damage_sources,
-        filePath,
-      );
-      const perk: Perk = {
-        ...(data.skill_variants === undefined ? {} : { skillVariants: resolvePerkSkillVariants(data.skill_variants, data.season) }),
-        id: file.replace(".mdx", ""),
-        itemId: requireNonEmptyString(data.id, "id", filePath),
-        slug: `${channel === "preview" ? "preview/" : ""}slot-${slot}/${file.replace(".mdx", "")}`,
-        name: data.title,
-        season: typeof data.season === "string" ? data.season : undefined,
-        previewChange: parsePreviewChange(data.preview_change, channel, filePath),
-        slot: data.slot as PerkSlot,
-        rarity: data.rarity as Rarity,
-        category: data.category || "其他",
-        icon: data.icon,
-        effects: [],
-        description: resolvePreviewDamageDescription(description, String(data.id), data.season, independentDamageSources),
-        effectValues: parseEffectValues(
-          data.effect_values,
+      const slug = `${channel === "preview" ? "preview/" : ""}slot-${slot}/${file.slice(0, -4)}`;
+      if (requestedSlug && requestedSlug !== slug) continue;
+      try {
+        const content = fs.readFileSync(filePath, "utf-8");
+        const { data, content: body } = matter(content);
+        if (data.draft && process.env.NODE_ENV !== "development") continue;
+        if (data.replacement_skill !== undefined) throw new Error(`replacement_skill is retired; use skill_variants: ${filePath}`);
+        if (data.independent_damage_snapshot !== undefined) {
+          if (channel !== "preview") throw new Error(`independent_damage_snapshot is preview-only: ${filePath}`);
+          parsePerkIndependentDamageSnapshot(data.independent_damage_snapshot);
+        }
+        const active = getActivePreview();
+        if (channel === "preview" ? !active || data.season !== getPreviewSeasonKey(active) : isPreviewSeason(data.season)) {
+          throw new Error(`Perk source does not match ${channel} channel: ${filePath}`);
+        }
+        const resolver = getPerkModifierResolver(data.season);
+        const numModifierValues = parseNumModifierValues(
+          data.num_modifier_values,
+          filePath,
+          resolver,
+        );
+        const description = resolveDescription(
+          data.description,
           filePath,
           numModifierValues,
           resolver,
-        ),
-        independentDamageSources,
-        weaponType: parseNumberArray(data.weaponType),
-        weaponNames: parseStringArray(data.weaponNames),
-        collectModItem: data.CollectMODItem as 0 | 1 | undefined,
-        makeModItem: data.MakeMODItem as 0 | 1 | undefined,
-        isCooked: data.IsCooked as boolean | undefined,
-        releaseDate: parseReleaseDate(data.release_date, filePath),
-      };
-      if (identities.has(perk.itemId)) throw new Error(`Duplicate ${channel} perk ItemID: ${perk.itemId}`);
-      identities.add(perk.itemId);
-      entries.push({ perk, content: body, metadata: data, sourcePath: path.relative(process.cwd(), filePath).replaceAll("\\", "/") });
+        );
+        const independentDamageSources = parseIndependentDamageSources(
+          data.independent_damage_sources,
+          filePath,
+        );
+        const perk: Perk = {
+          ...(data.skill_variants === undefined ? {} : { skillVariants: resolvePerkSkillVariants(data.skill_variants, data.season) }),
+          id: file.replace(".mdx", ""),
+          itemId: requireNonEmptyString(data.id, "id", filePath),
+          slug,
+          name: data.title,
+          season: typeof data.season === "string" ? data.season : undefined,
+          previewChange: parsePreviewChange(data.preview_change, channel, filePath),
+          slot: data.slot as PerkSlot,
+          rarity: data.rarity as Rarity,
+          category: data.category || "其他",
+          icon: data.icon,
+          effects: [],
+          description: resolvePreviewDamageDescription(description, String(data.id), data.season, independentDamageSources),
+          effectValues: parseEffectValues(
+            data.effect_values,
+            filePath,
+            numModifierValues,
+            resolver,
+          ),
+          independentDamageSources,
+          weaponType: parseNumberArray(data.weaponType),
+          weaponNames: parseStringArray(data.weaponNames),
+          collectModItem: data.CollectMODItem as 0 | 1 | undefined,
+          makeModItem: data.MakeMODItem as 0 | 1 | undefined,
+          isCooked: data.IsCooked as boolean | undefined,
+          releaseDate: parseReleaseDate(data.release_date, filePath),
+        };
+        if (identities.has(perk.itemId)) throw new Error(`Duplicate ${channel} perk ItemID: ${perk.itemId}`);
+        identities.add(perk.itemId);
+        entries.push({ perk, content: body, metadata: data, sourcePath: path.relative(process.cwd(), filePath).replaceAll("\\", "/") });
+      } catch (error) {
+        if (process.env.NODE_ENV !== "development" || requestedSlug || channel === "preview") throw error;
+        console.warn(`[插件目录] ${filePath} 暂不可用`, String(error));
+      }
     }
   }
 

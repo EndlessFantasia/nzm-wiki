@@ -89,12 +89,4 @@ level: 1
 
 ## 维护检查
 
-修改独弹强化、Num Lock 或乘区来源后至少运行：
-
-```bash
-pnpm num-modifier:check
-pnpm overlimit-effects:audit
-pnpm multiplier-providers:audit
-```
-
-当前离线检查会验证行引用、展示值、来源关系和本节完整字段签名；任一字段漂移都会使精确例外失败。
+修改精确语义例外时用 `pnpm num-modifier:check` 核对字段签名。涉及超限或来源证据更新时，按需执行 `pnpm overlimit-effects:audit` 或 `pnpm multiplier-providers:audit`，先确认本地导出版本。普通文案调整无需重跑这些审计。

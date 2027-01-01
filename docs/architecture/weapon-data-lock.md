@@ -107,7 +107,7 @@ pnpm weapon-data:lock --weapon 极寒冰神 --content-root MD/_local/preload-con
 
 `--weapon` 精确匹配唯一 V2 文档的 `title`，包含该文档全部模式、继承来源和主动技能。局部刷新要求已存在 Lock，只从指定原表读取目标武器的引用；其他武器行、主动技能选择与旧全局哈希保持不变。目标行内容相同时保留已有来源记录。与其他武器共享的行或技能选择发生变化时拒绝写入，不静默影响其他武器。
 
-合并后执行全部武器的离线一致性检查，通过后才写入。不会自动清理已有未使用行；删除或改换引用留下旧行时会被全量检查拦截，需使用正确来源执行完整刷新。`--content-root` 也可用于完整刷新，但会更新全部武器，不能用来绕过局部冲突。
+合并后先检查正式武器引用，不自动清理旧行。`--content-root` 可用于完整刷新，不能用来绕过局部冲突。显式原表刷新仍检查参与导入的草稿和 pending 候选。
 
 ### 离线检查
 
@@ -118,13 +118,13 @@ pnpm weapon-data:check
 该命令只读取 MDX 和已提交 Lock：
 
 - 不实例化原表读取器，不访问 PrototypeConfig 或 `refs/`，不写文件。
-- 检查每个有效引用都有对应行，并拒绝未使用 Lock 行。
+- 检查正式武器的每个有效引用。仅供草稿使用或暂时闲置的行计入提示，缺行、身份错误仍失败。
 - 检查主动技能选择与被锁定的 PVE/GP 行一致。
 - 检查 namespace、key、rowName、严格身份字段和来源逻辑路径。
 - Numerical 行内 `id/Level` 的已知原表异常不会覆盖 rowName 权威身份；GP 行内 `AbilityID` 差异同样保留为源数据事实。
 - ASC 行必须保留 `DistanceBeginAttenuationBase`、`DistanceEndAttenuationBase` 和 `AttenuationMinScale`，包括零值。
 
-`weapon-data:check` 尚未接入 `build` 或 CI；该收尾工作见 [`../plans/weapon-v2-cleanup.md`](../plans/weapon-v2-cleanup.md)。
+`weapon-data:check` 属于离线审计。构建直接通过 Resolver 解析正式武器，检查实际使用的引用。
 
 ## 5. 确定性与公共接口
 
@@ -139,4 +139,4 @@ pnpm weapon-data:check
 
 ## 6. 当前基线
 
-112 份武器文档均使用单文件双模式 V2。已提交 Lock 包含全部 LC/TD 投影的有效显式引用、来源元数据、完整原始行和主动技能选择；普通近战连段同样按每次结算独立锁定。普通构建只读取该提交产物。
+正式武器文档按单文件 V2 声明适用模式。已提交 Lock 包含全部 LC/TD 投影的有效显式引用、来源元数据、完整原始行和主动技能选择；普通近战连段同样按每次结算独立锁定。普通构建只读取该提交产物。

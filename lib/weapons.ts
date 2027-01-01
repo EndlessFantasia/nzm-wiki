@@ -4,7 +4,7 @@ import matter from "gray-matter";
 import weaponDataLockJson from "@/data/weapon-data-lock.json";
 import { compareWeaponOrder } from "./weapon-catalog";
 import { getResolvedFieldValue } from "./weapon-consumers";
-import { createWeaponResolver, type ResolvedWeapon } from "./weapon-resolver";
+import { createWeaponResolver, WeaponResolutionError, type ResolvedWeapon } from "./weapon-resolver";
 import type { NumericalTable } from "./weapon-source-v2";
 
 const WEAPON_DIRECTORY = path.join(process.cwd(), "data/weapons");
@@ -21,11 +21,10 @@ export interface ResolvedWeaponDocument {
 }
 
 function resolveWeaponFile(
-  filePath: string,
+  parsed: ReturnType<typeof matter.read>,
   slug: string,
   table: NumericalTable,
 ): ResolvedWeaponDocument {
-  const parsed = matter(fs.readFileSync(filePath, "utf8"));
   const weapon = weaponResolver.resolveWeapon(parsed.data, {
     slug,
     expectedTable: table,
@@ -65,17 +64,23 @@ function readResolvedWeapons(table: NumericalTable): ResolvedWeapon[] {
     .map((file) => {
       const slug = file.replace(/\.mdx$/, "");
       const filePath = path.join(directory, file);
-      const parsed = matter(fs.readFileSync(filePath, "utf8"));
-      if (
-        !Array.isArray(parsed.data.game_modes) ||
-        !parsed.data.game_modes.includes(table)
-      ) {
+      try {
+        const parsed = matter.read(filePath);
+        if (!isDev && parsed.data.draft === true) return null;
+        if (!Array.isArray(parsed.data.game_modes) || !parsed.data.game_modes.length ||
+            parsed.data.game_modes.some(mode => mode !== "lc" && mode !== "td")) {
+          throw new Error("Invalid game_modes");
+        }
+        if (!parsed.data.game_modes.includes(table)) return null;
+        return resolveWeaponFile(parsed, slug, table).weapon;
+      } catch (cause) {
+        if (!isDev) throw new Error(`${filePath} [${table}]: ${cause}`, { cause });
+        const key = cause instanceof WeaponResolutionError ? cause.sourceKey : undefined;
+        console.warn(`[武器目录] ${filePath} [${table}] 暂不可用`, key ?? "", String(cause));
         return null;
       }
-      return resolveWeaponFile(filePath, slug, table).weapon;
     })
     .filter((weapon): weapon is ResolvedWeapon => weapon !== null)
-    .filter((weapon) => !weapon.draft || isDev)
     .sort((left, right) => compareWeaponOrder(catalogOrder(left), catalogOrder(right)));
 }
 
@@ -114,16 +119,10 @@ function readResolvedWeaponDocument(
   const decodedSlug = decodeURIComponent(slug);
   const filePath = path.join(WEAPON_DIRECTORY, `${decodedSlug}.mdx`);
   if (!fs.existsSync(filePath)) return null;
-  const parsed = matter(fs.readFileSync(filePath, "utf8"));
-  if (
-    !Array.isArray(parsed.data.game_modes) ||
-    !parsed.data.game_modes.includes(table)
-  ) {
-    return null;
-  }
-  const document = resolveWeaponFile(filePath, decodedSlug, table);
-  if (document.weapon.draft && !isDev) return null;
-  return document;
+  const parsed = matter.read(filePath);
+  if (!isDev && parsed.data.draft === true) return null;
+  if (!Array.isArray(parsed.data.game_modes) || !parsed.data.game_modes.includes(table)) return null;
+  return resolveWeaponFile(parsed, decodedSlug, table);
 }
 
 export async function getResolvedWeaponSlugs(
@@ -147,7 +146,13 @@ export function scanWeaponSlugs(
     .filter((file) => file.endsWith(".mdx"))
     .sort(ordinalCompare)
     .filter((file) => {
-      const parsed = matter(fs.readFileSync(path.join(directory, file), "utf8"));
+      let parsed;
+      try { parsed = matter.read(path.join(directory, file)); }
+      catch (error) {
+        if (!isDev) throw error;
+        console.warn(`[武器路由] ${file} 暂不可用`, error);
+        return false;
+      }
       return (
         (includeDrafts || parsed.data.draft !== true) &&
         Array.isArray(parsed.data.game_modes) &&

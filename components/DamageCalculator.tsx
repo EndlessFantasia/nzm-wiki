@@ -121,10 +121,13 @@ export function DamageCalculator() {
 
   // 加载武器数据
   useEffect(() => {
-    fetch(getAssetPath("/weapon-stats.json"))
-      .then((r) => r.json())
+    fetch(getAssetPath(process.env.NODE_ENV === "development" ? "/api/dev-weapon-stats" : "/weapon-stats.json"))
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data: WeaponStat[]) => setWeapons(data))
-      .catch(() => {});
+      .catch(error => console.error("武器统计加载失败", error));
   }, []);
 
   const applyWeapon = (w: WeaponStat) => {

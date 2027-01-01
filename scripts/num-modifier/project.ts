@@ -1,5 +1,8 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
+import matter from "gray-matter";
+import { writeGenerated } from "../write-generated";
+import { numSkillDefinitionsSchema } from "../../lib/num-skill";
 
 import {
   createNumModifierResolver,
@@ -18,14 +21,7 @@ export const MODIFIER_INDEX_RUNTIME_PATH = path.join(
   "data",
   "modifier-index-runtime.json",
 );
-export const MULTIPLIER_PROVIDER_RUNTIME_PATH = path.join(
-  root,
-  "data",
-  "guides",
-  "multiplier-providers-runtime.json",
-);
 const SEMANTICS_PATH = path.join(root, "data", "num-modifier-semantics.json");
-const MULTIPLIER_DATA_PATH = path.join(root, "data", "guides", "multiplier.json");
 
 function readJson(filePath: string): JsonObject {
   const value = JSON.parse(readFileSync(filePath, "utf8")) as unknown;
@@ -61,7 +57,20 @@ export function generateModifierIndexRuntime(): JsonObject {
     ),
   );
 
-  const providers = registry.providers.map((provider) => {
+  const providers = registry.providers.flatMap((provider) => {
+    let { label, source } = provider;
+    if (source.type === "weapon") {
+      const { data } = matter.read(path.join(root, "data/weapons", source.slug + ".mdx"));
+      if (data.draft === true) return [];
+      const matches = numSkillDefinitionsSchema.parse(data.skills)
+        .filter(skill => skill.modifier_sources?.includes(provider.id));
+      if (matches.length !== 1) throw new Error(`${provider.id}: expected exactly one skill reference in ${source.slug}`);
+      source = { ...source, skillName: matches[0].name };
+      label = `${data.title}·${matches[0].name}`;
+    }
+    if (source.type === "card" && (provider.evidence.kind === "reviewed-override" || !provider.applications?.length)) {
+      throw new Error(`${provider.id}: missing Numerical evidence for card`);
+    }
     const providerResolver = getProviderResolver(provider.source, resolver);
     const effects: RuntimeEffect[] = [];
     for (const [index, application] of (provider.applications ?? []).entries()) {
@@ -101,8 +110,8 @@ export function generateModifierIndexRuntime(): JsonObject {
     }
     return {
       id: provider.id,
-      label: provider.label,
-      source: provider.source,
+      label,
+      source,
       facetIds,
       effects,
       reviewedOverride: provider.evidence.kind === "reviewed-override",
@@ -140,73 +149,6 @@ export function generateModifierIndexRuntime(): JsonObject {
   };
 }
 
-export function generateMultiplierProviderRuntime(
-  modifierRuntime = generateModifierIndexRuntime(),
-): JsonObject {
-  const multiplierData = readJson(MULTIPLIER_DATA_PATH);
-  const matrix = multiplierData.damageChannelMatrix as JsonObject;
-  const channels = matrix.channels;
-  if (!Array.isArray(channels)) {
-    throw new Error("damageChannelMatrix.channels must be an array");
-  }
-  const damageFacets = new Set(
-    (channels as JsonObject[]).map((channel) => String(channel.facetId ?? "")),
-  );
-  const providers = (modifierRuntime.providers as JsonObject[]).map((provider) => {
-    const modifierTypeIds = unique(
-      (provider.facetIds as string[]).filter((facetId) => damageFacets.has(facetId)),
-    );
-    if (modifierTypeIds.length === 0) {
-      throw new Error(`${String(provider.id)} has no multiplier facet`);
-    }
-    return {
-      id: provider.id,
-      label: provider.label,
-      source: provider.source,
-      modifierTypeIds,
-    };
-  });
-  return {
-    schemaVersion: 1,
-    providers,
-    exclusions: modifierRuntime.exclusions,
-  };
-}
-
-export function serializeRuntime(value: JsonObject): string {
-  return `${JSON.stringify(value, null, 2)}\n`;
-}
-
 export function writeModifierRuntimeProjections(): void {
-  const modifierRuntime = generateModifierIndexRuntime();
-  writeFileSync(
-    MODIFIER_INDEX_RUNTIME_PATH,
-    serializeRuntime(modifierRuntime),
-    "utf8",
-  );
-  writeFileSync(
-    MULTIPLIER_PROVIDER_RUNTIME_PATH,
-    serializeRuntime(generateMultiplierProviderRuntime(modifierRuntime)),
-    "utf8",
-  );
-}
-
-export function checkModifierRuntimeProjections(): string[] {
-  const issues: string[] = [];
-  const modifierRuntime = generateModifierIndexRuntime();
-  const expected = [
-    [MODIFIER_INDEX_RUNTIME_PATH, serializeRuntime(modifierRuntime)],
-    [
-      MULTIPLIER_PROVIDER_RUNTIME_PATH,
-      serializeRuntime(generateMultiplierProviderRuntime(modifierRuntime)),
-    ],
-  ] as const;
-  for (const [filePath, content] of expected) {
-    if (!existsSync(filePath)) {
-      issues.push(`missing ${path.relative(root, filePath)}`);
-    } else if (serializeRuntime(readJson(filePath)) !== content) {
-      issues.push(`${path.basename(filePath)} is stale; run pnpm num-modifier:project`);
-    }
-  }
-  return issues;
+  writeGenerated(MODIFIER_INDEX_RUNTIME_PATH, JSON.stringify(generateModifierIndexRuntime(), null, 2) + "\n");
 }

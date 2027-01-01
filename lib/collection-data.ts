@@ -5,10 +5,12 @@ import { itemHref, orderByEquipment, orderBySeries, type CatalogKind, type Colle
 import { getWeaponSkins, standaloneSkins, type WeaponSkin } from "./weapon-skins";
 import { classifyWeapon, type WeaponClassification } from "./weapon-catalog";
 import { getAllResolvedWeapons } from "./weapons";
+import type { ResolvedWeapon } from "./weapon-resolver";
 import { getAllTraps } from "./traps";
 
-export async function getCollections() {
-  const [hunter, tower, trapList] = await Promise.all([getAllResolvedWeapons("lc"), getAllResolvedWeapons("td"), getAllTraps()]);
+export async function getCollections(weaponsByMode?: [ResolvedWeapon[], ResolvedWeapon[]]) {
+  const [hunter, tower] = weaponsByMode ?? await Promise.all([getAllResolvedWeapons("lc"), getAllResolvedWeapons("td")]);
+  const trapList = await getAllTraps();
   const positions = new Map(trapList.map(trap => [trap.slug, trap.position]));
   const weapons = new Map([...tower, ...hunter].map(w => [w.slug, w]));
   const weaponLinks = new Map<string, string>();

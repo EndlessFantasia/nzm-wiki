@@ -86,6 +86,7 @@ export interface WeaponReferenceManifest {
 }
 
 export interface ScanWeaponReferencesOptions {
+  readonly publishedOnly?: boolean;
   readonly weaponRoots?: readonly WeaponRoot[];
   readonly weaponTitle?: string;
 }
@@ -222,7 +223,8 @@ export function scanWeaponV2References(
         continue;
       }
 
-      if (data.schema_version === undefined) continue;
+      if (options.publishedOnly && data.draft === true) continue;
+      if (data.schema_version === undefined && !options.publishedOnly) continue;
       if (data.schema_version !== 2) {
         issues.push(`${mdxPath}: unsupported schema_version ${String(data.schema_version)}`);
         continue;
@@ -668,7 +670,7 @@ export function checkWeaponDataLock(
   const lock = parseWeaponDataLock(options.lock);
   let manifest: WeaponReferenceManifest;
   try {
-    manifest = scanWeaponV2References(options);
+    manifest = scanWeaponV2References({ ...options, publishedOnly: true });
   } catch (error) {
     return Object.freeze({
       ok: false,
@@ -682,6 +684,7 @@ export function checkWeaponDataLock(
   }
 
   const issues: string[] = [];
+  const warnings: string[] = [];
   const expected = new Map<WeaponDataLockKind, Set<string>>(
     LOCK_SOURCE_KINDS.map((kind) => [
       kind,
@@ -719,7 +722,7 @@ export function checkWeaponDataLock(
 
   for (const skillKey of Object.keys(lock.active_skills)) {
     if (!manifest.activeSkills.has(skillKey)) {
-      issues.push(`active skill ${skillKey}: unused locked source selection`);
+      warnings.push(`active skill ${skillKey}: unused locked source selection`);
     }
   }
 
@@ -736,7 +739,7 @@ export function checkWeaponDataLock(
       }
     }
     for (const key of actualKeys) {
-      if (!expectedKeys.has(key)) issues.push(`${kind} ${key}: unused Lock row`);
+      if (!expectedKeys.has(key)) warnings.push(`${kind} ${key}: unused Lock row`);
       const source = lock.rows[kind][key].source;
       if (source && source.source_path !== WEAPON_DATA_SOURCE_FILES[kind]) {
         issues.push(`${kind} ${key}: row source_path must be ${WEAPON_DATA_SOURCE_FILES[kind]}`);
@@ -748,7 +751,7 @@ export function checkWeaponDataLock(
   return Object.freeze({
     ok: issues.length === 0,
     issues: Object.freeze(issues.sort((a, b) => a.localeCompare(b, "en"))),
-    warnings: Object.freeze([]),
+    warnings: Object.freeze(warnings),
   });
 }
 

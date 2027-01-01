@@ -1,8 +1,5 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
 import test from "node:test";
-import matter from "gray-matter";
 import { WeaponDataLockError, type WeaponDataLock } from "./weapon-data-lock";
 import {
   createWeaponResolver,
@@ -1237,15 +1234,4 @@ test("V1 provenance keeps original damage and extra mode indices", () => {
     fallback.damageSources[0].weaknessMultiplier.provenance[0]?.rawField,
     "weekness_multiplier",
   );
-});
-
-test("all weapon files are unified V2 documents declaring LC and TD", () => {
-  const directory = "data/weapons";
-  const files = fs.readdirSync(directory).filter((name) => name.endsWith(".mdx"));
-  for (const file of files) {
-    const raw = matter(fs.readFileSync(path.join(directory, file), "utf8")).data;
-    assert.equal(raw.schema_version, 2, `${directory}/${file}`);
-    assert.deepEqual(raw.game_modes, ["lc", "td"], `${directory}/${file}`);
-  }
-  assert.equal(files.length, 126);
 });

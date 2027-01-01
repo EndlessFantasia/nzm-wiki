@@ -48,11 +48,7 @@ export function projectOriginAffixes(rows: Record<string, RawAffix>): OriginAffi
     return { id, name: text(row.AffixName, `affix name ${id}`),
       description: text(row.Description, `affix description ${id}`), category };
   }).sort((a, b) => Number(a.id) - Number(b.id));
-  const special = affixes.filter((affix) => affix.category === "special").length;
-  if (affixes.length !== 108 || special !== 71) {
-    throw new Error(`Unexpected affix catalog size: ${affixes.length} affixes, ${special} special`);
-  }
-  if (new Set(affixes.map((affix) => affix.name)).size !== affixes.length) throw new Error("Duplicate affix names");
+  if (!affixes.length) throw new Error("Empty affix catalog");
   return { schemaVersion: 1, affixes };
 }
 

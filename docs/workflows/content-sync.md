@@ -1,35 +1,29 @@
-# 日常内容同步
+# 内容同步与发布
 
-状态：active。入口：`scripts/sync-content.ts`。
+## 日常编辑
 
-编辑站点 MDX、来源目录、语义或其他站点数据后，执行：
+运行 `pnpm dev`，保存后刷新目标页。开发搜索和计算器在请求时读取数据，首次启动不依赖 `public/search-index.json` 或 `public/weapon-stats.json`。搜索面板在当前页面会话中缓存结果，改稿后刷新页面再搜索。
 
-```powershell
-pnpm sync
-```
+| 改动 | 建议核对 |
+| --- | --- |
+| 正文、描述、图片 | 打开对应页面，确认文案、组件和资源 |
+| 技能展示名 | 只改 `skills[].name`，保留技能 ID 与来源 ID。乘区标签在下次同步时更新 |
+| 人工参数或修正 | 查看对应模式的解析值与依据。Lock 优先的字段不会因改写同名展示字段而变化 |
+| 未完成条目 | 保持 YAML 合法，标记 `draft: true`。发布前补全必填项再去掉标记 |
+| 新数值引用 | 用对应 Resolver 或领域检查核对身份和模式。仅当缺少已核实的来源或明确更新版本时刷新 Lock |
 
-`pnpm dev` 只生成搜索索引和武器统计，然后启动开发服务，不执行完整数值审计或完整同步。索引生成仍会调用实际消费者，数据错误可能使生成失败。编辑内容后需要更新派生数据，或页面提示索引过期时，手动执行 `pnpm sync`；服务运行期间也可在另一终端执行。生产构建继续执行离线完整校验。
+开发目录会在终端指出解析失败的文件，其他条目仍可浏览。问题条目的详情仍会报错。开发时可查看结构完整的草稿。非法 YAML、损坏的共用 JSON、缺失的共享 Lock 仍可能影响依赖它们的页面。
 
-## 执行顺序
+## 命令分工
 
-1. `pnpm overlimit project`：更新当前及已发布预览的超限跨页关联。
-2. `pnpm num-modifier:project`：从已有 Lock、语义与来源目录更新属性和乘区运行时投影；只改审计备注或无关字段不使投影过期。
-3. `pnpm num-skills:project`：更新武器技能索引；必须在属性投影更新后执行。普通正文修改不使技能索引失效，技能数据变化才需要更新。
-4. 依次执行 `overlimit check`、`perks:check`、`weapon-data:check`、`num-modifier:check`、`multiplier-index:check`、`weapon-mode-diff:check`。
-5. `pnpm index`：更新搜索索引与武器统计。
-6. 运行 `scripts/generate-sitemap.ts` 更新站点地图。
+- `pnpm index` 单独生成静态搜索和武器统计。
+- `pnpm sync` 依次运行 `overlimit project`、`num-modifier:project`、`index`。只写内容发生变化的派生文件。运行时从通用属性投影筛选乘区，技能直接来自 MDX。缺少实际引用会阻止对应生成步骤，已完成步骤不回滚。
+- `pnpm build` 自动执行上述同步，检查已发布的武器、技能、插件、超限、资源和乘区引用，生成站点地图，执行 Next 静态导出和产物核验。发布前直接运行一次即可。
+- `pnpm audit:content` 离线检查武器 Lock 身份、完整属性语义、审定例外、插件编辑源、模式差异标记及历史赛季来源覆盖。适合批量导入或换季。单项维护可单独执行 `weapon-data:check`、`num-modifier:check`、`num-skills:check`、`multiplier-index:check` 等。乘区检查读取现有投影，变更来源后可先刷新该投影。
 
-每一步显示进度与实际命令。失败立即停止，退出码非零；修正报错后重新执行。已完成的生成步骤不回滚。同步命令本身不启动开发服务。
+同步、构建和离线审计均不读取 `refs/`。原表比对、证据复核与本地资源导入单独执行。原点、生存战等导入器的 `--check` 比对指定导出和已提交结果，版本或文案不同也会报告差异，先核对来源再决定是否重新导入。
 
-## 数据边界
-
-同步只重建派生数据，不修改人工编辑的 MDX、来源目录或数值 Lock，不读取 `refs/`，不执行原表导入、资产导出、图片转换、版本切换或预览发布。
-
-新增的数值引用如果尚未被 Lock 覆盖，需按对应数据维护流程审查并补充。插件预览编辑完成后，仍需显式执行 `pnpm perks:project --channel preview` 发布本地快照，再执行 `pnpm sync`；日常同步不会重新解析或覆盖已发布预览。
-
-此命令不代替代码测试、生产构建或任务对应的专项审计。
-
-更新[角色](collection-characters.md)、[武器涂装](weapon-skins.md)、[陷阱涂装](collection-trap-skins.md)或[掉落物](collection-drops.md)后，运行 `pnpm test:collections` 检查已生成的图片、条目关联、筛选、站点导航、搜索和静态导出规则。此检查无需本地游戏资源。核对正式服导表时，分别运行对应文档中的只读检查。
+插件预览只由 `pnpm perks:project --channel preview` 显式发布。同步和构建不改人工 MDX、来源目录、Lock 或预览快照。换季转正保留发布检查、离线审计和回滚保护。
 
 ## 静态构建
 

@@ -1,4 +1,5 @@
 import rawRuntime from "@/data/modifier-index-runtime.json";
+import type { ModifierProviderRegistrySource } from "./modifier-provider-registry";
 
 export type RuntimeModifierFacet = {
   id: string;
@@ -43,7 +44,7 @@ export type RuntimeModifierEffect = {
 export type RuntimeModifierProvider = {
   id: string;
   label: string;
-  source: Readonly<Record<string, unknown>> & { type: string };
+  source: ModifierProviderRegistrySource;
   facetIds: readonly string[];
   effects: readonly RuntimeModifierEffect[];
   reviewedOverride: boolean;
@@ -64,6 +65,7 @@ if (runtime.schemaVersion !== 1) {
 export const MODIFIER_ATTRIBUTE_TYPES = runtime.attributeTypes;
 export const MODIFIER_ATTRIBUTES = runtime.attributes;
 export const MODIFIER_INDEX_PROVIDERS = runtime.providers;
+export const MODIFIER_INDEX_EXCLUSIONS = rawRuntime.exclusions;
 
 export function getModifierAttributesForFacet(
   facetId: string,

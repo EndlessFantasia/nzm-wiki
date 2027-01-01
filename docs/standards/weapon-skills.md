@@ -49,7 +49,7 @@ MDX 按正式内容维护：正文直接说明机制，`reason` 简洁说明参�
 
 执行 `pnpm exec tsx scripts/num-skills/audit-runtime.ts <manifest.json> [...manifest.json]` 可只读核验已登记蓝图默认值/常量、指令位置、条件系数和快照哈希。工具不刷新数值，也不自动证明控制流；PVE来源另需 Weapon Lock 哈希与消费者审计。普通构建只读取提交 Lock，不依赖本地证据文件。
 
-`modifier_sources` 显式引用已有 Modifier provider ID；校验武器、技能名、组件种类与 provider 身份完全一致。已有 61 个 provider 及 104 个 exclusion 都参加覆盖审计。没有 provider 的技能不捏造 Numerical 数值；迁移目录不等于已审计其说明中的每个数字。
+`modifier_sources` 显式引用稳定的 Modifier provider ID。校验武器 slug、技能 ID、组件种类及来源归属。即使 ID 中含旧名称，改名时也保持 ID 不变。乘区展示标签从 MDX 生成。无 provider 的技能不捏造 Numerical 数值。
 
 ## 插件变体与版本
 
@@ -63,29 +63,13 @@ Num Skill Lock 的 row key 为 `weapons|current|<season>-preview:gp|pve:<rowName
 
 预览插件发布时冻结解析结果及参数来源。运行时与索引读取已发布 `preview.json`，不读取尚未发布的预览 MDX，也不随当前武器或技能原表更新重算变体值。
 
-## 双向索引
+## 引用与验收
 
-`data/num-skill-index.json` 是轻量投影，按武器、LC/TD、技能身份索引，保存插件替换边与 Modifier provider 关系，不保存输入文件哈希。校验时重新解析技能与变体并比较投影：仅当索引数据变化时要求重新生成，普通正文、无关武器字段和检出换行符变化不会使索引失效。正文中的技能引用与 provider 关系仍独立校验。技能参数的来源引用、原始游戏资产和 Lock 的证据哈希保留。查询入口：
+页面直接读取武器 MDX 和已发布的插件变体。技能索引仅在检查时于内存中建立，用 `createSkillIndexQueries` 查询武器、替换关系和 Modifier 来源。LC 与 TD 独立解析，正式检查跳过草稿。
 
-- `getWeaponSkill(slug, mode, skillId)`；
-- `getSkillVariantsForWeapon(slug, mode?, skillId?, channel?)`；
-- `getSkillsForModifier(providerId)`。
+改名或修改展示参数后直接预览。涉及技能引用可执行 `pnpm num-skills:check`，它检查可见技能的正文引用、来源和变体关系。生产构建包含该检查。修改解析逻辑再按需执行 `pnpm test:num-skills`。
 
-草稿保留覆盖登记与 `draft` 标记；发布消费者应遵守草稿可见性。同一武器的 LC/TD 是两个明确入口，不能跨模式补缺失技能。
-
-## 维护与验收
-
-```text
-pnpm num-skills:project
-pnpm num-skills:check
-pnpm test:num-skills
-```
-
-新增选定行使用 `pnpm exec tsx scripts/num-skills/lock.ts --channel <通道> --content-root <Content目录>`，只刷新该通道显式引用的行。CD 来源仍按 Weapon Lock 工作流维护。插件预览先 `pnpm perks:project --channel preview`，再生成技能索引。
-
-`num-modifier:check`（build 使用）包含技能索引校验。它检查全量技能声明、每个可见技能的唯一正文引用、Num 关系完整性和投影新鲜度；开发启动不固定执行此审计。
-
-技能迁移已经完成。迁移脚本、121 份旧 header/body 基线（`data/weapon-skill-migration-baseline.json`）、S4 历史行摘录和回放测试已移出仓库，需要追溯时从提交 `b7ec722b` 读取。当前 MDX 单独检查技能姓名、图标、标签、持续、充能和层数，已审查参数变化由修正账本声明；组件引用及来源关联由技能投影校验覆盖。
+新增选定行使用 `pnpm exec tsx scripts/num-skills/lock.ts --channel <通道> --content-root <Content目录>`，只刷新该通道显式引用的行。CD 来源仍按 Weapon Lock 工作流维护。插件预览通过 `pnpm perks:project --channel preview` 显式发布。
 
 持续时间必须保持迁移前展示值，不允许把 PVE 同名参数与旧值的差异自动写入。字段名和 Tag 只能证明参数类型，不能证明技能逻辑实际消费它。新数值需要独立审计生效链路，不能以“存在于 Lock”代替验证。
 

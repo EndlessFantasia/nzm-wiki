@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { writeGenerated } from "./write-generated";
 import { LEGACY_TALENT_CATALOG, legacyTalentHref } from "../lib/s0s1-talent-presentation";
 import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "../lib/overlimit";
 import { getAllPublishedPerks } from "../lib/perks";
@@ -211,7 +212,7 @@ ${allPages
 `;
 
   const outputPath = path.join(process.cwd(), "public", "sitemap.xml");
-  fs.writeFileSync(outputPath, xml, "utf-8");
+  writeGenerated(outputPath, xml);
 
   console.log(`Generated sitemap with ${allPages.length} URLs`);
   console.log(`Output: ${outputPath}`);

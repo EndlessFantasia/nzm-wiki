@@ -31,10 +31,8 @@ const sameBytes = (left: Buffer | null, right: Buffer | null) => left === null ?
 // These are the only outputs of the existing sync pipeline. Checkpoints follow each command.
 const SYNC_OUTPUTS: Record<string, string[]> = {
   "pnpm overlimit project": ["data/overlimit/links.json", "data/overlimit/preview-links.json"],
-  "pnpm num-modifier:project": ["data/modifier-index-runtime.json", "data/guides/multiplier-providers-runtime.json"],
-  "pnpm num-skills:project": ["data/num-skill-index.json"],
+  "pnpm num-modifier:project": ["data/modifier-index-runtime.json"],
   "pnpm index": ["public/search-index.json", "public/weapon-stats.json"],
-  "pnpm exec tsx scripts/generate-sitemap.ts": ["public/sitemap.xml"],
 };
 
 /** Complete source and destination checks before touching active content. */
@@ -242,6 +240,8 @@ export function applyPromotion(options: PromotionOptions, plan: PromotionPlan,
       }
       for (const file of outputs) owned.set(file, bytesAt(root, file));
     });
+    execute("pnpm exec tsx scripts/check-published.ts", root);
+    execute("pnpm audit:content", root);
     fs.writeFileSync(path.join(backup, "result.json"), json({ status: "promoted", season: options.season, version: options.version }));
     return { status: "promoted", backup, phase: "candidate" };
   } catch (error) {

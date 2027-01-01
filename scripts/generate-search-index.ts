@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "node:url";
+import { writeGenerated } from "./write-generated";
 import matter from "gray-matter";
 import { pinyin } from "pinyin-pro";
 import {
@@ -201,7 +202,13 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
       }
     } else if (entry.name.endsWith(".mdx")) {
       const fileContent = fs.readFileSync(fullPath, "utf-8");
-      const { data } = matter(fileContent);
+      let data;
+      try { data = matter(fileContent).data; }
+      catch (cause) {
+        if (process.env.NODE_ENV !== "development") throw new Error(`${fullPath}: ${cause}`, { cause });
+        console.warn(`[搜索] ${fullPath} 暂不可用`, String(cause));
+        continue;
+      }
 
       // draft 文章不加入搜索索引
       if (data.draft) continue;
@@ -725,7 +732,7 @@ export function generateSearchIndex(
   weapons: readonly ResolvedWeapon[],
   collections: Awaited<ReturnType<typeof getCollections>>,
 ) {
-  console.log("Generating search index...");
+  publicAssetCache.clear();
 
   const items = scanDirectory(baseDir);
   for (const kind of Object.keys(catalogs) as CatalogKind[]) {
@@ -1205,15 +1212,7 @@ export function generateSearchIndex(
     return a.title.localeCompare(b.title, "zh-CN");
   });
 
-  const outputPath = path.join(process.cwd(), "public", "search-index.json");
-
-  // 确保目录存在
-  const outputDir = path.dirname(outputPath);
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
-  }
-
-  const compactItems = items.map((item) => ({
+  return items.map((item) => ({
     title: item.title,
     path: item.path,
     category: item.category,
@@ -1222,10 +1221,6 @@ export function generateSearchIndex(
     keywords: item.keywords,
     pinyin: item.pinyin,
   }));
-  fs.writeFileSync(outputPath, JSON.stringify(compactItems), "utf-8");
-
-  console.log(`Generated search index with ${items.length} items`);
-  console.log(`Output: ${outputPath}`);
 }
 
 export interface WeaponStat {
@@ -1299,19 +1294,19 @@ export function buildWeaponStats(
   });
 }
 
-export function generateWeaponStats(resolvedWeapons: readonly ResolvedWeapon[]) {
-  console.log("Generating weapon stats...");
-  const weapons = buildWeaponStats(resolvedWeapons);
-  const outputPath = path.join(process.cwd(), "public", "weapon-stats.json");
-  fs.writeFileSync(outputPath, JSON.stringify(weapons, null, 2), "utf-8");
-  console.log(`Generated weapon stats with ${weapons.length} items`);
-  console.log(`Output: ${outputPath}`);
+export async function getSearchItems(hunter?: ResolvedWeapon[]) {
+  const modes = await Promise.all([hunter ?? getAllResolvedWeapons("lc"), getAllResolvedWeapons("td")]);
+  return generateSearchIndex(modes[0], await getCollections(modes));
 }
 
 export async function generateIndexes() {
-  const weapons = await getAllResolvedWeapons("lc");
-  generateSearchIndex(weapons, await getCollections());
-  generateWeaponStats(weapons);
+  const hunter = await getAllResolvedWeapons("lc");
+  const items = await getSearchItems(hunter);
+  const stats = buildWeaponStats(hunter);
+  fs.mkdirSync(publicDir, { recursive: true });
+  writeGenerated(path.join(publicDir, "search-index.json"), JSON.stringify(items));
+  writeGenerated(path.join(publicDir, "weapon-stats.json"), JSON.stringify(stats, null, 2));
+  console.log(`Generated ${items.length} search entries and ${stats.length} weapon stats.`);
 }
 
 const entryPath = process.argv[1];

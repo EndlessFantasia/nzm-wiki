@@ -108,7 +108,7 @@ export function SearchPalette() {
   useEffect(() => {
     if (!isOpen || index || failed) return;
     const controller = new AbortController();
-    fetch(getAssetPath("/search-index.json"), { signal: controller.signal })
+    fetch(getAssetPath(process.env.NODE_ENV === "development" ? "/api/dev-search" : "/search-index.json"), { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json();

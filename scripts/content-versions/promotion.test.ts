@@ -90,7 +90,8 @@ test("read-only promotion plans all migrations without touching files, and write
   const commands: string[] = [];
   const result = applyPromotion(f.options, plan, command => { commands.push(command); });
   assert.equal(result.status, "promoted");
-  assert.equal(commands.length, 11);
+  assert.ok(commands.includes("pnpm index"));
+  assert.equal(commands.at(-1), "pnpm audit:content");
   assert.equal(commands.includes("pnpm build"), false);
   const official = matter.read(path.join(f.root, "data/perks/slot-1/Fixture.mdx"));
   assert.equal(official.data.season, "s2");
@@ -242,7 +243,7 @@ test("child failure restores our files and completed sync outputs, preserving un
   const plan = planPromotion(f.options);
   assert.throws(() => applyPromotion(f.options, plan, command => {
     if (command === "pnpm overlimit project") write(f.root, "data/overlimit/links.json", "generated links");
-    if (command === "pnpm perks:check") throw new Error("fixture failure");
+    if (command === "pnpm audit:content") throw new Error("fixture failure");
   }), /All promotion writes restored/);
   assert.equal(fs.existsSync(path.join(f.root, "data/perks/slot-1/Fixture.mdx")), false);
   assert.equal(fs.readFileSync(path.join(f.root, "data/perk-preview/slot-1/Fixture.mdx"), "utf8"), f.source);

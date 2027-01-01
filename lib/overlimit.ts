@@ -3,10 +3,10 @@ import rawPreview from "@/data/overlimit/preview.json";
 import { parseOverlimitCatalog } from "@/lib/overlimit-catalog";
 import { getActivePreview, type PreviewRelease } from "@/lib/content-preview";
 
-const catalog = parseOverlimitCatalog(rawCatalog);
+let catalog: ReturnType<typeof parseOverlimitCatalog> | undefined;
 
 export function getOverlimitCatalog() {
-  return catalog;
+  return catalog ??= parseOverlimitCatalog(rawCatalog);
 }
 
 /** Separate published channels; identical card IDs never join across seasons. */
@@ -19,13 +19,16 @@ export function parseOverlimitPreview(value: unknown, active: PreviewRelease | u
   return preview;
 }
 
-const preview = parseOverlimitPreview(rawPreview, getActivePreview());
+let preview: ReturnType<typeof parseOverlimitPreview> | undefined;
 
 export function getOverlimitPreviewCatalog() {
+  if (preview === undefined) preview = parseOverlimitPreview(rawPreview, getActivePreview());
   return preview;
 }
 
 export function getOverlimitVersions() {
+  const catalog = getOverlimitCatalog();
+  const preview = getOverlimitPreviewCatalog();
   return [
     { href: "/overlimit", label: catalog.season.label },
     ...(preview ? [{ href: "/overlimit/preview", label: preview.season.label }] : []),

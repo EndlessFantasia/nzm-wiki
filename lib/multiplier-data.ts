@@ -1,9 +1,8 @@
 import rawMultiplierData from "@/data/guides/multiplier.json";
-import rawProviderRuntime from "@/data/guides/multiplier-providers-runtime.json";
 import { WEAPON_TYPE_SPRITES } from "@/constants/sprites";
 import { isPreviewSeason } from "@/lib/content-preview";
 import { getOriginRuneHref } from "@/lib/origin-runes";
-import { getModifierAttributesForFacet, getModifierProvider } from "@/lib/modifier-index";
+import { getModifierAttributesForFacet, getModifierProvider, MODIFIER_INDEX_PROVIDERS, MODIFIER_INDEX_EXCLUSIONS } from "@/lib/modifier-index";
 import { getOverlimitLink, getOverlimitLinksForPerk, hasOverlimitBondStage } from "@/lib/overlimit-links";
 import { getLighthouseCatalog } from "@/lib/lighthouse";
 import type { ElementType, WeaponType } from "@/types";
@@ -276,11 +275,6 @@ type RawMultiplierData = {
   factorDetails: Partial<Record<MultiplierFactorId, RawFactorDetailData>>;
 };
 
-type RawProviderRegistry = {
-  schemaVersion: 1;
-  providers: readonly MultiplierProvider[];
-  exclusions: readonly MultiplierProviderExclusion[];
-};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -427,52 +421,6 @@ function assertMultiplierData(value: unknown): asserts value is RawMultiplierDat
 assertMultiplierData(rawMultiplierData);
 const data = rawMultiplierData as unknown as RawMultiplierData;
 
-function assertProviderRegistry(value: unknown): asserts value is RawProviderRegistry {
-  if (
-    !isRecord(value) ||
-    value.schemaVersion !== 1 ||
-    !Array.isArray(value.providers) ||
-    !Array.isArray(value.exclusions)
-  ) {
-    throw new Error("增伤来源注册表顶层结构无效");
-  }
-  const modifierTypeIds = new Set(data.damageChannelMatrix.channels.map((item) => item.id));
-  const ids = new Set<string>();
-  for (const provider of value.providers) {
-    if (
-      !isRecord(provider) ||
-      typeof provider.id !== "string" ||
-      typeof provider.label !== "string" ||
-      ids.has(provider.id) ||
-      !isRecord(provider.source) ||
-      !Array.isArray(provider.modifierTypeIds) ||
-      provider.modifierTypeIds.length === 0 ||
-      provider.modifierTypeIds.some(
-        (id) => typeof id !== "string" || !modifierTypeIds.has(id),
-      )
-    ) {
-      throw new Error("增伤来源注册项存在无效或重复字段");
-    }
-    ids.add(provider.id);
-  }
-  for (const exclusion of value.exclusions) {
-    if (
-      !isRecord(exclusion) ||
-      typeof exclusion.id !== "string" ||
-      typeof exclusion.label !== "string" ||
-      ids.has(exclusion.id) ||
-      !isRecord(exclusion.source) ||
-      typeof exclusion.reason !== "string" ||
-      exclusion.reason.length === 0
-    ) {
-      throw new Error("增伤来源排除项存在无效、重复或缺少理由的字段");
-    }
-    ids.add(exclusion.id);
-  }
-}
-
-assertProviderRegistry(rawProviderRuntime);
-const providerRegistry = rawProviderRuntime as unknown as RawProviderRegistry;
 
 function attributesForFacet(facetId: string) {
   return [...getModifierAttributesForFacet(facetId)].sort((left, right) => {
@@ -561,8 +509,15 @@ function buildMultiplierFactorDetails(): Partial<
 }
 
 export const MULTIPLIER_FACTOR_DETAILS = buildMultiplierFactorDetails();
-export const MULTIPLIER_PROVIDERS = providerRegistry.providers;
-export const MULTIPLIER_PROVIDER_EXCLUSIONS = providerRegistry.exclusions;
+export const MULTIPLIER_PROVIDER_EXCLUSIONS = MODIFIER_INDEX_EXCLUSIONS as unknown as readonly MultiplierProviderExclusion[];
+const channelByFacet = new Map(MODIFIER_TYPES.map(channel => [channel.facetId, channel.id]));
+export const MULTIPLIER_PROVIDERS: readonly MultiplierProvider[] = MODIFIER_INDEX_PROVIDERS.map(
+  ({ id, label, source, facetIds }) => {
+    const modifierTypeIds = facetIds.flatMap(facet => channelByFacet.get(facet) ?? []);
+    if (!modifierTypeIds.length) throw new Error(`${id} 没有对应的乘区通道`);
+    return { id, label, source, modifierTypeIds };
+  },
+);
 
 const factorById = new Map(MULTIPLIER_FACTORS.map((factor) => [factor.id, factor]));
 const modifierTypeById = new Map(MODIFIER_TYPES.map((modifier) => [modifier.id, modifier]));
@@ -782,7 +737,8 @@ function buildProviderRelations(): MultiplierRelation[] {
           source: placement,
           sourceHref: resolveMultiplierSourceHref(placement),
         });
-        if (relation) relations.push(relation);
+        if (!relation) throw new Error(`${provider.id} 引用了无效的乘区通道 ${modifierTypeId}`);
+        relations.push(relation);
       }
     }
   }

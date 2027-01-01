@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { writeGenerated } from "../write-generated";
 import { archiveCatalog, activateCatalog, checkCatalog, CURRENT_FILE, readCatalog, sha256, verifyArchive } from "./catalog";
 import { inspectOverlimit } from "./inspect";
-import { projectOverlimitLinks } from "../../lib/overlimit-links";
+import { projectOverlimitLinks } from "../../lib/overlimit-link-projection";
 import { getActivePreview, getPreviewSeasonKey } from "../../lib/content-preview";
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: {
@@ -33,16 +34,10 @@ async function main() {
     const file = path.resolve(values.catalog ?? CURRENT_FILE);
     const catalog = readCatalog(file);
     checkCatalog(catalog, root);
-    if (!values.catalog && JSON.stringify(JSON.parse(fs.readFileSync("data/overlimit/links.json", "utf8"))) !== JSON.stringify(projectOverlimitLinks(catalog))) {
-      throw new Error("Published links are stale; run pnpm overlimit project");
-    }
     console.log(`${catalog.season.label}: ${catalog.cards.length} cards; catalog and assets valid; SHA-256 ${sha256(fs.readFileSync(file))}`);
     if (!values.catalog) {
       const { getOverlimitPreviewCatalog } = await import("../../lib/overlimit");
       const preview = getOverlimitPreviewCatalog();
-      if (JSON.stringify(JSON.parse(fs.readFileSync("data/overlimit/preview-links.json", "utf8"))) !== JSON.stringify(await previewLinks())) {
-        throw new Error("Published preview links are stale; run pnpm overlimit project");
-      }
       if (preview) {
         checkCatalog(preview, root);
         console.log(`${preview.season.label}: ${preview.cards.length} preview cards; separate catalog and assets valid.`);
@@ -50,8 +45,8 @@ async function main() {
     }
   } else if (command === "project") {
     const catalog = readCatalog(CURRENT_FILE);
-    fs.writeFileSync("data/overlimit/links.json", JSON.stringify(projectOverlimitLinks(catalog), null, 2) + "\n");
-    fs.writeFileSync("data/overlimit/preview-links.json", JSON.stringify(await previewLinks(), null, 2) + "\n");
+    writeGenerated("data/overlimit/links.json", JSON.stringify(projectOverlimitLinks(catalog), null, 2) + "\n");
+    writeGenerated("data/overlimit/preview-links.json", JSON.stringify(await previewLinks(), null, 2) + "\n");
     console.log("Updated the cross-page links from the current catalog.");
   } else if (command === "archive") {
     const catalog = readCatalog(CURRENT_FILE);

@@ -13,7 +13,6 @@ import {
   createSummonSearchItem,
   getBuildGuideSearchKeywords,
   generateSearchIndex,
-  type SearchItem,
 } from "./generate-search-index";
 import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "../lib/overlimit";
 import { ORIGIN_RUNE_CATALOG } from "../lib/origin-rune-catalog";
@@ -77,18 +76,10 @@ test("overlimit search keeps the card summary and structured values", () => {
   assert.ok(!fatalExplosionItem.keywords.some((keyword) => keyword.includes("8%")));
 });
 
-test("S4 official content replaces archived S3 and indexes only published preview channels", async (t) => {
+test("全站搜索收录当前发布目录，预览使用独立快照", async () => {
   const collections = await getCollections();
   const catalog = getOverlimitCatalog();
-  assert.equal(catalog.season.id, "s4.5");
-  assert.equal(catalog.withdrawn, undefined);
-  let captured: SearchItem[] | undefined;
-  t.mock.method(fs, "writeFileSync", (file: fs.PathOrFileDescriptor, data: string | NodeJS.ArrayBufferView) => {
-    assert.equal(file, path.resolve("public/search-index.json"));
-    captured = JSON.parse(String(data));
-  });
-  generateSearchIndex([], collections);
-  assert.ok(captured);
+  const captured = generateSearchIndex([], collections);
   const paths = new Set(captured.map(item => item.path));
   for (const route of ["/enemies", "/bosses", "/enemies/lc/monsters", "/enemies/td", "/enemies/lc/shooting-range"]) {
     assert.equal(captured.filter(item => item.path === route).length, 1, route);

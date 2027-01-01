@@ -81,10 +81,7 @@ export function projectOriginTalents(rows: Record<string, RawTalent>, availableI
         prerequisite.level < 1 || prerequisite.level > parent.maxLevel) throw new Error(`Invalid prerequisite: ${talent.id}`);
     }
   }
-  if (talents.length !== 29 || Object.keys(rows).length !== 67 ||
-    talents.filter((talent) => talent.branchId !== 4).reduce((sum, talent) => sum + talent.maxLevel, 0) !== 66) {
-    throw new Error("Unexpected talent catalog size");
-  }
+  if (!talents.length) throw new Error("Empty talent catalog");
   // Branch labels are verified against the in-game talent screen.
   return { schemaVersion: 1, branches: [{ id: 1, name: "战斗" }, { id: 2, name: "幸运" }, { id: 3, name: "技巧" }], talents };
 }

@@ -137,7 +137,7 @@ description_override: true
 1. 先记录身份链、结构化数值或运行时证据，并确认原 `OverrideDesc` 的具体问题。
 2. 能进入 `effect_values` 的 Numerical 数值先维护 MDX V2 引用；概率、冷却、范围和弹数等使用对应结构化执行配置。
 3. 将审定来源的已解析效果和短摘要生成到候选发布投影，按超限维护流程检查与激活。不得直接把预下载原文抄入当前投影，或用插件更新隐式刷新超限。
-4. 检查卡片短摘要与插件详情各自保持合适粒度，随后运行 `pnpm test:overlimit-cards`、`pnpm overlimit-effects:audit` 和 `pnpm num-modifier:check`。
+4. 分别预览短摘要和插件详情。批量导入按需运行 `pnpm overlimit-effects:audit`，修改逻辑时选相关测试。
 
 ## 结构化效果数值
 
@@ -176,7 +176,7 @@ effect_values:
 - 属性效果由语义目录扩展，不维护第二份允许列表。命中后直接回复技能能量等即时充能不属于充能效率，基础射击间隔变化也不能仅凭文案归为射速。
 - 页面只渲染非空分类，不显示空入口。列表与增伤共用关键数值区域，详情页按“增伤”和“属性”分组展示。
 
-维护时先确认 ItemID 和结构化数值链，再录入阶段数值；描述只用于补充条件语义。随后运行 `pnpm num-modifier:check`、`pnpm test:overlimit-cards`、`pnpm overlimit-effects:audit` 与 `pnpm multiplier-index:check`。超限卡片导入后重复执行校验，确认 Numerical 审定值没有被描述覆盖。
+维护时先确认 ItemID 和结构化数值链，再录入阶段数值。描述只用于补充条件语义。数值变动核对受影响的阶段和引用，批量变动按需执行专项审计。
 
 ## 替换主动技能
 
@@ -192,7 +192,7 @@ skill_variants:
 
 武器内技能 ID、原游戏技能 ID、变体游戏技能 ID、发布通道必须分别吻合。变体目录 `data/num-skill-variants.json` 声明原技能身份和参数引用，`data/num-skill-lock.json` 保存选定原表行及哈希；`replacement_skill` 已退役并在导入时拒绝。同ID修改主动效果使用 `operation: modify`；通用武器主动替换使用 `scope: all-weapons-active` 并省略 `weapon_slug`、`base_skill`，不伪造武器身份。参数链路见[插件变体证据](../architecture/perk-skill-variant-evidence.md)。
 
-充能和层数遵循武器技能充能来源优先级，持续时间与暂停充能单独核验执行配置，不能从描述推断。预览通过 `pnpm perks:project --channel preview` 冻结同版 `skillVariants`，运行时不回落到正式技能、不重算编辑源。随后运行 `pnpm num-skills:project` 更新双向索引。详情在效果数值区域仅显示 CD、持续时间、阻回三项；列表和悬停预览不增加标签或技能参数。
+充能和层数遵循武器技能充能来源优先级，持续时间与暂停充能单独核验执行配置，不能从描述推断。预览通过 `pnpm perks:project --channel preview` 冻结同版 `skillVariants`，运行时不回落到正式技能、不重算编辑源。详情在效果数值区域仅显示 CD、持续时间、阻回三项；列表和悬停预览不增加标签或技能参数。
 
 ## 独立伤害来源
 
@@ -212,7 +212,7 @@ independent_damage_sources:
 - 只有插件新增或切换到独立 Numerical 伤害时才登记。修改原武器伤害倍率、弹丸数量、范围、射速，或让原有武器伤害来源覆盖更多攻击，不属于独立伤害来源。
 - `effect_values` 仍只记录增伤和属性提升，不能用它承载新伤害实例。
 
-新增或修改引用后运行 `pnpm test:independent-damage` 与 `pnpm weapon-data:check`。
+独立伤害引用变更时确认目标武器和来源 ID，解析逻辑变更时可运行 `pnpm test:independent-damage`。
 
 ### 预览插件的武器伤害来源
 
@@ -326,6 +326,6 @@ S4 正式图鉴以 `data/s4-new-perks.json` 的 ItemID 白名单识别 S4 新插
 3. 描述差异按四类规则分类。
 4. 小幅省略不改；严重残缺补全；真正冲突输出清单等待决策。
 5. 用户确认或新截图证实后修改 MDX，必要时设置 `description_override: true`。
-6. 数值或引用变化运行对应领域检查；通用验证按 [AGENTS.md](../../AGENTS.md#验证策略) 选择。派生数据使用 `pnpm sync` 更新，发布 build 已包含的检查不重复执行。
+6. 日常改稿直接预览。验证按 [AGENTS.md](../../AGENTS.md#验证策略) 选择，构建自动更新派生数据。
 
 详细命令和导入器字段说明见 [`.claude/commands/import-perks.md`](../../.claude/commands/import-perks.md)。

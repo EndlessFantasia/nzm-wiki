@@ -387,7 +387,17 @@ test("序列化逐字节稳定并递归排序对象键，数组顺序不变", (c
   );
 });
 
-test("离线 check 不读取 refs，并拒绝缺失、未使用和无效身份行", (context) => {
+test("未完成的草稿不阻塞离线检查，转为正式后必须满足协议", (context) => {
+  const { fixture, lock } = generateMainFixture(context);
+  const check = () => checkWeaponDataLock({ lock, weaponRoots: fixture.weaponRoots });
+  const incomplete = "schema_version: 2\ntitle: 待编辑\ngame_modes: [lc]";
+  writeMdx(fixture.lcRoot, "草稿.mdx", incomplete + "\ndraft: true");
+  assert.equal(check().ok, true);
+  writeMdx(fixture.lcRoot, "草稿.mdx", incomplete);
+  assert.match(check().issues.join("\n"), /草稿.mdx/);
+});
+
+test("离线检查拒绝缺失和无效身份行，闲置行只提示", (context) => {
   const { fixture, lock } = generateMainFixture(context);
   rmSync(fixture.contentRoot, { recursive: true, force: true });
   assert.equal(
@@ -404,7 +414,7 @@ test("离线 check 不读取 refs，并拒绝缺失、未使用和无效身份�
   const result = checkWeaponDataLock({ lock: broken, weaponRoots: fixture.weaponRoots });
   assert.equal(result.ok, false);
   assert.ok(result.issues.some((issue) => issue.includes("feel") && issue.includes("99")));
-  assert.ok(result.issues.some((issue) => issue.includes("unused Lock row")));
+  assert.ok(result.warnings.some((issue) => issue.includes("unused Lock row")));
   assert.ok(result.issues.some((issue) => issue.includes("ItemID, row_name and key")));
 });
 

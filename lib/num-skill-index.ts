@@ -1,4 +1,3 @@
-import rawIndex from "@/data/num-skill-index.json";
 import type { ResolvedNumSkill } from "@/lib/num-skill";
 
 export interface IndexedWeaponSkill extends ResolvedNumSkill {
@@ -76,8 +75,3 @@ export function createSkillIndexQueries(index: NumSkillIndex) {
     },
   };
 }
-
-const queries = createSkillIndexQueries(rawIndex as NumSkillIndex);
-export const getWeaponSkill = queries.getWeaponSkill;
-export const getSkillVariantsForWeapon = queries.getSkillVariantsForWeapon;
-export const getSkillsForModifier = queries.getSkillsForModifier;

@@ -17,6 +17,7 @@ for (const file of fs
   .sort((left, right) => left.localeCompare(right, "zh-CN"))) {
   const filePath = path.join(directory, file);
   const document = matter(fs.readFileSync(filePath, "utf8"));
+  if (document.data.draft === true) continue;
   const weapon = validateWeaponSourceV2(document.data);
   if (!weapon.game_modes.includes("lc") || !weapon.game_modes.includes("td")) {
     continue;

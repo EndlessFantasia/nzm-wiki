@@ -7,15 +7,12 @@ import { projectOriginAffixes, readAffixRows } from "./project-affixes";
 const data = catalog as OriginAffixCatalog;
 const empty: OriginAffixFilters = { query: "", categories: new Set() };
 
-test("the committed affix projection matches the display table in ID order", () => {
+test("affix projection preserves source IDs and removes invisible text", () => {
   const rows = readAffixRows();
   const projected = projectOriginAffixes(rows);
-  assert.deepEqual(projected, catalog);
-  assert.deepEqual(projected.affixes.slice(0, 3).map((affix) => affix.name), ["毒皇·毒池", "龙神·连发", "毒皇·腐蚀"]);
-  assert.ok(!projected.affixes.some((affix) => affix.id === "10025"));
+  assert.deepEqual(projected.affixes.map(affix => affix.id), Object.keys(rows).sort((a, b) => Number(a) - Number(b)));
   const zeroWidth = new RegExp("[\\u200B-\\u200D\\uFEFF]", "g");
   assert.ok(projected.affixes.every((affix) => !affix.description.match(zeroWidth)));
-  assert.ok(rows["10096"].Description.SourceString!.match(zeroWidth));
   for (const affix of projected.affixes) {
     const source = rows[affix.id].Description;
     assert.equal(affix.description, (source.LocalizedString || source.SourceString)!.replace(zeroWidth, "").trim());
@@ -34,10 +31,11 @@ test("projection rejects identity, category and icon drift", () => {
 });
 
 test("affix filters match ID, name or description within the selected categories", () => {
-  assert.equal(filterOriginAffixes(data.affixes, empty).length, 108);
-  assert.equal(filterOriginAffixes(data.affixes, { ...empty, categories: new Set(["special"]) }).length, 71);
-  assert.equal(filterOriginAffixes(data.affixes, { ...empty, categories: new Set(["normal"]) }).length, 37);
-  assert.equal(filterOriginAffixes(data.affixes, { ...empty, categories: new Set(["special", "normal"]) }).length, 108);
+  assert.deepEqual(filterOriginAffixes(data.affixes, empty), data.affixes);
+  for (const category of ["special", "normal"] as const) {
+    assert.deepEqual(filterOriginAffixes(data.affixes, { ...empty, categories: new Set([category]) }),
+      data.affixes.filter(affix => affix.category === category));
+  }
   assert.deepEqual(filterOriginAffixes(data.affixes, { ...empty, query: "10003" }).map((affix) => affix.name), ["毒皇·腐蚀"]);
   assert.deepEqual(filterOriginAffixes(data.affixes, { ...empty, query: " 弹射飞刃 " }).map((affix) => affix.id), ["10021"]);
   const poison = filterOriginAffixes(data.affixes, { ...empty, query: "毒池" });

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import matter from "gray-matter";
 import { parseModifierProviderRegistry } from "./modifier-provider-registry";
 
 import {
@@ -16,8 +17,9 @@ import {
 
 test("exposes the complete generic provider projection", () => {
   const registry = parseModifierProviderRegistry(JSON.parse(readFileSync("data/modifier-providers.json", "utf8")));
-  assert.deepEqual(MODIFIER_INDEX_PROVIDERS.map(provider => provider.id).sort(), registry.providers.map(provider => provider.id).sort());
-  assert.equal(getModifierProvider("card:10003")?.label, "狂战士祝福");
+  const published = registry.providers.filter(({ source }) =>
+    source.type !== "weapon" || !matter.read(`data/weapons/${source.slug}.mdx`).data.draft);
+  assert.deepEqual(MODIFIER_INDEX_PROVIDERS.map(provider => provider.id).sort(), published.map(provider => provider.id).sort());
   assert.equal(getModifierProvider("card:10003")?.effects[0]?.operation, "B1");
 });
 

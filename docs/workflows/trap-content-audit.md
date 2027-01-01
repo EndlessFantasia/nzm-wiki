@@ -147,5 +147,5 @@ node scripts/tower-defense/tech-icons.mjs '<本地解码的图集.png>'
 ## 发布前检查
 
 - `pnpm test:traps` 和 `git diff --check`。新增陷阱还需核对 PNG、WebP、别名、科技目标和站内涂装关联。
-- 修改索引、加载逻辑或路由时执行 `pnpm sync` 与 `pnpm build`。在无本地导出的检出目录检查搜索、站点地图、canonical 和带 basePath 的资源链接。
+- 修改索引、加载逻辑或路由时执行 `pnpm build`。在无本地导出的检出目录检查搜索、站点地图、canonical 和带 basePath 的资源链接。
 - 在 PC 和小屏视口检查详情的四级表、解包依据、条件输入、加入对比、科技切换和刷新恢复。基础表始终保持普通难度的默认条件。

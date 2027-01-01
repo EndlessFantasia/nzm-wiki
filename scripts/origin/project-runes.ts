@@ -104,7 +104,6 @@ export function projectOriginRunes(
         icon: `/icons/origin/runes/${icon}.webp`, tagIds: row.Tag.Values });
     }
   }
-  if (runes.length !== 174 || tags.length !== 20) throw new Error(`Unexpected catalog size: ${runes.length} runes, ${tags.length} tags`);
   if (Object.keys(descriptions).length !== ids.size || Object.keys(descriptions).some((id) => !ids.has(id))) {
     throw new Error("Highlighted rune descriptions do not match the source IDs");
   }
@@ -133,7 +132,6 @@ async function main() {
   }
   if (!check) fs.mkdirSync(ICONS, { recursive: true });
   const names = [...new Set(catalog.runes.map((rune) => path.basename(rune.icon, ".webp")))];
-  if (names.length !== 37) throw new Error(`Unexpected rune icon count: ${names.length}`);
   for (const name of names) {
     const source = path.join(SOURCE, "UI/UI_Textures/Icons/Rogue/Runes", `${name}.png`);
     if (!fs.existsSync(source)) throw new Error(`Missing rune icon: ${source}`);

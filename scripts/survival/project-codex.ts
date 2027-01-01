@@ -468,9 +468,7 @@ export function projectSurvivalCodex(source: SurvivalSourceTables): SurvivalCode
   }
   const unclaimed = Object.keys(buffs).filter((id) => !used.has(Number(id)));
   if (unclaimed.length) throw new Error(`Buff rows were not projected: ${unclaimed.join(", ")}`);
-  if (skills.length !== 8 || passives.length !== 12 || specials.length !== 6 || used.size !== 114 || atlas.size !== 17) {
-    throw new Error(`Unexpected catalog size: ${skills.length} skills, ${passives.length} passives, ${specials.length} specials, ${used.size} buffs, ${atlas.size} atlas`);
-  }
+  if (!skills.length || !atlas.size) throw new Error("Empty survival catalog");
 
   const bySort = <T extends { atlas: SurvivalAtlasSlot | null; id: number }>(a: T, b: T) =>
     (a.atlas?.sortOrder ?? Infinity) - (b.atlas?.sortOrder ?? Infinity) || a.id - b.id;

@@ -30,15 +30,12 @@
 
 ## 验证策略
 
-验证遵循“最小充分”原则：先判断改动可能破坏什么，再运行能覆盖该失败面的最窄检查；检查失败、影响范围扩大或结果无法解释时再升级。`pnpm lint` 与 `pnpm build` 覆盖不同风险，按需分别运行，不作为固定组合。
-
-- 仅改文档、注释或 Agent 指引：检查改动内容和 `git diff --check`；通常不运行 lint、测试或 build。
-- 仅改文案、静态数据或资源：运行对应的数据校验、生成器或页面检查；纯文案修改通常不需要全量 lint/build，涉及 MDX 结构、frontmatter 或组件调用时补充能解析该内容的检查。
-- 局部 TypeScript、组件或样式改动：优先运行相关测试、对改动文件执行 ESLint，必要时运行 `pnpm exec tsc --noEmit`；界面改动同时检查受影响页面的 PC 和移动端表现。
-- 共享类型、公共模块、跨目录重构或较大范围代码改动：运行相关测试，并按风险运行全量 `pnpm lint` 或 `pnpm exec tsc --noEmit`。
-- 构建脚本、依赖、配置、路由、metadata、MDX 加载、搜索索引、站点地图、静态导出或部署行为改动：运行 `pnpm build`；代码规则也可能受影响时再加 `pnpm lint`。
-- 发布前检查、用户明确要求，或对应 Required 工作流明确规定时：执行该流程要求的全量检查。
-- 无法运行某项必要检查时，交付时说明未验证的范围和原因，不用无关的全量检查代替。
+- 日常内容编辑默认只预览受影响条目。正文、展示名、图片和允许手工维护的字段不要求全站同步、审计、Lint 或 Build。MDX 结构、模板或数值引用变动时，检查对应模式、组件或 Resolver 的实际输出。
+- `pnpm dev` 直接启动。开发目录遇到坏条目应指出路径，详情保留错误。未完成内容加 `draft: true`，保持 frontmatter 可解析，发布时排除。
+- 需要查看跨页关联或更新本地静态索引时用 `pnpm sync`。投影由命令生成，不手改。修改展示名时保留技能 ID 和 `modifier_sources`。
+- 数值仍按下文所有权规则核实。新增引用先确认 Lock 是否覆盖，确需导入或版本更新时单独审查来源。批量导入、换季、语义或 Lock 维护按需运行领域检查或 `pnpm audit:content`。来源证据与发布快照仍须显式维护。
+- 修改代码按失败面选相关测试、文件级 ESLint 或类型检查。界面改动检查 PC 与移动端。发布前及构建、路由、静态导出流程变动时运行 `pnpm build`，它已包含同步和发布引用检查。无需串行追加全量 Lint、同步或深度审计。
+- 领域文档列出的命令按用途选用。未完成的必要检查说明原因与范围。详见 [内容同步与发布](docs/workflows/content-sync.md)。
 
 ## 安全与操作边界
 
@@ -86,11 +83,13 @@ D:\Workspace\nzm-wiki
 
 ```bash
 pnpm i        # 安装依赖
-pnpm dev      # 生成索引并启动开发服务器，默认 http://localhost:3000
+pnpm dev      # 直接启动开发服务器，默认 http://localhost:3000
+pnpm sync     # 按需更新派生文件
+pnpm audit:content # 专项离线审计
 pnpm build    # 执行静态生产构建
 pnpm start    # 启动 Next.js 生产服务器
 pnpm lint     # 运行 ESLint
-pnpm index    # 生成搜索索引
+pnpm index    # 生成静态搜索索引与武器统计
 pnpm webp     # 优化 public/ 中的图片
 ```
 

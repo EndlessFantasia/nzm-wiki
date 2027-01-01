@@ -12,10 +12,9 @@ Num Modifier V2 把正式服 Modifier 原始事实、属性描述、人工语义
 ```text
 numerical_modifier_config ─┐
                            ├─> Num Modifier Lock V2 ─┐
-AttributeDescMapTable ─────┘                         ├─> Resolver
-num-modifier-semantics.json ─────────────────────────┘    ├─> modifier-index-runtime.json
-modifier-providers.json ──────────────────────────────────┤
-                                                         └─> multiplier-providers-runtime.json
+AttributeDescMapTable ─────┘                         │
+num-modifier-semantics.json ─────────────────────────┼─> Resolver ─> modifier-index-runtime.json
+modifier-providers.json ─────────────────────────────┘
 ```
 
 - Lock 保存原表事实和来源哈希，不保存玩法结论。
@@ -31,9 +30,9 @@ modifier-providers.json ──────────────────�
 
 `data/perk-preview-modifiers.json` 保存预览插件、预览武器增伤来源及预览超限卡片/羁绊实际引用的 Numerical 行，格式为 `{ schema_version: 1, season: "s4", source: { path, sha256 }, rows: { [rowName]: raw } }`。`season` 显式绑定证据赛季，`source` 记录预载原表路径与 SHA-256，运行时不读取该路径。原始行必须包含有效的 ID、Level、AttributeName、GPModifierOp、BaseValue 和 CoefValue。
 
-`getPerkModifierResolver(season)` 仅对与登记目标及证据一致的预览标记使用选定行；缺行不回退正式 Lock，普通插件使用正式 Resolver。未登记、跨赛季或证据缺失的预览请求报错，不能静默用正式数值或上一季预览证据代替。描述模板、数值绑定、阶段值和效果分面均使用同一个选定 Resolver。乘区来源投影也通过 `getProviderResolver()` 按来源的预览标记选用该 Resolver，预览证据哈希参与投影新鲜度检查。正式 `data/num-modifier-lock.json` 与未标记的消费者不受预览行影响，不能通过刷新正式 Lock 发布预载中的旧行改动。
+`getPerkModifierResolver(season)` 仅对与登记目标及证据一致的预览标记使用选定行；缺行不回退正式 Lock，普通插件使用正式 Resolver。未登记、跨赛季或证据缺失的预览请求报错，不能静默用正式数值或上一季预览证据代替。描述模板、数值绑定、阶段值和效果分面均使用同一个选定 Resolver。乘区来源投影也通过 `getProviderResolver()` 按来源的预览标记选用该 Resolver，预览证据哈希保留供专项审计。正式 `data/num-modifier-lock.json` 与未标记的消费者不受预览行影响，不能通过刷新正式 Lock 发布预载中的旧行改动。
 
-灯塔保卫战按玩法与赛季单独选择 `data/lighthouse/numerical.json`。`lighthouse-card / lighthouse-bond` 来源必须显式携带投影赛季，`getProviderResolver()` 路由到 `getLighthouseModifierResolver()`；同 ID 超限、普通插件和灯塔不能互作回退。选定行仍复用统一属性语义与 Resolver，冻结数值由 `lib/num-modifier-data.ts` 这一适配器导入，页面只消费来源运行时投影。登记与排除覆盖由 `scripts/lighthouse/providers.ts` 和 `multiplier-index:check` 检查。
+灯塔保卫战按玩法与赛季单独选择 `data/lighthouse/numerical.json`。`lighthouse-card / lighthouse-bond` 来源必须显式携带投影赛季，`getProviderResolver()` 路由到 `getLighthouseModifierResolver()`；同 ID 超限、普通插件和灯塔不能互作回退。选定行仍复用统一属性语义与 Resolver，冻结数值由 `lib/num-modifier-data.ts` 这一适配器导入，页面只消费来源运行时投影。登记与排除覆盖由 `scripts/lighthouse/providers.ts` 和 `pnpm audit:content` 检查。
 
 ## Lock 与身份
 
@@ -100,13 +99,13 @@ applications:
 
 有 Num 表达式的来源由 Resolver 派生分类。只有无法直连 Num 的来源使用 `reviewed-override`，显式保存分面和依据。`data/modifier-index-runtime.json` 提供按来源、属性类型、方向、分面和接收者查询的通用轻量投影；`lib/modifier-index.ts` 是客户端接口。
 
-`data/guides/multiplier-providers-runtime.json` 从通用投影筛选伤害分面生成，继续维持 `lib/multiplier-data.ts` 的既有查询与 URL。乘区矩阵只拥有 `facetId -> factor -> damage applicability`，不再拥有 `AttributeName` 映射。
+`lib/multiplier-data.ts` 直接从通用投影筛选伤害分面。乘区矩阵维护 `facetId -> factor -> damage applicability`，属性名归语义目录维护。
 
-运行时投影不保存输入文件哈希。新鲜度校验重新生成投影并比较实际发布数据；只修改审计备注、未被消费的字段或 JSON 格式不会使索引过期。来源身份、分面、接收者或展示数据发生变化仍须重新生成。原表 Lock 和独立证据快照的来源哈希继续用于审计。
+同步或构建按来源 ID 读取武器技能展示名，从已提交的 Lock 和语义生成投影。仅输出变化时写入。原表 Lock 和独立证据快照的来源哈希继续用于审计。
 
 ## 消费者
 
-Num 技能扩展见 [`../standards/weapon-skills.md`](../standards/weapon-skills.md)：全部武器以稳定技能身份关联参数与 Modifier 来源；插件以显式替换边指向版本隔离的技能变体。它复用已有充能 Lock 与 Modifier Resolver，不改变 Modifier operation 的含义。`num-modifier:check` 同时校验技能覆盖和双向索引。
+Num 技能扩展见 [`../standards/weapon-skills.md`](../standards/weapon-skills.md)：全部武器以稳定技能身份关联参数与 Modifier 来源；插件以显式替换边指向版本隔离的技能变体。它复用已有充能 Lock 与 Modifier Resolver，不改变 Modifier operation 的含义。`num-skills:check` 单独检查技能引用与变体关系。
 
 - 插件 `effect_values` 不再手写 `kind`、`statId` 或 `modifierTypeId`；Num stages 从 `resolveEffect()` 派生分类和默认标签。
 - 无 Num 行的 literal stage 继续要求 `{ literal, reason }`，并在 effect 上显式声明 `semantic.facetId`。
@@ -120,10 +119,10 @@ Num 技能扩展见 [`../standards/weapon-skills.md`](../standards/weapon-skills
 ```bash
 pnpm num-modifier:lock     # 从 refs 刷新两张源表并重建投影
 pnpm num-modifier:project  # 从已提交 Lock、语义和来源目录重建投影
-pnpm num-modifier:check    # 离线检查完整性、语义、消费者、投影和静态边界
+pnpm num-modifier:check    # 离线检查 Lock、语义、来源表达式及插件编辑源
 pnpm num-modifier:audit    # 要求 refs，核对源表、哈希、连接和游戏 Token
 ```
 
-`build` 执行完整离线检查；`dev` 仅生成索引并启动服务。通用检查逐条验证 Lock、语义登记、消费者、投影和静态边界，不固定赛季的行数、插件数或属性连接数量；数量仅作为诊断输出。`reviewed_semantics` 中的每条签名均须匹配，未被当前消费者使用的例外也不跳过。历史文案和效果样例在测试中验证，不绑定未来正式内容。
+`dev` 直接启动。`build` 重建运行时投影并检查发布消费者。完整语义覆盖和未使用的 `reviewed_semantics` 签名由独立离线审计检查。
 
 业务代码不得引用两张原表路径、直接导入完整 Lock、恢复旧乘区来源注册表，或在插件 frontmatter 重新手写机械分类。专项检查与发布验证按 [AGENTS.md](../../AGENTS.md#验证策略) 选择，不重复运行构建已经包含的检查。

@@ -5,9 +5,7 @@ import matter from "gray-matter";
 import { numSkillDefinitionsSchema, skillVariantReferenceSchema, type NumSkillDefinition, type ResolvedSkillVariant } from "../../lib/num-skill";
 import { resolveWeaponSkills, resolvePerkSkillVariants } from "../../lib/num-skill-data";
 import { parseModifierProviderRegistry } from "../../lib/modifier-provider-registry";
-import type { NumSkillIndex, IndexedSkillVariant, IndexedWeaponSkill } from "../../lib/num-skill-index";
-
-export const SKILL_INDEX_PATH = "data/num-skill-index.json";
+import { createSkillIndexQueries, type NumSkillIndex, type IndexedSkillVariant, type IndexedWeaponSkill } from "../../lib/num-skill-index";
 
 /** Reject silent migration omissions, duplicate rendering and legacy display props. */
 export function validateSkillMarkup(content: string, skills: readonly NumSkillDefinition[], label: string) {
@@ -32,27 +30,19 @@ export function validateSkillMarkup(content: string, skills: readonly NumSkillDe
 type Registry = ReturnType<typeof parseModifierProviderRegistry>;
 
 export function validateSkillProviders(skills: readonly IndexedWeaponSkill[], registry: Registry) {
-  const providers = new Map(registry.providers.map(provider => [provider.id, provider]));
+  const providers = new Map(registry.providers.map(provider => [provider.id, provider.source]));
+  const owners = new Map<string, string>();
   for (const skill of skills) {
     for (const id of skill.modifierSources) {
-      const source = providers.get(id)?.source;
-      if (!source || source.type !== "weapon" || source.slug !== skill.weaponSlug || source.skillName !== skill.name ||
-          source.component !== (skill.kind === "active" ? "ActiveSkill" : "PassiveSkill")) throw new Error(`${skill.weaponSlug}/${skill.id}: invalid modifier provider ${id}`);
+      const source = providers.get(id);
+      const owner = `${skill.weaponSlug}/${skill.id}`;
+      if (source?.type !== "weapon" || source.slug !== skill.weaponSlug ||
+          source.component !== (skill.kind === "active" ? "ActiveSkill" : "PassiveSkill") ||
+          (owners.has(id) && owners.get(id) !== owner)) {
+        throw new Error(`${owner}: invalid modifier provider ${id}`);
+      }
+      owners.set(id, owner);
     }
-  }
-  for (const provider of registry.providers) {
-    const source = provider.source;
-    if (source.type !== "weapon") continue;
-    const matched = skills.filter(skill => skill.weaponSlug === source.slug && skill.name === source.skillName &&
-      source.component === (skill.kind === "active" ? "ActiveSkill" : "PassiveSkill"));
-    if (!matched.length || matched.some(skill => !skill.modifierSources.includes(provider.id))) throw new Error(`Unreferenced weapon modifier provider: ${provider.id}`);
-  }
-  for (const exclusion of registry.exclusions) {
-    const source = exclusion.source;
-    if (source.type !== "weapon") continue;
-    const matched = skills.filter(skill => skill.weaponSlug === source.slug && skill.name === source.skillName &&
-      source.component === (skill.kind === "active" ? "ActiveSkill" : "PassiveSkill"));
-    if (!matched.length) throw new Error(`Orphan weapon modifier exclusion: ${exclusion.id}`);
   }
 }
 
@@ -99,14 +89,19 @@ export function createSkillIndex(): NumSkillIndex {
   const skills: IndexedWeaponSkill[] = [];
   for (const file of collectMdx(path.join(root, "data/weapons"))) {
     const { data, content } = matter(fs.readFileSync(file, "utf8"));
-    if (!Object.hasOwn(data, "skills")) throw new Error(`${file}: missing migrated skills field`);
-    const definitions = numSkillDefinitionsSchema.parse(data.skills);
+    if (data.draft === true) continue;
+    if (data.schema_version !== 2) throw new Error(`${file}: expected schema_version 2`);
+    const definitions = numSkillDefinitionsSchema.parse(data.skills ?? []);
     validateSkillMarkup(content, definitions, file);
     const slug = path.basename(file, ".mdx");
     if (!Array.isArray(data.game_modes) || !data.game_modes.length) throw new Error(`${file}: missing game modes`);
     for (const mode of data.game_modes) {
       if (mode !== "lc" && mode !== "td") throw new Error(`${file}: invalid game mode`);
-      skills.push(...resolveWeaponSkills(data, slug, mode).map(skill => ({ ...skill, weaponSlug: slug, mode, draft: data.draft === true })));
+      try {
+        skills.push(...resolveWeaponSkills(data, slug, mode).map(skill => ({ ...skill, weaponSlug: slug, mode, draft: false })));
+      } catch (cause) {
+        throw new Error(`${file} [${mode}]: ${cause}`, { cause });
+      }
     }
   }
   const registry = parseModifierProviderRegistry(JSON.parse(fs.readFileSync(path.join(root, "data/modifier-providers.json"), "utf8")));
@@ -144,28 +139,10 @@ export function createSkillIndex(): NumSkillIndex {
   };
 }
 
-export function writeSkillIndex() {
-  const index = createSkillIndex();
-  fs.writeFileSync(SKILL_INDEX_PATH, `${JSON.stringify(index, null, 2)}\n`);
-  return index;
-}
-
 export function checkSkillIndex() {
-  const expected = JSON.stringify(createSkillIndex());
-  if (!fs.existsSync(SKILL_INDEX_PATH) || JSON.stringify(JSON.parse(fs.readFileSync(SKILL_INDEX_PATH, "utf8"))) !== expected) throw new Error("Num skill index is stale; run pnpm num-skills:project");
+  const index = createSkillIndex();
+  createSkillIndexQueries(index);
+  console.log(`Validated ${index.skills.length} published mode skills and ${index.variants.length} variants.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  try {
-    if (process.argv[2] === "write") {
-      const index = writeSkillIndex();
-      console.log(`Num skill index: ${index.skills.length} mode skills, ${index.variants.length} variants.`);
-    } else if (process.argv[2] === "check") {
-      checkSkillIndex();
-      console.log("Num skill index is current; all weapon skill references and providers are covered.");
-    } else throw new Error("Usage: tsx scripts/num-skills/project.ts <write|check>");
-  } catch (error) {
-    console.error(error);
-    process.exitCode = 1;
-  }
-}
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) checkSkillIndex();

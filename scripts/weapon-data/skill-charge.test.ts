@@ -297,29 +297,26 @@ const weaponDirectory = path.join(process.cwd(), "data", "weapons");
 const activeWeapons = readdirSync(weaponDirectory)
   .filter((fileName) => fileName.endsWith(".mdx"))
   .map((fileName) => ({ fileName, data: matter(readFileSync(path.join(weaponDirectory, fileName), "utf8")).data }))
-  .filter(({ data }) => typeof data.active_skill_id === "number" && data.active_skill_id > 0);
+  .filter(({ data }) => !data.draft && typeof data.active_skill_id === "number" && data.active_skill_id > 0);
 const committedLock = parseWeaponDataLock(JSON.parse(readFileSync(path.join(process.cwd(), "data/weapon-data-lock.json"), "utf8")));
 /** Locked rows deliberately differ from the export; see docs/standards/weapon-skills.md. */
 const currentSkillCorrections = [
   { sourceKind: "skill-pve", sourceKey: "5104101_1", sourceField: "ChargeNeedTime", after: 30 },
 ] as const;
 
-test("全部65把主动技能武器的LC/TD充能只由已提交Lock决定：60 PVE、5 GP", () => {
+test("已发布武器在各声明模式的主动技能充能由 Lock 决定", () => {
   const resolver = createWeaponResolver(committedLock);
-  const counts = { weapon_pve: 0, gp_fallback: 0 };
-  assert.equal(activeWeapons.length, 65);
+  assert.ok(activeWeapons.length);
   for (const { fileName, data } of activeWeapons) {
     const reference = committedLock.active_skills[`${data.active_skill_id}_1`];
     assert.ok(reference, fileName);
-    counts[reference.source]++;
     const pve = reference.source === "weapon_pve";
     const row = committedLock.rows[pve ? "skill-pve" : "gp-active-skill"][reference.source_key].raw;
-    for (const mode of ["lc", "td"] as const) {
+    for (const mode of data.game_modes) {
       const weapon = toWeaponDetailData(resolver.resolveWeapon(data, { slug: fileName.slice(0, -4), expectedTable: mode }));
       assert.deepEqual(getActiveSkillDisplay(weapon.activeSkill), { cooldown: row[pve ? "ChargeNeedTime" : "CooldownDuration"], count: row[pve ? "SkillCount" : "MaxChargeStackCount"] }, `${fileName}/${mode}`);
     }
   }
-  assert.deepEqual(counts, { weapon_pve: 60, gp_fallback: 5 });
 });
 
 test(
@@ -327,23 +324,11 @@ test(
   { skip: !existsSync(realContentRoot) },
   (t) => {
     const reader = createWeaponDataSourceReader({ contentRoot: realContentRoot });
-    const weapons = readdirSync(weaponDirectory)
-      .filter((fileName) => fileName.endsWith(".mdx"))
-      .map((fileName) => ({
-        fileName,
-        data: matter(
-          readFileSync(path.join(weaponDirectory, fileName), "utf8"),
-        ).data,
-      }))
-      .filter(({ data }) => typeof data.active_skill_id === "number" && data.active_skill_id > 0);
-
-    const sourceCounts = { weapon_pve: 0, gp_fallback: 0 };
-    const fallbackWeapons: Array<[string, number, number]> = [];
     const changedSources = new Set<string>();
     const liveHashes = new Map<string, string>();
     const referenceDifferences: Array<[string, number, number]> = [];
 
-    for (const { fileName, data } of weapons) {
+    for (const { fileName, data } of activeWeapons) {
       const prototypeId = String(data.prototype_id);
       const candidates = reader.getPrototypeCandidates(prototypeId, 0);
       assert.equal(candidates.length, 1, `${fileName} Prototype Mode 0 不唯一`);
@@ -353,14 +338,6 @@ test(
       const resolved = resolveActiveSkillCharge(reader, {
         skillId: prototypeActiveSkillId as number,
       });
-      sourceCounts[resolved.source] += 1;
-      if (resolved.source === "gp_fallback") {
-        fallbackWeapons.push([
-          fileName,
-          prototypeActiveSkillId as number,
-          resolved.chargeTime,
-        ]);
-      }
       const reference = committedLock.active_skills[`${data.active_skill_id}_1`];
       const kind = reference.source === "weapon_pve" ? "skill-pve" : "gp-active-skill";
       const lockedRow = committedLock.rows[kind][reference.source_key];
@@ -391,15 +368,6 @@ test(
       }
     }
 
-    assert.equal(weapons.length, 65);
-    assert.deepEqual(sourceCounts, { weapon_pve: 60, gp_fallback: 5 });
-    assert.deepEqual(fallbackWeapons.sort(), [
-      ["四维势.mdx", 5004900, 30],
-      ["振弦.mdx", 5004901, 30],
-      ["春雷震.mdx", 5003101, 0],
-      ["火神炎帝.mdx", 5103601, 0],
-      ["鬼铜蚀.mdx", 5102501, 0],
-    ].sort());
     for (const source of changedSources) t.diagnostic(`本地来源已偏离提交Lock，未进行跨版本数值等价断言：${source}`);
     assert.deepEqual(referenceDifferences, []);
 

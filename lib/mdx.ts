@@ -34,7 +34,14 @@ export function getMDXList(folder: string) {
         }
       } else if (entry.name.endsWith(".mdx")) {
         const fileContent = fs.readFileSync(fullPath, "utf-8");
-        const { data } = matter(fileContent);
+        let data;
+        try {
+          data = matter(fileContent).data;
+        } catch (error) {
+          if (!isDev) throw new Error(`${fullPath}: ${error}`, { cause: error });
+          console.warn(`[MDX 目录] ${fullPath} 暂不可用`, error);
+          continue;
+        }
 
         // draft 文章仅在开发环境可见
         if (data.draft && !isDev) continue;

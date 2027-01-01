@@ -255,5 +255,5 @@ verification:
 - 数据缺失、引用悬空、模式未声明、非法继承、Settlement 不完整和必需字段非法均直接失败。
 - 未知枚举与未知 Settlement 保留原值并产生诊断，不静默猜测。
 - MDX 不得从 Prototype 自动生成来源，也不得根据名称或 ID 规律猜测 LC/TD 关系。
-- 修改引用后运行 `pnpm weapon-data:lock`，再运行 `pnpm weapon-data:check` 与武器相关测试。
+- 修改引用后确认具体模式、等级与解析结果。现有 Lock 能覆盖时无需刷新。新增来源或版本变化按 [Weapon Data Lock](../architecture/weapon-data-lock.md) 审查并导入。
 - 正文模式专属说明使用 `<GameMode only="lc|td">`；可由 Resolver 得到的 LC/TD 数值差异使用 `<WeaponModeDiff />`，禁止维护静态副本。

@@ -15,7 +15,7 @@ export function getAllPublishedPerks(): Perk[] {
 export function getPerkBySlug(slug: string): Perk | undefined {
   return slug.startsWith("preview/")
     ? getPerkPreviewEntry(slug)?.perk
-    : getAllPerks().find(perk => perk.slug === slug);
+    : getPerkSourceEntries("current", slug)[0]?.perk;
 }
 
 export function getPerkByItemId(itemId: string, channel: PerkChannel = "current"): Perk | undefined {

@@ -32,7 +32,7 @@ refs/Exports/NZM/Content/DataTables/Buff/BuffConfigDatatableNew.json  特殊增�
 - `buff`（特殊增益）：MGE 实际添加的 Buff，保存名称、持续时间和 `GPModifyIDs`；效果值不入库，页面由 Num Modifier Resolver 解析。
 - `rules`：携带上限和终极抽取参数，字段名沿用源表，不做语义改写。
 
-升级链、终极前置、技能与被动互指、MGE 蓝图、图标和条目数量在投影时全部校验，任何一项不符直接失败。
+投影检查升级链、终极前置、技能与被动互指、MGE 蓝图、图标和原表行覆盖。按实际引用验证完整性，允许图鉴条目增减。
 
 ## 数值边界
 

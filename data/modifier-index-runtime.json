@@ -2637,34 +2637,6 @@
       "reviewedOverride": false
     },
     {
-      "id": "weapon:骑士双刃:炽焰枪术",
-      "label": "骑士双刃·炽焰枪术",
-      "source": {
-        "type": "weapon",
-        "slug": "骑士双刃",
-        "skillName": "炽焰枪术",
-        "component": "PassiveSkill"
-      },
-      "facetIds": [
-        "element"
-      ],
-      "effects": [
-        {
-          "row": "lc:121300481_1_0",
-          "operation": "B1",
-          "attributeTypeId": "element-damage",
-          "attributeLabel": "燃烧伤害",
-          "direction": "increase",
-          "recipient": "self",
-          "facetIds": [
-            "element"
-          ],
-          "reviewed": false
-        }
-      ],
-      "reviewedOverride": false
-    },
-    {
       "id": "weapon:沙蚀重刃:火焰之力",
       "label": "沙蚀重刃·火焰之力",
       "source": {
@@ -3269,34 +3241,6 @@
           "recipient": "self",
           "facetIds": [
             "weapon-damage"
-          ],
-          "reviewed": false
-        }
-      ],
-      "reviewedOverride": false
-    },
-    {
-      "id": "weapon:樱之誓:樱鸣激荡",
-      "label": "樱之誓·樱鸣激荡",
-      "source": {
-        "type": "weapon",
-        "slug": "樱之誓",
-        "skillName": "樱鸣激荡",
-        "component": "PassiveSkill"
-      },
-      "facetIds": [
-        "element"
-      ],
-      "effects": [
-        {
-          "row": "lc:121300710_1_0",
-          "operation": "B1",
-          "attributeTypeId": "element-damage",
-          "attributeLabel": "物理伤害",
-          "direction": "increase",
-          "recipient": "self",
-          "facetIds": [
-            "element"
           ],
           "reviewed": false
         }

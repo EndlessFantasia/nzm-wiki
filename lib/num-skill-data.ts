@@ -6,7 +6,6 @@ import rawVariants from "@/data/num-skill-variants.json";
 import { createWeaponResolver } from "@/lib/weapon-resolver";
 import { NUM_SKILL_LOCK } from "@/lib/num-skill-lock";
 import { getActivePreview, getPreviewSeasonKey } from "@/lib/content-preview";
-import { getModifierProvider } from "@/lib/modifier-index";
 import { resolveNumSkill, skillVariantCatalogSchema, skillVariantReferenceSchema, type ResolvedNumSkill, type ResolvedSkillVariant } from "@/lib/num-skill";
 import { resolveRuntimeDuration } from "@/lib/num-skill-runtime";
 import { parseWeaponDataLock } from "@/lib/weapon-data-lock";
@@ -31,14 +30,7 @@ export function getNumSkillValue(skill: ResolvedNumSkill, field: "duration" | "c
 
 export function resolveWeaponSkills(data: unknown, slug: string, mode: "lc" | "td"): ResolvedNumSkill[] {
   const weapon = resolver.resolveWeapon(data, { slug, expectedTable: mode });
-  const skills = weapon.skills ?? [];
-  for (const skill of skills) {
-    for (const providerId of skill.modifierSources) {
-      const provider = getModifierProvider(providerId);
-      if (!provider || provider.source.type !== "weapon" || provider.source.slug !== slug || provider.source.skillName !== skill.name || provider.source.component !== (skill.kind === "active" ? "ActiveSkill" : "PassiveSkill")) throw new Error(`${slug}/${skill.id}: invalid Num Modifier relation ${providerId}`);
-    }
-  }
-  return skills;
+  return weapon.skills ?? [];
 }
 
 export function resolvePerkSkillVariants(value: unknown, season?: string): ResolvedSkillVariant[] {

@@ -90,6 +90,6 @@ damage_sources:
 
 1. 从结构化原表和现有 MDX 确认 `prototype_id`、模式和来源候选。
 2. 人工确定来源名称、分组、继承和必要 override。
-3. 写入 V2 frontmatter 后刷新 Lock：`pnpm weapon-data:lock`。
-4. 运行 `pnpm weapon-data:check`、`pnpm test:weapon-source-v2`、`pnpm test:weapon-resolver` 和相关消费者检查。
+3. 先用现有 Lock 预览受影响模式。新引用缺行或确认原表版本变化时，审查后再执行 `pnpm weapon-data:lock`。
+4. 引用变更可用 `pnpm weapon-data:check` 核对。修改协议或 Resolver 时选对应测试。正文、名称与人工字段的日常编辑只需核对目标页。
 5. 审查迁移造成的结构变化与真实数值修正，二者必须可以分别说明。

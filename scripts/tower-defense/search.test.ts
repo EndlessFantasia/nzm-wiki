@@ -1,19 +1,12 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
 import test from "node:test";
 import { getCollections } from "../../lib/collection-data";
 import { prepareSearchIndex, searchIndex } from "../../lib/search";
-import { generateSearchIndex, type SearchItem } from "../generate-search-index";
+import { generateSearchIndex } from "../generate-search-index";
+import { getAllTraps } from "../../lib/traps";
 
-test("全站搜索按塔防入口、科技节点、摆放位置和对比用途直达对应页面", async (t) => {
-  const collections = await getCollections();
-  let items: SearchItem[] = [];
-  t.mock.method(fs, "writeFileSync", (file: fs.PathOrFileDescriptor, data: string | NodeJS.ArrayBufferView) => {
-    assert.equal(file, path.resolve("public/search-index.json"));
-    items = JSON.parse(String(data));
-  });
-  generateSearchIndex([], collections);
+test("全站搜索按塔防入口、科技节点、摆放位置和对比用途直达对应页面", async () => {
+  const items = generateSearchIndex([], await getCollections());
   const index = prepareSearchIndex(items);
   const paths = (query: string, category: string) => searchIndex(index, query)
     .filter(item => item.category === category).map(item => item.path).sort();
@@ -26,5 +19,5 @@ test("全站搜索按塔防入口、科技节点、摆放位置和对比用途�
   assert.equal(searchIndex(index, "挑战科技")[0]?.path, "/tower-defense/tech");
   assert.deepEqual(paths("墙壁 天网", "陷阱"), ["/traps/天网"]);
   assert.deepEqual(paths("天花板 死亡光线", "陷阱"), ["/traps/死亡光线"]);
-  assert.equal(items.filter(item => item.category === "陷阱" && item.path.startsWith("/traps/")).length, 29);
+  for (const trap of await getAllTraps()) assert.ok(items.some(item => item.path === `/traps/${trap.slug}`), trap.slug);
 });

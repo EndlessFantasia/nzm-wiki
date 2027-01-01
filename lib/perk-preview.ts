@@ -11,11 +11,15 @@ export function parseRegisteredPerkPreview(value: unknown, active: PreviewReleas
   return catalog;
 }
 
-const registered = parseRegisteredPerkPreview(rawPreview, getActivePreview());
-const preview = registered ? { ...registered, entries: getChangedPerkPreviewEntries(registered) } : null;
-
-export function getPerkPreviewCatalog() { return preview; }
+let preview: ReturnType<typeof parseRegisteredPerkPreview> | undefined;
+export function getPerkPreviewCatalog() {
+  if (preview === undefined) {
+    const registered = parseRegisteredPerkPreview(rawPreview, getActivePreview());
+    preview = registered ? { ...registered, entries: getChangedPerkPreviewEntries(registered) } : null;
+  }
+  return preview;
+}
 
 export function getPerkPreviewEntry(slug: string) {
-  return preview?.entries.find(entry => entry.perk.slug === slug);
+  return getPerkPreviewCatalog()?.entries.find(entry => entry.perk.slug === slug);
 }
