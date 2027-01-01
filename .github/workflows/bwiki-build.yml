@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   compile:
-    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@0ace0ba9d1f343e85ef98da3045e53047f64d866
+    uses: EndlessFantasia/nzm-bwiki-build/.github/workflows/compile.yml@6cc6b2a783242a9e22289955203f0360acf3f22f
     with:
       source_ref: ${{ github.sha }}
-      builder_ref: 0ace0ba9d1f343e85ef98da3045e53047f64d866
+      builder_ref: 6cc6b2a783242a9e22289955203f0360acf3f22f
