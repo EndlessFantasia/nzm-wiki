@@ -11,3 +11,14 @@ export const getAssetPath = (path: string) => {
 
   return `${basePath}${normalizedPath}`;
 };
+
+// BWIKI 在编译时替换此模块，按发布版本读取分片 JSON。
+export async function fetchPublicJson(path: string, options?: { signal?: AbortSignal }) {
+  if (process.env.NODE_ENV === "development") {
+    if (path === "/search-index.json") path = "/api/dev-search";
+    if (path === "/weapon-stats.json") path = "/api/dev-weapon-stats";
+  }
+  const response = await fetch(getAssetPath(path), options);
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response.json();
+}

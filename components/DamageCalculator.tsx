@@ -8,7 +8,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
-import { getAssetPath } from "@/lib/path";
+import { fetchPublicJson } from "@/lib/path";
 import { RARITY_OPTIONS } from "@/constants/common";
 import { STAT_SPRITES } from "@/constants/sprites";
 import { SpriteIcon } from "@/components/SpriteIcon";
@@ -121,11 +121,7 @@ export function DamageCalculator() {
 
   // 加载武器数据
   useEffect(() => {
-    fetch(getAssetPath(process.env.NODE_ENV === "development" ? "/api/dev-weapon-stats" : "/weapon-stats.json"))
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
+    fetchPublicJson("/weapon-stats.json")
       .then((data: WeaponStat[]) => setWeapons(data))
       .catch(error => console.error("武器统计加载失败", error));
   }, []);

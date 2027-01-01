@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Compass, FileText, History, Search, X } from "lucide-react";
-import { getAssetPath } from "@/lib/path";
+import { fetchPublicJson, getAssetPath } from "@/lib/path";
 import { registerClientAction } from "@/lib/client-host";
 import { usePresence } from "@/hooks/usePresence";
 import {
@@ -108,11 +108,7 @@ export function SearchPalette() {
   useEffect(() => {
     if (!isOpen || index || failed) return;
     const controller = new AbortController();
-    fetch(getAssetPath(process.env.NODE_ENV === "development" ? "/api/dev-search" : "/search-index.json"), { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json();
-      })
+    fetchPublicJson("/search-index.json", { signal: controller.signal })
       .then((items: SearchItem[]) => {
         const paths = new Set(items.map((item) => item.path));
         const shortcuts = PAGE_SHORTCUTS.filter((item) => !paths.has(item.path));
