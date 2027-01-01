@@ -8,7 +8,7 @@ import { DropLocations } from "@/components/DropLocations";
 import { FadeInImage } from "@/components/FadeInImage";
 import { ImageViewer } from "@/components/ImageViewer";
 import { getAssetPath } from "@/lib/path";
-import { itemGroup, type CatalogFilters, type CollectionItem } from "@/lib/collection-catalog";
+import { appearanceKey, groupAppearances, itemGroup, type CatalogFilters, type CollectionItem } from "@/lib/collection-catalog";
 
 const link = "text-accent-prose hover:underline focus-visible:underline focus-visible:outline-none";
 const iconButton = "grid size-11 shrink-0 place-items-center rounded-control text-foreground-secondary hover:bg-surface-3 focus-visible:bg-surface-active focus-visible:outline-none";
@@ -43,8 +43,9 @@ function DetailDialog({ item, list, variants, onFilter }: {
   const dialog = useRef<HTMLDialogElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const [viewer, setViewer] = useState<number | null>(null);
-  const index = list.findIndex(entry => entry.id === item.id);
+  const index = list.findIndex(entry => appearanceKey(entry) === appearanceKey(item));
   const group = itemGroup(item);
+  const forms = variants.filter(entry => appearanceKey(entry) === appearanceKey(item));
   const skinFrame = item.trap ? "h-32 sm:h-44 md:h-48" : "aspect-[8/3]";
 
   useLayoutEffect(() => {
@@ -116,11 +117,12 @@ function DetailDialog({ item, list, variants, onFilter }: {
               {!!item.tags?.length && <p className="mt-1 text-rarity-legendary">{item.tags.join(" · ")}</p>}
             </div>
             {variants.length > 1 && (
-              <div className="flex flex-wrap gap-2" aria-label="同角色外观">
+              <div className="flex flex-wrap gap-2" aria-label={forms.length > 1 ? "形态切换" : "同角色外观"}>
+                {forms.length > 1 && <p className="w-full text-xs text-foreground-muted">形态切换</p>}
                 {variants.map(v => (
                   <button key={v.id} aria-pressed={v.id === item.id} type="button" onClick={() => replaceItem(v.id)}
                     className="min-h-10 rounded-control border border-line bg-surface-3 px-3 text-xs hover:border-line-strong focus-visible:underline focus-visible:outline-none aria-pressed:border-line-active aria-pressed:bg-surface-active aria-pressed:text-accent">
-                    {v.name}
+                    {forms.length > 1 && forms.includes(v) ? (v.id === appearanceKey(v) ? "原形态" : v.name.match(/（(.+)）$/)?.[1] ?? v.name) : v.name}
                   </button>
                 ))}
               </div>
@@ -134,7 +136,7 @@ function DetailDialog({ item, list, variants, onFilter }: {
             )}
             {!!item.sources?.length && (
               <section>
-                <h3 className="mb-1 text-xs text-foreground-muted">掉落地点 · 结算首领 · 难度</h3>
+                <h3 className="mb-1 text-xs text-foreground-muted">掉落来源（地图 · 首领 · 难度）</h3>
                 <DropLocations sources={item.sources} onMap={map => filter({ map })} />
               </section>
             )}
@@ -168,6 +170,7 @@ export function CollectionDetail({ items, results, onFilter }: {
   const item = id && items.find(entry => entry.id === id);
   if (!item) return null;
   const variants = item.character ? items.filter(entry => entry.character === item.character) : [];
-  const list = results.some(entry => entry.id === id) ? results : items;
+  const activeResults = results.some(entry => appearanceKey(entry) === appearanceKey(item)) ? results : items;
+  const list = item.character ? groupAppearances(items, activeResults).map(entry => entry.cover) : activeResults;
   return <DetailDialog item={item} list={list} variants={variants} onFilter={onFilter} />;
 }

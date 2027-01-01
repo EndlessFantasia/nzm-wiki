@@ -37,7 +37,7 @@ function ComparisonCard({ row, onChange, remove }: {
     [result.summary[0], result.summary[1]],
     ["攻击力加成", "+" + percent(result.attack)],
     [result.unit, stat(result.damage)],
-    ["折算间隔", result.period ? seconds(result.period) : "—"],
+    ["攻击间隔", result.period ? seconds(result.period) : "—"],
     ["每千金币 DPS", stat(efficiency)],
     ["累计金币", result.cost.total],
   ];
@@ -118,8 +118,8 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
           </label>
         </div>}
         <p className="text-xs leading-5 text-foreground-muted">
-          按正式服配置估算，每千金币 DPS 按累计花费折算。天启和死亡光线的单束 DPS 需填入实测间隔和倍率。天网默认计单台射线，激光箭和火焰炮台默认只计一次直伤。
-          {state.sim.selected.length > 0 && "科技按同类攻击力增幅相加，不计其他词缀、抗性和目标减伤。"}
+          按游戏实装配置估算，每千金币 DPS 按建造与升级总花费折算。天启和死亡光线需在单独对比中填入实测间隔与倍率；天网默认计单台射线，激光箭和火焰炮台默认只计 1 次直伤。
+          {state.sim.selected.length > 0 && "科技攻击力加成按同类相加计算，未计入其他词缀或敌人抗性。"}
         </p>
       </div>
 
@@ -201,8 +201,8 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
                     <span className="group-hover:underline">
                       {trap.title}
                       <span className="mt-0.5 block text-xs font-normal text-foreground-muted">
-                        {result?.warning ? <span className="text-accent">等级键冲突</span> : <>
-                          <span className="hidden @min-[480px]:inline">{trap.position} · </span>{trap.profile?.basis ?? trap.tag}
+                        {result?.warning ? <span className="text-accent">4 级数值待复核</span> : <>
+                          <span className="hidden @min-[480px]:inline">{trap.position} · </span>{trap.profile?.role ?? trap.tag}
                         </>}
                       </span>
                     </span>
@@ -225,7 +225,7 @@ export default function TrapComparison({ traps, tree }: { traps: Trap[]; tree: T
         </table>
       </div>}
       <p className="mt-3 text-xs leading-5 text-foreground-muted">
-        “—”表示缺少周期或不适用。诱捕只计算摧毁爆炸，修理站和减速没有伤害输出。智能枪塔需在单独对比中填写主武器数据。
+        “—”表示无伤害输出或缺少固定攻击周期：诱捕仅计算被毁自爆，修理站与减速无伤害，智能枪塔需在单独对比中填入主武器面板。
       </p>
     </div>
   );

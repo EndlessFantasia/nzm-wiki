@@ -44,6 +44,12 @@ export function assertStaticExport(root = process.cwd()): number {
   if (fs.existsSync(path.join(root, "data/collections"))) {
     requiredPages.push("/characters", "/weapons/skins", "/traps/skins", "/drops");
   }
+  if (fs.existsSync(path.join(root, "data/time-hunt/codex.json"))) requiredPages.push("/time-hunt");
+  const speedrunFile = path.join(root, "data/guides/hunting-speedrun.json");
+  if (fs.existsSync(speedrunFile)) {
+    const speedrun = JSON.parse(fs.readFileSync(speedrunFile, "utf8")) as { cards: { slug: string }[] };
+    requiredPages.push("/hunting-speedrun", "/posts/hunting-speedrun", ...speedrun.cards.map(card => `/cards/${card.slug}`));
+  }
   if (fs.existsSync(path.join(root, "data/tower-defense/technology.json"))) {
     requiredPages.push("/tower-defense", "/tower-defense/tech", "/tower-defense/compare", "/traps");
     const directory = path.join(root, "data/traps");

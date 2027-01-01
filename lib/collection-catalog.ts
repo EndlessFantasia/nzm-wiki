@@ -1,4 +1,5 @@
 import { RARITY_OPTIONS, TRAP_POSITIONS } from "@/constants/common";
+import { getLcMapMeta } from "./lc-maps";
 import type { ElementType, TrapType, WeaponType } from "@/types";
 import { compareWeaponOrder, matchesWeapon, type CatalogSlot, type WeaponClassification } from "./weapon-catalog";
 
@@ -48,6 +49,29 @@ export type CatalogFilters = typeof emptyFilters;
 
 export function itemGroup(item: CollectionItem) {
   return item.character || item.weapon || item.trap || item.category || "";
+}
+
+// 两套模型各有独立物品 ID，但每对是同一款至臻角色的可切换形态。
+// 不按角色名或品质泛化合并，避免将今后独立出售的至臻外观误归为一款。
+const ultimateForms: Record<string, string> = {
+  "10002000044": "10002000044", "10002010044": "10002000044",
+  "10001000048": "10001000048", "10001010048": "10001000048",
+};
+
+export function appearanceKey(item: CollectionItem) {
+  return (item.character && item.rarity === "至臻" && ultimateForms[item.id]) || item.id;
+}
+
+// 在卡片层合并，保留完整记录、搜索索引和已有 ?item= 链接。
+// 如果筛选只命中某个形态，卡片优先打开该形态，而详情仍可切换另一形态。
+export function groupAppearances(items: CollectionItem[], matches = items) {
+  const matched = new Set(matches.map(item => item.id));
+  return groupItems(items, appearanceKey).flatMap(forms => {
+    const key = appearanceKey(forms[0]);
+    const primary = forms.find(item => item.id === key) ?? forms[0];
+    const cover = matched.has(primary.id) ? primary : forms.find(item => matched.has(item.id));
+    return cover ? [{ key, cover, forms: [primary, ...forms.filter(item => item !== primary)] }] : [];
+  });
 }
 
 function qualityRank(item: CollectionItem) {
@@ -101,6 +125,7 @@ export function orderBySeries(items: CollectionItem[]) {
 
 export function itemKeywords(item: CollectionItem) {
   return [...new Set([
+    item.weapon ? "武器" : item.trap ? "陷阱" : "",
     itemGroup(item), item.rarity, item.series ?? "", item.slot ?? "", item.weaponType ?? "", item.element ?? "",
     item.position ?? "", ...(item.tags ?? []), ...item.access,
     ...(item.sources ?? []).flatMap(s => [s.map, s.boss, s.difficulty, s.historical ? "历史" : ""]),
@@ -108,15 +133,23 @@ export function itemKeywords(item: CollectionItem) {
 }
 
 function normalize(text: string) {
-  return text.normalize("NFKC").toLowerCase();
+  return text.normalize("NFKC").toLowerCase().replaceAll("×", "x");
+}
+
+export function dropSourceTerms(source: DropSource) {
+  const aliases = getLcMapMeta(normalize(source.map))?.aliases ?? [];
+  return [source.map, ...aliases, source.boss, source.difficulty, source.historical ? "历史入口" : "常规入口"];
 }
 
 export function matchingSources(sources: DropSource[], filters: CatalogFilters, words: string[] = []) {
   const { map, boss, difficulty, entrance } = filters;
-  return sources.filter(s => (!map || s.map === map) && (!boss || s.boss === boss)
-    && (!difficulty || s.difficulty === difficulty)
-    && (!entrance || (s.historical ? "历史入口" : "常规入口") === entrance)
-    && words.every(word => normalize([s.map, s.boss, s.difficulty, s.historical ? "历史" : ""].join(" ")).includes(word)));
+  return sources.filter(s => {
+    if ((map && s.map !== map) || (boss && s.boss !== boss) || (difficulty && s.difficulty !== difficulty)
+      || (entrance && (s.historical ? "历史入口" : "常规入口") !== entrance)) return false;
+    if (!words.length) return true;
+    const location = normalize(dropSourceTerms(s).join(" "));
+    return words.every(word => location.includes(word));
+  });
 }
 
 export type DropStage = { boss: string; current: string[]; history: string[] };

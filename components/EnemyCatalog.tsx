@@ -245,12 +245,12 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <h2 className="hidden text-2xl font-bold text-foreground-strong @min-[38rem]:block">
                 {map}
-                {(historicalMap(map) || oldDifficulty) && <span className="ml-2 text-sm font-normal text-foreground-secondary">{oldDifficulty ? "历史超限入口" : "历史地图"}</span>}
+                {(historicalMap(map) || oldDifficulty) && <span className="ml-2 text-sm font-normal text-foreground-secondary">{oldDifficulty ? "往期超限" : "历史地图"}</span>}
               </h2>
               {mapPicker}
               {difficultyControl}
             </div>
-            {oldDifficulty && <p className="mt-1 text-xs text-foreground-secondary @min-[38rem]:hidden">历史超限入口</p>}
+            {oldDifficulty && <p className="mt-1 text-xs text-foreground-secondary @min-[38rem]:hidden">往期超限</p>}
             {areas.length > 0 && (
               <div role="group" aria-label="区域" className={`-mb-2 flex flex-wrap gap-x-3 @min-[38rem]:-mb-3 @min-[38rem]:gap-x-5 ${
                 areas.length === 5 ? "@max-[24rem]:grid @max-[24rem]:grid-cols-3 @max-[24rem]:justify-items-center" : "@max-[20rem]:gap-x-1.5"
@@ -301,20 +301,20 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
         </div>
       </section>
       {noEntrance ? (
-        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">该地图没有此难度的入口，请切换难度</p>
+        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">该地图暂无此难度，请切换其他难度查看</p>
       ) : !results.length ? (
         <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">
-          {area && !query && !kind ? "当前难度下，该区域暂无已确认的出场记录" : "没有符合条件的敌人"}
+          {area && !query && !kind ? "当前难度下，该区域暂无出场记录" : "没有符合条件的敌人"}
         </p>
       ) : stages && !stages.groups.length ? (
-        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">当前难度没有对应关卡，请切换难度或区域</p>
+        <p className="border-t border-line py-16 text-center text-sm text-foreground-muted">当前难度暂无对应关卡，请切换难度或区域</p>
       ) : stages ? (
         stages.groups.map(group => (
           <section key={group.id} className="mb-8">
             {!map && <h2 className="border-b border-line pb-2 text-xl font-bold text-foreground-strong">
               {group.name}{historicalMap(group.name) && <span className="ml-2 text-sm font-normal text-foreground-muted">历史地图</span>}
             </h2>}
-            {!group.supported && <p className="py-4 text-sm text-foreground-muted">该地图没有此难度的入口</p>}
+            {!group.supported && <p className="py-4 text-sm text-foreground-muted">该地图暂无此难度</p>}
             {group.sections.map(section => (
               <section key={section.area} className="mt-4">
                 <h3 className="mb-2 text-lg font-semibold text-foreground-strong"><span className="mr-2 text-sm font-normal text-foreground-muted">{section.number && `第 ${section.number} 关`}</span>{section.area}</h3>
@@ -327,8 +327,8 @@ export function EnemyCatalog({ scope, bosses = noBosses, monsters = noMonsters, 
         <EnemyRows source={embedded ? "tower" : scope} entries={results} map={map} area={area} />
       )}
       {hasHunter && !noEntrance && results.length > 0 && <p className="mt-6 text-xs leading-6 text-foreground-subtle">
-        {map || byStage ? "仅列出当前难度有出场依据的敌人。" : "选择猎场地图可查看各区域血量。多阶段首领用斜线分隔。"}
-        {hasEstimates && "「推算」表示缺少区域倍率，按 1 计算。"}
+        {map || byStage ? "当前仅展示该难度下已确认出场的敌人。" : "选择猎场地图可查看各区域血量，多阶段首领以斜线分隔。"}
+        {hasEstimates && "标有「估算」的血量暂缺区域倍率，按基础血量估算。"}
       </p>}
     </div>
   );

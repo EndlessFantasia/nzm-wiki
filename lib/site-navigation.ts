@@ -1,5 +1,7 @@
 import contentVersion from "@/config/content-version.json";
 import { currentReleasePage, getActivePreview } from "@/lib/content-preview";
+import { getAssetPath } from "@/lib/path";
+import { revealLocatedTarget } from "@/lib/locate-target";
 
 export type SiteNavItemId =
   | "preview"
@@ -16,6 +18,8 @@ export type SiteNavItemId =
   | (typeof realmItems)[number]["id"]
   | "lighthouse"
   | "survival"
+  | "hunting-speedrun"
+  | "time-hunt"
   | "monster-dispatch"
   | "hunting-rush"
   | "bio-chase"
@@ -71,6 +75,21 @@ export function setSiteNavigationHash(hash: string) {
   if (window.location.hash === hash) return;
   window.history.pushState(window.history.state, "", hash);
   notifySiteNavigation();
+}
+
+// Next 的同页跳转不触发 hashchange。搜索和侧栏从筛选结果跳转时也要清除旧查询。
+export function navigateCurrentMode(href: string) {
+  if (!/^\/(hunting-speedrun|time-hunt)(#|$)/.test(href)) return false;
+  const target = new URL(getAssetPath(href), window.location.origin);
+  if (normalizePathname(target.pathname) !== normalizePathname(window.location.pathname)) return false;
+  if (target.href !== window.location.href) {
+    window.history.pushState(window.history.state, "", target);
+    notifySiteNavigation();
+  } else if (target.hash.includes("-")) {
+    revealLocatedTarget(target.hash.slice(1));
+  }
+  if (!target.hash.includes("-")) window.scrollTo({ top: 0 });
+  return true;
 }
 
 export function subscribeSiteNavigation(sync: () => void) {
@@ -149,6 +168,8 @@ export function getSiteNavSections(includeS5: boolean): readonly SiteNavSection[
           items: [
             { id: "lighthouse", label: "灯塔保卫战", href: "/lighthouse", hasDetails: true },
             { id: "survival", label: "生存战图鉴", href: "/survival", hasDetails: true },
+            { id: "hunting-speedrun", label: "猎场竞速", href: "/hunting-speedrun" },
+            { id: "time-hunt", label: "时空追猎", href: "/time-hunt" },
             ...(includeS5 ? s5Modes : []),
           ],
         },
@@ -252,6 +273,7 @@ export function resolveSiteNavigation({
   }
 
   // 只有跨目录的入口、页内标签和旧地址需要额外映射。
+  if (path === "/posts/hunting-speedrun" || path.startsWith("/cards/")) return resolveItem("hunting-speedrun");
   if (path === "/traps/skins") return resolveItem("skins");
   if (isPath(path, "/traps") || path.startsWith("/enemies/td/")) return resolveItem("tower-defense");
   if (isPath(path, "/bosses") || isPath(path, "/enemies")) return resolveItem("enemies");

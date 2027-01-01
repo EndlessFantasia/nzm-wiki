@@ -49,7 +49,7 @@ test("秘境图鉴在原点之后，灯塔和生存战与其他独立玩法共�
     const more = modes.find((item) => item.id === "more-games");
     assert.ok(more && "items" in more);
     assert.deepEqual(more.items.map((item) => item.label), [
-      "灯塔保卫战", "生存战图鉴", ...(s5 ? ["怪物远征", "猎场速刷", "变异追击"] : []),
+      "灯塔保卫战", "生存战图鉴", "猎场竞速", "时空追猎", ...(s5 ? ["怪物远征", "猎场速刷", "变异追击"] : []),
     ]);
     if (!s5) continue;
     const realm = modes.find((item) => item.id === "realm");
@@ -76,7 +76,7 @@ test("高频入口不需要开右栏，低频详情能在所属栏目定位", ()
   for (const path of ["/characters", "/weapons/skins", "/traps/skins", "/drops"]) {
     assert.equal(resolveSiteNavigation({ pathname: path })?.panelId, "collections", path);
   }
-  for (const path of ["/lighthouse/1317131001", "/survival"]) {
+  for (const path of ["/lighthouse/1317131001", "/survival", "/hunting-speedrun", "/time-hunt", "/cards/blademaster"]) {
     assert.equal(resolveSiteNavigation({ pathname: path })?.panelId, "more-games", path);
   }
 });
@@ -128,6 +128,10 @@ test("首页和普通图鉴路由解析到正确入口", () => {
   assert.equal(active("/origin"), "origin");
   assert.equal(active("/origin/example"), "origin");
   assert.equal(active("/survival"), "survival");
+  assert.equal(active("/posts/hunting-speedrun"), "hunting-speedrun");
+  assert.equal(active("/cards/blademaster/", "#multiplier-provider"), "hunting-speedrun");
+  assert.equal(active("/hunting-speedrun", "#props"), "hunting-speedrun");
+  assert.equal(active("/time-hunt/", "#treasure-2051"), "time-hunt");
   assert.deepEqual(resolveSiteNavigation({ pathname: "/records" }), {
     activeItemId: "records",
     sectionLabel: "工具",
@@ -184,5 +188,5 @@ test("攻略模块通过路径和 hash 解析", () => {
 
 test("未归类的遗留页面不强行高亮", () => {
   assert.equal(resolveSiteNavigation({ pathname: "/damage" }), null);
-  assert.equal(resolveSiteNavigation({ pathname: "/cards/example" }), null);
+  assert.equal(resolveSiteNavigation({ pathname: "/cards" }), null);
 });

@@ -42,7 +42,7 @@ function resolveNode(node: typeof snapshot.nodes[number]): TechNode {
     case "1505501027": case "1505501033": case "1505501060": case "1505501059": {
       const n = read("GPAttributeSetAttack.Attack", "B2");
       if (id === "1505501059") return result("conditional", n,
-        `目标带有指定负面效果时，${source.cells} 格陷阱攻击力 +${percent(n)}。触发逆行条件（${source.affix}）时改为 ${source.affixCells} 格。`);
+        `目标带有指定负面状态时，${source.cells} 格陷阱攻击力 +${percent(n)}（携带「逆行」词缀时改为对 ${source.affixCells} 格陷阱生效）。`);
       const target = id === "1505501027" ? "智能枪塔" : id === "1505501033" ? "防空导弹"
         : id === "1505501060" ? "地刺、小型弹板、电击、毒刺、激光箭、泡泡陷阱和浮游雷"
         : `${source.position ?? "全部"}陷阱`;
@@ -66,8 +66,8 @@ function resolveNode(node: typeof snapshot.nodes[number]): TechNode {
     case "1505501056": case "1505501057": {
       const n = read("GPAttributeSetTower.AttackDurationRatio");
       return result("duration", n, source.position
-        ? `墙壁陷阱攻击持续时间比例 +${percent(n)}。实际命中次数需另计。`
-        : `死亡光线攻击持续时间比例 +${percent(n)}。实际照射时长待确认，单束基础伤害不变。`);
+        ? `墙壁陷阱的攻击持续时间 +${percent(n)}（额外命中段数视实战情况而定）。`
+        : `死亡光线的攻击持续时间 +${percent(n)}（单束基础伤害不变，额外跳数待实测）。`);
     }
     case "1505501001": {
       const n = tech("ExtraCoin");
@@ -91,11 +91,13 @@ function resolveNode(node: typeof snapshot.nodes[number]): TechNode {
     }
     case "1505501055": {
       const n = read("GPAttributeSetTower.SilenceDurationRatio", "B1", 0, 1);
-      return result("other", n, `陷阱受到的 EMP 持续时间修正 ${percent(n)}。`);
+      return result("other", n, n < 0
+        ? `陷阱被 EMP 瘫痪的持续时间缩短 ${percent(-n)}。`
+        : `陷阱被 EMP 瘫痪的持续时间变化 ${percent(n)}。`);
     }
     case "1505501058": {
       const n = read("GPAttributeSetSpeed.SpeedScale", "B4");
-      return result("other", n, `激光箭命中飞行敌人后减速 ${source.duration} 秒。移速修正参数为 ${n}，最终减速幅度待实测。`);
+      return result("other", n, `激光箭命中飞行敌人后使其减速，持续 ${source.duration} 秒（具体减速幅度待实测）。`);
     }
     case "1505501005": {
       const n = tech("RepairTowerAllPlayerExtraCoinAdd");

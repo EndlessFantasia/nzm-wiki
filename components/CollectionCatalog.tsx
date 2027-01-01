@@ -14,7 +14,7 @@ import { useSelection, useSessionValue } from "@/hooks/useSelection";
 import { useWeaponFilters } from "@/hooks/useWeaponFilters";
 import { restoreCatalogNavigation } from "@/lib/catalog-navigation";
 import {
-  catalogs, collectionQualities, filterCollection, filterDropGroups, groupDrops, itemGroup, orderBySeries,
+  catalogs, collectionQualities, filterCollection, filterDropGroups, groupAppearances, groupDrops, itemGroup, orderBySeries,
   type CatalogFilters, type CatalogKind, type CollectionItem,
 } from "@/lib/collection-catalog";
 import { getAssetPath } from "@/lib/path";
@@ -38,16 +38,20 @@ function unique(values: string[]) {
   return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh-CN", { numeric: true }));
 }
 
+type SelectOption = string | { value: string; label: string };
+
 function FilterSelect({ label, values, value, change }: {
-  label: string; values: string[]; value: string; change: (value: string) => void;
+  label: string; values: SelectOption[]; value: string; change: (value: string) => void;
 }) {
+  const options = values.map(item => typeof item === "string" ? { value: item, label: item } : item);
+  const currentLabel = options.find(item => item.value === value)?.label;
   return (
-    <select aria-label={label} value={value} title={value || `全部${label}`} onChange={event => change(event.target.value)}
+    <select aria-label={label} value={value} title={currentLabel || `全部${label}`} onChange={event => change(event.target.value)}
       className={`min-h-11 w-full min-w-0 truncate rounded-control border px-2 text-sm ${focus} ${value
         ? "border-line-active bg-surface-active text-foreground-strong"
         : "border-line bg-surface-3 text-foreground-secondary hover:border-line-strong"}`}>
       <option value="">全部{label}</option>
-      {values.map(option => <option key={option} value={option}>{option}</option>)}
+      {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
     </select>
   );
 }
@@ -58,7 +62,7 @@ function openItem(id: string) {
   window.history.pushState({ collectionDialog: true }, "", url);
 }
 
-function AppearanceCard({ item }: { item: CollectionItem }) {
+function AppearanceCard({ item, formCount }: { item: CollectionItem; formCount: number }) {
   const style = qualityStyles[item.rarity] ?? RARITY_CARD_STYLES.common;
   const frame = item.character ? "aspect-[4/5] overflow-hidden" : item.trap ? "mx-2 h-28 sm:h-36" : "mx-2 aspect-[8/3]";
   const picture = (
@@ -67,7 +71,7 @@ function AppearanceCard({ item }: { item: CollectionItem }) {
         className={item.character ? "object-cover object-top" : "object-contain"} />
     </span>
   );
-  const title = <span className="block text-balance text-sm font-semibold leading-5 text-foreground-strong sm:text-base">{item.name}</span>;
+  const title = <span className="block text-balance text-sm font-semibold leading-5 text-foreground-strong sm:text-base">{formCount > 1 ? item.character : item.name}</span>;
   return (
     <button type="button" aria-haspopup="dialog" onClick={() => openItem(item.id)}
       className={`catalog-card min-w-0 touch-manipulation ${focus}`}>
@@ -77,7 +81,7 @@ function AppearanceCard({ item }: { item: CollectionItem }) {
             {picture}
             <span className="flex grow flex-col justify-center gap-1 border-t border-line-subtle px-2 py-2.5">
               {title}
-              <span className={`text-xs ${style.text}`}>{[item.rarity, ...(item.tags ?? [])].join(" · ")}</span>
+              <span className={`text-xs ${style.text}`}>{[item.rarity, ...(formCount > 1 ? ["双形态"] : []), ...(item.tags ?? [])].join(" · ")}</span>
             </span>
           </>
         ) : (
@@ -143,7 +147,7 @@ function DropList({ groups }: { groups: CollectionItem[][] }) {
   return (
     <div className="divide-y divide-line-subtle border-y border-line">
       <div className="hidden grid-cols-[34%_24%_21%_21%] bg-surface-2 px-3 py-2.5 text-sm font-medium text-foreground-muted md:grid">
-        <span>掉落物</span><span>地图</span><span>结算首领</span><span>难度</span>
+        <span>掉落物</span><span>地图</span><span>掉落首领</span><span>难度</span>
       </div>
       {groups.map(items => <DropRow key={items[0].id} items={items} />)}
     </div>
@@ -200,6 +204,7 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
     ?? filterCollection(orderedItems, isSkin ? { ...filters, group: "" } : filters);
   const groups = isSkin && active ? unique([group, ...candidates.map(itemGroup)]) : options.groups;
   const results = isSkin && group ? candidates.filter(item => itemGroup(item) === group) : candidates;
+  const appearances = kind === "characters" ? groupAppearances(orderedItems, results) : groupAppearances(results);
 
   function reset(next: Partial<CatalogFilters> = {}) {
     setQuery("");
@@ -255,7 +260,10 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
               <FilterSelect label="难度" values={levels.filter(level => sourceOptions.some(row => row.difficulty === level))}
                 value={difficulty} change={setDifficulty} />
               <FilterSelect label="首领" values={unique(sourceOptions.map(row => row.boss))} value={boss} change={setBoss} />
-              <FilterSelect label="入口" values={["常规入口", "历史入口"]} value={entrance} change={setEntrance} />
+              <FilterSelect label="来源" values={[
+                { value: "常规入口", label: "当前可刷" },
+                { value: "历史入口", label: "往期历史" },
+              ]} value={entrance} change={setEntrance} />
             </>
           ) : (
             <>
@@ -320,7 +328,7 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
           共 {kind === "characters" && `${new Set(results.map(itemGroup)).size} 名角色，`}
           {kind === "skins" && `${new Set(results.map(itemGroup)).size} 把武器，`}
           {kind === "trapSkins" && `${new Set(results.map(itemGroup)).size} 种陷阱，`}
-          {results.length} {isDrops ? "件掉落物" : isSkin ? "款涂装" : "款外观"}
+          {kind === "characters" ? appearances.length : results.length} {isDrops ? "件掉落物" : isSkin ? "款涂装" : "款外观"}
         </p>
         {isSkin && (
           <div role="group" aria-label="涂装排序" className="ml-auto flex items-center gap-1">
@@ -345,7 +353,7 @@ export function CollectionCatalog({ kind, items }: { kind: CatalogKind; items: C
         <div className={`grid grid-cols-2 gap-3 sm:gap-5 ${kind === "characters"
           ? "sm:grid-cols-3 md:grid-cols-4 @min-[52rem]:grid-cols-5 @min-[66rem]:grid-cols-6"
           : kind === "trapSkins" ? "sm:grid-cols-3 md:grid-cols-4 @min-[60rem]:grid-cols-5" : "sm:grid-cols-3 @min-[52rem]:grid-cols-4"}`}>
-          {results.map(item => <AppearanceCard key={item.id} item={item} />)}
+          {appearances.map(({ key, cover, forms }) => <AppearanceCard key={key} item={cover} formCount={forms.length} />)}
         </div>
       )}
       <Suspense>

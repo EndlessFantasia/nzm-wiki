@@ -10,37 +10,46 @@ import type { Trap } from "@/types";
 import { action, active, idle, LevelPicker, TechControls, useTechPlan, useTrapChoices } from "./TrapControls";
 import { TrapFormula, TrapScenario } from "./TrapScenario";
 
+const basisLabels: Record<TrapProfile["basis"], string> = {
+  持续命中: "持续输出估算",
+  整轮折算: "按单轮周期估算",
+  条件触发: "按触发频率估算",
+  攻击期间: "攻击期内估算",
+  单次事件: "单次触发",
+  辅助: "辅助效果",
+};
+
 function TrapEvidence({ profile }: { profile: TrapProfile }) {
   const { source, model } = profile;
   const rows = [
-    ["陷阱参数", `${profile.tower} · ${source.param}`],
-    ["生成预设", source.preset],
-    ["角色", source.actor],
-    ["角色属性", String(source.npc)],
-    ["等级表", source.towerKey],
+    ["陷阱编号", `${profile.tower} · ${source.param}`],
+    ["生成配置", source.preset],
+    ["单位蓝图", source.actor],
+    ["属性 ID", String(source.npc)],
+    ["等级配置表", source.towerKey],
     ["技能与弹体", source.skills],
     ...source.settlements.map(row => [
-      row.td ? "塔防结算" : "通用结算",
+      row.td ? "塔防伤害公式" : "通用伤害公式",
       `${row.row} · 攻击力 × ${row.scale}${row.base ? ` + ${row.base}` : ""}`,
     ]),
-    ["效果", source.buffs.length ? source.buffs : null],
-    ["属性修正", source.modifiers.length ? source.modifiers : null],
-    ["攻击动作", source.montage],
-    ["曲线", source.curve],
-    ["时间 → 曲线值", model.kind === "ray" ? model.curve.map(([t, v]) => `${t} 秒 → ${v}`) : null],
-    ["触发检测间隔", source.triggerInterval ? seconds(source.triggerInterval) : null],
-    ["技能区域半尺寸", source.skillHalfSize?.join(" × ")],
-    ["球形组件半径", source.radius ? String(source.radius) : null],
-    ["等级配置范围", source.levelRange],
-    ["组件范围盒尺寸", source.box && `${source.boxName} · ${source.box.join(" × ")}`],
-    ["范围效果编号", source.areaId],
+    ["附带状态", source.buffs.length ? source.buffs : null],
+    ["属性加成", source.modifiers.length ? source.modifiers : null],
+    ["攻击动画", source.montage],
+    ["伤害曲线", source.curve],
+    ["曲线采样点", model.kind === "ray" ? model.curve.map(([t, v]) => `${t} 秒 → ${v}`) : null],
+    ["判定间隔", source.triggerInterval ? seconds(source.triggerInterval) : null],
+    ["判定区域尺寸", source.skillHalfSize?.join(" × ")],
+    ["球形作用半径", source.radius ? String(source.radius) : null],
+    ["配置作用范围", source.levelRange],
+    ["判定盒尺寸", source.box && `${source.boxName} · ${source.box.join(" × ")}`],
+    ["范围效果 ID", source.areaId],
     ["爆炸半径", source.blastRadius],
-    ["落点偏移", source.offsets?.join(" / ")],
+    ["多落点偏移", source.offsets?.join(" / ")],
   ];
   return (
     <details className="mt-3 rounded-card border border-line bg-surface-2 text-sm">
       <summary className="cursor-pointer px-3 py-3 font-medium text-foreground-secondary hover:text-foreground focus-visible:underline">
-        正式服解包依据
+        数据来源与原始参数
       </summary>
       <dl className="divide-y divide-line-subtle px-3 text-xs leading-5">
         {rows.map(([label, value], index) => value != null && (
@@ -57,7 +66,7 @@ function TrapEvidence({ profile }: { profile: TrapProfile }) {
         ))}
       </dl>
       <p className="px-3 pb-3 text-xs leading-5 text-foreground-muted">
-        范围沿用游戏配置单位。组件尺寸、索敌范围和实际命中范围可能不同。
+        以上为游戏内原始配置参数。部分范围数值沿用游戏坐标单位，与实际索敌或命中范围可能略有差异。
       </p>
     </details>
   );
@@ -121,7 +130,7 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
             <div className="my-4 border-y border-line-subtle py-4">
               <div className="flex flex-wrap items-end gap-x-6 gap-y-3 tabular-nums">
                 <div aria-live="polite">
-                  <div className="text-sm text-foreground-secondary">{result.summary[0]} · {profile.basis}</div>
+                  <div className="text-sm text-foreground-secondary">{result.summary[0]} · {basisLabels[profile.basis]}</div>
                   <div className="mt-1 text-3xl font-bold text-accent">{result.summary[1]}</div>
                 </div>
                 {result.damage !== null && result.dps !== null && <div>
@@ -129,7 +138,7 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
                   <div className="mt-1 text-lg font-medium">{formatStat(result.damage)}</div>
                 </div>}
                 {result.period !== null && <div>
-                  <div className="text-xs text-foreground-muted">折算间隔</div>
+                  <div className="text-xs text-foreground-muted">攻击间隔</div>
                   <div className="mt-1 text-lg font-medium">{seconds(result.period)}</div>
                 </div>}
                 <div>
@@ -140,7 +149,7 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
               {state.sim.selected.length > 0 && (
                 <p className="mt-2 text-sm text-foreground-muted">
                   基础{base.summary[0]} {base.summary[1]}{result.attack > 0 && ` · 科技攻击力 +${percent(result.attack)}`}
-                  {result.health !== base.health && ` · 配置耐久 ${formatStat(result.health)}`}
+                  {result.health !== base.health && ` · 耐久度 ${formatStat(result.health)}`}
                 </p>
               )}
             </div>
@@ -194,11 +203,11 @@ export function TrapDetail({ trap, tree }: { trap: Trap; tree: TechTree }) {
               </table>
             </div>
             <p className="mt-3 text-xs leading-5 text-foreground-muted">
-              采用正式服等级和技能配置。DPS 按默认条件估算，调整试算不改变此表。配置耐久不能说明陷阱是否会被敌人攻击。
+              以上为未加科技时的基础面板，调整左侧试算条件不影响此表。部分陷阱虽然有耐久度数值，但不会被敌人主动攻击。
             </p>
             {profile.source.levelConflict && (
               <p className="mt-1 text-xs leading-5 text-accent">
-                * 第 {profile.source.levelConflict.level} 级暂用 {profile.source.levelConflict.row} 行，行内等级键为 {profile.source.levelConflict.embedded}。
+                * {profile.source.levelConflict.level} 级数值存在版本配置差异，当前按升级路径估算，实战表现待复核。
               </p>
             )}
             <TrapEvidence profile={profile} />

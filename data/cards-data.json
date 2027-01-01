@@ -18,7 +18,7 @@
     "title": "BOSS吸血",
     "type": "debuff",
     "icon": "/icons/cards/boss-vampire.png",
-    "effect": "对方BOSS攻击命中时回复血量"
+    "effect": "对方BOSS攻击命中时回复自身 5% 血量"
   },
   "buff-mob": {
     "slug": "buff-mob",
@@ -264,5 +264,26 @@
     "type": "debuff",
     "icon": "/icons/cards/brother-combo.png",
     "effect": "对方部分怪物替换成雷管爆爆或香槟喷喷"
+  },
+  "reload-cost": {
+    "slug": "reload-cost",
+    "title": "弹药反噬",
+    "type": "debuff",
+    "icon": "/icons/cards/reload-cost.webp",
+    "effect": "对方每次换弹损失 5% 的总生命值"
+  },
+  "death-shield": {
+    "slug": "death-shield",
+    "title": "遗骸护盾",
+    "type": "debuff",
+    "icon": "/icons/cards/death-shield.webp",
+    "effect": "对方精英怪死亡时，有 20% 概率在原地生成护盾"
+  },
+  "death-bombers": {
+    "slug": "death-bombers",
+    "title": "同归于尽",
+    "type": "debuff",
+    "icon": "/icons/cards/death-bombers.webp",
+    "effect": "对方精英怪死亡时，在原地生成 2 只自爆怪"
   }
 }

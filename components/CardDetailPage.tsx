@@ -1,12 +1,14 @@
 import Image from "next/image";
-import { ShieldAlert, Sparkles, Tag } from "lucide-react";
+import { ArrowLeft, ShieldAlert, Sparkles, Tag } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import { CatalogBackLink } from "@/components/CatalogLink";
 import { MultiplierBadges } from "@/components/MultiplierBadges";
 import { TableOfContents } from "@/components/TableOfContents";
 import { getMDXDetail } from "@/lib/mdx";
 import { mdxComponents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
 import { getProviderRelationsForSource } from "@/lib/multiplier-data";
+import { ALL_SPEEDRUN_CARDS, HUNTING_SPEEDRUN_SEASON } from "@/lib/hunting-speedrun";
 import { getAssetPath } from "@/lib/path";
 
 const TYPE_DETAILS = {
@@ -30,6 +32,9 @@ export async function CardDetailPage({ slug }: { slug: string }) {
   const type = metadata.type === "debuff" ? "debuff" : "buff";
   const tag = typeof metadata.tag === "string" ? metadata.tag : undefined;
   const typeDetails = TYPE_DETAILS[type];
+  const card = ALL_SPEEDRUN_CARDS.find(card => card.slug === slug);
+  const weights: Record<number, number> = HUNTING_SPEEDRUN_SEASON.cardWeights;
+  const weight = card && weights[card.cardId];
   const TypeIcon = typeDetails.Icon;
   const multiplierRelations = getProviderRelationsForSource({
     type: "card",
@@ -41,6 +46,10 @@ export async function CardDetailPage({ slug }: { slug: string }) {
     <>
       <TableOfContents enabled={hasContent && metadata.toc !== false} />
       <div className="mx-auto max-w-6xl">
+        <CatalogBackLink href={`/hunting-speedrun#card-${slug}`}
+          className="mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-foreground-muted outline-none hover:text-foreground-strong focus-visible:underline focus-visible:underline-offset-4 max-lg:hidden">
+          <ArrowLeft size={16} aria-hidden />返回猎场竞速图鉴
+        </CatalogBackLink>
         <section
           aria-labelledby="card-title"
           className="grid overflow-hidden rounded-panel border border-line bg-surface-2 lg:grid-cols-[430px_minmax(0,1fr)]"
@@ -80,6 +89,12 @@ export async function CardDetailPage({ slug }: { slug: string }) {
             >
               {title}
             </h1>
+            {card && (
+              <p className="mt-3 text-sm text-foreground-muted">
+                {weight ? `${HUNTING_SPEEDRUN_SEASON.season} · 抽取权重 ${weight}` : "往期卡片"}
+                <span className="ml-4">ID {card.cardId}</span>
+              </p>
+            )}
 
             <section aria-labelledby="card-effect-heading" className="mt-8 border-t border-line pt-6">
               <h2

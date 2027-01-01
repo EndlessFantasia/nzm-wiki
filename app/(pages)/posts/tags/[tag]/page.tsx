@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 
 interface Post {
   slug: string;
+  catalog?: string;
   title?: string;
   tag?: string | string[];
 }
@@ -93,7 +94,7 @@ export default async function TagPage({
           <li key={post.slug} className="flex items-center gap-2">
             {renderTags(post.tag)}
             <Link
-              href={`/posts/${post.slug}`}
+              href={post.catalog ?? `/posts/${post.slug}`}
               className="text-foreground-secondary hover:text-foreground-strong transition-colors"
             >
               {post.title || post.slug}

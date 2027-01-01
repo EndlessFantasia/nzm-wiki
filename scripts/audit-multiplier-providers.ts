@@ -191,7 +191,7 @@ for (const provider of sourceRegistry.providers) {
   if (provider.source.type === "card") {
     const card = speedrunCardsById.get(provider.source.cardId);
     if (!card || card.slug !== provider.source.slug) {
-      errors.push(`${provider.id} 的 CardID 或 slug 不在当前 38 张卡池`);
+      errors.push(`${provider.id} 的 CardID 或 slug 不在当前赛段卡池`);
       continue;
     }
     if (provider.evidence.kind === "reviewed-override") {

@@ -1,0 +1,1256 @@
+{
+  "rotation": {
+    "weeks": 2,
+    "skillCount": 9
+  },
+  "skills": [
+    {
+      "id": 100200,
+      "name": "修复装置",
+      "classId": 2,
+      "group": "生存装置",
+      "icon": "/icons/time-hunt/100200.webp",
+      "cooldown": 45,
+      "prices": [
+        2000,
+        3500,
+        5500,
+        8000
+      ],
+      "effect": "持续 12 秒，每秒为半径 10 米内的友方恢复 10% 生命值或护盾。"
+    },
+    {
+      "id": 100202,
+      "name": "召回装置",
+      "classId": 2,
+      "group": "生存装置",
+      "icon": "/icons/time-hunt/100202.webp",
+      "cooldown": 60,
+      "prices": [
+        3000,
+        5500,
+        8500,
+        12000
+      ],
+      "effect": "持续 30 秒。80 米内的队员受到致命伤害时，免疫这次伤害并传送回装置旁，回满生命值。可触发 2 次。"
+    },
+    {
+      "id": 100201,
+      "name": "护罩装置",
+      "classId": 2,
+      "group": "生存装置",
+      "icon": "/icons/time-hunt/100201.webp",
+      "cooldown": 45,
+      "prices": [
+        2000,
+        3500,
+        5500,
+        8000
+      ],
+      "effect": "展开半径 5 米的护罩，持续 30 秒。可抵挡的远程弹道伤害为自身生命值与护盾之和的 100%。"
+    },
+    {
+      "id": 100300,
+      "name": "榴弹轰炸",
+      "classId": 3,
+      "group": "战术轰炸",
+      "icon": "/icons/time-hunt/100300.webp",
+      "cooldown": 30,
+      "prices": [
+        2000,
+        3500,
+        5500,
+        8000
+      ],
+      "effect": "轰炸 3 轮，每轮 4 枚榴弹。每枚对半径 6 米内的敌人造成 100% 技能攻击力的伤害。"
+    },
+    {
+      "id": 100301,
+      "name": "电磁轰炸",
+      "classId": 3,
+      "group": "战术轰炸",
+      "icon": "/icons/time-hunt/100301.webp",
+      "cooldown": 30,
+      "prices": [
+        3000,
+        5500,
+        8500,
+        12000
+      ],
+      "effect": "在半径 12 米内自动索敌，打击 3 次，每次造成 1000% 技能攻击力的单体伤害。"
+    },
+    {
+      "id": 100302,
+      "name": "联盟万岁",
+      "classId": 3,
+      "group": "战术轰炸",
+      "icon": "/icons/time-hunt/100302.webp",
+      "cooldown": 150,
+      "prices": [
+        18888
+      ],
+      "effect": "投下重磅炸弹，对半径 15 米内的单位造成 14000% 技能攻击力的范围伤害。玩家也会受到波及。"
+    },
+    {
+      "id": 100400,
+      "name": "审判者",
+      "classId": 4,
+      "group": "炮塔设施",
+      "icon": "/icons/time-hunt/100400.webp",
+      "cooldown": 45,
+      "prices": [
+        2000,
+        3500,
+        5500,
+        8000
+      ],
+      "effect": "炮塔每隔 4 秒发射 2 枚炮弹，每枚造成 60% 技能攻击力的范围伤害。"
+    },
+    {
+      "id": 100401,
+      "name": "毁灭者",
+      "classId": 4,
+      "group": "炮塔设施",
+      "icon": "/icons/time-hunt/100401.webp",
+      "cooldown": 45,
+      "prices": [
+        3000,
+        5500,
+        8500,
+        12000
+      ],
+      "effect": "炮塔锁定射程内最强的敌人，以激光攻击，每次造成 110% 技能攻击力的单体伤害。"
+    },
+    {
+      "id": 100402,
+      "name": "焚烧者",
+      "classId": 4,
+      "group": "炮塔设施",
+      "icon": "/icons/time-hunt/100402.webp",
+      "cooldown": 45,
+      "prices": [
+        3000,
+        5500,
+        8500,
+        12000
+      ],
+      "effect": "炮塔向四周持续喷火，每 0.3 秒造成 10% 技能攻击力的范围伤害。"
+    },
+    {
+      "id": 100500,
+      "name": "机枪哨卫",
+      "classId": 5,
+      "group": "无人机",
+      "icon": "/icons/time-hunt/100500.webp",
+      "cooldown": 3,
+      "prices": [
+        10000
+      ],
+      "effect": "跟随玩家射击，每轮 7 发，每发造成 18% 技能攻击力的单体伤害。"
+    },
+    {
+      "id": 100501,
+      "name": "榴弹哨卫",
+      "classId": 5,
+      "group": "无人机",
+      "icon": "/icons/time-hunt/100501.webp",
+      "cooldown": 3,
+      "prices": [
+        10000
+      ],
+      "effect": "跟随玩家发射榴弹，每枚对半径 3 米内的敌人造成 75% 技能攻击力的伤害。"
+    },
+    {
+      "id": 100502,
+      "name": "治疗哨卫",
+      "classId": 5,
+      "group": "无人机",
+      "icon": "/icons/time-hunt/100502.webp",
+      "cooldown": 3,
+      "prices": [
+        10000
+      ],
+      "effect": "跟随玩家，每 2.5 秒为主人恢复 15 点生命值或护盾。"
+    }
+  ],
+  "treasures": {
+    "rows": [
+      {
+        "id": 2001,
+        "name": "移速强化",
+        "quality": 1,
+        "limit": 1,
+        "target": "Character",
+        "appliesTo": [],
+        "mge": 1501102001,
+        "level": 1
+      },
+      {
+        "id": 2008,
+        "name": "审判者强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100400
+        ],
+        "mge": 1501124001,
+        "level": 1
+      },
+      {
+        "id": 2009,
+        "name": "审判者强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100400
+        ],
+        "mge": 1501124001,
+        "level": 2
+      },
+      {
+        "id": 2010,
+        "name": "审判者强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100400
+        ],
+        "mge": 1501124001,
+        "level": 3
+      },
+      {
+        "id": 2011,
+        "name": "毁灭者强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100401
+        ],
+        "mge": 1501125001,
+        "level": 1
+      },
+      {
+        "id": 2012,
+        "name": "毁灭者强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100401
+        ],
+        "mge": 1501125001,
+        "level": 2
+      },
+      {
+        "id": 2013,
+        "name": "毁灭者强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100401
+        ],
+        "mge": 1501125001,
+        "level": 3
+      },
+      {
+        "id": 2014,
+        "name": "焚烧者强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100402
+        ],
+        "mge": 1501126001,
+        "level": 1
+      },
+      {
+        "id": 2015,
+        "name": "焚烧者强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100402
+        ],
+        "mge": 1501126001,
+        "level": 2
+      },
+      {
+        "id": 2016,
+        "name": "焚烧者强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100402
+        ],
+        "mge": 1501126001,
+        "level": 3
+      },
+      {
+        "id": 2017,
+        "name": "电磁炮打击强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100301
+        ],
+        "mge": 1501127001,
+        "level": 1
+      },
+      {
+        "id": 2018,
+        "name": "电磁炮打击强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100301
+        ],
+        "mge": 1501127001,
+        "level": 2
+      },
+      {
+        "id": 2019,
+        "name": "电磁炮打击强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100301
+        ],
+        "mge": 1501127001,
+        "level": 3
+      },
+      {
+        "id": 2020,
+        "name": "榴弹轰炸强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100300
+        ],
+        "mge": 1501128001,
+        "level": 1
+      },
+      {
+        "id": 2021,
+        "name": "榴弹轰炸强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100300
+        ],
+        "mge": 1501128001,
+        "level": 2
+      },
+      {
+        "id": 2022,
+        "name": "榴弹轰炸强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100300
+        ],
+        "mge": 1501128001,
+        "level": 3
+      },
+      {
+        "id": 2023,
+        "name": "联盟万岁强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100302
+        ],
+        "mge": 1501129001,
+        "level": 1
+      },
+      {
+        "id": 2024,
+        "name": "联盟万岁强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100302
+        ],
+        "mge": 1501129001,
+        "level": 2
+      },
+      {
+        "id": 2025,
+        "name": "联盟万岁强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100302
+        ],
+        "mge": 1501129001,
+        "level": 3
+      },
+      {
+        "id": 2026,
+        "name": "充足电力",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          2
+        ],
+        "mge": 1501162001,
+        "level": 3
+      },
+      {
+        "id": 2027,
+        "name": "轰炸易伤",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          3
+        ],
+        "mge": 1501180001,
+        "level": 3
+      },
+      {
+        "id": 2029,
+        "name": "炮塔加固",
+        "quality": 1,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501161001,
+        "level": 3
+      },
+      {
+        "id": 2030,
+        "name": "装置强化",
+        "quality": 2,
+        "limit": 1,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100200,
+          100202
+        ],
+        "mge": 1501163001,
+        "level": 2
+      },
+      {
+        "id": 2031,
+        "name": "轰炸暴击强化",
+        "quality": 1,
+        "limit": 7,
+        "target": "TacticalClass",
+        "appliesTo": [
+          3
+        ],
+        "mge": 1501133001,
+        "level": 1
+      },
+      {
+        "id": 2032,
+        "name": "轰炸暴击强化",
+        "quality": 2,
+        "limit": 3,
+        "target": "TacticalClass",
+        "appliesTo": [
+          3
+        ],
+        "mge": 1501133001,
+        "level": 2
+      },
+      {
+        "id": 2033,
+        "name": "轰炸暴击强化",
+        "quality": 3,
+        "limit": 2,
+        "target": "TacticalClass",
+        "appliesTo": [
+          3
+        ],
+        "mge": 1501133001,
+        "level": 3
+      },
+      {
+        "id": 2034,
+        "name": "炮塔暴击强化",
+        "quality": 1,
+        "limit": 7,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501134001,
+        "level": 1
+      },
+      {
+        "id": 2035,
+        "name": "炮塔暴击强化",
+        "quality": 2,
+        "limit": 3,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501134001,
+        "level": 2
+      },
+      {
+        "id": 2036,
+        "name": "炮塔暴击强化",
+        "quality": 3,
+        "limit": 2,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501134001,
+        "level": 3
+      },
+      {
+        "id": 2037,
+        "name": "机枪哨卫强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100500
+        ],
+        "mge": 1501130001,
+        "level": 1
+      },
+      {
+        "id": 2038,
+        "name": "机枪哨卫强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100500
+        ],
+        "mge": 1501130001,
+        "level": 2
+      },
+      {
+        "id": 2039,
+        "name": "机枪哨卫强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100500
+        ],
+        "mge": 1501130001,
+        "level": 3
+      },
+      {
+        "id": 2040,
+        "name": "榴弹哨卫强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100501
+        ],
+        "mge": 1501131001,
+        "level": 1
+      },
+      {
+        "id": 2041,
+        "name": "榴弹哨卫强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100501
+        ],
+        "mge": 1501131001,
+        "level": 2
+      },
+      {
+        "id": 2042,
+        "name": "榴弹哨卫强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100501
+        ],
+        "mge": 1501131001,
+        "level": 3
+      },
+      {
+        "id": 2043,
+        "name": "治疗哨卫强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100502
+        ],
+        "mge": 1501132001,
+        "level": 1
+      },
+      {
+        "id": 2044,
+        "name": "治疗哨卫强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100502
+        ],
+        "mge": 1501132001,
+        "level": 2
+      },
+      {
+        "id": 2045,
+        "name": "治疗哨卫强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100502
+        ],
+        "mge": 1501132001,
+        "level": 3
+      },
+      {
+        "id": 2046,
+        "name": "哨卫暴击强化",
+        "quality": 1,
+        "limit": 7,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100500,
+          100501
+        ],
+        "mge": 1501135001,
+        "level": 1
+      },
+      {
+        "id": 2047,
+        "name": "哨卫暴击强化",
+        "quality": 2,
+        "limit": 3,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100500,
+          100501
+        ],
+        "mge": 1501135001,
+        "level": 2
+      },
+      {
+        "id": 2048,
+        "name": "哨卫暴击强化",
+        "quality": 3,
+        "limit": 2,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100500,
+          100501
+        ],
+        "mge": 1501135001,
+        "level": 3
+      },
+      {
+        "id": 2049,
+        "name": "轰炸盛宴",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100300,
+          100301
+        ],
+        "mge": 1501181001,
+        "level": 3
+      },
+      {
+        "id": 2050,
+        "name": "以攻代守",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          3
+        ],
+        "mge": 1501182001,
+        "level": 3
+      },
+      {
+        "id": 2051,
+        "name": "连环轰炸",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          3
+        ],
+        "mge": 1501183001,
+        "level": 3
+      },
+      {
+        "id": 2052,
+        "name": "紧急充能",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100200
+        ],
+        "mge": 1501184001,
+        "level": 3
+      },
+      {
+        "id": 2053,
+        "name": "装置鼓舞",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100201
+        ],
+        "mge": 1501185001,
+        "level": 3
+      },
+      {
+        "id": 2054,
+        "name": "装置加护",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalSkill",
+        "appliesTo": [
+          100202
+        ],
+        "mge": 1501186001,
+        "level": 3
+      },
+      {
+        "id": 2055,
+        "name": "玻璃大炮",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501187001,
+        "level": 3
+      },
+      {
+        "id": 2056,
+        "name": "炮塔血怒",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501188001,
+        "level": 3
+      },
+      {
+        "id": 2057,
+        "name": "炮塔回收",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          4
+        ],
+        "mge": 1501189001,
+        "level": 3
+      },
+      {
+        "id": 2058,
+        "name": "哨卫分红",
+        "quality": 3,
+        "limit": 1,
+        "target": "TacticalClass",
+        "appliesTo": [
+          5
+        ],
+        "mge": 1501190001,
+        "level": 3
+      },
+      {
+        "id": 2059,
+        "name": "飞来横财",
+        "quality": 2,
+        "limit": 1,
+        "target": "Character",
+        "appliesTo": [],
+        "mge": 1501191001,
+        "level": 2
+      },
+      {
+        "id": 2060,
+        "name": "枪械伤害强化",
+        "quality": 1,
+        "limit": 999,
+        "target": "Character",
+        "appliesTo": [],
+        "mge": 1501100001,
+        "level": 1
+      },
+      {
+        "id": 2061,
+        "name": "枪械伤害强化",
+        "quality": 2,
+        "limit": 999,
+        "target": "Character",
+        "appliesTo": [],
+        "mge": 1501100001,
+        "level": 2
+      },
+      {
+        "id": 2062,
+        "name": "枪械伤害强化",
+        "quality": 3,
+        "limit": 999,
+        "target": "Character",
+        "appliesTo": [],
+        "mge": 1501100001,
+        "level": 3
+      }
+    ],
+    "params": {
+      "durationBonus": 1,
+      "vulnerabilityDuration": 5,
+      "rangeBonus": 0.5,
+      "bombCharge": 0.05,
+      "chainDuration": 12,
+      "chainLimit": 5,
+      "repairCharge": 0.1,
+      "repairCooldown": 5,
+      "shieldRadius": 8,
+      "shieldPoints": 100,
+      "shieldDuration": 30,
+      "turretHealthCost": 0.5,
+      "turretThreshold": 0.5,
+      "turretRefund": 0.3,
+      "droneBonus": 0.5,
+      "coins": 10000,
+      "coinPenalty": -0.8
+    }
+  },
+  "maps": [
+    {
+      "id": 323,
+      "name": "狩猎南十字",
+      "goal": "用脉冲阻碍南十字，并将其击毁",
+      "players": [
+        1,
+        4
+      ],
+      "difficulties": [
+        {
+          "name": "普通",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "困难",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "英雄",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "炼狱",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "折磨",
+          "affixes": [
+            "重甲",
+            "狂暴",
+            "强化",
+            "暴怒"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "type": "Challenge",
+          "name": "猎杀南十字",
+          "gold": 0,
+          "stars": 0,
+          "recommended": [
+            100301,
+            100302,
+            100201
+          ]
+        },
+        {
+          "type": "MediumQuality",
+          "name": "清除异变",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "武力拦截",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "清巢行动",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "夺回情报",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "资源补给",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "陨石研究",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "能源补给",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "欺诈信号",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "隐秘打击",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "备用能源",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "信息风暴",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "精准刺杀",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "Treasure",
+          "name": "宝藏飞甲虫",
+          "gold": 0,
+          "stars": 0,
+          "recommended": []
+        }
+      ]
+    },
+    {
+      "id": 321,
+      "name": "根除异变",
+      "goal": "清除红鸢菇并驱逐晶傀，根除异变",
+      "players": [
+        1,
+        4
+      ],
+      "difficulties": [
+        {
+          "name": "普通",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "困难",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "英雄",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "炼狱",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "折磨",
+          "affixes": [
+            "重甲",
+            "狂暴",
+            "强化",
+            "异变"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "type": "Challenge",
+          "name": "摧毁巨型红鸢菇",
+          "gold": 0,
+          "stars": 0,
+          "recommended": [
+            100402,
+            100501,
+            100301
+          ]
+        },
+        {
+          "type": "MediumQuality",
+          "name": "清除异变",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "夺回情报",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "武力拦截",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "资源补给",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "清巢行动",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "MediumQuality",
+          "name": "陨石研究",
+          "gold": 1500,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "斩首行动",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "驱散苍茫",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "变异研究",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "太空研究",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "阻止采样",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "HighQuality",
+          "name": "关停扩散器",
+          "gold": 5000,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "Treasure",
+          "name": "宝藏飞甲虫",
+          "gold": 0,
+          "stars": 0,
+          "recommended": []
+        }
+      ]
+    },
+    {
+      "id": 322,
+      "name": "夺回数据",
+      "goal": "获得密钥并上传，带回实验数据",
+      "players": [
+        1,
+        4
+      ],
+      "difficulties": [
+        {
+          "name": "普通",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "困难",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "英雄",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "炼狱",
+          "affixes": [
+            "重甲",
+            "强化"
+          ]
+        },
+        {
+          "name": "折磨",
+          "affixes": [
+            "重甲",
+            "狂暴",
+            "强化",
+            "弥留"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "type": "Survive",
+          "name": "坚守撤离装置",
+          "gold": 0,
+          "stars": 0,
+          "recommended": [
+            100400,
+            100300,
+            100502
+          ]
+        },
+        {
+          "type": "Retreat",
+          "name": "进入通道，撤离时空",
+          "gold": 0,
+          "stars": 0,
+          "recommended": []
+        },
+        {
+          "type": "Normal",
+          "name": "欺诈信号",
+          "gold": 0,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "Normal",
+          "name": "争夺资料",
+          "gold": 0,
+          "stars": 1,
+          "recommended": []
+        },
+        {
+          "type": "Normal",
+          "name": "精准刺杀",
+          "gold": 0,
+          "stars": 3,
+          "recommended": []
+        },
+        {
+          "type": "Treasure",
+          "name": "宝藏飞甲虫",
+          "gold": 0,
+          "stars": 0,
+          "recommended": []
+        }
+      ]
+    }
+  ]
+}

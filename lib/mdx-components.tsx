@@ -52,10 +52,6 @@ import {
   StarshipEmpVulnerability,
   StarshipTacticalItemIntro,
 } from "@/components/HuntingTacticalSkillCatalog";
-import {
-  HuntingSpeedrunCardCatalog,
-  HuntingSpeedrunTacticalPropCatalog,
-} from "@/components/HuntingSpeedrunCatalog";
 import { TriggerDamageCatalog } from "@/components/TriggerDamageCatalog";
 import { FireRateCatalog } from "@/components/FireRateCatalog";
 
@@ -106,8 +102,6 @@ export const mdxComponents = {
   HuntingTacticalSkillCatalog,
   StarshipTacticalItemIntro,
   StarshipEmpVulnerability,
-  HuntingSpeedrunCardCatalog,
-  HuntingSpeedrunTacticalPropCatalog,
   TriggerDamageCatalog,
   FireRateCatalog,
 };

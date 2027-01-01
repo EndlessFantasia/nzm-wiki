@@ -23,6 +23,7 @@
 | Kismet 字节码导出、读取或参考库维护 | [`workflows/kismet-evidence.md`](workflows/kismet-evidence.md)、[Toolkit 接入](workflows/nzm-toolkit.md) | 已安装 Toolkit 的 `nzm-uasset` | active |
 | 正式服陷阱解包、挑战科技树、DPS 试算与核验 | [`workflows/trap-content-audit.md`](workflows/trap-content-audit.md) | [属性与修正值](architecture/num-modifier-v2.md)、[字节码参考库](workflows/kismet-evidence.md) | active |
 | 生存战图鉴数据与页面（技能、升级、被动、特殊增益） | [`workflows/survival-codex.md`](workflows/survival-codex.md) | [`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |
+| 猎场竞速赛段、卡池与道具，时空追猎支援、宝藏与任务 | [`workflows/more-games.md`](workflows/more-games.md) | [`workflows/summon-compendium.md`](workflows/summon-compendium.md)、[`architecture/num-modifier-v2.md`](architecture/num-modifier-v2.md) | active |
 | 猎场 Buff 数据导入、图标或图鉴维护 | [`workflows/status-effect-import.md`](workflows/status-effect-import.md) | [`standards/weapon-numerical-v2.md`](standards/weapon-numerical-v2.md) | active |
 | 灯塔保卫战卡池、羁绊与图鉴维护 | [`architecture/lighthouse-catalog.md`](architecture/lighthouse-catalog.md)、[`standards/perk-data.md`](standards/perk-data.md) | [`workflows/kismet-evidence.md`](workflows/kismet-evidence.md) | active |
 | 召唤物篇章、伤害、射速或关联索引维护 | [`workflows/summon-compendium.md`](workflows/summon-compendium.md) | [`architecture/multiplier-index.md`](architecture/multiplier-index.md)、[`workflows/status-effect-import.md`](workflows/status-effect-import.md) | active |

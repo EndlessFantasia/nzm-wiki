@@ -14,6 +14,7 @@ pnpm exec tsx scripts/collections/characters.ts --write
 
 - 从 `DataTables/LuaDataTable/DefaultRoleInfoTable` 取 `bUserSelectable` 为真的角色，展开自身 ID 与 `RoleVariant`。这代表客户端配置为可选，无法据此确认当期销售或服务器开放状态。当前有 28 条，包含未列入 `CollectionSystem/CollectionTable` 的克里格、艾玛。排除 BOT、不可选的预留角色及同模型时限道具。
 - 用 `LuaDataTable/RoleVariantTable.AvatarID` 连接 `System/Items/CommonItemDataTable.ItemID`、`ItemModelID` 和 `Avatar/Character/NZAvatarModelConfig_Character`，用 `RolePropId` 回查所属角色。精绝女王和幽魂骑士各有两个模型和独立物品 ID，展示名用模型说明补上「遮脸」「戴头盔」，获取信息归属主角色。共 30 款外观。
+- 图鉴展示层将精绝女王、幽魂骑士的双形态各合并为一张卡片，详情内切换形态；30 条原始外观记录仍保留，列表显示 28 款，原物品 ID 的直接链接和按形态名称搜索仍有效。新双形态须明确核实并维护 `lib/collection-catalog.ts` 中的形态映射，不能仅凭同名、同品质合并。
 - 角色表没有覆盖全部同名角色的原皮关系。`CharacterPersonality/RoleSkinInfo` 为空，旧 `SkinItemTable` 的 16 个 ItemID 均无对应物品。按角色名与故事人工分成 23 组，每组首条作为图鉴原版。金战云、贝拉选无后缀版本，安琪儿、茉莉、悦分别选血色蔷薇、心动序曲、无垢之春。保留「T0·白月魁」全名，依据 `ActivityCenter/CollectorGuide/CollectorGuideTaskTableRow.TaskDesc` 归到白月魁。
 - 名称用 CommonItem 与角色表交叉核对。收藏表中「茉莉·光音漫游」「黑寡妇·麻辣教官」「玥·无垢之春」分别对应「茉莉·心动序曲」「黑寡妇·战术迷彩」「悦·无垢之春」。
 

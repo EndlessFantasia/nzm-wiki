@@ -59,12 +59,12 @@ export function TrapScenario({ model, result, value, onChange }: InputProps) {
         {model.kind === "repair" && numeric("实测维修间隔（秒）", "interval", "填入后计算每秒维修")}
         {result.timing && (
           <label className="min-w-0 text-xs text-foreground-muted">
-            冷却起算点
+            冷却计算方式
             <select value={result.timing} className={field}
               onChange={e => set({ timing: e.target.value as TrapInput["timing"], interval: undefined })}>
-              <option value="start">动作开始</option>
-              <option value="notify">攻击通知</option>
-              <option value="end">动作结束</option>
+              <option value="start">出手即算冷却</option>
+              <option value="notify">出伤后算冷却</option>
+              <option value="end">动作结束后算冷却</option>
             </select>
           </label>
         )}
@@ -94,24 +94,24 @@ export function TrapScenario({ model, result, value, onChange }: InputProps) {
         {model.kind === "chain" && count("相邻连接数", "links", 0, model.bonuses.length, 0)}
         {model.kind === "poison" && <>
           <label className="min-w-0 text-xs text-foreground-muted">
-            计入伤害
+            伤害统计范围
             <select value={Number(!!value.poisoned)} className={field}
               onChange={e => set({ poisoned: e.target.value === "1" })}>
-              <option value="0">直伤和毒伤</option>
-              <option value="1">只算毒伤</option>
+              <option value="0">直伤 + 持续毒伤</option>
+              <option value="1">仅看持续毒伤</option>
             </select>
           </label>
-          {count("每层毒伤次数", "ticks", 0, result.maxTicks)}
-          {result.layerLimit > 1 && count("实际毒伤层数", "layers", 1, result.layerLimit, 1)}
+          {count("每层毒伤跳数", "ticks", 0, result.maxTicks)}
+          {result.layerLimit > 1 && count("毒伤叠层数", "layers", 1, result.layerLimit, 1)}
         </>}
         {model.kind === "mine" && (
           <label className="min-w-0 text-xs text-foreground-muted">
-            供雷条件
+            备雷充能方式
             <select value={value.serial ? "serial" : value.sustained ? "parallel" : "ready"} className={field}
               onChange={e => set({ sustained: e.target.value === "parallel", serial: e.target.value === "serial" })}>
-              <option value="ready">有雷可用</option>
-              <option value="parallel">独立并行恢复</option>
-              <option value="serial">依次恢复</option>
+              <option value="ready">备雷充足</option>
+              <option value="parallel">各槽位同时充能</option>
+              <option value="serial">逐枚依次充能</option>
             </select>
           </label>
         )}
@@ -134,7 +134,7 @@ export function TrapScenario({ model, result, value, onChange }: InputProps) {
         {result.defaultInterval !== null && numeric(`${intervalLabel}（秒）`, "interval", `默认 ${formatStat(result.defaultInterval)}`)}
       </div>
       {model.kind === "poison" && result.layerLimit > 1 &&
-        <p className="text-xs leading-5 text-foreground-muted">多层毒伤暂按层数相乘。自动跳数按连续攻击的平均值计算。</p>}
+        <p className="text-xs leading-5 text-foreground-muted">多层毒伤按层数倍增估算；选「自动」时按连续攻击的平均跳数计算。</p>}
       {hasChanges && (
         <button type="button" onClick={() => onChange({})}
           className="min-h-8 text-xs text-accent-prose hover:underline focus-visible:underline">恢复默认条件</button>
@@ -163,8 +163,7 @@ export function TrapFormula({ result, note }: { result: TrapResult; note: string
       {bonuses.size > 0 && (
         <p className="text-foreground-secondary">相关科技 · {[...bonuses].map(([name, n]) => n > 1 ? `${name} × ${n}` : name).join("、")}</p>
       )}
-      {result.duration > 0 && <p className="text-accent">攻击持续时间比例 +{formatStat(result.duration * 100)}%。{result.extended ? "命中段数需单独确认。" : "单次伤害不变。"}
-        {result.extended && "可填入实测命中段数和间隔。"}
+      {result.duration > 0 && <p className="text-accent">科技已将攻击持续时间延长 {formatStat(result.duration * 100)}%。{result.extended ? "实际能多打几段请根据实战手填命中段数和间隔。" : "单次伤害不变。"}
       </p>}
       <p className="text-foreground-muted">{note}</p>
     </div>

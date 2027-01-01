@@ -36,7 +36,7 @@ function TechInfo({ node, tree, learned, traps }: {
             {!requires && missing <= 0 && <p className="text-accent">已满足前置条件，可点亮。</p>}
           </div>}
       {affected.length > 0 && <div className="border-t border-line-subtle pt-3">
-        <p className="mb-1.5 text-xs text-foreground-muted">{node.affixCells ? "常规四格目标" : "适用陷阱"}</p>
+        <p className="mb-1.5 text-xs text-foreground-muted">{node.affixCells ? "适用陷阱（常规为 4 格）" : "适用陷阱"}</p>
         <div className="flex flex-wrap gap-x-3 gap-y-1">
           {affected.map(t => <Link key={t.id} href={`/traps/${encodeURIComponent(t.slug)}`}
             className="text-accent-prose hover:underline focus-visible:underline">{t.name}</Link>)}
@@ -94,7 +94,7 @@ export default function TechPlanner({ tree, traps }: { tree: TechTree; traps: To
   return (
     <div className="@container">
       <p className="mb-4 text-sm leading-6 text-foreground-secondary">
-        通关任意塔防地图的炼狱难度后解锁。科技仅在选择挑战难度并配置词缀后生效。三条路线共享累计点亮数。
+        通关任意塔防地图的炼狱难度即可解锁，仅在携带词缀的挑战难度中生效；三条路线共享累计点亮数量。
       </p>
       <div className="grid items-start gap-5 @min-[840px]:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">

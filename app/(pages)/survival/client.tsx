@@ -101,12 +101,24 @@ function Element({ name, size = 16 }: { name: string; size?: number }) {
   </span>;
 }
 
+function formatPendingNote(source: SurvivalDamageSource): string | null {
+  if (!source.pending) return null;
+  if (source.pending.includes("UsePowerfulAmmo")) return "高能子弹的触发条件待游戏内实测确认。";
+  if (source.pending.includes("飞行 6000")) return "远距离飞行的额外范围伤害是否生效待实测确认。";
+  if (source.pending === "未找到完整的消费链") return "该段伤害的实际触发时机待游戏内实测确认。";
+  if (source.pending.includes("配置伤害系数与固定值均为 0")) return "配置中未记录具体数值，实际溅射伤害待游戏内实测。";
+  if (source.pending.includes("内部等级 +1")) return "终极形态的实际伤害档位待游戏内实测复核。";
+  if (source.pending.includes("ExtraDamageRatio")) return "单次伤害达到 10,000 以上时会触发追加伤害，具体最终倍率待游戏内实测。";
+  return source.pending;
+}
+
 function DamageRow({ source, compact }: { source: SurvivalDamageSource; compact: boolean }) {
   const type = isWeaponHealthSettlementType(source.settlement)
     ? getHealthSettlementDefinition(source.settlement).label
     : source.settlement;
   const damage = formatDamage(source);
-  const coefficient = `HpCalScale ${source.hpCalScale}`;
+  const coefficient = `基础伤害系数 ${source.hpCalScale}`;
+  const pendingNote = formatPendingNote(source);
   const toughness = source.toughness === null ? "-" : String(source.toughness);
   const permission = <span className="inline-flex gap-x-2">
     <span className={source.critical ? "text-foreground" : "text-foreground-subtle"}>{source.critical ? "暴击" : "无暴击"}</span>
@@ -117,7 +129,7 @@ function DamageRow({ source, compact }: { source: SurvivalDamageSource; compact:
       <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium leading-6 text-foreground-strong">
         {source.label}
         {source.scope === "ultimate" && <span className="rounded-badge border border-amber-400/40 px-1 py-px text-[11px] font-normal leading-4 text-amber-200/90">终极</span>}
-        {compact && source.pending && <span className="rounded-badge border border-line-strong px-1 py-px text-[11px] font-normal leading-4 text-foreground-muted">待核验</span>}
+        {compact && pendingNote && <span className="rounded-badge border border-line-strong px-1 py-px text-[11px] font-normal leading-4 text-foreground-muted">待实测</span>}
       </span>
       <span className="shrink-0 text-sm font-semibold leading-6 text-[#e2c38b] tabular-nums @lg:hidden" title={coefficient}>{damage}</span>
     </div>
@@ -132,8 +144,8 @@ function DamageRow({ source, compact }: { source: SurvivalDamageSource; compact:
       <span><span className="text-foreground-subtle">破韧</span> <span className="tabular-nums">{toughness}</span></span>
       {permission}
     </div>
-    {!compact && source.pending && <p className="mt-1 border-l-2 border-amber-400/50 pl-2 text-xs leading-5 text-amber-200/80 @lg:col-span-6">
-      待核验：{source.pending}
+    {!compact && pendingNote && <p className="mt-1 border-l-2 border-amber-400/50 pl-2 text-xs leading-5 text-amber-200/80 @lg:col-span-6">
+      待实测：{pendingNote}
     </p>}
   </li>;
 }
@@ -260,7 +272,7 @@ function SpecialDetails({ special, lookup, select, onClose }: DetailProps & { sp
       {current && current !== special.node.description && <Text muted>{current}</Text>}
     </div>
     <DamageBlock sources={special.damageSources} compact={!select} />
-    {special.buff && <Block title="配置效果">
+    {special.buff && <Block title="实际增益效果">
       <dl className="flex flex-wrap gap-x-5 gap-y-1 text-sm leading-6">
         {(lookup.buffEffects[special.id] ?? []).map((effect) => <div key={effect.modifierKey} className="flex gap-1.5">
           <dt className="text-foreground-muted">{effect.label}</dt>
@@ -271,7 +283,7 @@ function SpecialDetails({ special, lookup, select, onClose }: DetailProps & { sp
           <dd className="text-foreground tabular-nums">{special.buff.duration} 秒</dd>
         </div>
       </dl>
-      {select && <p className="mt-1 text-xs leading-5 text-foreground-subtle">取自 Modifier 配置，与游戏描述不一致时以此为准。</p>}
+      {select && <p className="mt-1 text-xs leading-5 text-foreground-subtle">数值以游戏实际生效配置为准（部分技能的游戏内文字说明可能存在偏差）。</p>}
     </Block>}
     {targets.length > 0 && <Block title="临时进化技能">
       <p className="mb-2 text-xs leading-5 text-foreground-muted">持有其中任一技能时才会出现</p>
@@ -403,7 +415,7 @@ export default function SurvivalCodexClient({ codex, buffEffects }: {
             <span className="min-w-0 flex-1 space-y-1.5">
               <span className="flex flex-wrap items-baseline justify-between gap-x-2">
                 <span className="card-name break-words text-sm font-semibold leading-5 text-foreground-strong">{skill.name}</span>
-                {main && <span title={`${main.label} · ${main.element} · HpCalScale ${main.hpCalScale}`}
+                {main && <span title={`${main.label} · ${main.element} · 基础伤害系数 ${main.hpCalScale}`}
                   className="inline-flex items-center gap-1 text-xs font-semibold leading-5 text-[#e2c38b] tabular-nums">
                   {elementIcon && <Image src={getAssetPath(elementIcon)} alt={main.element} width={14} height={14}
                     className="shrink-0 self-center" style={{ width: 14, height: 14 }} />}

@@ -18,7 +18,11 @@ import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "../lib/overlimi
 import { ORIGIN_RUNE_CATALOG } from "../lib/origin-rune-catalog";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
 import { getCollections } from "../lib/collection-data";
-import { catalogs, itemHref, type CatalogKind } from "../lib/collection-catalog";
+import { catalogs, emptyFilters, filterCollection, itemHref, type CatalogKind } from "../lib/collection-catalog";
+import { prepareSearchIndex, searchIndex } from "../lib/search";
+import { getAllResolvedWeapons } from "../lib/weapons";
+import { ALL_SPEEDRUN_CARDS } from "../lib/hunting-speedrun";
+import { TIME_HUNT_TREASURES } from "../lib/time-hunt";
 
 // Historical S3 examples remain fixed even after the active release is withdrawn.
 const archiveRoot = path.resolve("archives/content-versions/s3/s3.2-final-20260922/files");
@@ -76,11 +80,78 @@ test("overlimit search keeps the card summary and structured values", () => {
   assert.ok(!fatalExplosionItem.keywords.some((keyword) => keyword.includes("8%")));
 });
 
+test("全站搜索只组合同一条掉落或出场记录，保留物品和武器的直达链接", async () => {
+  const collections = await getCollections();
+  const weapons = await getAllResolvedWeapons("lc");
+  const tower = await getAllResolvedWeapons("td");
+  const items = generateSearchIndex([...weapons, ...tower], collections);
+  const index = prepareSearchIndex(items);
+  const paths = (query: string, category: string) => searchIndex(index, query)
+    .filter(item => item.category === category).map(item => item.path).sort();
+  const drops = (query: string) => paths(query, "掉落物");
+
+  assert.deepEqual(drops("20号星港 超限"), []);
+  assert.deepEqual(drops("星尘 20号星港·枢阵地 英雄"), []);
+  assert.deepEqual(drops("20号星港·枢阵地 炼狱 星尘"), ["/drops?item=20117000002"]);
+  assert.deepEqual(drops("雷霆999 掉落"), ["/drops?item=20101000020"]);
+  assert.deepEqual(drops("掉落 雷霆９９９"), drops("雷霆999 掉落"));
+  assert.ok(drops("武器 掉落").length);
+  assert.deepEqual(drops("掉落 武器"), drops("武器 掉落"));
+  assert.deepEqual(drops("雷霆999 启航礼包"), ["/drops?item=20101000020"]);
+  assert.deepEqual(drops("雷霆999 重力使徒 20号星港 英雄"), ["/drops?item=20101000020"]);
+  assert.deepEqual(drops("雷霆999 重力使徒 20号星港 普通"), []);
+  assert.deepEqual(drops("雷霆999 丛林魅影 超限 历史"), ["/drops?item=20101000020"]);
+  assert.deepEqual(drops("雷霆999 樱之城 超限 历史"), []);
+  const lighthouse = collections.drops.filter(item => item.sources?.some(row =>
+    row.map === "灯塔保卫战" && row.difficulty === "英雄")).map(item => itemHref("drops", item.id)).sort();
+  assert.ok(lighthouse.length);
+  assert.deepEqual(drops("灯塔保卫战 英雄"), lighthouse);
+  assert.deepEqual(drops("掉落 灯塔保卫战 英雄"), lighthouse);
+  const metropolis = drops("大都会×灵笼 折磨");
+  assert.ok(metropolis.length);
+  for (const query of ["大都会X灵笼 折磨", "灵笼大都会 折磨"]) {
+    assert.deepEqual(drops(query), metropolis);
+    assert.deepEqual(filterCollection(collections.drops, { ...emptyFilters, query })
+      .map(item => itemHref("drops", item.id)).sort(), metropolis);
+  }
+
+  assert.deepEqual(paths("黑暗复活节 博物馆", "猎场怪物"), []);
+  assert.deepEqual(paths("暴走狂尸 大都会×灵笼 博物馆 折磨", "猎场怪物"), []);
+  assert.deepEqual(paths("暴走狂尸 大都会x灵笼 博物馆 超限", "猎场怪物"), ["/enemies/lc/monsters/暴走狂尸"]);
+  assert.equal(paths("分裂达达 达摩寺", "猎场怪物").length, 3);
+  assert.deepEqual(paths("黑暗复活节 bwg", "猎场怪物"), []);
+  assert.ok(paths("黑暗复活节 巴黎1区", "猎场怪物").length);
+  assert.deepEqual(paths("极寒冰神 涂装", "武器涂装"), ["/weapons/skins?item=20103000039", "/weapons/skins?item=20103000040"]);
+  assert.deepEqual(paths("涂装 武器 极寒冰神", "武器涂装"), paths("极寒冰神 涂装", "武器涂装"));
+  assert.ok(paths("涂装 陷阱", "陷阱涂装").some(path => path.includes("?item=")));
+  assert.deepEqual(paths("极寒冰神", "武器"), ["/weapons/极寒冰神"]);
+  assert.deepEqual(paths("塔防 极寒冰神", "武器"), ["/weapons/td/极寒冰神"]);
+  assert.deepEqual(paths("极寒冰神 tf", "武器"), ["/weapons/td/极寒冰神"]);
+  assert.deepEqual(paths("极寒冰神 猎场 塔防", "武器"), []);
+  assert.deepEqual(paths("极寒冰神 猎场", "武器"), ["/weapons/极寒冰神"]);
+  assert.deepEqual(paths("塔防武器", "武器"), tower.map(w => `/weapons/td/${w.slug}`).sort());
+  assert.equal(new Set(items.map(item => item.path)).size, items.length);
+});
+
 test("全站搜索收录当前发布目录，预览使用独立快照", async () => {
   const collections = await getCollections();
   const catalog = getOverlimitCatalog();
   const captured = generateSearchIndex([], collections);
   const paths = new Set(captured.map(item => item.path));
+  for (const route of ["/hunting-speedrun", "/time-hunt", "/hunting-speedrun#season", "/time-hunt#treasures"]) {
+    assert.equal(captured.filter(item => item.path === route).length, 1, route);
+  }
+  assert.ok(!paths.has("/posts/hunting-speedrun"));
+  assert.equal(captured.filter(item => item.path.startsWith("/cards/") && item.category === "猎场竞速").length, ALL_SPEEDRUN_CARDS.length);
+  assert.equal(captured.filter(item => item.path.startsWith("/time-hunt#treasure-")).length, TIME_HUNT_TREASURES.length);
+  const modeIndex = prepareSearchIndex(captured);
+  for (const query of ["时空追猎", "skzl", "shikongzhuilie"]) assert.equal(searchIndex(modeIndex, query)[0].path, "/time-hunt");
+  for (const query of ["猎场竞速", "lcjs", "liechangjingsu"]) assert.equal(searchIndex(modeIndex, query)[0].path, "/hunting-speedrun");
+  for (const [query, path] of [
+    ["竞速 弹药反噬", "/cards/reload-cost"], ["竞速 往期 兄弟组合", "/cards/brother-combo"],
+    ["猎场竞速 闪光弹", "/hunting-speedrun#prop-9"], ["时空追猎 连环轰炸", "/time-hunt#treasure-2051"],
+    ["时空追猎 榴弹哨卫", "/time-hunt#skill-100501"], ["时空追猎 夺回资料", "/time-hunt#map-322"],
+  ]) assert.ok(searchIndex(modeIndex, query).some(item => item.path === path), query);
   for (const route of ["/enemies", "/bosses", "/enemies/lc/monsters", "/enemies/td", "/enemies/lc/shooting-range"]) {
     assert.equal(captured.filter(item => item.path === route).length, 1, route);
   }

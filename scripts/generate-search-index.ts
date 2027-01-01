@@ -21,11 +21,17 @@ import summonData from "../data/summons.json";
 import towerTech from "../data/tower-defense/technology.json";
 import { resolveTrap } from "../lib/trap-schema";
 import { SURVIVAL_CODEX } from "../lib/survival-codex";
+import { ALL_SPEEDRUN_CARDS, HUNTING_SPEEDRUN_SEASON, HUNTING_SPEEDRUN_TACTICAL_PROPS } from "../lib/hunting-speedrun";
+import { TIME_HUNT_MAPS, TIME_HUNT_SKILLS, TIME_HUNT_TREASURES } from "../lib/time-hunt";
 import { getAllResolvedWeapons } from "../lib/weapons";
-import { catalogs, itemGroup, itemHref, itemKeywords, type CatalogKind } from "../lib/collection-catalog";
+import { catalogs, dropSourceTerms, itemGroup, itemHref, itemKeywords, type CatalogKind } from "../lib/collection-catalog";
 import { getCollections } from "../lib/collection-data";
-import { ENEMY_KINDS, bossStageIds, type EnemyKind } from "../lib/enemy-catalog";
+import { BOSS_DIFFICULTIES } from "../lib/boss-health";
+import { ENEMY_KINDS, bossStageIds, getBossStages, type EnemyKind } from "../lib/enemy-catalog";
+import { UNCONFIRMED_AREA } from "../lib/enemy-area-health";
+import { hasMonsterAppearance, type MonsterAppearance } from "../lib/hunter-monster-health";
 import { getLcMapMeta } from "../lib/lc-maps";
+import type { SearchItem as SearchRecord } from "../lib/search";
 import { getAllPublishedPerks, getPerkDocument } from "../lib/perks";
 import { getPerkPreviewCatalog } from "../lib/perk-preview";
 import { getActivePreview, getPreviewSeasonKey, isPreviewSeason } from "../lib/content-preview";
@@ -36,15 +42,8 @@ import { getLegacyTalentCatalog } from "../lib/s0s1-season-talents";
 import { RARITY_NUM_MAP } from "../constants/common";
 import type { OverlimitCard, Perk } from "../types";
 
-export interface SearchItem {
-  title: string;
+export interface SearchItem extends SearchRecord {
   slug: string;
-  path: string;
-  category: string;
-  subtitle?: string;
-  icon?: string;
-  keywords: string[];
-  pinyin: string[];  // 预计算的拼音
 }
 
 const publicDir = path.join(process.cwd(), "public");
@@ -101,7 +100,7 @@ const categoryMap: Record<string, string> = {
   "enemies/lc/boss": "首领",
   "enemies/lc/monsters": "猎场怪物",
   "enemies/td": "塔防敌人",
-  cards: "卡牌",
+  cards: "猎场竞速",
   posts: "文章",
   builds: "搭配攻略",
 };
@@ -210,8 +209,8 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
         continue;
       }
 
-      // draft 文章不加入搜索索引
-      if (data.draft) continue;
+      // 迁入图鉴的旧文章只保留静态跳转，不生成重复结果。
+      if (data.draft || data.catalog) continue;
 
       const fileName = entry.name.replace(/\.mdx$/, "");
       const slug = relativePath ? `${relativePath}/${fileName}` : fileName;
@@ -245,20 +244,42 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
 
       // 收集关键词
       const keywords: string[] = [];
+      const locations: string[][] = [];
       let subtitle: string | undefined;
+      if (category === "猎场竞速") {
+        const card = ALL_SPEEDRUN_CARDS.find(card => card.slug === fileName);
+        if (!card) throw new Error(`未纳入猎场竞速图鉴的卡片：${fileName}`);
+        const type = card.type === "buff" ? "增益卡片" : "减益卡片";
+        const season = card.cardId in HUNTING_SPEEDRUN_SEASON.cardWeights ? HUNTING_SPEEDRUN_SEASON.season : "往期";
+        keywords.push(category, "卡牌", type, season, String(card.cardId), card.effect);
+        subtitle = joinSubtitle([type, season]);
+      }
       if (category === "猎场怪物" || category === "首领" || category === "塔防敌人") {
         const kind = category === "首领" ? "首领" : ENEMY_KINDS[(data.kind ?? data.type) as EnemyKind];
         const maps = new Set<string>([data.map ?? []].flat());
-        for (const appearance of data.appearances ?? []) {
-          if (category === "猎场怪物" && !Object.keys(appearance.source_plans ?? {}).length) continue;
-          maps.add(appearance.map);
-          keywords.push(appearance.area);
+        const addLocation = (map: string, area: string, difficulty: string) => {
+          maps.add(map);
+          locations.push([map, ...(getLcMapMeta(map)?.aliases ?? []), area, difficulty]);
+        };
+        if (category === "猎场怪物") {
+          for (const row of (data.appearances ?? []) as MonsterAppearance[]) {
+            for (const { value, label } of BOSS_DIFFICULTIES) {
+              if (hasMonsterAppearance(row, value)) addLocation(row.map, row.area, label);
+            }
+          }
+        } else if (category === "首领") {
+          for (const row of getBossStages(fileName)) {
+            for (const { value, label } of BOSS_DIFFICULTIES) {
+              if (row.values[value]) addLocation(row.map, row.area, label);
+            }
+          }
+        } else {
+          for (const map of maps) locations.push([map]);
         }
         const id = data.monster_id ? String(data.monster_id) : undefined;
         keywords.push(category, kind, category === "塔防敌人" ? "塔防" : "猎场");
         if (category === "首领") keywords.push(...bossStageIds(fileName).map(String), ...(data.phaseNames ?? []));
         if (id) keywords.push(id);
-        for (const name of maps) keywords.push(name, ...(getLcMapMeta(name)?.aliases ?? []));
         subtitle = joinSubtitle([
           category === "首领" ? data.nickname : kind,
           maps.size > 2 ? `${[...maps][0]}等 ${maps.size} 图` : [...maps].join("、"),
@@ -374,8 +395,7 @@ export function scanDirectory(dirPath: string, relativePath: string = ""): Searc
         category,
         ...(subtitle ? { subtitle } : {}),
         ...(icon ? { icon } : {}),
-        keywords: uniqueKeywords,
-        pinyin: buildPinyin(uniqueKeywords, [title]),
+        ...searchFields(title, uniqueKeywords, locations),
       });
     }
   }
@@ -446,6 +466,20 @@ function buildPinyin(
     appendPinyinForText(values, text, MAX_PINYIN_KEYWORD_LENGTH, true);
   }
   return [...values];
+}
+
+// 出场记录和掉落来源共用词表，避免给每个难度重复写入地图、区域及其拼音。
+function searchFields(title: string, base: string[], locations: string[][]) {
+  if (!locations.length) return { keywords: base, pinyin: buildPinyin(base, [title]) };
+  const rows = locations.map(row => row.filter(word => word && word !== UNCONFIRMED_AREA));
+  const locationWords = new Set(rows.flat());
+  const keywords = [...new Set([...base, ...locationWords])];
+  const pinyin = buildPinyin(keywords, [title]);
+  const ids = new Map([...keywords, ...pinyin].map((word, index) => [word, index]));
+  const refs = new Map([...locationWords].map(word => [
+    word, [word, ...buildPinyin([word])].map(term => ids.get(term)!),
+  ]));
+  return { keywords, pinyin, locations: rows.map(row => row.flatMap(word => refs.get(word)!)) };
 }
 
 export function createPerkSearchItem(
@@ -700,10 +734,12 @@ export function createSeasonTalentSearchItem(
   };
 }
 
-export function createWeaponSearchItem(weapon: ResolvedWeapon): SearchItem {
+export function createWeaponSearchItem(weapon: ResolvedWeapon, hasTowerMode = weapon.table === "td"): SearchItem {
   const weaponType = getResolvedFieldValue(weapon.weaponType);
   const element = getResolvedFieldValue(weapon.element);
   const rarity = getResolvedFieldValue(weapon.rarity);
+  const hunter = weapon.table === "lc";
+  const towerPath = `/weapons/td/${weapon.slug}`;
   const keywords = [
     weapon.slug,
     weapon.title,
@@ -714,18 +750,59 @@ export function createWeaponSearchItem(weapon: ResolvedWeapon): SearchItem {
     element,
     rarity,
   ].filter((value): value is string => typeof value === "string" && value.length > 0);
-  const subtitle = joinSubtitle([weaponType, element]);
+  const subtitle = joinSubtitle([hunter ? undefined : "塔防", weaponType, element]);
   const icon = resolvePublicIcon(`/icons/weapons/normal/${weapon.slug}.png`);
   return {
     title: weapon.title,
-    slug: `weapons/${weapon.slug}`,
-    path: `/weapons/${weapon.slug}`,
+    slug: hunter ? `weapons/${weapon.slug}` : towerPath.slice(1),
+    path: hunter ? `/weapons/${weapon.slug}` : towerPath,
+    ...(hasTowerMode ? { towerPath } : {}),
     category: "武器",
     ...(subtitle ? { subtitle } : {}),
     ...(icon ? { icon } : {}),
     keywords: [...new Set(keywords)],
     pinyin: buildPinyin(keywords, [weapon.title]),
   };
+}
+
+function modeSearchItems() {
+  const items: SearchItem[] = [];
+  function add(category: "猎场竞速" | "时空追猎", hash: string, title: string, subtitle: string, terms: string[], image?: string) {
+    const route = category === "猎场竞速" ? "hunting-speedrun" : "time-hunt";
+    const icon = resolvePublicIcon(image);
+    items.push({
+      title, subtitle, category, ...(icon ? { icon } : {}),
+      ...(!hash ? { exactAliases: [category, ...buildPinyin([category])] } : {}),
+      slug: hash ? `${route}/${hash}` : route,
+      path: hash ? `/${route}#${hash}` : `/${route}`,
+      ...searchFields(title, [...new Set([category, title, subtitle, ...terms])], []),
+    });
+  }
+  add("猎场竞速", "", "猎场竞速图鉴", "竞速卡片", ["玩法", "卡牌", "增益", "减益", HUNTING_SPEEDRUN_SEASON.season]);
+  add("猎场竞速", "props", "战术道具", "道具权重", ["领先", "落后", "抽取"]);
+  add("猎场竞速", "season", "赛段资料", HUNTING_SPEEDRUN_SEASON.season,
+    ["段位积分", "抽卡规则", "竞速地图", ...HUNTING_SPEEDRUN_SEASON.maps.map(map => map.name), ...HUNTING_SPEEDRUN_SEASON.ranks.map(rank => rank.name)]);
+  for (const prop of HUNTING_SPEEDRUN_TACTICAL_PROPS) {
+    add("猎场竞速", `prop-${prop.id}`, prop.name, "战术道具", [prop.description], prop.icon);
+  }
+  add("时空追猎", "", "时空追猎图鉴", "战术支援", ["玩法", "时空猎场", "战术技能", "战术金币"]);
+  add("时空追猎", "treasures", "时空追猎宝藏", "品质对比", ["普通", "高级", "尖端"]);
+  add("时空追猎", "maps", "时空追猎地图任务", "难度词缀与掉落", ["探索", "挑战"]);
+  for (const skill of TIME_HUNT_SKILLS) {
+    add("时空追猎", `skill-${skill.id}`, skill.name, skill.group, ["战术支援", String(skill.id), skill.effect], skill.icon);
+  }
+  for (const t of TIME_HUNT_TREASURES) {
+    add("时空追猎", `treasure-${t.id}`, t.name, `宝藏 · ${t.target}`, [
+      "宝藏", t.group, ...TIME_HUNT_SKILLS.filter(skill => t.skillIds.includes(skill.id)).map(skill => skill.name),
+      ...t.tiers.flatMap(tier => [String(tier.id), ["", "普通", "高级", "尖端"][tier.quality], tier.effect]),
+    ]);
+  }
+  for (const map of TIME_HUNT_MAPS) {
+    add("时空追猎", `map-${map.id}`, map.name, "地图任务", [
+      map.alias, map.goal, ...map.tasks.map(task => task.name), ...map.difficulties.flatMap(d => d.affixes),
+    ], map.image ?? undefined);
+  }
+  return items;
 }
 
 export function generateSearchIndex(
@@ -735,6 +812,7 @@ export function generateSearchIndex(
   publicAssetCache.clear();
 
   const items = scanDirectory(baseDir);
+  const dropTerms = [...new Set(collections.drops.flatMap(item => item.sources?.flatMap(dropSourceTerms) ?? []))].filter(Boolean);
   for (const kind of Object.keys(catalogs) as CatalogKind[]) {
     const { title, route, category, hint } = catalogs[kind];
     const keywords = [category, ...hint.split("、")];
@@ -743,11 +821,15 @@ export function generateSearchIndex(
       pinyin: buildPinyin(keywords, [title]),
     });
     for (const item of collections[kind]) {
-      const terms = itemKeywords(item);
+      // 保留礼包等独立获取途径，文案中的地图和难度不能作为结算证据。
+      const terms = item.sources ? itemKeywords({
+        ...item, sources: [], access: item.access.filter(text => !dropTerms.some(term => text.includes(term))),
+      }) : itemKeywords(item);
+      const locations = item.sources?.map(dropSourceTerms) ?? [];
       items.push({
         title: item.name, slug: `${route.slice(1)}/${item.id}`, path: itemHref(kind, item.id), category,
         icon: resolvePublicIcon(item.image), subtitle: joinSubtitle([itemGroup(item), item.rarity]),
-        keywords: terms, pinyin: buildPinyin(terms, [item.name]),
+        ...searchFields(item.name, terms, locations),
       });
     }
   }
@@ -820,7 +902,12 @@ export function generateSearchIndex(
     }
   }
 
-  items.push(...weapons.map(createWeaponSearchItem));
+  const hunterSlugs = new Set(weapons.filter(w => w.table === "lc").map(w => w.slug));
+  const towerSlugs = new Set(weapons.filter(w => w.table === "td").map(w => w.slug));
+  for (const weapon of weapons) {
+    if (weapon.table === "td" && hunterSlugs.has(weapon.slug)) continue;
+    items.push(createWeaponSearchItem(weapon, towerSlugs.has(weapon.slug)));
+  }
   items.push(
     ...getStatusEffectSearchDocuments().map((doc) =>
       createStatusEffectSearchItem(doc, statusEffectIcons.get(doc.buffId)),
@@ -1086,6 +1173,7 @@ export function generateSearchIndex(
     pinyin: buildPinyin(talentKeywords, ["原点天赋"]),
   });
 
+  items.push(...modeSearchItems());
   const survivalKeywords = ["生存战", "生存战图鉴", "时空猎场", "战术技能", "终极进化"];
   items.push({
     title: "生存战图鉴",
@@ -1220,6 +1308,9 @@ export function generateSearchIndex(
     ...(item.icon ? { icon: item.icon } : {}),
     keywords: item.keywords,
     pinyin: item.pinyin,
+    ...(item.exactAliases ? { exactAliases: item.exactAliases } : {}),
+    ...(item.locations ? { locations: item.locations } : {}),
+    ...(item.towerPath ? { towerPath: item.towerPath } : {}),
   }));
 }
 
@@ -1296,7 +1387,7 @@ export function buildWeaponStats(
 
 export async function getSearchItems(hunter?: ResolvedWeapon[]) {
   const modes = await Promise.all([hunter ?? getAllResolvedWeapons("lc"), getAllResolvedWeapons("td")]);
-  return generateSearchIndex(modes[0], await getCollections(modes));
+  return generateSearchIndex(modes.flat(), await getCollections(modes));
 }
 
 export async function generateIndexes() {

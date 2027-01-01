@@ -2,6 +2,7 @@ import Link from "next/link";
 
 export interface PostArchiveItem {
   slug: string;
+  catalog?: string;
   title?: string;
   tag?: string | string[];
 }
@@ -14,6 +15,7 @@ export function PostArchiveList({
   return (
     <ul className="mx-auto mt-2 flex w-full max-w-xl flex-col items-start gap-3">
       {posts.map((post) => {
+        if (post.catalog) return null;
         const tags = post.tag
           ? Array.isArray(post.tag)
             ? post.tag

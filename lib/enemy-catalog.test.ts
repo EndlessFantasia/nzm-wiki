@@ -74,6 +74,9 @@ test("达摩寺的分裂达达按难度区分身份，保留按 ID 直查的能�
 });
 
 test("地图、区域、难度和多个关键词必须落在同一条出现记录", async () => {
+  // 丧尸的简介提到大都会，但巴黎1区只属于黑暗复活节。
+  assert.deepEqual(await select({ query: "大都会 巴黎1区" }), []);
+  assert.ok((await select({ query: "翡翠剂 巴黎1区" })).some(entry => entry.data.slug === "丧尸"));
   const filter = { query: "护士", map: "大都会", area: "下水道" };
   const [nurse] = await select(filter, "overlimit");
   assert.equal(enemyHealth(nurse, "overlimit").label, "893");

@@ -38,67 +38,70 @@
     { "cardId": 10008, "slug": "pause-shield", "functionIds": [20331] },
     { "cardId": 10007, "slug": "buff-mob", "functionIds": [20326] },
     { "cardId": 10006, "slug": "exchange-burster-alt", "functionIds": [20322, 20332] },
-    { "cardId": 10005, "slug": "exchange-burster", "functionIds": [20336] }
+    { "cardId": 10040, "slug": "exchange-burster", "functionIds": [20420] },
+    { "cardId": 10051, "slug": "reload-cost", "functionIds": [20508] },
+    { "cardId": 10050, "slug": "death-shield", "functionIds": [20510] },
+    { "cardId": 10049, "slug": "death-bombers", "functionIds": [20507] }
   ],
   "tacticalProps": [
     {
       "id": 1,
       "name": "禁用复活币",
-      "description": "15秒内禁用对方使用复活币",
+      "description": "对方全队 15 秒内无法使用复活币。",
       "icon": "/webp/icons/skills/hunting-speedrun/forbidden-revive.webp"
     },
     {
       "id": 2,
       "name": "单人护盾",
-      "description": "自己免疫伤害5秒",
+      "description": "使自己免疫伤害。",
       "icon": "/webp/icons/skills/hunting-speedrun/single-shield.webp"
     },
     {
       "id": 3,
       "name": "团队护盾",
-      "description": "团队免疫伤害5秒",
+      "description": "己方全队免疫伤害 5 秒。",
       "icon": "/webp/icons/skills/hunting-speedrun/group-shield.webp"
     },
     {
       "id": 4,
       "name": "对方减速",
-      "description": "向对方使用减速道具",
+      "description": "降低对方全队的移动速度。",
       "icon": "/webp/icons/skills/hunting-speedrun/speed-down.webp"
     },
     {
       "id": 5,
       "name": "凌空泼墨",
-      "description": "向对方使用墨水干扰道具",
+      "description": "用墨水遮挡对方全队的视野。",
       "icon": "/webp/icons/skills/hunting-speedrun/stains.webp"
     },
     {
       "id": 6,
       "name": "时空闪电",
-      "description": "向对方召唤闪电",
+      "description": "在对方场地召唤闪电。",
       "icon": "/webp/icons/skills/hunting-speedrun/group-lightning.webp"
     },
     {
       "id": 7,
       "name": "意念干扰",
-      "description": "向对方使用意念干扰",
+      "description": "干扰对方全队的操作。",
       "icon": "/webp/icons/skills/hunting-speedrun/confusion.webp"
     },
     {
       "id": 8,
       "name": "时空导弹",
-      "description": "向对方随机一名玩家发射导弹",
+      "description": "向对方随机一名玩家发射导弹。",
       "icon": "/webp/icons/skills/hunting-speedrun/single-missile.webp"
     },
     {
       "id": 9,
       "name": "闪光弹",
-      "description": "向对方随机一名玩家发射闪光弹",
+      "description": "向对方随机一名玩家发射闪光弹。",
       "icon": "/webp/icons/skills/hunting-speedrun/flash-bomb.webp"
     },
     {
       "id": 10,
       "name": "禁用武器技能",
-      "description": "8秒内对方禁用武器技能",
+      "description": "对方全队 8 秒内无法使用武器技能。",
       "icon": "/webp/icons/skills/hunting-speedrun/forbidden-weapon-skill.webp"
     }
   ]

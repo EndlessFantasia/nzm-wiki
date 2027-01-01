@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import {
-  emptyFilters, filterCollection, filterDropGroups, groupDrops, groupSources, itemHref, itemKeywords,
+  appearanceKey, emptyFilters, filterCollection, filterDropGroups, groupAppearances, groupDrops, groupSources, itemHref, itemKeywords,
   orderByEquipment, orderBySeries,
 } from "./collection-catalog";
 import { getCollections } from "./collection-data";
@@ -13,6 +13,30 @@ import { getWeaponSkins, standaloneSkins } from "./weapon-skins";
 import { getAllResolvedWeapons } from "./weapons";
 
 const collections = getCollections();
+
+test("both confirmed ultimate character form pairs share one card without losing their own item IDs", async () => {
+  const { characters } = await collections;
+  const cards = groupAppearances(characters);
+  assert.equal(cards.length, characters.length - 2);
+  assert.deepEqual(cards.filter(card => card.forms.length > 1).map(card => card.forms.map(form => form.id)).sort(), [
+    ["10001000048", "10001010048"], ["10002000044", "10002010044"],
+  ]);
+  for (const card of cards.filter(card => card.forms.length > 1)) {
+    assert.equal(card.cover.id, card.key);
+    assert.equal(card.forms[0].image === card.forms[1].image, false);
+    assert.equal(card.forms[0].description === card.forms[1].description, false);
+    const alternate = card.forms[1];
+    const matched = filterCollection(characters, { ...emptyFilters, query: alternate.name });
+    const filtered = groupAppearances(characters, matched);
+    assert.equal(filtered.length, 1);
+    assert.equal(filtered[0].cover.id, alternate.id);
+    assert.equal(filtered[0].forms.length, 2);
+    assert.equal(appearanceKey(alternate), card.key);
+    assert.equal(itemHref("characters", alternate.id), `/characters?item=${alternate.id}`);
+  }
+  const unrelated = { ...characters[0], id: "independent-ultimate" };
+  assert.equal(groupAppearances([...characters, unrelated]).length, cards.length + 1);
+});
 
 test("quality comes first and series stay together within a quality", async () => {
   const data = await collections;

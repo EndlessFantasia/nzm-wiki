@@ -6,6 +6,12 @@ export interface SearchItem {
   icon?: string;
   keywords: string[];
   pinyin: string[];
+  /** 入口简称完整匹配时按标题处理，避免被同名前缀的资料条目挤到后面。 */
+  exactAliases?: string[];
+  /** 每行对应一次出场或结算，引用 [...keywords, ...pinyin] 的下标，首项是地图。 */
+  locations?: number[][];
+  /** 同名双模式武器只占一条搜索结果。 */
+  towerPath?: string;
   hint?: string;
 }
 
@@ -18,7 +24,14 @@ const categoryAliases: Record<string, readonly string[]> = {
   特性: ["插件"],
   状态效果: ["buff", "debuff"],
   首领: ["boss"],
+  掉落物: ["掉落"],
+  武器涂装: ["涂装"],
+  陷阱涂装: ["涂装"],
 };
+
+// 模式只约束武器，不把同样包含“塔防”的陷阱、敌人等排除在整个搜索之外。
+const towerTerms = new Set(["塔防", "塔防武器", "塔防模式", "td", "tf", "tfwq", "tafang", "tafangwuqi"]);
+const hunterTerms = new Set(["猎场", "猎场武器", "猎场模式", "lc", "lcwq", "liechang", "liechangwuqi"]);
 
 const CATEGORY_LABELS: Record<string, string> = {
   特性: "插件",
@@ -39,7 +52,8 @@ const CATEGORY_COLORS: Record<string, string> = {
   敌人图鉴: "text-red-400",
   猎场怪物: "text-red-400",
   塔防敌人: "text-orange-400",
-  卡牌: "text-blue-400",
+  猎场竞速: "text-blue-400",
+  时空追猎: "text-cyan-400",
   状态效果: "text-cyan-400",
   召唤物: "text-emerald-400",
   攻略机制: "text-blue-300",
@@ -63,6 +77,10 @@ export function getCategoryColor(category: string): string {
 
 export function normalizeQuery(query: string) {
   return query.trim().replace(/\s+/g, " ");
+}
+
+function searchKey(value: string) {
+  return value.normalize("NFKC").toLowerCase().replaceAll("×", "x");
 }
 
 function cleanDisplaySnippet(value: string, maxLength = 56): string {
@@ -137,13 +155,27 @@ export function prepareSearchIndex(items: SearchItem[]) {
     else names.set(key, [item]);
   }
 
-  const documents = items.map((item) => ({
-    item: { ...item, hint: distinguish(item, names.get(nameKey(item)) ?? []) },
-    title: item.title.toLowerCase(),
-    keywords: item.keywords.map((value) => String(value).toLowerCase()),
-    pinyin: item.pinyin.map((value) => value.toLowerCase()),
-    aliases: categoryAliases[item.category] ?? [],
-  }));
+  const documents = items.map((item) => {
+    const keywords = item.keywords.map((value) => searchKey(String(value)));
+    const pinyin = item.pinyin.map(searchKey);
+    let locations;
+    if (item.locations?.length) {
+      const fields = [...keywords, ...pinyin];
+      const scoped = new Set(item.locations.flat());
+      const rows = item.locations.map(row => row.map(i => fields[i]));
+      // 灯塔保卫战既是图鉴分类也是掉落地图，不能强制把查询限定在该分类。
+      for (const row of rows) categories.delete(row[0]);
+      locations = { rows, shared: fields.filter((_, i) => !scoped.has(i)) };
+    }
+    return {
+      item: { ...item, hint: distinguish(item, names.get(nameKey(item)) ?? []) },
+      title: searchKey(item.title),
+      keywords,
+      pinyin,
+      aliases: categoryAliases[item.category] ?? [],
+      locations,
+    };
+  });
   return { documents, categories };
 }
 
@@ -235,6 +267,16 @@ function matchesCategory(doc: SearchDocument, term: string) {
   return doc.item.category === term || doc.aliases.includes(term);
 }
 
+function matchesLocation(doc: SearchDocument, terms: string[]) {
+  const { locations } = doc;
+  if (!locations || terms.length < 2) return true;
+  // 名称、物品属性和分类可与任意记录组合。其余词必须在同一行命中。
+  const required = terms.filter(term => !doc.title.includes(term) && !matchesCategory(doc, term)
+    && fieldRank(locations.shared, term) === Infinity);
+  return required.length < 2 ||
+    locations.rows.some(row => required.every(term => fieldRank(row, term) !== Infinity));
+}
+
 function termRank(doc: SearchDocument, term: string) {
   const title = matchRank(doc.title, term);
   if (title !== Infinity) return title;
@@ -260,31 +302,40 @@ const CATEGORY_PRIORITY: Record<string, number> = {
   原点强化: 1,
   原点图鉴: 1,
   生存战图鉴: 1,
-  卡牌: 1,
+  猎场竞速: 1,
+  时空追猎: 1,
   状态效果: 2,
 };
 
 export function searchIndex(index: SearchIndex, query: string) {
-  const phrase = normalizeQuery(query).toLowerCase();
+  const phrase = searchKey(normalizeQuery(query));
   if (!phrase) return [];
   const terms = [...new Set(phrase.split(" "))];
-  const categoryTerm = terms.length > 1
-    ? terms.find((term) => index.categories.has(term))
-    : undefined;
+  // “武器 掉落”和“掉落 武器”都要命中类型为武器的掉落物，不依赖词序。
+  const categoryTerms = terms.length > 1 ? terms.filter(term => index.categories.has(term)) : [];
+  // 单搜 tf、lc 等仍按原本的拼音排序，避免所有武器抢在导航和精确命中之前。
+  const tower = phrase === "塔防武器" || (terms.length > 1 && terms.some(term => towerTerms.has(term)));
+  const hunter = phrase === "猎场武器" || (terms.length > 1 && terms.some(term => hunterTerms.has(term)));
   const matches: { item: SearchItem; rank: number }[] = [];
   for (const doc of index.documents) {
-    if (categoryTerm && !matchesCategory(doc, categoryTerm)) continue;
+    if (categoryTerms.length && !categoryTerms.some(term => matchesCategory(doc, term))) continue;
+    const weaponMode = (tower || hunter) && doc.item.category === "武器";
+    if (weaponMode && tower && (!doc.item.towerPath || hunter)) continue;
+    if (weaponMode && hunter && doc.item.path === doc.item.towerPath) continue;
     let rank = 0;
     for (const term of terms) {
-      rank += termRank(doc, term);
+      rank += weaponMode && (towerTerms.has(term) || hunterTerms.has(term)) ? 3 : termRank(doc, term);
       if (rank === Infinity) break;
     }
-    if (rank === Infinity) continue;
-    if (doc.title === phrase) rank = -1;
-    matches.push({ item: doc.item, rank });
+    if (rank === Infinity || !matchesLocation(doc, terms)) continue;
+    if (doc.title === phrase || doc.item.exactAliases?.includes(phrase)) rank = -1;
+    const item = tower && doc.item.towerPath && doc.item.towerPath !== doc.item.path
+      ? { ...doc.item, path: doc.item.towerPath, subtitle: ["塔防", doc.item.subtitle].filter(Boolean).join(" ") }
+      : doc.item;
+    matches.push({ item, rank });
   }
 
-  // 同分优先级：武器 > 插件/赛季天赋/首领 > 其他常规条目 > 超限/灯塔/原点/生存战/卡牌 > 状态效果。
+  // 同分优先级：武器 > 插件/赛季天赋/首领 > 其他常规条目 > 玩法图鉴 > 状态效果。
   const priority = (item: SearchItem) => CATEGORY_PRIORITY[item.category] ?? 0;
   return matches.sort((a, b) =>
     a.rank - b.rank ||

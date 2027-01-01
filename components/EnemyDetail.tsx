@@ -111,8 +111,8 @@ export function HunterMonsterDetail({ monster, children }: { monster: HunterMons
         <RegionHealth key={name} name={name} area={params.get("area") ?? ""} rows={appearances.filter(row => row.map === name)} />
       ))}
       <p className="mt-4 text-xs leading-6 text-foreground-muted">
-        {maps.length ? "血量不含额外战斗效果。横线表示该难度暂无对应出场记录。" : "暂无能确认难度和区域的出场记录。"}
-        {appearances.some(row => row.estimated?.length) && "「推算」表示缺少区域倍率，按 1 计算。"}
+        {maps.length ? "血量为基础数值，不含增益或词缀加成；「—」表示该难度未出场。" : "暂未记录该敌人的具体出场难度与区域。"}
+        {appearances.some(row => row.estimated?.length) && "标有「估算」的血量暂缺区域倍率，按基础血量估算。"}
       </p>
       <div className="prose prose-invert mt-6 text-sm text-foreground-secondary">{children}</div>
     </div>
@@ -138,7 +138,7 @@ export function TowerEnemyDetail({ enemy }: { enemy: Enemy }) {
           </div>
         ))}
       </dl>
-      {enemy.base_hp != null && <p className="mt-2 text-sm text-foreground-muted">基础血量取自单位配置，关卡内血量尚未核实。</p>}
+      {enemy.base_hp != null && <p className="mt-2 text-sm text-foreground-muted">当前展示为基础血量，关卡内的实际血量待实测补充。</p>}
       <h2 className="mt-7 mb-2 text-xl font-semibold text-foreground-strong">出现地图</h2>
       <div className="flex flex-wrap gap-x-5">
         {[enemy.map ?? []].flat().map(name => (

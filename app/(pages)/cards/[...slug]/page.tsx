@@ -20,7 +20,7 @@ export async function generateMetadata({
   const title = metadata.title || slugPath;
   return {
     title,
-    description: `${title} — 逆战未来卡牌详情`,
+    description: `猎场竞速 · ${title}｜${metadata.effect || "逆战未来卡片详情"}`,
     alternates: { canonical: `/cards/${slugPath}` },
   };
 }

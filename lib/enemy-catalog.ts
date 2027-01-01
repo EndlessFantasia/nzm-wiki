@@ -16,6 +16,10 @@ export type EnemyFilters = { query: string; map: string; area: string; kind: str
 
 const bossStages = (areaHealth as AreaSupplement[]).filter(row => row.origin === "boss");
 
+export function getBossStages(slug: string) {
+  return bossStages.filter(row => row.slug === slug);
+}
+
 export function bossStageIds(slug: string) {
   return bossSources[slug as keyof typeof bossSources]?.stages ?? [];
 }
@@ -53,7 +57,7 @@ export function enemyMaps(monsters: HunterMonster[], tower: Enemy[]) {
 export function makeEnemyIndex(bosses: Boss[], monsters: HunterMonster[], tower: Enemy[]) {
   const entries: EnemyEntry[] = [];
   for (const data of bosses) {
-    entries.push({ source: "bosses", data, stages: bossStages.filter(row => row.slug === data.slug),
+    entries.push({ source: "bosses", data, stages: getBossStages(data.slug),
       kind: "boss", maps: [data.map].flat(),
       href: `/bosses/${encodeURIComponent(data.slug)}`, image: `/icons/enemies/lc/boss/${data.slug}.png` });
   }
@@ -83,6 +87,10 @@ function normalize(value: string) {
 }
 
 const mapTerms = new Map(LC_MAPS.map(m => [m.name, [m.name, ...(m.aliases ?? [])].join(" ")]));
+const locationTerms = new Set([
+  ...LC_MAPS.flatMap(m => [m.name, ...(m.aliases ?? [])]),
+  ...layout.flatMap(row => row.areas),
+].map(normalize));
 
 export function filterEnemies(
   entries: EnemyEntry[],
@@ -97,8 +105,11 @@ export function filterEnemies(
     const subject = normalize([data.title, "nickname" in data && data.nickname, data.slug,
       ENEMY_KINDS[entry.kind], entry.source === "td" ? "塔防" : "猎场",
       ...(entry.source === "bosses" ? ["boss", ...bossStageIds(data.slug), ...(entry.data.phaseNames ?? [])] : []),
-      "monster_id" in data ? data.monster_id : "", data.description].filter(Boolean).join(" "));
-    const remaining = terms.filter(term => !subject.includes(term));
+      "monster_id" in data ? data.monster_id : ""].filter(Boolean).join(" "));
+    // 简介中的地名是背景文案，不能代替当前地图或关卡的出场记录。
+    const description = normalize(data.description ?? "");
+    const remaining = terms.filter(term => !subject.includes(term)
+      && (locationTerms.has(term) || !description.includes(term)));
     const locationMatches = (name: string, region = "") => {
       if ((map && map !== name) || (area && area !== region)) return false;
       const location = normalize(`${mapTerms.get(name) ?? name} ${region}`);

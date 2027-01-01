@@ -1,12 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import type { ComponentProps } from "react";
-import { rememberCatalogNavigation } from "@/lib/catalog-navigation";
+import { canReturnToCatalog, rememberCatalogNavigation } from "@/lib/catalog-navigation";
 
 type CatalogLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
   href: string;
 };
+
+export function CatalogBackLink({ href, ...props }: CatalogLinkProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  return (
+    <Link {...props} href={href} onNavigate={event => {
+      if (!canReturnToCatalog(pathname)) return;
+      event.preventDefault();
+      router.back();
+    }} />
+  );
+}
 
 export function CatalogLink({
   href,

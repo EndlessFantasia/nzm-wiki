@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Compass, FileText, History, Search, X } from "lucide-react";
 import { fetchPublicJson, getAssetPath } from "@/lib/path";
+import { navigateCurrentMode } from "@/lib/site-navigation";
 import { registerClientAction } from "@/lib/client-host";
 import { usePresence } from "@/hooks/usePresence";
 import {
@@ -39,15 +40,18 @@ const SEARCH_SCOPES: readonly SearchScope[] = [
   { id: "lighthouse", label: "灯塔保卫战", categories: ["灯塔保卫战"] },
   { id: "origin", label: "原点图鉴", categories: ["原点强化", "原点图鉴"] },
   { id: "survival", label: "生存战图鉴", categories: ["生存战图鉴"] },
+  { id: "hunting-speedrun", label: "猎场竞速", categories: ["猎场竞速"] },
+  { id: "time-hunt", label: "时空追猎", categories: ["时空追猎"] },
   { id: "season-talents", label: "赛季天赋", categories: ["赛季天赋"] },
   { id: "status-effects", label: "状态效果", categories: ["状态效果"] },
   { id: "summons", label: "召唤物", categories: ["召唤物"] },
-  { id: "guides", label: "攻略文章", categories: ["文章", "攻略机制", "搭配攻略", "卡牌"] },
+  { id: "guides", label: "攻略文章", categories: ["文章", "攻略机制", "搭配攻略"] },
 ];
 
 // 保留主页索引，输入关键词或拼音时仍可直接搜到对应图鉴页面
 const PAGE_SHORTCUTS: SearchItem[] = [
   { title: "武器图鉴", path: "/weapons", category: "导航", keywords: ["武器", "枪械"], pinyin: ["wqtj", "wuqitujian", "wq", "wuqi"] },
+  { title: "塔防武器图鉴", path: "/weapons?mode=td", category: "导航", keywords: ["塔防武器"], pinyin: ["tfwq", "tafangwuqi"] },
   { title: "插件图鉴", path: "/perks", category: "导航", keywords: ["插件", "特性"], pinyin: ["cjtj", "chajiantujian", "cj", "chajian"] },
   { title: "敌人图鉴", path: "/enemies", category: "导航", keywords: ["敌人", "怪物"], pinyin: ["drtj", "direntujian"] },
   { title: "猎场首领", path: "/bosses", category: "导航", keywords: ["首领", "Boss"], pinyin: ["sl", "shouling"] },
@@ -290,7 +294,7 @@ export function SearchPalette() {
       return;
     }
     setIsOpen(false);
-    router.push(item.path);
+    if (!navigateCurrentMode(item.path)) router.push(item.path);
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -581,6 +585,7 @@ export function SearchPalette() {
                     <Link
                       key={item.path}
                       href={item.path}
+                      onNavigate={event => { if (navigateCurrentMode(item.path)) event.preventDefault(); }}
                       role="option"
                       id={`search-result-${i}`}
                       aria-selected={isSelected}

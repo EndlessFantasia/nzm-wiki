@@ -4,6 +4,7 @@ import { getMdxComponents, TableOfContents } from "@/lib/mdx-components";
 import { mdxOptions } from "@/lib/mdx-options";
 import { getAllBosses } from "@/lib/bosses";
 import type { Metadata } from "next";
+import { SpeedrunRedirect } from "./SpeedrunRedirect";
 
 export async function generateStaticParams() {
   const items = getMDXList("posts");
@@ -21,6 +22,9 @@ export async function generateMetadata({
   const slugPath = slug.map(decodeURIComponent).join("/");
   const { metadata } = getMDXDetail("posts", slugPath);
   const title = metadata.title || slugPath;
+  if (metadata.catalog === "/hunting-speedrun") {
+    return { title: "猎场竞速图鉴", alternates: { canonical: metadata.catalog }, robots: { index: false } };
+  }
   return {
     title,
     description: `${title} — 逆战未来攻略文章`,
@@ -52,6 +56,7 @@ export default async function PostPage({
   const { slug } = await params;
   const slugPath = slug.map(decodeURIComponent).join("/");
   const { content, metadata } = getMDXDetail("posts", slugPath);
+  if (metadata.catalog === "/hunting-speedrun") return <SpeedrunRedirect />;
   const showToc = metadata.toc !== false;
 
   // 同名 Boss 优先让与显示名完全一致的 slug 响应旧的 title 引用。

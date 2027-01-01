@@ -9,6 +9,7 @@ import {
   SITE_NAV_FOOTER_ITEM,
   SITE_NAV_PANELS,
   SITE_NAV_SECTIONS,
+  navigateCurrentMode,
   type ResolvedSiteNavigation,
   type SiteNavItem,
   type SiteNavPanel,
@@ -67,7 +68,8 @@ export function SiteNavigation({
         key={item.id}
         href={href}
         aria-current={active ? "page" : undefined}
-        onNavigate={() => {
+        onNavigate={event => {
+          if (active && navigateCurrentMode(href)) event.preventDefault();
           if (active && !navigation.panelId) setExpanded(null);
           onCloseDrawer?.();
         }}

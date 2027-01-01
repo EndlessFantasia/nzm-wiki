@@ -1,6 +1,6 @@
 export function EstimateMark() {
   return (
     <span className="ml-1 inline-block whitespace-nowrap text-xs font-normal text-foreground-muted"
-      title="有刷怪配置，缺少区域倍率，按 1 计算">推算</span>
+      title="暂缺该区域的血量倍率，当前按基础血量估算">估算</span>
   );
 }

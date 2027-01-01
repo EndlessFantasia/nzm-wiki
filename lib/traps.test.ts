@@ -140,23 +140,23 @@ test("天启与死亡光线保留基础结算，实测间隔和倍率齐全时�
         assert.equal(ray.damage, null);
         assert.equal(ray.dps, null);
         assert.deepEqual(ray.summary, ["单束 DPS", "—"]);
-        assert.equal(Object.fromEntries(ray.fields)["首跳时机"], "—");
+        assert.equal(Object.fromEntries(ray.fields)["首次出伤"], "—");
       }
     }
   }
   const tianqi = Object.fromEntries((await result("天启")).fields);
   assert.equal(tianqi["单束基础伤害"], 69);
-  assert.equal(tianqi["启动等待"], "1.2 秒");
+  assert.equal(tianqi["预热时间"], "1.2 秒");
   assert.equal(tianqi["单束间隔"], "—");
   const ray = Object.fromEntries((await result("死亡光线")).fields);
   assert.equal(ray["单束基础伤害"], 144);
-  assert.equal(ray["启动等待"], "3 秒");
-  assert.equal(ray["配置持续时间"], "7.1 秒");
-  assert.equal(ray["有效照射时长"], "—");
+  assert.equal(ray["预热时间"], "3 秒");
+  assert.equal(ray["技能持续时间"], "7.1 秒");
+  assert.equal(ray["实际照射时长"], "—");
   assert.equal(ray["单束 DPS"], "—");
   const enhanced = await result("死亡光线", 4, {}, {});
   assert.equal(enhanced.duration, 0.3);
-  assert.equal(Object.fromEntries(enhanced.extra)["配置持续时间"], "9.23 秒");
+  assert.equal(Object.fromEntries(enhanced.extra)["技能持续时间"], "9.23 秒");
   assert.equal(enhanced.dps, null);
   assert.ok(enhanced.applied.some(n => n.targets?.includes(29) && n.effect === "duration"));
   const measured = { interval: 0.4, multiplier: 2 };
@@ -191,7 +191,7 @@ test("动作通知、作用范围与眩晕取自实际技能分支", async () =>
   const water = await result("净水大炮", 4, { timing: "notify" });
   assert.equal(water.period, 2.5 + 0.32643095);
   for (const name of ["小型弹板", "巨型弹板"]) {
-    assert.equal((await result(name)).fields.find(([label]) => label === "触发眩晕时")?.[1], "0.5 秒");
+    assert.equal((await result(name)).fields.find(([label]) => label === "眩晕时长")?.[1], "0.5 秒");
   }
 });
 

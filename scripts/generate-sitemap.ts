@@ -59,8 +59,8 @@ function scanDirectory(dirPath: string, relativePath: string = ""): PageEntry[] 
       const fileContent = fs.readFileSync(fullPath, "utf-8");
       const { data } = matter(fileContent);
 
-      // draft 文章不加入 sitemap
-      if (data.draft) continue;
+      // 旧文章的兼容入口不重复收录。
+      if (data.draft || data.catalog) continue;
 
       const fileName = entry.name.replace(/\.mdx$/, "");
       const slug = relativePath ? `${relativePath}/${fileName}` : fileName;
@@ -126,6 +126,8 @@ function generateSitemap() {
     { url: "/overlimit", lastmod: overlimit.season.updatedAt },
     { url: "/origin" },
     { url: "/survival" },
+    { url: "/hunting-speedrun" },
+    { url: "/time-hunt" },
     { url: "/lighthouse", lastmod: lighthouse.season.updatedAt },
     ...lighthouse.cards.map(card => ({ url: `/lighthouse/${card.id}`, lastmod: lighthouse.season.updatedAt })),
     ...(overlimitPreview ? [{ url: "/overlimit/preview", lastmod: overlimitPreview.season.updatedAt }] : []),

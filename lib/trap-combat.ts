@@ -58,7 +58,7 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
   const layerLimit = techSum(applied, "poison") || 1;
   const conflict = profile.source.levelConflict;
   const warning = conflict?.level === level
-    ? `${level} 级配置有冲突。升级路径指向 ${conflict.row}，对应属性行内写作 ${conflict.embedded}。此处暂按 ${conflict.row} 行试算。`
+    ? `${level} 级配置存在版本差异（升级路径指向 ${conflict.row}，属性行标注为 ${conflict.embedded}），当前按升级路径估算，实际数值请以实战为准。`
     : null;
   const fields: TrapStat[] = [];
   const extra: TrapStat[] = [];
@@ -95,7 +95,7 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
 
   function withAnimation(cooldown: number, animation: number, notify: number, initial: "end" | "start") {
     timing = input.timing === "notify" || input.timing === "start" || input.timing === "end" ? input.timing : initial;
-    fields.push(["冷却", seconds(cooldown)], ["攻击动作", seconds(animation)], ["动作触发点", seconds(notify)]);
+    fields.push(["冷却时间", seconds(cooldown)], ["动作时长", seconds(animation)], ["出手耗时", seconds(notify)]);
     return cooldown + (timing === "end" ? animation : timing === "notify" ? notify : 0);
   }
 
@@ -115,22 +115,24 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       const landed = bounded(input.hits, 1, extended ? 1e8 : maxHits, defaultHits);
       let time = at(model.interval);
       fields.push([maxHits === 1 ? "单次伤害" : "单段伤害", formatStat(hit(base))]);
-      if (maxHits > 1) fields.push([model.delay !== undefined ? "检测次数" : "单轮段数", maxHits],
-        ["计入伤害", formatStat(hit(base * landed))]);
-      if (model.slow) fields.push(["移速修正", percent(-at(model.slow))]);
-      if (model.speedModifier !== undefined) fields.push(["移速修正", percent(model.speedModifier)]);
-      if (model.slowDuration) fields.push(["效果持续", seconds(model.slowDuration)]);
-      if (model.knockback) fields.push([model.heavy ? "轻 / 中型力度" : "轻型力度", at(model.knockback)]);
-      if (model.heavy) fields.push(["重型力度", at(model.heavy)]);
-      if (model.stun) fields.push(["触发眩晕时", seconds(model.stun)]);
+      if (maxHits > 1) fields.push([model.delay !== undefined ? "最大命中段数" : "单轮段数", maxHits],
+        ["单轮计入伤害", formatStat(hit(base * landed))]);
+      if (model.slow) fields.push(["减速效果", percent(at(model.slow))]);
+      if (model.speedModifier !== undefined) {
+        fields.push(model.speedModifier < 0 ? ["减速效果", percent(-model.speedModifier)] : ["移速变化", percent(model.speedModifier)]);
+      }
+      if (model.slowDuration) fields.push(["减速持续", seconds(model.slowDuration)]);
+      if (model.knockback) fields.push([model.heavy ? "轻 / 中型弹飞力度" : "轻型弹飞力度", at(model.knockback)]);
+      if (model.heavy) fields.push(["重型弹飞力度", at(model.heavy)]);
+      if (model.stun) fields.push(["眩晕时长", seconds(model.stun)]);
       if (model.knockDelay) fields.push(["弹射延迟", seconds(model.knockDelay)]);
-      if (model.charge) fields.push(["蓄力", seconds(model.charge)]);
-      if (model.delay) fields.push(["首次检测", seconds(model.delay)]);
-      if (model.spacing) fields.push(["段间隔", seconds(model.spacing)]);
-      if (activeTime) fields.push(["攻击时长", seconds(activeTime)]);
+      if (model.charge) fields.push(["蓄力时间", seconds(model.charge)]);
+      if (model.delay) fields.push(["启动延迟", seconds(model.delay)]);
+      if (model.spacing) fields.push(["每段间隔", seconds(model.spacing)]);
+      if (activeTime) fields.push(["攻击持续", seconds(activeTime)]);
       if (model.animation && model.notify !== undefined) {
         time = withAnimation(model.cooldown ?? time, model.animation, model.notify, model.cooldown ? "end" : "start");
-      } else if (model.cooldown) fields.push(["冷却", seconds(model.cooldown)]);
+      } else if (model.cooldown) fields.push(["冷却时间", seconds(model.cooldown)]);
       cycle(base * landed, elapsed(time), maxHits > 1 ? `${base} × ${landed}` : String(base));
       break;
     }
@@ -212,7 +214,7 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       const base = at(model.damage);
       healing = repair / model.tick;
       fields.push(["单次伤害", formatStat(hit(base))], ["单次修复", formatStat(repair)],
-        ["开始恢复前", seconds(model.delay)], ["恢复间隔", seconds(model.tick)],
+        ["脱战恢复延迟", seconds(model.delay)], ["恢复间隔", seconds(model.tick)],
         ["每秒自修复", formatStat(healing)], ["动作冷却", seconds(model.animCD)]);
       cycle(base, elapsed(withAnimation(model.interval, model.animation, model.notify, "start")), String(base));
       extra.push(["每秒自修复", formatStat(healing)]);
@@ -223,11 +225,11 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       const time = elapsed(model.interval);
       const parallel = Math.max(model.refill / model.slots, time);
       const serial = Math.max(model.refill, time);
-      fields.push(["单枚伤害", formatStat(hit(base))], ["攻击窗口", seconds(model.interval)], ["技能冷却", seconds(model.cooldown)],
-        ["补雷时间", seconds(model.refill)], ["雷位数", model.slots]);
+      fields.push(["单枚伤害", formatStat(hit(base))], ["发射间隔", seconds(model.interval)], ["技能冷却", seconds(model.cooldown)],
+        ["补雷时间", seconds(model.refill)], ["备雷上限", model.slots]);
       cycle(base, input.serial ? serial : input.sustained ? parallel : time, String(base));
-      extra.push(["有雷时 / 秒", formatStat(hit(base) / time)], ["并行补雷 / 秒", formatStat(hit(base) / parallel)],
-        ["依次补雷 / 秒", formatStat(hit(base) / serial)]);
+      extra.push(["满雷 DPS", formatStat(hit(base) / time)], ["并行补雷 DPS", formatStat(hit(base) / parallel)],
+        ["依次补雷 DPS", formatStat(hit(base) / serial)]);
       break;
     }
     case "missiles": {
@@ -253,18 +255,18 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       const spacing = validMeasurement(input.interval) ? input.interval : null;
       unit = "单束单次伤害";
       rateLabel = "单束 DPS";
-      fields.push(["单束基础伤害", base], ["光束上限", at(model.beams)], ["启动等待", seconds(model.charge)],
-        ["单束间隔", spacing === null ? "—" : seconds(spacing)], ["首跳时机", "—"]);
-      extra.push(["单束基础伤害", base], ["启动等待", seconds(model.charge)]);
+      fields.push(["单束基础伤害", base], ["光束上限", at(model.beams)], ["预热时间", seconds(model.charge)],
+        ["单束间隔", spacing === null ? "—" : seconds(spacing)], ["首次出伤", "—"]);
+      extra.push(["单束基础伤害", base], ["预热时间", seconds(model.charge)]);
       if (activeTime) {
-        fields.push(["配置持续时间", seconds(activeTime)], ["有效照射时长", "—"]);
-        extra.push(["配置持续时间", seconds(activeTime)]);
+        fields.push(["技能持续时间", seconds(activeTime)], ["实际照射时长", "—"]);
+        extra.push(["技能持续时间", seconds(activeTime)]);
       }
       if (spacing !== null && validMeasurement(input.multiplier)) {
         cycle(base, spacing, String(base));
       } else {
         fields.push([rateLabel, "—"]);
-        formula = "填入实测间隔和伤害倍率后，可试算该阶段的单束 DPS。";
+        formula = "伤害随照射时间递增，填入实测出伤间隔与倍率即可估算单束 DPS。";
       }
       break;
     }
@@ -289,8 +291,8 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
     case "copy": {
       const ratio = at(model.multiplier);
       const reload = input.reload === 0 || validMeasurement(input.reload) ? input.reload : model.reload;
-      fields.push(["武器倍率", percent(ratio)], ["弹空冷却", seconds(model.reload)]);
-      formula = "填入武器数据后，按整匣伤害除以射击与停火总时间估算。";
+      fields.push(["武器倍率", percent(ratio)], ["换弹冷却", seconds(model.reload)]);
+      formula = "智能枪塔会复制主武器攻击，填入主武器面板即可估算整匣平均 DPS。";
       const { shot, rpm, magazine } = input;
       if (validMeasurement(shot) && validMeasurement(rpm) && validMeasurement(magazine) && Number.isInteger(magazine)) {
         period = magazine * 60 / rpm + reload;
@@ -318,22 +320,22 @@ export function simulateTrap(trap: Trap, level: TrapLevel, sim: Simulation, inpu
       break;
     }
     case "slow": {
-      const reduction = percent(-at(model.slow));
-      fields.push(["移速修正", reduction], ["检查间隔", seconds(model.check)], ["效果持续", seconds(model.slowDuration)]);
-      formula = `每 ${seconds(model.check)} 检查一次，移速修正 ${reduction}，单次效果持续 ${seconds(model.slowDuration)}。`;
+      const reduction = percent(at(model.slow));
+      fields.push(["减速效果", reduction], ["触发间隔", seconds(model.check)], ["减速持续", seconds(model.slowDuration)]);
+      formula = `每 ${seconds(model.check)} 触发一次，使敌人减速 ${reduction}，单次持续 ${seconds(model.slowDuration)}。`;
       break;
     }
   }
 
   if (period !== null && model.kind !== "ray") {
-    fields.push([model.kind === "copy" ? "整匣周期" : model.kind === "missiles" ? "导弹冷却" : "折算间隔", seconds(period)]);
+    fields.push([model.kind === "copy" ? "整匣周期" : model.kind === "missiles" ? "导弹冷却" : "攻击间隔", seconds(period)]);
   }
   if (dps !== null) fields.push([rateLabel, formatStat(dps)]);
   if (at(profile.power) > 0) fields.push(["基础攻击力", at(profile.power)]);
-  fields.push(["配置耐久", formatStat(health)], ["本级花费", cost.current], ["累计金币", cost.total]);
+  fields.push(["耐久度", formatStat(health)], ["本级花费", cost.current], ["累计金币", cost.total]);
   const summary: TrapStat = dps !== null ? [rateLabel, formatStat(dps)]
     : model.kind === "ray" ? [rateLabel, "—"]
-    : model.kind === "slow" ? ["移速修正", percent(-at(model.slow))]
+    : model.kind === "slow" ? ["减速效果", percent(at(model.slow))]
     : model.kind === "repair" ? ["单次维修", formatStat(healing!)]
     : model.kind === "copy" ? ["武器倍率", percent(at(model.multiplier))]
     : [unit, damage === null ? "—" : formatStat(damage)];

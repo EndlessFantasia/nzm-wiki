@@ -136,19 +136,19 @@ export function TechControls({ state }: { state: ReturnType<typeof useTechPlan> 
       )}
       {(conditional || saving) && (
         <div className="mt-2 flex flex-wrap gap-x-5">
-          {conditional && checkbox("debuffed", "目标带指定负面效果")}
-          {conditional && plan.debuffed && checkbox("reverse", "逆行条件（改为单格）")}
-          {saving && checkbox("firstUpgrades", "优先使用前两次升级优惠")}
+          {conditional && checkbox("debuffed", "目标处于异常状态")}
+          {conditional && plan.debuffed && checkbox("reverse", "携带「逆行」词缀（改为单格生效）")}
+          {saving && checkbox("firstUpgrades", "计入前 2 次升级打折")}
         </div>
       )}
       {conditional && plan.debuffed && (
         <p className="mt-1 text-xs leading-5 text-foreground-muted">
-          异常增幅按一次计算。适用灼烧、减速、狂风、毒刺等指定状态或履带推动标签。逆行只切换科技作用的格数，不模拟词缀的其他效果。
+          目标带有灼烧、减速、吹风、中毒或被履带推动时生效，同类增幅不叠加。勾选「逆行」仅用于切换该科技生效的陷阱格数。
         </p>
       )}
       {saving && plan.firstUpgrades && (
         <p className="mt-1 text-xs leading-5 text-foreground-muted">
-          优惠每局共用。各条目都按本台优先使用计算，多台花费不能直接相加。
+          每局仅前 2 次升级享受折扣，多台陷阱同时对比时请勿重复累加节省的金币。
         </p>
       )}
     </div>

@@ -97,6 +97,9 @@ function getMobileBackLink(pathname: string) {
   if (/^\/lighthouse\/[^/]+\/?$/.test(pathname)) {
     return { href: "/lighthouse", label: "返回灯塔保卫战图鉴" };
   }
+  if (pathname.startsWith("/cards/")) {
+    return { href: `/hunting-speedrun#card-${pathname.split("/")[2]}`, label: "返回猎场竞速图鉴" };
+  }
   if (
     /^\/bosses\/[^/]+\/?$/.test(pathname) ||
     /^\/enemies\/lc\/[^/]+\/?$/.test(pathname)

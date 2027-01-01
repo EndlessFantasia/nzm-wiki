@@ -250,7 +250,7 @@
       "evidenceLevel": "config-verified",
       "summary": "时空追猎商店池中的三种可部署炮台：审判者发射双枚范围炮弹，毁灭者用激光锁定强敌，焚烧者以 0.3 秒一跳持续喷火。",
       "icon": "/webp/icons/summons/judicator.webp",
-      "source": { "label": "本篇 · 战术技能配置", "href": "/posts/summons?summon=spacetime-turrets#summon-spacetime-turrets", "type": "guide" },
+      "source": { "label": "时空追猎图鉴", "href": "/time-hunt#skill-100400", "type": "guide" },
       "deployment": "时空追猎商店池战术技能，最远约 15 米部署，基础冷却 45 秒",
       "control": "部署后自动作战",
       "targeting": "按炮台类型选择范围目标或强敌",
@@ -263,41 +263,44 @@
           "name": "审判者炮台",
           "icon": "/webp/icons/summons/judicator.webp",
           "kind": "skill",
-          "summary": "每 4 秒发射一轮，每轮 2 枚范围炮弹；每枚为 90% 技能攻击力。内部配置还使用“破坏者”别名。",
+          "summary": "每 4 秒发射一轮，每轮 2 枚范围炮弹。内部配置还使用“破坏者”别名。",
+          "link": { "label": "审判者与关联宝藏", "href": "/time-hunt#skill-100400", "type": "guide" },
+          "damageSourceIds": ["judicator-shell"],
           "facts": [
             { "label": "技能 ID", "value": "40000500" },
             { "label": "间隔", "value": "4 秒/轮" },
-            { "label": "弹数", "value": "2 枚/轮" },
-            { "label": "单枚", "value": "90% 技能攻击力" }
+            { "label": "弹数", "value": "2 枚/轮" }
           ],
-          "searchTerms": ["审判者", "破坏者", "双炮弹", "4秒", "180%"]
+          "searchTerms": ["审判者", "破坏者", "双炮弹", "4秒"]
         },
         {
           "id": "destroyer-turret",
           "name": "毁灭者炮台",
           "icon": "/webp/icons/summons/destroyer.webp",
           "kind": "skill",
-          "summary": "锁定射程内最强敌人并进行单体激光攻击，单次伤害为 100% 技能攻击力。内部旧名为“天启”。",
+          "summary": "锁定射程内最强的敌人并用激光攻击。内部旧名为“天启”。",
+          "link": { "label": "毁灭者与关联宝藏", "href": "/time-hunt#skill-100401", "type": "guide" },
+          "damageSourceIds": ["destroyer-laser"],
           "details": ["能力默认字段有 LaserSpawnTime=1.2 秒，但没有证据证明它等于完整攻击间隔，因此不把 1.2 秒换算成 RPM。"],
           "facts": [
             { "label": "技能 ID", "value": "40000501" },
             { "label": "目标", "value": "射程内最强敌人" },
-            { "label": "单次", "value": "100% 技能攻击力" },
             { "label": "频率", "value": "待实测" }
           ],
-          "searchTerms": ["毁灭者", "天启", "激光", "最强敌人", "100%"]
+          "searchTerms": ["毁灭者", "天启", "激光", "最强敌人"]
         },
         {
           "id": "incinerator-turret",
           "name": "焚烧者炮台",
           "icon": "/webp/icons/summons/incinerator.webp",
           "kind": "skill",
-          "summary": "向四周持续喷火，每 0.3 秒造成一次 8% 技能攻击力的高频范围伤害。",
+          "summary": "向四周持续喷火，每 0.3 秒造成一次范围伤害。",
+          "link": { "label": "焚烧者与关联宝藏", "href": "/time-hunt#skill-100402", "type": "guide" },
+          "damageSourceIds": ["incinerator-tick"],
           "facts": [
             { "label": "技能 ID", "value": "40000502" },
             { "label": "间隔", "value": "0.3 秒/跳" },
-            { "label": "理论频率", "value": "200 跳/分" },
-            { "label": "每跳", "value": "8% 技能攻击力" }
+            { "label": "理论频率", "value": "200 跳/分" }
           ],
           "searchTerms": ["焚烧者", "喷火炮台", "0.3秒", "200跳", "范围伤害"]
         },
@@ -329,7 +332,7 @@
           "name": "审判者范围炮弹",
           "role": "双发范围技能伤害",
           "lockSource": "judicator-shell",
-          "rate": { "intervalSeconds": 4, "roundsPerMinute": 30, "attacksPerAction": 2, "label": "4 秒一轮、每轮 2 枚", "note": "单枚 90%，一轮两枚全部命中合计 180%。" },
+          "rate": { "intervalSeconds": 4, "roundsPerMinute": 30, "attacksPerAction": 2, "label": "4 秒一轮、每轮 2 枚", "note": "伤害按单枚炮弹列出。" },
           "note": "Numerical 19032001。"
         },
         {

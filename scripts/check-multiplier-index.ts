@@ -4,7 +4,7 @@ import { getAllPublishedPerks } from "@/lib/perks";
 import { getOverlimitCatalog, getOverlimitPreviewCatalog } from "@/lib/overlimit";
 import { getActivePreview, getPreviewSeasonKey, isPreviewSeason } from "@/lib/content-preview";
 import { getOverlimitMultiplierFacets } from "@/lib/overlimit-links";
-import huntingSpeedrun from "@/data/guides/hunting-speedrun.json";
+import { HUNTING_SPEEDRUN_CARDS } from "@/lib/hunting-speedrun";
 import originRunes from "@/data/origin/runes.json";
 import originAffixes from "@/data/origin/affixes.json";
 import originTalents from "@/data/origin/talents.json";
@@ -21,7 +21,7 @@ const coveredIds = new Set([
   ...MULTIPLIER_PROVIDER_EXCLUSIONS.map((exclusion) => exclusion.id),
 ]);
 const speedrunCardsById = new Map(
-  huntingSpeedrun.cards.map((card) => [card.cardId, card]),
+  HUNTING_SPEEDRUN_CARDS.map((card) => [card.cardId, card]),
 );
 const overlimitProviders = MULTIPLIER_PROVIDERS.filter(
   (provider) =>
@@ -55,7 +55,7 @@ for (const provider of MULTIPLIER_PROVIDERS) {
       requireFile(`data/cards/${source.slug}.mdx`, provider.id);
       const card = speedrunCardsById.get(source.cardId);
       if (!card || card.slug !== source.slug) {
-        errors.push(`${provider.id} 指向的卡牌不在当前 38 张卡池`);
+        errors.push(`${provider.id} 指向的卡牌不在当前赛段卡池`);
       }
       break;
     }

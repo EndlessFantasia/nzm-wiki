@@ -1,4 +1,5 @@
 import rawHuntingSpeedrun from "@/data/guides/hunting-speedrun.json";
+import season from "@/data/guides/hunting-speedrun-season.json";
 import cardsData from "@/data/cards-data.json";
 
 export type HuntingSpeedrunCard = {
@@ -85,7 +86,8 @@ function assertHuntingSpeedrunData(
 
 assertHuntingSpeedrunData(rawHuntingSpeedrun);
 
-export const HUNTING_SPEEDRUN_CARDS: readonly HuntingSpeedrunCard[] =
+export const HUNTING_SPEEDRUN_SEASON = season;
+export const ALL_SPEEDRUN_CARDS: readonly HuntingSpeedrunCard[] =
   rawHuntingSpeedrun.cards.map((entry) => {
     const card = cardsData[entry.slug];
     return {
@@ -97,5 +99,23 @@ export const HUNTING_SPEEDRUN_CARDS: readonly HuntingSpeedrunCard[] =
     };
   });
 
-export const HUNTING_SPEEDRUN_TACTICAL_PROPS: readonly HuntingSpeedrunTacticalProp[] =
-  rawHuntingSpeedrun.tacticalProps;
+export const HUNTING_SPEEDRUN_CARDS = ALL_SPEEDRUN_CARDS.filter(card => card.cardId in season.cardWeights);
+export const PAST_SPEEDRUN_CARDS = ALL_SPEEDRUN_CARDS.filter(card => !(card.cardId in season.cardWeights));
+
+export const HUNTING_SPEEDRUN_TACTICAL_PROPS = rawHuntingSpeedrun.tacticalProps.map((prop, index) => {
+  const config = season.props[index];
+  if (config?.id !== prop.id) throw new Error(`猎场竞速道具与权重顺序不一致：${prop.name}`);
+  return { ...prop, ...config };
+});
+
+// 原攻略的 h2 / h3 目录依次为卡片、38 张卡名、战术道具、10 件道具。
+export function speedrunLegacyHash(hash: string) {
+  if (hash === "#" + encodeURIComponent("战术道具") || hash === "#战术道具") return "#props";
+  const match = /^#heading-(\d+)$/.exec(hash);
+  if (!match) return hash;
+  const headings = [
+    "cards", ...ALL_SPEEDRUN_CARDS.slice(0, 38).map(card => "card-" + card.slug),
+    "props", ...HUNTING_SPEEDRUN_TACTICAL_PROPS.map(prop => "prop-" + prop.id),
+  ];
+  return "#" + (headings[Number(match[1])] ?? "cards");
+}
